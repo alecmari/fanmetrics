@@ -1,0 +1,39 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/aux-rest-campaigns-summary--rest-campaigns-summary-46769ff6",
+  "platform": "pandora",
+  "family": "aux-rest-campaigns-summary",
+  "role": null,
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 135,
+    "recordedAtMs": 1786936062299,
+    "recordedAt": "2026-08-17T03:07:42.299Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/campaigns/summary",
+    "urlTemplate": "amp.pandora.com/rest/campaigns/summary",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/home",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 775,
+    "serializedBytes": 131,
+    "recorderTruncated": false
+  },
+  "variant": "rest-campaigns-summary",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "favoriteCampaignsCount": 0,
+    "draftCampaignsCount": 0,
+    "scheduledCampaignsCount": 0,
+    "liveCampaignsCount": 0,
+    "completedCampaignsCount": 0
+  }
+}

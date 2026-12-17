@@ -1,0 +1,155 @@
+/*
+ * 95-status-rail.css — LF-1: the unified status rail.
+ *
+ * Owner live finding: "the scraping bar and the notification bar is really
+ * bad... the old one and its not animated, and doesnt fit the new theme at
+ * all. Gets confusing sometimes when they overlap."
+ *
+ * The scrape-progress card (layout/status-rail.js) mounts as a DOM SIBLING of
+ * the toast nodes inside the SAME fixed strip (`.sa-toast-root` /
+ * `.sa-status-rail`, core/toast.js) — one region, one z-index, one motion
+ * language, never two overlapping strips. The card itself is pinned as the
+ * LAST child (closest to the fixed bottom edge); toasts insert themselves
+ * before it and so visually queue above it.
+ *
+ * Generated into styles.css by scripts/build-css.mjs. Zero hardcoded hex —
+ * every color is a theme.js var(--…) or a color-mix() over those vars.
+ */
+
+.sa-status-card {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(320px, calc(100vw - 40px));
+  padding: 12px 14px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--rule);
+  background: var(--sf-raised);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-label);
+  /* Enter animation only — this card persists in place (its content updates
+   * in place, see updateScrapeStatusRail) rather than re-entering per tick,
+   * so there is no matching .is-out state to author. */
+  opacity: 0;
+  transform: translateY(10px);
+  /* KICKOFF §4.2 (unit 0): --ease-spring (bounce) was deleted — MOTION-SPEC
+   * forbids bounce on cards/panels. Repointed to --ease-standard; the inline
+   * bounce fallback that used to smuggle the banned curve through is gone. */
+  animation: sa-status-card-in var(--dur-slow) var(--ease-standard) forwards;
+}
+.sa-status-card.lg {
+  background: transparent;
+  padding: 0;
+  overflow: hidden;
+}
+.sa-status-card.lg > .sa-status-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: auto;
+  padding: var(--space-3) var(--space-4);
+  border-radius: inherit;
+}
+@keyframes sa-status-card-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sa-status-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sa-status-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sa-status-elapsed {
+  flex: 0 0 auto;
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+
+.sa-status-detail {
+  color: var(--text-2);
+  font-size: var(--fs-label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sa-status-count {
+  color: var(--text-3);
+}
+
+/* Small CSS-only ring spinner — mirrors .scr-spinner's brand-accent ring
+ * treatment (20-scrapers.css) so the rail card reads as the same family. */
+.sa-status-spin {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in oklch, var(--accent) 30%, transparent);
+  border-top-color: var(--accent);
+  animation: spin 1s linear infinite;
+}
+
+/* Determinate fill — the actual "bar" the owner asked for: a track + a fill
+ * that transitions its width per progress tick (smooth, no jump). Updated
+ * in-place by updateScrapeStatusRail so the transition has a real FROM
+ * width to animate, not just the plain re-appear the old reset-banner had. */
+.sa-status-bar {
+  position: relative;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--bg-3, var(--bg-2));
+  overflow: hidden;
+}
+.sa-status-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--dur-slow) var(--ease-standard);
+}
+
+/* Indeterminate — queued / connecting, no real percentage to show yet (never
+ * fabricate one). A STATIC partial fill: the bar is visibly not-full and
+ * visibly not-measured, which is the honest reading of "we don't know the
+ * percentage yet."
+ *
+ * W-FIXWAVE (motion cluster, tokens-grammar.C0): this used to sweep a
+ * highlight across the track (`animation: sa-status-shimmer 1.3s ease-in-out
+ * infinite`) "so the card still reads as alive". That is a shimmer, and the
+ * motion law bans shimmer unconditionally — no shimmer, ever. Aliveness is
+ * already carried honestly by the ring spinner in the card head
+ * (.sa-status-spin, a real busy indicator for genuinely unbounded work) and by
+ * the elapsed-time readout ticking in the header. The `sa-status-shimmer`
+ * keyframe is deleted with the declaration; do not reintroduce a sweep, pulse
+ * or breathing fill as a replacement. */
+.sa-status-bar.indeterminate .sa-status-bar-fill {
+  width: 32%;
+  transition: none;
+}
+
+/* Honest phase tones — the fill/track never lies about state. Staleness
+ * (queued) stays neutral, not --bad (per LF-1 §3: never --bad for staleness). */
+.sa-status-card[data-phase="queued"] .sa-status-bar-fill { background: var(--text-3); }
+.sa-status-card[data-phase="running"] .sa-status-bar-fill { background: var(--accent); }
+.sa-status-card[data-phase="done"] .sa-status-bar-fill { background: var(--good); }
+.sa-status-card[data-phase="failed"] .sa-status-bar-fill { background: var(--bad); }
+
+/* prefers-reduced-motion: the universal block in 00-base.css (§6.4) already
+ * collapses every animation (including infinite ones) to its end state, so
+ * the spin + one-shot enter animation are covered with no local block. (The
+ * shimmer this note used to also cover is gone — see the indeterminate rule
+ * above; it is now static for every user, not just reduced-motion ones.) */

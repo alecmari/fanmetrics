@@ -1,0 +1,13 @@
+{
+  "_comment": "Fix round 1 finding 3: a successful run must never echo a supplied errorClass -- errorClass is null on every non-failed row, regardless of what the envelope supplies.",
+  "runs": [
+    {
+      "commandId": "cmd-500",
+      "lifecycle": "success",
+      "placedAt": "2026-08-03T10:10:00.000Z",
+      "platform": "instagram",
+      "accountLabel": "Green Door Artists",
+      "error": { "errorClass": "RATE_LIMITED" }
+    }
+  ]
+}

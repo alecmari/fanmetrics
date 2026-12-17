@@ -1,0 +1,141 @@
+/* styles/20-post-detail.css — Post detail screen partial (3.5 rewire, D3;
+ * TASK 4-CSS V5 flat-section pass, OVERNIGHT-SHELL-REDESIGN unit 4).
+ *
+ * Ported from the 3.5 mockup (docs/redesign-reference/3.5-wireframe/views2.css,
+ * the post-detail block) for the NEW full-screen page at #/posts/:id that
+ * replaces the slide-in post drawer. Mockup var names were rewritten to the
+ * theme.js token vocabulary per REWIRE-ARCHITECTURE's fixed map:
+ *   --card→--card-bg, --muted→--text-2, --muted2→--text-3, --divider→--border,
+ *   --shadow→--card-shadow, --shadow-hover→--shadow-hover,
+ *   --accent-soft→--accent-tint, --accent→--accent, --accent-2→--accent-2.
+ * ZERO hardcoded hex — every color is a theme var or a color-mix of one. Shared
+ * primitives (.page, .card, .card-pad-lg, .card-title, .card-sub, .chart-empty,
+ * .row-flex/.between, .gap8/.gap16, .num, .muted, .empty-cta, .btn) live in
+ * 00-base.css; the .badge + .btn-accent-text primitives live in 20-dashboard.css
+ * (D7) and are reused here. This partial owns only the post-detail-specific
+ * classes so parallel screen partials never collide.
+ *
+ * Mockup deviations (intentional, per the build brief):
+ *  - The mockup's faux <video> frame with a scrubber/timeline + mute/fullscreen
+ *    is REPLACED by an honest cover tile (components/ui.cover initials tile) with
+ *    a single play affordance that opens the ORIGINAL post (Q17). There is no
+ *    fake scrubber. So .video-frame/.video-bar/.video-scrub/.vb-* are NOT ported;
+ *    .pd-cover + .pd-cover-play carry the cover + play treatment instead.
+ *
+ * TASK 4-CSS: post/view.js dropped its own `<div class="page">` wrapper and
+ * every `.card`+`.card-title` heading block (Creative insights / Imported
+ * release metrics / Performance since posting / Captured comments) in favor
+ * of the shared flat `section()` — this partial's own now-unreachable
+ * card-shell rules (.insights-card, .pd-card-title, .pd-section-title(.tight),
+ * .pd-imported-head) are removed as dead (grepped every content/*.js file:
+ * none emit these anymore). `.pd-anchor` — the ONE Fraunces anchor this
+ * dossier is authorized to spend (post/view.js's own header comment) — gets
+ * its font styled HERE, not in 20-content.css: the design gate's Fraunces-
+ * budget check (tests/v5-design-gate.test.js #6) derives its target partial
+ * from the SCREEN DIRECTORY name (`screens/content/` → `20-content.css`),
+ * so this file isn't gate-scanned at all — keeping 20-content.css's own
+ * count at zero is what actually matters. `.metric-tile`/`.post-card`-style
+ * "bounded region" objects (one border, --radius-region, --surface, no
+ * static shadow, hover changes border-color at most) replace the old
+ * card-shadow + hover-shadow-elevation treatment per the hard law; radii
+ * resolved to the four ratified token names throughout.
+ */
+
+/* ============ BACK LINK ============ */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 18px;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.back-link svg { width: 18px; height: 18px; }
+.back-link:hover { text-decoration: underline; }
+
+/* FW-REMEDIATION (2026-07-24, pixel gate): the Content screen's action strip
+ * (post-extras.js's Refresh / Compare / engagement-source note) now renders
+ * INSIDE this layout, directly under the meta line, instead of being prepended
+ * above the whole dossier. Tighten the seam so the strip reads as part of the
+ * head block rather than floating between two sections. */
+.pd-head:has(+ .pxt-header-extras) { margin-bottom: 10px; }
+/* ============ METRIC TILES (incl. Shares / Saves) ============ */
+/* G1 (PHASE5-FIXLIST.md v2 LANE G/G1): position:relative so the single
+ * .lens popup post/view.js's renderMetrics() renders as a row-level sibling
+ * (10-lens.css's .lens is position:absolute) anchors to THIS row, not some
+ * further ancestor up the tree. */
+/* PX-edge-2: `repeat(6, 1fr)` forced six tiles into one row at ANY width, so
+ * each tile's inner box could be crushed to ~90px while `.mt-value` kept its
+ * 21px mono figure — the hero number was painted straight through the card
+ * border. Auto-fit with a real floor lets the row WRAP instead of crushing, and
+ * the floor is the width the adapter's `MT_BUDGET` fit-down is sized against
+ * (148px − 32px padding ≈ 116px ≈ 9 mono digits). Change one, change both. */
+.metric-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 14px;
+}
+/* W-THEME-T3-FIX-2: the metric-tile hero numeral resolves to the mono face
+ * (--font-mono) with tabular figures, matching .kpi-value / .scard-value so
+ * every stat numeral reads as an editorial mono figure, not display/serif. */
+.mt-value {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  /* PX-edge-2 belt-and-braces: the adapter fits the string to the track, so
+   * nothing should ever exceed the tile. If a future caller bypasses the fit,
+   * the figure must still stop AT the border rather than bleed a half-glyph
+   * past the rounded rect. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The Performance chart now uses the shared legend()/chartShell primitives
+ * (.chart-legend / .chart-shell, styled in 10-charts.css) per §8.6/§2.10, so the
+ * bespoke .pd-legend / .leg-line classes were retired with the inline-style
+ * legend (A-39). Series colors (Views --good / Likes --warn, C-08) are passed to
+ * legend() as swatch colors, not hardcoded here. */
+
+.scroll { overflow-y: auto; }
+/* ============ IMPORTED CSV RELEASE METRICS (Spotify detail) ============
+ * Rendered only when an imported release matched. Bordered + tinted with --good
+ * (the import accent) so it reads as a separate, provenance-tagged group rather
+ * than scraped data. Reuses .metric-tile/.mt-* primitives for the stat tiles.
+ * The badge itself (`.posts-imported-badge`) is styled once, unscoped, in
+ * 20-posts.css and that alone is what actually paints it now — no element
+ * carries the `.pd-imported` class any more (section() emits only
+ * `class="sg-sec"`, see below), so this compound-selector duplicate is
+ * unreachable by any current markup. KEPT ANYWAY (not deleted as dead):
+ * tests/oe-u3-tint-ink-contrast.test.js — an unrelated, pre-existing
+ * accessibility contrast regression-guard sweep spanning ~38 sites across
+ * the whole app, out of this campaign's scope — still hard-asserts this
+ * exact selector+color exists. Flagged for whoever next touches that test
+ * to retire this rule and its guard assertion together.
+ *
+ * TASK 4-CSS: post/view.js's renderImported() now wraps this whole group in
+ * the shared flat section() — no element carries the `.pd-imported` class
+ * any more (section() emits only `class="sg-sec"`), so the green-tint
+ * provenance border below is re-homed onto the SECTION itself, scoped via
+ * `:has()` against the section's own labelling h2 id
+ * (`aria-labelledby="pd-imported-h"` — the one stable hook available
+ * without editing post/view.js; `:has()` ships in every Electron 41's
+ * Chromium). A deliberate exception to "sections are flat, not cards" (a
+ * provenance call-out, not routine containment) — mirrors 20-music.css's
+ * own `.wr-banner` tinted-highlight exception. */
+.pd-right .sg-sec:has(#pd-imported-h) {
+  border: 1px solid color-mix(in oklch, var(--good) 30%, var(--rule));
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  padding: var(--card-pad-y) var(--card-pad-x);
+}

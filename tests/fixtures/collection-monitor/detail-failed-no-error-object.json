@@ -1,0 +1,10 @@
+{
+  "_comment": "Failed run with no 'error' key at all -- must still resolve errorClass to UNKNOWN, never null.",
+  "run": {
+    "commandId": "cmd-301",
+    "lifecycle": "failed",
+    "placedAt": "2026-08-03T09:50:00.000Z",
+    "platform": "tiktok",
+    "accountLabel": "Green Door Artists"
+  }
+}

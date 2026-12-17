@@ -1,0 +1,1481 @@
+/* renderer/social/styles/02-shell-topbar.css
+ * U-03 — THE FLOATING CHROME ISLANDS (renderer port, W4).
+ *
+ * CONTRACT: ELEVATED-APP.html:961-1180 (the SHELL section) and :2349-2412
+ * (the markup). OWNER RULING 2026-08-17, approval register S1, quoted:
+ * "VERY good, i love that look".
+ *
+ *   The edge-to-edge topbar is RETIRED. Chrome is three floating groups on
+ *   one FIXED, INERT rail: history + workspace LEFT, the section tabs in one
+ *   capsule centred on the VIEWPORT, search + utilities + Appearance +
+ *   Settings + account RIGHT. Everything floats with a real margin from the
+ *   top and from each other, and the page scrolls THROUGH THE GAPS between
+ *   them — which is the point of the layout, not a side effect.
+ *
+ * U16 (2026-09-24 optimize-16): the CENTRE group is retired — primary
+ * navigation moved to the left sidebar (03-sidebar.css, layout/shell.js
+ * SIDEBAR_TREE). The bar keeps LEFT (sidebar toggle · history + page title)
+ * and RIGHT (unchanged). The `#tabs` selection/liquid rules below still own
+ * the selected-row paint; 03-sidebar.css re-seats the rows vertically.
+ *
+ * OWNERSHIP BOUNDARY — what is NOT here, on purpose:
+ *   · the capsule MATERIAL (`.cpill`, `.cpill--circ`, the 3-tier substrate
+ *     shadow in both themes, the `html[data-scrolled="1"]` tint lift, the
+ *     `html[data-glass="off"]` matte fallback, the rim hover/focus widen under
+ *     `prefers-reduced-motion: no-preference`, and `will-change:
+ *     backdrop-filter` on the chrome lens) is U-04's, in `96-glass.css`,
+ *     which loads AFTER this file. This unit is the CONSUMER those rules were
+ *     declared for — it re-declares none of them.
+ *   · `.pop` / `.menurow` geometry is U-11's, in `12-dropdown.css`.
+ *   · `#appearance`'s own box is U-07's, in `11-appearance.css`.
+ *   · `#field`'s substrate is U-05's, in `97-backdrop.css`.
+ *   · every token read below (`--chrome-top/-x/-h`, `--pill-h`, `--scrim-h`,
+ *     `--scrim-c`, the radii bridge, the motion ladder) is U-01's.
+ *
+ * SD-U03-6: the contract's `:root[data-theme="dark"]` / `:root[data-glass=
+ * "off"]` selectors translate to `html[data-mode="dark"]` / `html[data-glass=
+ * "off"]` in this tree (U-01 recorded deviation D-1 — `data-mode` is the live
+ * attribute). Both of those live in 96-glass.css; nothing here needs them.
+ *
+ * RADII: the contract writes `--r-pill`/`--r-sm`/`--r-md`. This file uses the
+ * value-identical bridge names `--radius-round`/`--radius-control`/
+ * `--radius-region` because `tests/v5-design-gate.test.js` check 5 allows
+ * only those four. Same computed value, ratified name.
+ *
+ * Concatenation order (scripts/build-css.mjs sorts partials by filename):
+ * 00-base / 00-skins / 01-fonts / **02-shell-topbar (this file)** / 05-* /
+ * 06 / 07 / 10-* / 11-* / 12-dropdown / 15-* / 20-<screen> / 25-shell-motion /
+ * 30-* / 95-* / 96-glass / 97-backdrop. This file lands BEFORE 12-dropdown
+ * and 96-glass, so a selector here that also appears in one of those LOSES on
+ * pure source order at equal specificity — every place that matters is
+ * carried by an id (`#wscap`, `#searchcap`, `#tabs`) rather than a bare class,
+ * and each one is commented where it is load-bearing.
+ */
+
+/* ══════════════════════════════════════════════════════════════════════
+   FRAME — #app (renderer/index.html's one static, never-swapped mount
+   node) owns the real viewport height; .app.app--topbar (the rebuilt
+   child template, layout/shell.js) is a plain flex column: the fixed
+   chrome rail is OUT OF FLOW, so the column is just the optional subbar
+   plus the one scrolling region.
+   ══════════════════════════════════════════════════════════════════════ */
+#app {
+  height: 100vh;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   THE REGION HOSTS (154-4/154-6 B1) — SEEN BY THE DOM, NOT BY LAYOUT.
+
+   app.js no longer writes `#app.innerHTML` on every render. `#app` is now a
+   stable skeleton of two hosts — `#sa-chrome` (the shell, which carries the
+   route body inside it as `#sa-route`) and `#sa-overlays` (nine per-overlay
+   hosts, in the same DOM order the old single concatenation used) — each
+   committed independently and only when its own markup actually changed.
+
+   `display: contents` is what makes that free: these elements generate NO
+   boxes, so the layout tree is byte-identical to the one that existed when
+   `.app.app--topbar` and every overlay were direct children of `#app`.
+   `.app.app--topbar`'s `height: 100%` still resolves against `#app`'s
+   `100vh` (a `display: contents` parent is not a containing block and has no
+   height of its own to resolve against), and every `position: fixed` overlay
+   still positions against the viewport.
+
+   THE ONE RULE FOR ANY FUTURE EDIT: never give these hosts a background, a
+   transform, a filter, an opacity below 1, `contain`, `isolation` or a
+   z-index. Each of those forces a real box or a stacking context back into
+   existence, and the split stops being invisible the moment one does — the
+   route-overlay layer's z 230 would start resolving inside a host instead of
+   against the page.
+   ══════════════════════════════════════════════════════════════════════ */
+#sa-chrome,
+#sa-overlays,
+#sa-overlays > [data-overlay-host] {
+  display: contents;
+}
+
+.app.app--topbar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  /* The rail is FIXED, not sticky: a sticky bar reserves a row in the flow,
+     and the whole ruling is that chrome must stop reserving a row. Nothing
+     here compensates for it — the offset is paid INSIDE the scroller (see
+     `.content` below) so content can pass UNDER the pills. */
+  position: relative;
+}
+
+/* UNIT 9 (U9-R1): `<main class="content">` is not a DIRECT child of
+   `.app--topbar` — layout/shell.js wraps it (and the docked Journal column
+   beside it) in an always-rendered `.shell-body` row, so the Journal can
+   COMPRESS the route body instead of covering it.
+
+   Missing this re-point is a silent "chrome scrolls off screen" regression:
+   a flex item's default min-height is `auto`, which lets tall content push
+   the header out of view instead of scrolling inside the content region. */
+.app--topbar > .shell-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+}
+/* The shared, already-styled scroll container (00-base.css `.content`:
+   flex:1; overflow-y:auto; padding: 30px 34px 48px; min-width:0). Two
+   additions, both scoped here rather than edited into the shared rule:
+     · min-height:0, so it scrolls internally instead of pushing the frame;
+     · the chrome band as clearance ABOVE the scroller's own clip box (see
+       below) rather than as padding inside it. */
+.app--topbar .shell-body > .content {
+  min-height: 0;
+}
+/* ══════════════════════════════════════════════════════════════════════
+   A290 / OWNER DEFECT D8 — SCROLL-UNDER IS RESTORED (the FR-13 fix below
+   is REVERTED, and its comment is kept as the record of why).
+
+   THE CONTRACT (ELEVATED-APP.html:1436-1441): the chrome is fixed and out
+   of flow, and the scroller pays its clearance as PADDING INSIDE its own
+   box — `#view{padding:calc(var(--chrome-h) + 22px) 26px 90px}`. That is
+   what makes the content plane start at viewport y=0 and scroll THROUGH
+   the gaps between the floating islands. Verified live in the contract in
+   this same rig: at scroll 420, `elementFromPoint(720,60)` and
+   `(720,100)` both return `board`.
+
+   WHAT FR-13 TRADED AWAY: paying the clearance as `margin-top` moves a
+   flex item's own clip boundary down to the rail's bottom edge, so the
+   plane can never be laid out above it — every card is sliced by a
+   straight horizontal edge at y=68 at every scroll offset, and the strip
+   above it is inert substrate with a fully-ramped scrim dimming nothing.
+   In dark mode that reads as exactly the opaque bar the floating-island
+   ruling retired. That is the whole of the D8 promise, traded to fix an
+   under-dimmed overlap.
+
+   WHAT THE CONTRACT DOES INSTEAD about the overlap FR-13 was chasing:
+   depth, not clipping — `#scrimtop`'s six-stop ramp (layout/scroll-engine
+   .js writes its opacity) is the scroll-edge dim, and it is now also
+   RE-SETTLED after every render (app.js's applyRestore, A298) so it can
+   no longer be absent while the capsules are tinted as if it were there.
+   `--scrim-h` is the knob for how deep that dim reaches; changing the
+   geometry is not.
+   ══════════════════════════════════════════════════════════════════════ */
+.app--topbar:not(:has(> .tb-subbar-wrap)) .shell-body > .content {
+  margin-top: 0;
+  padding-top: var(--chrome-inset-top); /* Rail Q: the one chrome inset (03-sidebar.css) */
+}
+
+/* ── A300 — THE DOCKED JOURNAL GETS THE SAME CLEARANCE ─────────────────
+   `.shell-body` is a flex ROW at y=0 (the chrome is fixed, so it reserves
+   no row). `.content` pays for the rail itself, above; its sibling — the
+   Journal column (30-journal.css `.jr-panel`) — got no equivalent rule,
+   so the panel's own head mounted at y=0 and its title, dock control and
+   × close button rendered directly beneath the utility capsule, the
+   appearance circle, the settings circle and the avatar. The title read
+   "Jour…" and the close affordance was visually buried.
+
+   PADDING, not margin, for the same reason `.content` uses padding: the
+   panel's opaque surface must still extend BENEATH the chrome (the plane
+   passes under the pills; it does not stop at them). Only the panel's
+   controls move down. The <=900px sheet fallback re-anchors the panel to
+   `top: var(--topbar-h)` as a fixed overlay and owns its own clearance,
+   so the padding is dropped there rather than double-paid.
+
+   SCOPED `:not(:has(> .tb-subbar-wrap))` for the same reason `.content` is:
+   on a subbar route the subbar is IN FLOW and has already pushed the whole
+   `.shell-body` row below the rail (measured: y=93 on Data), so paying the
+   clearance again there put 54px of dead air above the panel's own head.
+   Verified live at both — Data (subbar) and Connections (none).
+
+   The <=900px release of this padding lives in the NARROW WIDTHS ladder at
+   the bottom of this file, in its correct descending rung position — a
+   max-width query only wins ties on source order, so an out-of-sequence rung
+   silently loses to a wider one. */
+.app--topbar:not(:has(> .tb-subbar-wrap)) .shell-body > .jr-panel {
+  padding-top: var(--chrome-h);
+}
+
+/* FR-13 FIX (SUPERSEDED — see the A290 block above; kept as the record) —
+   real-store repro on the Today board (no `.tb-subbar-wrap`,
+   the case this rule guards): with the chrome clearance paid as `padding-
+   top` INSIDE `.content`'s own scroll box, the offset scrolls away with
+   the rest of the content — the box's own clip boundary never moved, it
+   stayed at the box's OWN top edge, which is y=0 of the viewport (`.content`
+   fills the full app height; nothing here reserves the rail a row). At the
+   bottom of the scroll range that clip boundary sits well ABOVE the last
+   widgets, so whatever is nearest the end of the page is still validly
+   INSIDE `.content`'s box in that region — it is not clipped, it is simply
+   UNDER the floating rail, same as the "pass under the pills" design calls
+   for. The one place this reads as broken is that `#scrimtop`'s dim band
+   is only 150px tall (`--scrim-h`), which is not tall enough to cover a
+   full widget row (numeral + label + sub-line easily clears that), so the
+   lower two-thirds of whatever lands there renders at full, undimmed
+   opacity directly under the capsules — reproduced overlapping the
+   workspace-switcher pill on a seeded profile scrolled to true max via a
+   real mouse-wheel, not a scripted-`scrollTop` artifact.
+   FIX: pay the clearance as `margin-top` instead of `padding-top`. A flex
+   item's margin sits OUTSIDE its own box, so `.content`'s clip boundary
+   (its own border-box top edge) moves down to sit at the rail's real
+   bottom edge — content can still slide up TO that edge (still passes
+   under nothing, since nothing of the rail's own opaque paint lives below
+   `--chrome-h`) but can never again be laid out ABOVE it, at any scroll
+   position, regardless of `--scrim-h`. The base rule's own `padding-top`
+   (30px, the page's normal top rhythm) is restored here explicitly so the
+   two concerns — "clear the rail" (margin, outside the box) and "leave air
+   above the first widget" (padding, inside the box, still scrolls with the
+   page) — do not collapse into one property again.
+
+   ^^^ SUPERSEDED 2026-08-18 (A290 / owner defect D8). The rule this block
+   described is DELETED — the contract's padding geometry, restored in the
+   A290 block above, replaces it. The comment is kept verbatim so the next
+   reader can see the trade that was made and why it was reversed, rather
+   than re-deriving it and re-making it. */
+
+/* ══════════════════════════════════════════════════════════════════════
+   THE RAIL — `header.tb#chrome`. ELEVATED-APP.html:994-1001.
+
+   `header.tb` is kept as the chrome element's IDENTITY (smoke's
+   SHELL_MARKER_SELECTOR is 'header.tb'); `id="chrome"` is what the
+   contract's own rules below attach to. Three grid columns 1fr / auto /
+   1fr keep the centre island on the viewport's centreline no matter how
+   wide the side groups get. `pointer-events:none` on the rail AND on the
+   groups is what actually lets the page be clicked in the gaps.
+   ══════════════════════════════════════════════════════════════════════ */
+#chrome {
+  position: fixed;
+  top: var(--chrome-top);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: grid;
+  /* U16 (2026-09-24 optimize-16): the centre island is retired (primary
+     navigation is the left sidebar, 03-sidebar.css), so the bar is two
+     groups — the left one takes the slack, the right one its own content. */
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 0 var(--chrome-x);
+  pointer-events: none;
+}
+.cx {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  pointer-events: none;
+  gap: var(--space-2);
+}
+/* The traffic-light yield (--titlebar-safe, 00-base.css). It is a PADDING on
+   the left GROUP, deliberately not on `#chrome` itself: `#chrome` is a
+   `1fr auto 1fr` grid whose whole job is to hold the nav island on the
+   viewport's centreline, and an asymmetric padding on the grid box would shift
+   the island off-centre by half the inset. Padding inside the group leaves both
+   1fr tracks identical, so the island does not move and only the history pill
+   and the workspace capsule step right. `max()` so a future --chrome-x larger
+   than the safe strip still wins rather than being clamped down to it. */
+.cx-l {
+  justify-content: flex-start;
+  padding-left: max(0px, calc(var(--titlebar-safe) - var(--chrome-x)));
+}
+.cx-r { justify-content: flex-end; }
+
+/* FR-3 · the frameless window's drag surface. The contract's floating chrome
+   has NONE (the retired edge-to-edge bar WAS the drag region), so the ruling
+   is an invisible 12px strip along the window's top edge. It cannot overlap a
+   capsule — `--chrome-top` is 16px — and every capsule is `no-drag` anyway,
+   so a pill can never become an accidental drag handle. */
+#dragstrip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  z-index: 59;
+  -webkit-app-region: drag;
+}
+.cpill,
+.pop,
+.tb-nodrag {
+  -webkit-app-region: no-drag;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SCROLL-EDGE DIM — ELEVATED-APP.html:1072-1085.
+
+   A fixed band at the very top of the viewport, BENEATH the pills and
+   ABOVE the content: at scroll 0 it is completely absent, and it ramps in
+   over the first ~100px so the page reads as DISAPPEARING into the
+   surface rather than as sliding under a bar. Two deliberate properties:
+     · six stops with a decaying falloff and no hard line anywhere — a
+       two-stop linear gradient shows a visible terminator;
+     · the opacity is SCROLL-LINKED (layout/scroll-engine.js), NEVER
+       animated, so reduced motion keeps the full effect. There is no
+       transition on it at all, in any state. Do not add one (A22).
+   It paints below #chrome (z 55 < 60) and above the content, so it also
+   becomes part of the pills' own backdrop — the pill refracts the dimmed
+   page, which is the correct order.
+   ══════════════════════════════════════════════════════════════════════ */
+#scrimtop {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--scrim-h);
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  /* B122: the ramp used to reach 82% opacity by 22% of --scrim-h (33px) and
+     fall to ~0.65 effective by the chrome's OWN bottom edge (54px at the
+     default --chrome-top:16px / --pill-h:38px) — measured live with body
+     text ("SoundCloud Elias Thorne III", a 40px Fraunces numeral) reading
+     through the dim directly beside the nav labels. A flat 97% plateau now
+     holds through chrome-bottom + 8px (62px / 150px = 41% of --scrim-h,
+     rounded to 41%) — clearing the ≥0.97 floor for the full height the
+     chrome pills actually occupy — and the ORIGINAL five-stop falloff
+     shape (94/82/52/24/7, now 97/82/52/24/7 to stay ≥0.97 at the plateau's
+     own start) is proportionally compressed into the remaining 59% of the
+     band so the total depth (--scrim-h) and the "content recedes, it is
+     never erased" reasoning below are unchanged — only WHERE the ramp
+     starts falling moved past the chrome's real footprint. If --chrome-h
+     grows (e.g. the two-row rung), these stops stay calibrated to the
+     single-row rail; a future pass can make the plateau end track
+     --chrome-h directly once CSS custom-property division is available. */
+  /* optimize-16 item 1 (2026-09-24, owner): the 97% plateau HID content that
+     passes under the chrome (Explore/Audience scroll at page level) instead
+     of letting the glass pills refract it — the chrome read as an opaque bar.
+     Plateau capped at 60%; the falloff keeps the same stops and shape, scaled
+     to that ceiling. Legibility of the pills' own labels is the pills' job
+     (their plate), not this band's. */
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--scrim-c) 60%, transparent) 0%,
+    color-mix(in oklab, var(--scrim-c) 60%, transparent) 41%,
+    color-mix(in oklab, var(--scrim-c) 50%, transparent) 54%,
+    color-mix(in oklab, var(--scrim-c) 32%, transparent) 68%,
+    color-mix(in oklab, var(--scrim-c) 15%, transparent) 81%,
+    color-mix(in oklab, var(--scrim-c) 4%, transparent) 92%,
+    transparent 100%);
+}
+@media print { #scrimtop { display: none; } }
+
+/* ══════════════════════════════════════════════════════════════════════
+   WORKSPACE SWITCHER — ELEVATED-APP.html:1086-1100.
+   "An artist is a WORKSPACE; the org is the tenant shell and its identity
+   recedes to Settings › Organization." No wordmark anywhere in the rail.
+
+   SD-U03-7 — EVERY RULE IN THIS BLOCK IS SCOPED UNDER `#wscap` / `#chrome`.
+   `.wspill`, `.wsname`-adjacent `.wsn`, `.caret` and `#wsmenu` are ALSO
+   declared by `20-today.css` (the Today BOARD's own in-body artist switcher,
+   `screens/today/workspace.js` — names §3 of the vocabulary manifest reserved
+   for this unit). `20-*` partials concatenate AFTER `02-`, so a bare `.wspill`
+   here would be overridden on the chrome capsule, and a bare `#wsmenu` here
+   would fight theirs. The id prefix wins on specificity in both directions and
+   guarantees this file never restyles a control it does not own.
+   ══════════════════════════════════════════════════════════════════════ */
+#wscap .wspill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 30px;
+  padding: 0 10px 0 6px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text);
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+#wscap .wspill:hover {
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+  border-color: var(--rule);
+}
+#wscap .wspill:active {
+  transform: scale(var(--scale-press));
+  transition-duration: var(--dur-micro);
+}
+#chrome .wsav {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-pill);
+  flex: none;
+  display: grid;
+  place-items: center;
+  font: 600 12px/1 var(--font-mono);
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+#wscap .wsname {
+  font-size: var(--fs-body);
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+#wscap .wspill .caret {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  color: var(--text-3);
+}
+/* 1.7 U0 (plan D3): on the events Calendar the switcher shows the ORG state,
+   "All artists", dimmed — the page covers every artist and its own layer
+   toggles filter it. Neutral avatar, secondary text; still a live button. */
+#wscap .wspill--org .wsav {
+  color: var(--text-2);
+  background: color-mix(in oklab, var(--text) 10%, transparent);
+}
+#wscap .wspill--org .wsname {
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   THE CENTRE ISLAND — ELEVATED-APP.html:1101-1113.
+   OD-O retires the pill-nav ban: this is the approved look. The old inner
+   grey track is GONE — the capsule IS the track, and painting a second one
+   inside it was the one thing that made the island read as a bar wearing a
+   bar.
+
+   Scoped to `#tabs` rather than a bare `.tab` (recorded deviation D-U03-3):
+   `.tab` already has two consumers in this tree, `.ctnt-tbar .xtabs .tab`
+   and `.mus-subnav .xtabs .tab`, and a bare declaration here would leak into
+   both from a partial that loads before them.
+   ══════════════════════════════════════════════════════════════════════ */
+#tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  /* U6.1 · the positioning context the liquid indicator measures and lives in.
+     Every edge the engine writes is relative to THIS box's left edge. */
+  position: relative;
+}
+#tabs .tab {
+  appearance: none;
+  /* U6.1 · positioned, and rendered AFTER the indicator span, so the label
+     paints above the fill without anyone owning a z-index. */
+  position: relative;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--r-pill);
+  padding: 7px 14px;
+  font-size: var(--fs-body);
+  font-weight: 520;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+#tabs .tab:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+}
+#tabs .tab:active {
+  transform: scale(var(--scale-press));
+  transition-duration: var(--dur-micro);
+}
+/* The ONE accent in the rail: the active section, and nothing else. */
+#tabs .tab[aria-current="page"] {
+  color: var(--sel-ink);
+  background: var(--sel);
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   U6.1 · THE LIQUID INDICATOR (owner directive: "it should pull over like
+   its liquid").
+
+   WHY A SEPARATE ELEMENT. The rule immediately above paints the selection
+   ON THE TAB, and app.js's render() swaps `#app.innerHTML` wholesale on
+   every navigation — the outgoing tab and the incoming tab are both new
+   nodes afterwards, so no transition declared on `.tab` has a surviving
+   node to interpolate on. The travel therefore belongs to ONE persistent
+   fill that the engine moves, not to the pills it moves between.
+
+   THE HANDOVER IS GATED ON JS ACTUALLY RUNNING. `[data-liquid="on"]` is
+   written by components/liquid-indicator.js, synchronously, in the same
+   pass that positions the fill. Until then — and forever, if the module
+   never loads — the rule above stands untouched and the chrome looks and
+   behaves exactly as it did before this unit. There is no frame in which
+   the selection is unpainted.
+
+   THE LABEL'S INK, AND ITS CONTRAST. At rest the pair is unchanged:
+   --sel-ink on --sel. DURING a travel the fill has left the incoming tab's
+   box, so the incoming label must not wear --sel-ink over bare chrome —
+   --sel-ink is derived from --accent-ink and is only guaranteed against
+   --sel. `[data-liquid-travel="1"]` therefore holds the incoming label at
+   --text, which is the identical pair `#tabs .tab:hover` already ships
+   against the same ground. Both handover states suppress the generic tab
+   color transition: geometry, contrast ink and press are one transaction,
+   never a marker movement followed by an unrelated color beat. Every state,
+   transient included, is a token pair that was already contrast-checked on
+   the ground it appears on. The outgoing label unbolds and returns to
+   --text-2 at travel start (the fill is leaving it), which is today's
+   behaviour unchanged.
+
+   NO GOO FILTER. The liquid read is the stretch itself: `--radius-round`
+   is clamped by the UA to the pill's half-height, so under `scaleX(s)` the
+   capsule ends resolve to an ellipse s times wider than tall — the radius
+   eases with the elongation for free, on the compositor, with no per-frame
+   paint and no `feGaussianBlur` pair spending the backdrop-filter budget.
+   ══════════════════════════════════════════════════════════════════════ */
+#tabs .tab-liquid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  border-radius: var(--r-pill);
+  background: var(--sel);
+  /* Both edges are driven from the element's own left edge, so the
+     transform maps [0, width] onto the [l, r] the engine computes. */
+  transform-origin: 0 50%;
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+/* A profile-resolved wake rides inside the same moving layer. It is a static
+   paint with no filter, blur, layout write, or opacity animation; the parent
+   transform is the sole per-frame work. The engine clamps and resolves the
+   CSS token onto --liquid-wake-opacity-resolved at travel boundaries. */
+#tabs .tab-liquid::after {
+  content: "";
+  position: absolute;
+  inset: 1px 8%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--sel-ink) 34%, transparent),
+    transparent
+  );
+  /* The profile's distance widens this static paint, capped at the largest
+     approved Flowing wake. It moves only because its parent moves. */
+  background-size: clamp(
+    100%,
+    calc(100% + var(--liquid-wake-distance, 0px)),
+    calc(100% + 8px)
+  ) 100%;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+#tabs[data-liquid="on"] .tab-liquid {
+  opacity: 1;
+}
+/* One extra attribute over the rule above, so it wins on specificity: the
+   indicator is now the selected background and the tab must not paint a
+   second one under it. */
+#tabs[data-liquid="on"] .tab[aria-current="page"] {
+  background: transparent;
+  color: var(--sel-ink);
+  transition: none !important;
+}
+/* Ordered AFTER the handover rule deliberately — equal specificity, later
+   wins — so the travel ink is the last word while the fill is in flight. */
+#tabs[data-liquid-travel="1"] .tab[aria-current="page"] {
+  color: var(--text);
+  transition: none !important;
+}
+#tabs[data-liquid-travel="1"] .tab-liquid {
+  will-change: transform;
+}
+#tabs[data-liquid-travel="1"] .tab-liquid::after {
+  opacity: var(--liquid-wake-opacity-resolved, 0);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   ICON CONTROLS — ELEVATED-APP.html:1114-1120.
+   ══════════════════════════════════════════════════════════════════════ */
+.iconbtn {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  padding: 0;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease);
+}
+.iconbtn:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+  border-color: var(--rule);
+}
+.iconbtn:active {
+  transform: scale(.94);
+  transition-duration: var(--dur-micro);
+}
+.iconbtn:disabled {
+  opacity: .35;
+  cursor: default;
+  pointer-events: none;
+}
+.iconbtn[aria-expanded="true"] {
+  color: var(--accent-text);
+  background: var(--accent-sf);
+  border-color: var(--accent-border);
+}
+.iconbtn[aria-current="page"] {
+  color: var(--accent-text);
+  background: var(--accent-sf);
+}
+/* The account circle carries an avatar, not a glyph — no inner padding, and
+   the avatar owns its own radius. */
+#acctbtn { padding: 0; }
+/* 1.9 Task 15: avatar() draws the kit disc (.kit-av); the button, not the
+   disc, takes the pointer, as the old .avatar-chip rule did. */
+#acctbtn .kit-av { pointer-events: none; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   SEARCH · circle → field — ELEVATED-APP.html:1121-1142.
+   Collapsed it is one more icon circle. Opening it widens the CAPSULE and
+   reveals a real field plus the ⌘K chip — the chip only claims the
+   shortcut in the state where the shortcut is actually wired.
+   The width is transitioned on the CAPSULE, which changes its displacement
+   map's geometry key; chrome-actions.js re-settles the lens once the
+   capsule has finished widening.
+   ══════════════════════════════════════════════════════════════════════ */
+/* w1d (2026-09-25 optimize-16) — DESIGN-1.6 §2.2: the Search capsule is a
+   labelled field-shaped control, "Search or jump to… ⌘K", at least 260px. It
+   IS the palette's trigger (A301: one search surface); the shortcut it shows
+   is wired in every state (app.js ⌘K). */
+#searchcap {
+  min-width: 260px;
+}
+#searchcap > .lg__content { padding: 0 4px; justify-content: stretch; }
+.srchbtn {
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2) 0 10px;
+  cursor: pointer;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-label);
+  text-align: left;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.srchbtn:hover { color: var(--text); background: color-mix(in oklab, var(--text) 7%, transparent); }
+.srchbtn:active { transform: scale(.96); transition-duration: var(--dur-micro); }
+.srchbtn > svg { flex: none; }
+.srchbtn .srch-ph {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#searchcap .kbd {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--text-3);
+  font: 500 var(--fs-meta)/1.2 var(--font-mono);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   THE UTILITY CAPSULE — recorded deviation D-U03-2.
+
+   The contract's right group is search + two circles, because its mockup
+   has no notification path, no Journal and no scrape engine. This tree has
+   all three, each with a live registered action and a real surface behind
+   it. They keep a home in the chrome, in ONE capsule sized to its content
+   (the contract's own composition rule), rather than being dropped or
+   spread across three more circles.
+
+   The components themselves are unchanged: `.notif-bell-btn`/`.notif-badge`
+   (00-base.css) and `.activity-pill`/`.sig-pill` (05-signal.css) are only
+   RE-SEATED here, never restyled at their source.
+   ══════════════════════════════════════════════════════════════════════ */
+/* w1d integration (2026-09-25) — §2.7 PLAN OF RECORD: the trailing group is
+   ONE container of three glass shapes (the labelled Journal pill, the bell
+   circle, the avatar circle) that glass.js lenses once, with a combined map
+   (#utilcap is `[data-glass-group]`; its `.lg-group__lens` is placed by the
+   engine). The container itself has no material and takes no pointer. */
+#utilcap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+#utilcap #journalcap > .lg__content { padding: 0 4px; }
+/* The bell carries its badge on its own box. */
+#utilcap .notif-bell-btn,
+#utilcap .tb-journal-btn {
+  position: relative;
+}
+/* w1d: the Journal door is a LABELLED button (§5.11), in the one shared
+   group [Journal · Bell · Avatar] (§2.2). Same hover/expanded states as the
+   icon circles beside it. */
+#utilcap .tb-textbtn {
+  appearance: none;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+#utilcap .tb-textbtn:hover { color: var(--text); background: color-mix(in oklab, var(--text) 7%, transparent); }
+#utilcap .tb-textbtn:active { transform: scale(.96); transition-duration: var(--dur-micro); }
+#utilcap .tb-textbtn[aria-expanded="true"] {
+  color: var(--accent-text);
+  background: var(--accent-sf);
+}
+#utilcap #acctbtn { width: 30px; height: 30px; }
+/* w1d fix round (2026-09-25) — §2.2 concentric radii: the avatar in the
+   circular capsule and in the account menu's identity row is round. 1.9
+   Task 15: avatar() now draws the kit disc (.kit-av), round by itself
+   (13-kit-tile.css), so the forced-radius rule that used to sit here went. */
+/* ══════════════════════════════════════════════════════════════════════
+   POPOVERS — Z3. ELEVATED-APP.html:1186-1218.
+
+   Both chrome popovers are SIBLINGS of their capsule inside a plain `.cx`
+   group, never children of a `.lg`: nesting a popover inside the material
+   kills its lens SILENTLY (C-10b / register S4 constraint 1). `.pop`'s own
+   box (position, z-index, plate, padding, hidden) is U-11's in
+   12-dropdown.css; only the per-instance ANCHORING is here.
+   ══════════════════════════════════════════════════════════════════════ */
+#chrome #acctmenu {
+  right: 0;
+  top: calc(100% + 8px);
+  width: 300px;
+}
+/* Kept for the bell's own box (tests read the scope); the popover itself is
+   now a sibling of the capsule, anchored to the group's trailing edge. */
+#utilcap .notif-wrap {
+  position: relative;
+  display: inline-flex;
+}
+#chrome #notifmenu {
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(420px, calc(100vw - 2 * var(--chrome-x)));
+}
+.menurow-ic {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--text-3);
+}
+.menurow[aria-current="page"] .menurow-ic { color: var(--accent-text); }
+
+/* ── w1d · THE AVATAR MENU (§5.1, 300px) ─────────────────────────────────── */
+#acctmenu .acct-sync {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 9px 6px;
+  color: var(--text-2);
+  font-size: var(--fs-label);
+}
+#acctmenu .acct-sync-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The dot is never the only signal — the words beside it say on / off. */
+#acctmenu .acct-sync-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1.5px var(--text-3);
+}
+#acctmenu .acct-sync-dot.is-on { background: var(--good); box-shadow: none; }
+#acctmenu .acct-theme {
+  display: grid;
+  gap: 6px;
+  padding: 4px 9px 6px;
+}
+#acctmenu .acct-theme-label { color: var(--text-2); font-size: var(--fs-label); }
+/* A four-way segmented control. Segments get fill changes only (§3.2). */
+#acctmenu .seg4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+}
+#acctmenu .seg4-opt {
+  appearance: none;
+  min-height: 26px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+#acctmenu .seg4-opt:hover { color: var(--text); }
+#acctmenu .seg4-opt[aria-checked="true"] {
+  color: var(--text);
+  background: var(--sf-raised);
+  box-shadow: var(--elev-1), inset 0 0 0 1px var(--rule);
+}
+#acctmenu .seg4-opt:focus-visible {
+  outline: var(--focus-w) solid var(--accent-ring, var(--interact));
+  outline-offset: -2px;
+}
+
+/* ── w1d · THE BELL (§5.1, 420px) ───────────────────────────────────────── */
+/* One 16px inset for every line in the bell, so the unseen dot has its own
+   gutter and never touches a first letter. */
+#notifmenu { --bell-x: 16px; }
+#notifmenu .bell-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: 8px 9px 6px var(--bell-x);
+}
+#notifmenu .bell-htitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+#notifmenu .bell-body {
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* 2026-09-27 optimize-16 figure-kit: rows are the kit's compactRow — one
+   glanceable line each (logo · name · figure · avatars · when · ⓘ). */
+#notifmenu .bell-body { padding: 0 6px 4px; }
+#notifmenu .bell-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+#notifmenu .bell-group + .bell-group { margin-top: var(--space-2); }
+#notifmenu .bell-gtitle {
+  margin: 0;
+  padding: 6px 9px 2px calc(var(--bell-x) - 6px);
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+#notifmenu .bell-gcount {
+  justify-self: end;
+  margin-right: 9px;
+  color: var(--text-3);
+  font-family: var(--font-num);
+  font-feature-settings: var(--num-feat);
+  font-size: var(--fs-label);
+}
+#notifmenu .bell-list { grid-column: 1 / -1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
+#notifmenu .fk-row { --fk-row-x: calc(var(--bell-x) - 6px); min-width: 0; }
+#notifmenu .fk-row-lead { max-width: 46%; }
+#notifmenu .bell-quiet { padding: 4px 0 2px; }
+#notifmenu .bell-quietline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 9px 4px calc(var(--bell-x) - 6px);
+  color: var(--text-3);
+  font-size: var(--fs-label);
+}
+#notifmenu .bell-foot {
+  padding-left: var(--bell-x);
+  padding-right: var(--bell-x);
+  color: var(--text-3);
+  font-size: var(--fs-label);
+}
+#notifmenu .bell-foot-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+#notifmenu .bell-foot-sep { color: var(--text-3); }
+#chrome .linkbtn {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: var(--fs-label);
+  cursor: pointer;
+}
+#chrome .linkbtn:hover { text-decoration: underline; }
+
+/* ── w1d · THE TYPED ROUTE READ (1.1a spine) ────────────────────────────────
+   One section-level line when a view's read failed or was refused, with a
+   Retry. Content, so it is opaque and uses the region radius. */
+.content > .route-read {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 var(--gutter, 24px) var(--space-4);
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  color: var(--text-2);
+  font-size: var(--fs-body);
+}
+.content > .route-read .route-read-text { flex: 1 1 auto; }
+
+/* ── w1d · WRITER-ONLY CONTROLS (DESIGN-1.6 §5, decision 4) ────────────────
+   Removed for readers, not disabled: a control a screen could not drop from
+   its markup carries data-writer-only and leaves the layout and the
+   accessibility tree here (state/collect-role.js stamps the role). */
+html[data-collect-role="reader"] [data-writer-only] { display: none !important; }
+/* The same removal by action, for controls whose screens have not yet wrapped
+   them in writerOnly(): capture, import and create-artist buttons. This list
+   is state/collect-role.js WRITER_ONLY_ACTIONS verbatim (a test pins the two
+   equal); the dispatcher refuses the same set (layer 3). */
+html[data-collect-role="reader"] [data-action="capture"],
+html[data-collect-role="reader"] [data-action="connections-open-capture"],
+html[data-collect-role="reader"] [data-action="connections-connect"],
+html[data-collect-role="reader"] [data-action="content-post-refresh"],
+html[data-collect-role="reader"] [data-action="artist-session-login"],
+html[data-collect-role="reader"] [data-action="artist-drawer-toggle-auto-scrape"],
+html[data-collect-role="reader"] [data-action="open-import"],
+html[data-collect-role="reader"] [data-action="settings-import-workspace"],
+html[data-collect-role="reader"] [data-action="open-add-artist"],
+html[data-collect-role="reader"] [data-action="open-edit-artist"],
+html[data-collect-role="reader"] [data-action="artist-drawer-add-compound"],
+html[data-collect-role="reader"] [data-action="artist-drawer-submit"],
+html[data-collect-role="reader"] [data-action="wsadd"] { display: none !important; }
+
+/* ── PLAN-TEAM-SYNC U8 · THE STREAMING CAPTURER ─────────────────────────────
+   A teammate (admin or manager, not the writer Mac) captures streaming only:
+   every social sweep, refresh, scheduler and API-connections control is
+   removed, not disabled. This list is state/collect-role.js
+   STREAMING_REMOVED_ACTIONS verbatim (tests/team-sync-u8-role.test.js pins
+   the two equal); the dispatcher refuses the same set. Flag off, the scope is
+   never "streaming" and nothing here matches. */
+html[data-capture-scope="streaming"] [data-social-capture],
+html[data-capture-scope="streaming"] [data-action="capture"],
+html[data-capture-scope="streaming"] [data-action="connections-open-capture"],
+html[data-capture-scope="streaming"] [data-action="content-post-refresh"],
+html[data-capture-scope="streaming"] [data-action="artist-session-login"],
+html[data-capture-scope="streaming"] [data-action="artist-drawer-toggle-auto-scrape"],
+html[data-capture-scope="streaming"] [data-action="connections-connect"],
+html[data-capture-scope="streaming"] [data-action="connections-disconnect"],
+html[data-capture-scope="streaming"] [data-action="connections-client-save"],
+html[data-capture-scope="streaming"] [data-action="connections-meta-save"],
+html[data-capture-scope="streaming"] [data-action="connections-meta-oauth-start"],
+html[data-capture-scope="streaming"] [data-action="connections-meta-oauth-save"],
+html[data-capture-scope="streaming"] [data-action="connections-meta-oauth-cancel"],
+html[data-capture-scope="streaming"] [data-action="connections-tiktok-oauth-start"],
+html[data-capture-scope="streaming"] [data-action="connections-tiktok-oauth-cancel"] { display: none !important; }
+
+/* ── w1d · §6 WIDTH POLICY ─────────────────────────────────────────────────
+   Workbench screens fill the width (their own grids gain content); reading
+   screens are centred at --measure-reading. Stamped per route on <main>
+   (state/index.js widthKindFor). */
+.content[data-width="reading"] > #sa-route {
+  max-width: calc(var(--measure-reading) + 2 * var(--gutter, 24px));
+  margin-inline: auto;
+}
+/* ROW RHYTHM — OWNER RULING 2026-08-20. The second half of the artist-switcher
+   defect: "items collide." The menu's three non-row elements (separator, note,
+   footer) each carried a 4px or 2px margin against a 12.5px row that is itself
+   38px tall, so a mono kicker landed within 6px of the label above it and the
+   two read as ONE block of text rather than as a row and a caption about the
+   list. The Apple analog is a menu whose section captions are unmistakably
+   captions: the separation above a caption is larger than the leading inside
+   any row. The three values below are raised to clear the tallest `.menurow`
+   line-box with room left over, and the note gains a real bottom pad so the
+   first row UNDER it is not glued to it either. Geometry only — no element
+   moved, nothing hidden, no text changed. */
+.menusep {
+  height: 1px;
+  background: var(--rule-faint);
+  margin: 7px 0;
+}
+/* w1d: sentence-case captions inside menus (§2.8: "never tracked caps"). */
+.menucap {
+  margin: 0;
+  padding: 8px 9px 4px;
+  font-size: var(--fs-label);
+  line-height: 1.35;
+  color: var(--text-3);
+}
+.menufoot {
+  padding: 9px 9px 3px;
+  border-top: 1px solid var(--rule-faint);
+  margin-top: var(--space-2);
+}
+.menufoot.menucap { padding-top: 8px; }
+/* §2.8 "Footer: one caption line" (w1d integration): the artist menu's footer
+   never wraps, at the 12px caption floor (§6 TV floor); the full sentence
+   stays in its title should a narrow rail ever clip it. */
+.wsmenu-foot {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.menuid {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 9px 6px;
+}
+.menuid-text { min-width: 0; }
+.menuid-name { font-size: var(--fs-body); font-weight: 600; color: var(--text); }
+.menuid-role { font-size: var(--fs-label); color: var(--text-2); }
+/* An artist's "Edit {artist}…" row, indented under its artist. */
+.menurow.menurow--sub {
+  min-height: 28px;
+  padding-left: 40px;
+  color: var(--text-2);
+  font-size: var(--fs-label);
+}
+.menurow-kbd {
+  margin-left: auto;
+  padding-left: var(--space-3);
+  color: var(--text-3);
+  font: 500 var(--fs-label)/1 var(--font-mono);
+}
+/* ══════════════════════════════════════════════════════════════════════
+   SUBBAR (Zone 2) — the per-screen segment rail.
+
+   KEPT by U-03. The contract's chrome has no subbar (its screens carry an
+   in-body switcher), and SD-U40-3 already logged that BOTH surfaces now
+   exist on Music with CQ-U40-1 asking the owner to pick one. Retiring the
+   shell half here would silently answer that open question and would strand
+   four screens whose only section switch is this rail.
+
+   It sits BELOW the fixed rail, so it carries the chrome band as a margin —
+   the offset the scroller pays when there is no subbar.
+   ══════════════════════════════════════════════════════════════════════ */
+.tb-subbar-wrap {
+  flex: 0 0 auto;
+  margin-top: var(--chrome-h);
+  min-width: 0;
+  border-radius: var(--r-sm);
+}
+.tb-subbar-wrap > .lg__content {
+  display: block;
+  height: 38px;
+  min-width: 0;
+  padding: 0 var(--chrome-x);
+  border-radius: inherit;
+}
+.tb-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: 38px;
+  min-width: 0;
+}
+.tb-subbar-segs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tb-subbar-segs::-webkit-scrollbar { display: none; }
+.tb-subbar-seg {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  padding: 5px 10px;
+  font-size: var(--fs-label);
+  font-weight: 520;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.tb-subbar-seg:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+}
+/* The current selection is a TINT, not the island's solid accent: one solid
+   accent per surface, and the island already owns it. */
+.tb-subbar-seg.active {
+  color: var(--accent-text);
+  background: var(--accent-sf);
+}
+.tb-subbar-meta {
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  white-space: nowrap;
+  flex: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   NARROW WIDTHS — ELEVATED-APP.html:1145-1180. Four rungs.
+
+   U16 (2026-09-24): the island and its two-row rung are retired (see the
+   note where that rung stood, below); the A111 record is kept as history.
+
+   The old topbar's three-column grid simply overflowed and the groups
+   collided. The islands degrade instead: below 1000px the workspace capsule
+   drops to an avatar-only circle (the name is one click away in its own
+   menu, which is where it was already legible), and the centre island is
+   never touched — it is the only group whose loss would cost navigation.
+
+   A111 — THE TWO-ROW RUNG MOVED; THE STRATEGY AND THE LADDER DID NOT.
+
+   MEASURED MECHANISM (per-element rects, seeded profile, this rig — NOT the
+   group boxes, which lie here): `#chrome` is `1fr auto 1fr`, so the two side
+   columns are always EXACTLY EQUAL, whatever their content weighs, and each
+   is `(W - island 384 - 2×gap 14 - 2×--chrome-x 26) / 2`. `.cx` carries
+   `min-width:0`, so a column shrinks below its content and the group's flex
+   children — `justify-content:flex-end` on `.cx-r` — overflow its START
+   edge, leftwards, over the centre island. This tree's right cluster is 357px
+   of real controls (search 38 · utility capsule 173 · appearance · settings ·
+   avatar · gaps), because it carries three things the mockup does not draw: a
+   notification bell, the Journal button and the scrape activity pill. 357px
+   needs W ≥ 1178. Measured overflow onset: 1200px (`#searchcap` left 798 vs
+   its column's 806); at 1040px `#searchcap` sits at 657-695 directly on top of
+   the "Connections" tab (608-707) — the owner's screenshot, reproduced.
+
+   WHY COLLAPSING THE WORKSPACE NAME CANNOT FIX IT: the columns are `1fr`
+   each. Narrowing the LEFT group's content returns nothing to the RIGHT
+   group's column. The contract's 1000px rung is about the left group's own
+   legibility and is kept here at the contract's own value — it was never the
+   overlap remedy, and treating it as one is what left the collision live.
+
+   THE REMEDY IS THE CONTRACT'S OWN, AT THE WIDTH THIS RAIL NEEDS IT: the
+   TWO-ROW rail (the contract's `max-width:560px` block, verbatim below) —
+   "the rail becomes two rows rather than losing a control". It is the one
+   degradation that hides nothing and collides with nothing, and `--chrome-h`
+   growing by one pill carries the scroller's top padding, the subbar's
+   margin, the Journal column's clearance and every sticky rail down with it
+   because they all read that single token. The contract measured its own
+   trigger at ~556px for a 3-control right group; the same arithmetic on a
+   6-control right group lands at ~1178px, so the rung is set at 1180px. The
+   ladder's other rungs (1000 workspace · 780 gaps · 620 tabs) are unchanged.
+
+   This tree adds ONE rung of its own, above them all: the activity pill's
+   label — the widest single item the tree adds — clamps to 11ch at 1120px,
+   so the right cluster's row-1 width stays honest in the two-row state. A
+   truncated status label still reads and keeps its full text in `title` and
+   `aria-label`; an overprinted nav tab reads as neither.
+
+   Verified live at 1440 · 1200 · 1180 · 1120 · 1040 · 980 · 900 · 760 · 560:
+   zero overlap of any chrome group with any other, at every rung.
+   ══════════════════════════════════════════════════════════════════════ */
+/* U16 (2026-09-24 optimize-16): THE TWO-ROW RUNG IS RETIRED with the centre
+   island it existed to protect (A111's mechanism: the island was the thing
+   the right group overflowed onto). The bar is now `minmax(0,1fr) auto`, so
+   the right group always keeps its own width and the left group — sidebar
+   toggle, history, page title — ellipsises its title instead. One row at
+   every width; `--chrome-h` stays the single-pill band. */
+/* w1d (2026-09-25 optimize-16): the activity pill left the toolbar (§1.7),
+   so this rung's old label clamp is gone. Below 1120px the Search capsule
+   gives up its placeholder words first (the glyph and ⌘K still name it).
+   1.9 Task 20 fix round 1 (ruling R123): the rung moves up from 1120 to
+   1390, measured: with the scope bar and the freshness pill in the left
+   group, a search capsule holding its 260 px overlaps them below 1381 (the
+   bar 347 px and the short pill 84 px from 405 px, the search at the width
+   less 537). Above 1390 it keeps its words. While a running job's capsule
+   shows (141 px more in the right group) the words go from 1530. */
+/* Fix wave S7-F (review I4): while a scope is set the scope bar draws its
+   Clear (#scopecap .scope-bar__clear). Measured (static render of the shell
+   with this bundle, the sidebar open, a Compare count of 2): the bar is 347
+   px bare, 397 with a preset and its Clear (the Clear 45 px, 50 with its
+   gap; 452 with Compare's label), and at most 366 with a custom scope (the
+   Custom tab's dates, widest "May 31 to May 31" at 95 px against 41 for
+   "Custom", take their own column and the four presets shrink to theirs,
+   13-shell-scope.css). So each rung of this ladder has a twin 50 px higher
+   that applies only while a scope is set (:has(#scopecap
+   .scope-bar__clear)), authored in descending order among the others:
+   1530 -> 1580, 1390 -> 1440, 1348 -> 1398, 1299 -> 1349, and the
+   sidebar-open bands 1151 -> 1201, 1195 -> 1245, 1141 -> 1191. At 1100 to
+   1199 with the sidebar open the bar also takes its R140 sideways box
+   (13-shell-scope.css). The capsule twins are the same 50 px added to the
+   measured rungs, not measured with a capsule drawn. */
+@media (max-width: 1580px) {
+  #chrome:has(#capslot .kit-capsule):has(#scopecap .scope-bar__clear) #searchcap { min-width: 0; }
+  #chrome:has(#capslot .kit-capsule):has(#scopecap .scope-bar__clear) #searchcap .srch-ph { display: none; }
+}
+@media (max-width: 1530px) {
+  #chrome:has(#capslot .kit-capsule) #searchcap { min-width: 0; }
+  #chrome:has(#capslot .kit-capsule) #searchcap .srch-ph { display: none; }
+}
+/* SHARED-F: the yeared twin of the 1440 rung (see the year block below). */
+@media (max-width: 1505px) {
+  #chrome:has(#scopecap [data-scope-years]) #searchcap { min-width: 0; }
+  #chrome:has(#scopecap [data-scope-years]) #searchcap .srch-ph { display: none; }
+}
+@media (max-width: 1440px) {
+  #chrome:has(#scopecap .scope-bar__clear) #searchcap { min-width: 0; }
+  #chrome:has(#scopecap .scope-bar__clear) #searchcap .srch-ph { display: none; }
+}
+@media (max-width: 1398px) {
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule):has(#scopecap .scope-bar__clear) #searchcap { min-width: 0; width: var(--pill-h); }
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule):has(#scopecap .scope-bar__clear) #searchcap :is(.srch-ph, .kbd) { display: none; }
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule):has(#scopecap .scope-bar__clear) .srchbtn { padding: 0; justify-content: center; }
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule):has(#scopecap .scope-bar__clear) #journalcap { width: var(--pill-h); }
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule):has(#scopecap .scope-bar__clear) #utilcap .tb-textbtn-label { display: none; }
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule):has(#scopecap .scope-bar__clear) #utilcap .tb-textbtn { padding: 0; width: 100%; justify-content: center; }
+}
+@media (max-width: 1390px) {
+  #searchcap { min-width: 0; }
+  #searchcap .srch-ph { display: none; }
+}
+/* 1.9 Task 20 fix round 2 (rulings R129, R130): the right group gives way
+   so nothing overlaps and the freshness pill stays. Measured with the
+   longest pill and a Compare count of 2, 8 px between capsules. With the
+   sidebar open the left group's scope bar ends at 752 px and the short pill
+   at 844 px; the right group ends 26 px from the window's edge and is
+   318 px whole (search 80 with its ⌘K hint, Journal 92 with its word,
+   three 38 px circles), 475 px with a running job's capsule (141 px).
+   - No capsule, sidebar open (R130): below 1196 the pill no longer fits, so
+     Journal draws as its icon (-54 px, fits from 1142); below 1142 the
+     search capsule draws as its glyph alone (-42 px, fits from 1100). With
+     the rail (at or under 1099, or chosen) the left group starts at 102 px
+     and nothing needs to give way.
+   - A running job's capsule (R129): below 1261 the bar no longer fits
+     beside it, so the capsule collapses to its ring (the kit's R115 narrow
+     form, -109 px; its name and tip keep the words). Fix round 3 (R134):
+     the rung is 1299, so the word form keeps at least 16 px to spare with
+     a longer job ("Backing up, 123 of 190", 167 px) and a Compare count of
+     9+ (measured: 16 px at 1300, 6 at 1290, -4 at 1280); with the sidebar open
+     below 1152 the search draws as its glyph alone (-42 px, fits from
+     1110, and the sidebar is only open from 1100). Journal keeps its word:
+     at 1024 the rail and the ring alone leave 40 px. While the capsule
+     shows the pill steps out below 1349 (13-shell-scope.css). */
+/* Two capsules at once (ruling R133, fix round 3): both draw as rings at
+   every width; their names and tips keep the words. Measured with "Backing
+   up, 123 of 190" beside "Syncing, 4 of 12" and a Compare count of 9+: the
+   two word forms overlap the left group with the sidebar open at 1349, 1440,
+   1600 and 1800 (the 1530 and 1770 rungs assume one capsule) and never
+   leave 16 px to spare below 1900, so no width keeps them. Up to 1348 the
+   search also draws as its glyph and Journal as its icon (their tips keep
+   the words); the pill is already out beside a capsule there
+   (13-shell-scope.css). */
+#chrome:has(#capslot .kit-capsule ~ .kit-capsule) #capslot .kit-capsule :is(.kit-capsule__title, .kit-capsule__n) { display: none; }
+#chrome:has(#capslot .kit-capsule ~ .kit-capsule) #capslot .kit-capsule .kit-capsule__face {
+  padding-inline-end: calc(var(--space-2) - var(--space-1) / 4);
+}
+@media (max-width: 1349px) {
+  #chrome:has(#capslot .kit-capsule):has(#scopecap .scope-bar__clear) #capslot .kit-capsule :is(.kit-capsule__title, .kit-capsule__n) { display: none; }
+  #chrome:has(#capslot .kit-capsule):has(#scopecap .scope-bar__clear) #capslot .kit-capsule .kit-capsule__face {
+    padding-inline-end: calc(var(--space-2) - var(--space-1) / 4);
+  }
+}
+@media (max-width: 1348px) {
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule) #searchcap { min-width: 0; width: var(--pill-h); }
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule) #searchcap :is(.srch-ph, .kbd) { display: none; }
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule) .srchbtn { padding: 0; justify-content: center; }
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule) #journalcap { width: var(--pill-h); }
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule) #utilcap .tb-textbtn-label { display: none; }
+  #chrome:has(#capslot .kit-capsule ~ .kit-capsule) #utilcap .tb-textbtn { padding: 0; width: 100%; justify-content: center; }
+}
+@media (max-width: 1299px) {
+  #chrome:has(#capslot .kit-capsule) #capslot .kit-capsule :is(.kit-capsule__title, .kit-capsule__n) { display: none; }
+  #chrome:has(#capslot .kit-capsule) #capslot .kit-capsule .kit-capsule__face {
+    padding-inline-end: calc(var(--space-2) - var(--space-1) / 4);
+  }
+}
+@media (min-width: 1100px) and (max-width: 1151px) {
+  html:not([data-rail="collapsed"]) #chrome:has(#capslot .kit-capsule) #searchcap { width: var(--pill-h); }
+  html:not([data-rail="collapsed"]) #chrome:has(#capslot .kit-capsule) #searchcap .kbd { display: none; }
+  html:not([data-rail="collapsed"]) #chrome:has(#capslot .kit-capsule) .srchbtn { padding: 0; justify-content: center; }
+}
+@media (min-width: 1100px) and (max-width: 1195px) {
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)) #journalcap { width: var(--pill-h); }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)) #utilcap .tb-textbtn-label { display: none; }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)) #utilcap .tb-textbtn { padding: 0; width: 100%; justify-content: center; }
+}
+@media (min-width: 1100px) and (max-width: 1141px) {
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)) #searchcap { width: var(--pill-h); }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)) #searchcap .kbd { display: none; }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)) .srchbtn { padding: 0; justify-content: center; }
+}
+/* Fix wave S7-F: the sidebar-open bands, moved up by the Clear (see the
+   note at the 1580 rung). */
+@media (min-width: 1100px) and (max-width: 1201px) {
+  html:not([data-rail="collapsed"]) #chrome:has(#capslot .kit-capsule):has(#scopecap .scope-bar__clear) #searchcap { width: var(--pill-h); }
+  html:not([data-rail="collapsed"]) #chrome:has(#capslot .kit-capsule):has(#scopecap .scope-bar__clear) #searchcap .kbd { display: none; }
+  html:not([data-rail="collapsed"]) #chrome:has(#capslot .kit-capsule):has(#scopecap .scope-bar__clear) .srchbtn { padding: 0; justify-content: center; }
+}
+@media (min-width: 1100px) and (max-width: 1245px) {
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) #journalcap { width: var(--pill-h); }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) #utilcap .tb-textbtn-label { display: none; }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) #utilcap .tb-textbtn { padding: 0; width: 100%; justify-content: center; }
+}
+@media (min-width: 1100px) and (max-width: 1191px) {
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) #searchcap { width: var(--pill-h); }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) #searchcap .kbd { display: none; }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) .srchbtn { padding: 0; justify-content: center; }
+}
+/* SHARED-F (controller's year ruling): a dated Custom tab that says its
+   years ("May 31, 2025 to May 31, 2026", the widest: 176 px against 111
+   without years) makes the bar 431 px (486 with Compare's label), 65 px more
+   than the dated form. Measured on the static render, sidebar open: the left
+   and right groups overlapped from 1192 to 1279 (by up to 24 px); every
+   other rung above still leaves a gap. So, only while the yeared tab shows
+   (data-scope-years), Journal folds to its icon up to 1310 and the search to
+   its glyph up to 1256 (the 1245 and 1191 twins plus 65), the search sheds
+   its words up to 1505 (1440 plus 65), and with the sidebar collapsed
+   Journal folds to its icon up to 1130 (2 px short at 1100 otherwise). The
+   pill and Compare twins are in 13-shell-scope.css. */
+@media (min-width: 1100px) and (max-width: 1310px) {
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #journalcap { width: var(--pill-h); }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #utilcap .tb-textbtn-label { display: none; }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #utilcap .tb-textbtn { padding: 0; width: 100%; justify-content: center; }
+}
+@media (min-width: 1100px) and (max-width: 1130px) {
+  html[data-rail="collapsed"] #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #journalcap { width: var(--pill-h); }
+  html[data-rail="collapsed"] #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #utilcap .tb-textbtn-label { display: none; }
+  html[data-rail="collapsed"] #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #utilcap .tb-textbtn { padding: 0; width: 100%; justify-content: center; }
+}
+@media (min-width: 1100px) and (max-width: 1256px) {
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #searchcap { width: var(--pill-h); }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #searchcap .kbd { display: none; }
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) .srchbtn { padding: 0; justify-content: center; }
+}
+/* SHARED-F4: below 1100 (the rail is on, the left group starts at 102 px)
+   the scope bar used to scroll its tabs while the top bar had room: the
+   transparent title and the bar shrank together. The title now gives way
+   first (03-sidebar.css), and while a scope is set the right group folds in
+   the ladder's order so every tab shows whole. Measured (static render,
+   pill "May 31", Compare count 2, the title at nothing): the bar has the
+   width less 671 px; it needs 397 with a preset, 366 with dates, 431 with
+   years. The search glyph gives 41 px, the Journal icon 53. Each rung keeps
+   4 px to spare: with a scope set, the search draws as its glyph up to 1071
+   and Journal as its icon up to 1030; with years, up to 1099 and 1064. */
+@media (max-width: 1099px) {
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #searchcap { min-width: 0; width: var(--pill-h); }
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #searchcap :is(.srch-ph, .kbd) { display: none; }
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) .srchbtn { padding: 0; justify-content: center; }
+}
+@media (max-width: 1071px) {
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) #searchcap { min-width: 0; width: var(--pill-h); }
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) #searchcap :is(.srch-ph, .kbd) { display: none; }
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) .srchbtn { padding: 0; justify-content: center; }
+}
+@media (max-width: 1064px) {
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #journalcap { width: var(--pill-h); }
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #utilcap .tb-textbtn-label { display: none; }
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #utilcap .tb-textbtn { padding: 0; width: 100%; justify-content: center; }
+}
+@media (max-width: 1030px) {
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) #journalcap { width: var(--pill-h); }
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) #utilcap .tb-textbtn-label { display: none; }
+  #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear) #utilcap .tb-textbtn { padding: 0; width: 100%; justify-content: center; }
+}
+@media (max-width: 1000px) {
+  #wscap .wsname,
+  #wscap .wspill .caret { display: none; }
+  #wscap .wspill { width: 30px; padding: 0; justify-content: center; }
+  }
+/* A300: below 900px 30-journal.css re-anchors the dock as a FIXED overlay
+   sheet at `top: var(--topbar-h)`, which owns its own clearance — the
+   in-flow padding above would be paid twice. Authored here, in descending
+   rung order, rather than beside the rule it releases: a max-width query
+   only wins ties on source order. */
+@media (max-width: 900px) {
+  .app--topbar:not(:has(> .tb-subbar-wrap)) .shell-body > .jr-panel { padding-top: 0; }
+}
+@media (max-width: 780px) {
+  #chrome { gap: 10px; --chrome-x: 16px; }
+  .cx-r { gap: 6px; }
+  /* Ruling R140 (final fix wave): at 200% text a 1280 window is 640 CSS px.
+     The scope bar's range tabs scroll inside their own box from 1099 down
+     (13-shell-scope.css); here the search capsule draws as its glyph and
+     Journal as its icon (the same collapsed forms as the 1100-1195 rungs;
+     their tips keep the words), so the box keeps room for its tabs. */
+  #searchcap { min-width: 0; width: var(--pill-h); }
+  #searchcap :is(.srch-ph, .kbd) { display: none; }
+  .srchbtn { padding: 0; justify-content: center; }
+  #journalcap { width: var(--pill-h); }
+  #utilcap .tb-textbtn-label { display: none; }
+  #utilcap .tb-textbtn { padding: 0; width: 100%; justify-content: center; }
+}
+@media (max-width: 620px) {
+  #chrome { gap: var(--space-2); --chrome-x: 10px; }
+}
+
+/* ── U4.2 LEDGER · THE SKIP LINK ────────────────────────────────────────────
+   The app shipped without one. Every keyboard user, on every route change,
+   had to tab the entire floating chrome before reaching the content — and on
+   the Pitching desk that is the difference between a handful of presses and
+   several hundred.
+
+   CLIPPED, NOT `display:none` AND NOT `visibility:hidden`. Both of those
+   remove an element from the tab order, which would make a skip link that
+   cannot be reached — the exact defect it exists to fix. It is clipped to a
+   1×1 box instead, so it is focusable at all times and invisible until it
+   actually has focus.
+
+   VISIBLE ON FOCUS, HONESTLY. On :focus-visible it becomes a real, readable,
+   opaque control in the chrome band's own top-left corner (the same
+   --chrome-top/--chrome-x anchors every capsule uses), with the app's own
+   focus ring. A skip link you cannot see when it is focused is a trap.
+
+   z-index 61 puts it one rung above #chrome (60) — it must be able to sit in
+   front of the bar it is offering to skip. `-webkit-app-region: no-drag` for
+   the same reason every capsule carries it: FR-3's invisible drag strip runs
+   along this exact edge, and a control inside a drag region cannot be
+   clicked. */
+.skip-link {
+  position: fixed;
+  top: var(--chrome-top, 16px);
+  left: var(--chrome-x, 26px);
+  z-index: 61;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font: inherit;
+  font-size: var(--fs-label);
+  color: var(--text);
+  background: var(--sf-overlay);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+.skip-link:focus-visible {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  outline: var(--focus-w, 2px) solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: var(--shadow-2);
+}
+
+/* 2026-09-27 optimize-16 — the Questions door: a thought bubble with a spark,
+   a circle capsule between Journal and the bell. Selected (the library is on
+   screen) = accent tint, accent ring, aria-pressed. */
+#utilcap .tb-questions-btn { position: relative; }
+#utilcap .tb-questions-btn[aria-pressed="true"] {
+  color: var(--accent-text);
+  background: var(--accent-sf);
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 1px var(--accent-border);
+}

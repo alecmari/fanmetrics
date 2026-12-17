@@ -1,0 +1,81 @@
+/* styles/01-properties.css — TYPED REGISTRATIONS FOR THE LIVE-WRITTEN GLASS
+ * CUSTOM PROPERTIES (B-6, Wave 5 exit-gate send-back).
+ *
+ * SCOPE: this file registers, and does nothing else. It declares no selector,
+ * paints nothing, and adds no token. Every value below is the number
+ * 00-base.css already declares on `:root` — the registration's `initial-value`
+ * is a FALLBACK for an element the cascade never reaches, not a second
+ * declaration of the idle state. If 00-base.css's idle numbers ever move,
+ * these move with them or the two descriptions drift.
+ *
+ * ---- WHY THIS FILE EXISTS -------------------------------------------------
+ * `renderer/social/components/light-origin.js` is the single writer of
+ * --g-spec-x / --g-spec-y / --g-energy, and it writes them on <html>. It is
+ * already disciplined about HOW OFTEN it writes: a per-frame deadband at the
+ * formatted-string level holds the write count to ~0.48 per frame across a
+ * settle (`write()`, light-origin.js:206-217). The cost was never the number
+ * of writes — it was the price of ONE.
+ *
+ * An UNREGISTERED inherited custom property has no type and no comparable
+ * computed value, so a change on <html> forces the engine to re-substitute
+ * every var() reference in the entire inherited subtree: the Wave 5 trace
+ * measured 223 full-tree style recalcs, 1871 elements per recalc, ~29% of
+ * wall time — for a light that moved 0.1%.
+ *
+ * A REGISTERED custom property has a declared syntax, which is what makes its
+ * computed value comparable and lets the engine propagate the new value down
+ * the inherited chain instead of re-running matching and cascade per element
+ * (Chromium calls this the independent-inheritance fast path; it is gated on
+ * registration, and it is the only lever available from CSS here).
+ *
+ * ---- `inherits: true` IS NOT NEGOTIABLE -----------------------------------
+ * The tempting reading of "bound the invalidation" is `inherits: false`. It
+ * would be a correctness bug, not an optimisation. The WRITER is <html>; the
+ * CONSUMERS are `.lg__gloss` and `.lg__rim`, which are DESCENDANTS several
+ * levels down (96-glass.css's radial-gradient stops at `var(--g-spec-x)
+ * var(--g-spec-y)`, and `--g-edge-ox/oy`'s calc() on `.lg`). A non-inherited
+ * registration would resolve those var()s to the INITIAL VALUE on every
+ * consumer — the light would silently freeze at 30%/14% and never move again,
+ * which is precisely the class of failure that "fails silently" heads this
+ * material's register with. So: registered, and inherited.
+ *
+ * ---- WHAT REGISTRATION CHANGES BESIDES INVALIDATION -----------------------
+ * 1 · Invalid values are dropped to `initial-value` rather than to
+ *     guaranteed-invalid. Every writer already emits a conforming token:
+ *     light-origin.js writes `${v.toFixed(1)}%` and `${v.toFixed(3)}`;
+ *     glass.js's resolver writes '0' for --g-energy; materialize.js writes
+ *     `f.energy.toFixed(5)`. Nothing in the tree writes a keyword or a
+ *     var() chain into these three.
+ * 2 · They become animatable. NOTHING names them in a `transition`, and the
+ *     bundle contains no `transition: all` (checked), so no animation is
+ *     created by registering them. 96-glass.css's reduced-motion-gated
+ *     `transition: background, box-shadow` on `.lg__rim`/`.lg__gloss` is
+ *     unaffected: it animates the resolved gradients, exactly as before.
+ *
+ * GUARD: never write the two-character sequence star-slash inside a comment
+ * body (CSS comment-poisoning kills every rule after the comment).
+ */
+
+/* the specular origin's X — 00-base.css:492, `--g-spec-x: 30%`. */
+@property --g-spec-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 30%;
+}
+
+/* the specular origin's Y — 00-base.css:493, `--g-spec-y: 14%`. */
+@property --g-spec-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 14%;
+}
+
+/* U5.4's moving-light weight — 00-base.css:557, `--g-energy: 0`. Written by
+   light-origin.js on <html> and by materialize.js on a travelling surface,
+   which is the second reason inheritance has to stay on: a per-surface write
+   must reach that surface's own layers. */
+@property --g-energy {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}

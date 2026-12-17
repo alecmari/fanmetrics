@@ -1,0 +1,402 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/stats--artist-5vwbadudh8ryktypdkpx06-stats-from-date-2026-08-09-to-date-2026-08-15-49cdd040",
+  "platform": "spotify",
+  "family": "stats",
+  "role": "stats",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1019,
+    "recordedAtMs": 1786934979092,
+    "recordedAt": "2026-08-17T02:49:39.092Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/stats?from_date=2026-08-09&to_date=2026-08-15",
+    "urlTemplate": "generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/stats",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/stats?fromDate=2026-08-09&toDate=2026-08-15&metric=listeners",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1014,
+    "serializedBytes": 4488,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-stats--from_date=2026-08-09&to_date=2026-08-15",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "streams": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "424"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "553"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "396"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "629"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "503"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "570"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "491"
+        }
+      ],
+      "current_period_agg": "3566",
+      "previous_period_agg": "3573",
+      "period_change": -0.001959137979289113,
+      "period_change_pct": -0.19591379792891128
+    },
+    "listeners": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "125"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "166"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "160"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "152"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "155"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "144"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "102"
+        }
+      ],
+      "current_period_agg": "761",
+      "previous_period_agg": "651",
+      "period_change": 0.16897081413210446,
+      "period_change_pct": 16.897081413210447
+    },
+    "streams_per_listener": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": 3.392
+        },
+        {
+          "x": "2026-08-10",
+          "y": 3.3313253012048194
+        },
+        {
+          "x": "2026-08-11",
+          "y": 2.475
+        },
+        {
+          "x": "2026-08-12",
+          "y": 4.1381578947368425
+        },
+        {
+          "x": "2026-08-13",
+          "y": 3.2451612903225806
+        },
+        {
+          "x": "2026-08-14",
+          "y": 3.9583333333333335
+        },
+        {
+          "x": "2026-08-15",
+          "y": 4.813725490196078
+        }
+      ],
+      "current_period_agg": 4.685939553219448,
+      "previous_period_agg": 5.488479262672811,
+      "period_change": -0.1462226002950292,
+      "period_change_pct": -14.62226002950292
+    },
+    "playlist_adds": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "5"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "9"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "10"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "6"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "7"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "11"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "5"
+        }
+      ],
+      "current_period_agg": "53",
+      "previous_period_agg": "47",
+      "period_change": 0.1276595744680851,
+      "period_change_pct": 12.76595744680851
+    },
+    "saves": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "2"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "3"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "1"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "3"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "5"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "4"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "0"
+        }
+      ],
+      "current_period_agg": "18",
+      "previous_period_agg": "29",
+      "period_change": -0.3793103448275862,
+      "period_change_pct": -37.93103448275862
+    },
+    "followers": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "2049"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "2049"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "2049"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "2049"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "2048"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "2049"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "2048"
+        }
+      ],
+      "current_period_agg": "2048",
+      "previous_period_agg": "2049",
+      "period_change": -0.0004880429477794046,
+      "period_change_pct": -0.04880429477794046
+    },
+    "monthly_active_listeners": {
+      "monthlyActiveListenersTimeseries": [
+        {
+          "graphPoint": {
+            "x": "2026-08-09",
+            "y": "1245",
+            "rangeStartDate": "2026-07-13"
+          },
+          "malPctOfMl": 0.6497912317327766
+        },
+        {
+          "graphPoint": {
+            "x": "2026-08-10",
+            "y": "1249",
+            "rangeStartDate": "2026-07-14"
+          },
+          "malPctOfMl": 0.6431513903192585
+        },
+        {
+          "graphPoint": {
+            "x": "2026-08-11",
+            "y": "1239",
+            "rangeStartDate": "2026-07-15"
+          },
+          "malPctOfMl": 0.6370179948586119
+        },
+        {
+          "graphPoint": {
+            "x": "2026-08-12",
+            "y": "1230",
+            "rangeStartDate": "2026-07-16"
+          },
+          "malPctOfMl": 0.632065775950668
+        },
+        {
+          "graphPoint": {
+            "x": "2026-08-13",
+            "y": "1214",
+            "rangeStartDate": "2026-07-17"
+          },
+          "malPctOfMl": 0.6193877551020408
+        },
+        {
+          "graphPoint": {
+            "x": "2026-08-14",
+            "y": "1209",
+            "rangeStartDate": "2026-07-18"
+          },
+          "malPctOfMl": 0.6155804480651731
+        },
+        {
+          "graphPoint": {
+            "x": "2026-08-15",
+            "y": "1200",
+            "rangeStartDate": "2026-07-19"
+          },
+          "malPctOfMl": 0.6157003591585428
+        }
+      ],
+      "monthlyListenersTimeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "1916",
+          "rangeStartDate": "2026-07-13"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "1942",
+          "rangeStartDate": "2026-07-14"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "1945",
+          "rangeStartDate": "2026-07-15"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "1946",
+          "rangeStartDate": "2026-07-16"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "1960",
+          "rangeStartDate": "2026-07-17"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "1964",
+          "rangeStartDate": "2026-07-18"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "1949",
+          "rangeStartDate": "2026-07-19"
+        }
+      ],
+      "superListenersTimeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "45",
+          "rangeStartDate": "2026-07-13"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "47",
+          "rangeStartDate": "2026-07-14"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "46",
+          "rangeStartDate": "2026-07-15"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "49",
+          "rangeStartDate": "2026-07-16"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "48",
+          "rangeStartDate": "2026-07-17"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "50",
+          "rangeStartDate": "2026-07-18"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "47",
+          "rangeStartDate": "2026-07-19"
+        }
+      ],
+      "monthlyActiveListeners": {
+        "currentPeriodAgg": "1200",
+        "previousPeriodAgg": "1245",
+        "periodChange": -0.03614457831325301,
+        "periodChangePct": -3.6144578313253013
+      },
+      "monthlyListeners": {
+        "currentPeriodAgg": "1949",
+        "previousPeriodAgg": "1916",
+        "periodChange": 0.01722338204592902,
+        "periodChangePct": 1.7223382045929019
+      },
+      "superListeners": {
+        "currentPeriodAgg": "47",
+        "previousPeriodAgg": "45",
+        "periodChange": 0.044444444444444446,
+        "periodChangePct": 4.444444444444445
+      }
+    }
+  }
+}

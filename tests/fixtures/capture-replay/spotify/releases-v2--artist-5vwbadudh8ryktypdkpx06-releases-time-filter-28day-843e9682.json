@@ -1,0 +1,668 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/releases-v2--artist-5vwbadudh8ryktypdkpx06-releases-time-filter-28day-843e9682",
+  "platform": "spotify",
+  "family": "releases-v2",
+  "role": "releases-v2",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 620,
+    "recordedAtMs": 1786934856611,
+    "recordedAt": "2026-08-17T02:47:36.611Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/catalog-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/releases?time-filter=28day",
+    "urlTemplate": "generic.wg.spotify.com/catalog-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/releases",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/music/releases",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1683,
+    "serializedBytes": 11927,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-releases--time-filter=28day",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "releases": [
+      {
+        "albumName": "September",
+        "albumUri": "spotify:album:BwB8FUzQ9UY02pKIvAtjbS",
+        "releaseType": "",
+        "releaseDate": "",
+        "releaseYear": "",
+        "imageUri": "",
+        "numStreams": "3335",
+        "isDisabled": false,
+        "showSplitRightsBadge": false,
+        "recordingStats": [
+          {
+            "id": "",
+            "trackName": "September",
+            "trackUri": "spotify:track:OrkcgpNhy2bRMl66uR4UdQ",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "September",
+              "id": "OrkcgpNhy2bRMl66uR4UdQ",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "OrkcgpNhy2bRMl66uR4UdQ",
+                    "uri": "spotify:track:OrkcgpNhy2bRMl66uR4UdQ",
+                    "name": "September",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2026-05-08"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "3335",
+                  "listeners": "136",
+                  "saves": "16",
+                  "views": "0"
+                }
+              }
+            ]
+          }
+        ],
+        "showPrereleaseAnalyticsBanner": false,
+        "metadata": {
+          "name": "September",
+          "id": "BwB8FUzQ9UY02pKIvAtjbS",
+          "releaseType": "SINGLE",
+          "releaseDate": "2026-05-08",
+          "releaseYear": "2026",
+          "imageUri": "https://i.scdn.co/image/ab67616d00001e0270e88de4e3870a4e5749cac1",
+          "showPrereleaseAnalyticsBanner": false,
+          "containsVideo": false
+        },
+        "rightsAccess": "FULL_RIGHTS"
+      },
+      {
+        "albumName": "Come Around Again",
+        "albumUri": "spotify:album:z3ybwcy5BfwWAuX8gq1TBQ",
+        "releaseType": "",
+        "releaseDate": "",
+        "releaseYear": "",
+        "imageUri": "",
+        "numStreams": "491",
+        "isDisabled": false,
+        "showSplitRightsBadge": false,
+        "recordingStats": [
+          {
+            "id": "",
+            "trackName": "Come Around Again",
+            "trackUri": "spotify:track:CII3ru044YF9nC1uE2UIoD",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "Come Around Again",
+              "id": "CII3ru044YF9nC1uE2UIoD",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "CII3ru044YF9nC1uE2UIoD",
+                    "uri": "spotify:track:CII3ru044YF9nC1uE2UIoD",
+                    "name": "Come Around Again",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2026-02-27"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "491",
+                  "listeners": "200",
+                  "saves": "11",
+                  "views": "0"
+                }
+              }
+            ]
+          }
+        ],
+        "showPrereleaseAnalyticsBanner": false,
+        "metadata": {
+          "name": "Come Around Again",
+          "id": "z3ybwcy5BfwWAuX8gq1TBQ",
+          "releaseType": "SINGLE",
+          "releaseDate": "2026-02-27",
+          "releaseYear": "2026",
+          "imageUri": "https://i.scdn.co/image/ab67616d00001e02ca4f5294685f53bc19b218f9",
+          "showPrereleaseAnalyticsBanner": false,
+          "containsVideo": false
+        },
+        "rightsAccess": "FULL_RIGHTS"
+      },
+      {
+        "albumName": "Middle of Nowhere",
+        "albumUri": "spotify:album:f76jVnuvw32BpfePDz29PU",
+        "releaseType": "",
+        "releaseDate": "",
+        "releaseYear": "",
+        "imageUri": "",
+        "numStreams": "655",
+        "isDisabled": false,
+        "showSplitRightsBadge": false,
+        "recordingStats": [
+          {
+            "id": "",
+            "trackName": "Middle of Nowhere",
+            "trackUri": "spotify:track:lc2BhxBCwVGwqpyGCU88hf",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "Middle of Nowhere",
+              "id": "lc2BhxBCwVGwqpyGCU88hf",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "lc2BhxBCwVGwqpyGCU88hf",
+                    "uri": "spotify:track:lc2BhxBCwVGwqpyGCU88hf",
+                    "name": "Middle of Nowhere",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2026-01-16"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "655",
+                  "listeners": "279",
+                  "saves": "9",
+                  "views": "0"
+                }
+              }
+            ]
+          }
+        ],
+        "showPrereleaseAnalyticsBanner": false,
+        "metadata": {
+          "name": "Middle of Nowhere",
+          "id": "f76jVnuvw32BpfePDz29PU",
+          "releaseType": "SINGLE",
+          "releaseDate": "2026-01-16",
+          "releaseYear": "2026",
+          "imageUri": "https://i.scdn.co/image/ab67616d00001e02777d79a538e85be2533b3019",
+          "showPrereleaseAnalyticsBanner": false,
+          "containsVideo": false
+        },
+        "rightsAccess": "FULL_RIGHTS"
+      },
+      {
+        "albumName": "Paper Lanterns",
+        "albumUri": "spotify:album:hxNbNidoVJP3Ub2XEQxz4z",
+        "releaseType": "",
+        "releaseDate": "",
+        "releaseYear": "",
+        "imageUri": "",
+        "numStreams": "2814",
+        "isDisabled": false,
+        "showSplitRightsBadge": false,
+        "recordingStats": [
+          {
+            "id": "",
+            "trackName": "Paper Lanterns",
+            "trackUri": "spotify:track:1DCoy2HxC0mH80xBcpkVI9",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "Paper Lanterns",
+              "id": "1DCoy2HxC0mH80xBcpkVI9",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "1DCoy2HxC0mH80xBcpkVI9",
+                    "uri": "spotify:track:1DCoy2HxC0mH80xBcpkVI9",
+                    "name": "Paper Lanterns",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2025-12-05"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "2814",
+                  "listeners": "1187",
+                  "saves": "43",
+                  "views": "0"
+                }
+              }
+            ]
+          }
+        ],
+        "showPrereleaseAnalyticsBanner": false,
+        "metadata": {
+          "name": "Paper Lanterns",
+          "id": "hxNbNidoVJP3Ub2XEQxz4z",
+          "releaseType": "SINGLE",
+          "releaseDate": "2025-12-05",
+          "releaseYear": "2025",
+          "imageUri": "https://i.scdn.co/image/ab67616d00001e02aec1827037ab8e2a9c604ca3",
+          "showPrereleaseAnalyticsBanner": false,
+          "containsVideo": false
+        },
+        "rightsAccess": "FULL_RIGHTS"
+      },
+      {
+        "albumName": "Amber Signal",
+        "albumUri": "spotify:album:bIES4vEYGEPWsEoQ5IoCNt",
+        "releaseType": "",
+        "releaseDate": "",
+        "releaseYear": "",
+        "imageUri": "",
+        "numStreams": "152",
+        "isDisabled": false,
+        "showSplitRightsBadge": false,
+        "recordingStats": [
+          {
+            "id": "",
+            "trackName": "Amber Signal",
+            "trackUri": "spotify:track:jWXyFuAQefhAsjkHPsqffK",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "Amber Signal",
+              "id": "jWXyFuAQefhAsjkHPsqffK",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "jWXyFuAQefhAsjkHPsqffK",
+                    "uri": "spotify:track:jWXyFuAQefhAsjkHPsqffK",
+                    "name": "Amber Signal",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2025-09-19"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "152",
+                  "listeners": "69",
+                  "saves": "1",
+                  "views": "0"
+                }
+              }
+            ]
+          }
+        ],
+        "showPrereleaseAnalyticsBanner": false,
+        "metadata": {
+          "name": "Amber Signal",
+          "id": "bIES4vEYGEPWsEoQ5IoCNt",
+          "releaseType": "SINGLE",
+          "releaseDate": "2025-09-19",
+          "releaseYear": "2025",
+          "imageUri": "https://i.scdn.co/image/ab67616d00001e028362f49daeb3c358ad4027dc",
+          "showPrereleaseAnalyticsBanner": false,
+          "containsVideo": false
+        },
+        "rightsAccess": "FULL_RIGHTS"
+      },
+      {
+        "albumName": "The Daydreamer",
+        "albumUri": "spotify:album:DwUfW97OMhGqUtUEhAXbhI",
+        "releaseType": "",
+        "releaseDate": "",
+        "releaseYear": "",
+        "imageUri": "",
+        "numStreams": "7058",
+        "isDisabled": false,
+        "showSplitRightsBadge": false,
+        "recordingStats": [
+          {
+            "id": "",
+            "trackName": "The Daydreamer",
+            "trackUri": "spotify:track:EPICc9cWZIw76kGraQjHMI",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "The Daydreamer",
+              "id": "EPICc9cWZIw76kGraQjHMI",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "EPICc9cWZIw76kGraQjHMI",
+                    "uri": "spotify:track:EPICc9cWZIw76kGraQjHMI",
+                    "name": "The Daydreamer",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2025-02-28"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "3130",
+                  "listeners": "129",
+                  "saves": "5",
+                  "views": "43"
+                }
+              }
+            ]
+          },
+          {
+            "id": "",
+            "trackName": "Marlow",
+            "trackUri": "spotify:track:Xg73rO7H4x1MZLNNMMLXV9",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "Marlow",
+              "id": "Xg73rO7H4x1MZLNNMMLXV9",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "Xg73rO7H4x1MZLNNMMLXV9",
+                    "uri": "spotify:track:Xg73rO7H4x1MZLNNMMLXV9",
+                    "name": "Marlow",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2024-12-04"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "310",
+                  "listeners": "146",
+                  "saves": "5",
+                  "views": "52"
+                }
+              }
+            ]
+          },
+          {
+            "id": "",
+            "trackName": "Rooms I Outgrew",
+            "trackUri": "spotify:track:zO2oSh9OdwBDXILRSQGhBJ",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "Rooms I Outgrew",
+              "id": "zO2oSh9OdwBDXILRSQGhBJ",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "zO2oSh9OdwBDXILRSQGhBJ",
+                    "uri": "spotify:track:zO2oSh9OdwBDXILRSQGhBJ",
+                    "name": "Rooms I Outgrew",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2025-02-28"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "399",
+                  "listeners": "179",
+                  "saves": "6",
+                  "views": "47"
+                }
+              }
+            ]
+          },
+          {
+            "id": "",
+            "trackName": "Watch the Clock",
+            "trackUri": "spotify:track:3iwULgBrEep0YDiCnzhTEf",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "Watch the Clock",
+              "id": "3iwULgBrEep0YDiCnzhTEf",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "3iwULgBrEep0YDiCnzhTEf",
+                    "uri": "spotify:track:3iwULgBrEep0YDiCnzhTEf",
+                    "name": "Watch the Clock",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2025-02-28"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "3024",
+                  "listeners": "58",
+                  "saves": "4",
+                  "views": "24"
+                }
+              }
+            ]
+          },
+          {
+            "id": "",
+            "trackName": "Pantomime",
+            "trackUri": "spotify:track:ge5eSFOBZycvViaWSYyQ6A",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "Pantomime",
+              "id": "ge5eSFOBZycvViaWSYyQ6A",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "ge5eSFOBZycvViaWSYyQ6A",
+                    "uri": "spotify:track:ge5eSFOBZycvViaWSYyQ6A",
+                    "name": "Pantomime",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2025-01-08"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "195",
+                  "listeners": "94",
+                  "saves": "3",
+                  "views": "15"
+                }
+              }
+            ]
+          }
+        ],
+        "showPrereleaseAnalyticsBanner": false,
+        "metadata": {
+          "name": "The Daydreamer",
+          "id": "DwUfW97OMhGqUtUEhAXbhI",
+          "releaseType": "EP",
+          "releaseDate": "2025-02-28",
+          "releaseYear": "2025",
+          "imageUri": "https://i.scdn.co/image/ab67616d00001e02f9a55ec890a46fa5b5727778",
+          "showPrereleaseAnalyticsBanner": false,
+          "containsVideo": false
+        },
+        "rightsAccess": "FULL_RIGHTS"
+      },
+      {
+        "albumName": "Pantomime",
+        "albumUri": "spotify:album:9Y63I6YH6bmXWWbiOrVUUs",
+        "releaseType": "",
+        "releaseDate": "",
+        "releaseYear": "",
+        "imageUri": "",
+        "numStreams": "195",
+        "isDisabled": false,
+        "showSplitRightsBadge": false,
+        "recordingStats": [
+          {
+            "id": "",
+            "trackName": "Pantomime",
+            "trackUri": "spotify:track:ge5eSFOBZycvViaWSYyQ6A",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "Pantomime",
+              "id": "ge5eSFOBZycvViaWSYyQ6A",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "ge5eSFOBZycvViaWSYyQ6A",
+                    "uri": "spotify:track:ge5eSFOBZycvViaWSYyQ6A",
+                    "name": "Pantomime",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2025-01-08"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "195",
+                  "listeners": "94",
+                  "saves": "3",
+                  "views": "15"
+                }
+              }
+            ]
+          }
+        ],
+        "showPrereleaseAnalyticsBanner": false,
+        "metadata": {
+          "name": "Pantomime",
+          "id": "9Y63I6YH6bmXWWbiOrVUUs",
+          "releaseType": "SINGLE",
+          "releaseDate": "2025-01-08",
+          "releaseYear": "2025",
+          "imageUri": "https://i.scdn.co/image/ab67616d00001e023ec2070ee021b066185c69f1",
+          "showPrereleaseAnalyticsBanner": false,
+          "containsVideo": false
+        },
+        "rightsAccess": "FULL_RIGHTS"
+      },
+      {
+        "albumName": "Marlow",
+        "albumUri": "spotify:album:WXLte628Wm5jRJJf4EtKxw",
+        "releaseType": "",
+        "releaseDate": "",
+        "releaseYear": "",
+        "imageUri": "",
+        "numStreams": "310",
+        "isDisabled": false,
+        "showSplitRightsBadge": false,
+        "recordingStats": [
+          {
+            "id": "",
+            "trackName": "Marlow",
+            "trackUri": "spotify:track:Xg73rO7H4x1MZLNNMMLXV9",
+            "releaseDate": "",
+            "numStreams": "0",
+            "numListeners": "0",
+            "numSavers": "0",
+            "numCanvasViews": "0",
+            "isDisabled": false,
+            "showSplitRightsBadge": false,
+            "metadata": {
+              "name": "Marlow",
+              "id": "Xg73rO7H4x1MZLNNMMLXV9",
+              "hasAssociatedVideo": false,
+              "allTimeStreams": "0"
+            },
+            "tracks": [
+              {
+                "audioTrack": {
+                  "metadata": {
+                    "id": "Xg73rO7H4x1MZLNNMMLXV9",
+                    "uri": "spotify:track:Xg73rO7H4x1MZLNNMMLXV9",
+                    "name": "Marlow",
+                    "contentType": "AUDIO",
+                    "releaseDate": "2024-12-04"
+                  },
+                  "rightsAccess": "FULL_RIGHTS",
+                  "streams": "310",
+                  "listeners": "146",
+                  "saves": "5",
+                  "views": "52"
+                }
+              }
+            ]
+          }
+        ],
+        "showPrereleaseAnalyticsBanner": false,
+        "metadata": {
+          "name": "Marlow",
+          "id": "WXLte628Wm5jRJJf4EtKxw",
+          "releaseType": "SINGLE",
+          "releaseDate": "2024-12-04",
+          "releaseYear": "2024",
+          "imageUri": "https://i.scdn.co/image/ab67616d00001e027c9927b089a527d83c3a9d79",
+          "showPrereleaseAnalyticsBanner": false,
+          "containsVideo": false
+        },
+        "rightsAccess": "FULL_RIGHTS"
+      }
+    ]
+  }
+}

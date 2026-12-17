@@ -1,0 +1,80 @@
+/* styles/21-controls-rail.css — the shared "rail control" family.
+ *
+ * CREATED by unit 10 (U10-07b, 2026-07-24) as the rehome destination for the
+ * rail-control rules that were stranded in styles/20-trends.css. That partial
+ * is a FOSSIL: the standalone Trends screen it was written for was retired
+ * (S2-X4 merged it into Explore), but it still held live, cross-screen control
+ * styling that three unrelated surfaces depend on:
+ *
+ *   .rail-pills / .rail-pill   → components/filter-bar.js (emits
+ *                                `fbar-seg fbar-seg-range rail-pills` with
+ *                                `.rail-pill` children) and Music →
+ *                                Release detail (screens/music/release/view.js
+ *                                :203 chart range, :793 history range)
+ *   .rail-group-label          → Data → Export (screens/data/export/view.js:113)
+ *   .rail-check (+ .cbx bits)  → Data → Export (view.js:440, :712)
+ *
+ * WHY A NEW `21-` PARTIAL AND NOT AN EXISTING ONE
+ * scripts/build-css.mjs concatenates styles/*.css in filename order, so a
+ * rule's file determines its cascade position. `21-` sorts immediately after
+ * `20-trends.css` and before `25-shell-motion.css`, and nothing in between
+ * touches these selectors — so every rule below occupies the EXACT cascade
+ * slot it occupied inside 20-trends.css. This move is provably pixel-neutral,
+ * which is the bar for a mechanical sweep. Moving them into 00-base.css or
+ * 10-filterbar.css instead would have silently RE-ORDERED them behind
+ * 20-export.css and changed how Data → Export paints (see the debt note
+ * below) — a visual change smuggled in under a cleanup, exactly what the
+ * campaign's pixel-gate law exists to catch.
+ *
+ * ── STANDING DEBT, deliberately NOT resolved here (needs a pixel gate) ──────
+ * `.rail-group-label` and `.rail-check` each have THREE definers today and
+ * the winner is decided purely by file order:
+ *
+ *   .rail-group-label   00-base.css:5559   11.5px / 600 / --text-3 / uppercase
+ *                                          / .04em / mb 8px
+ *                       20-export.css:78   10.5px / 700 / .07em / uppercase
+ *                                          / --text-3 / mb 2px   ← Export's OWN,
+ *                                                                  intended look
+ *                       here (was 20-trends) 12px / 600 / .03em / --text
+ *                                          / mb var(--space-2)   ← WINS TODAY
+ *     Effective paint: 12px, 600, .03em, --text, uppercase (inherited from the
+ *     00-base declaration nothing overrides), margin-bottom 8px.
+ *
+ *   .rail-check         00-base.css:5560   column flex, gap 6px
+ *                       20-export.css:90   gap var(--space-3) = 12px  ← Export's own
+ *                       here (was 20-trends) gap var(--space-2) = 8px ← WINS TODAY
+ *
+ * i.e. a retired screen's rail styling is currently overriding Data → Export's
+ * own deliberate values. That is a real defect, but FIXING it repaints a live
+ * screen, so it is an owner/pixel-gate decision, not a sweep decision. Logged
+ * for the unit-10 report; do not "tidy" it without a fresh capture pair.
+ *
+ * Everything here is verbatim from 20-trends.css — no value was edited during
+ * the move, only the radius alias migration U10-04 already applied repo-wide
+ * (`--radius-pill` → `--radius-round`, same 999px).
+ */
+
+.rail-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px var(--space-3);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule);
+  background: var(--bg-2);
+  font-weight: 500;
+  font-size: var(--fs-body);
+  line-height: 1;
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
+}
+.rail-pill:hover { background: var(--bg-3); border-color: var(--rule-strong); color: var(--text); }
+.rail-pill.active {
+  background: var(--accent-tint);
+  color: var(--text);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}

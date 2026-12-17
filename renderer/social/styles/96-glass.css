@@ -1,0 +1,1528 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   96-glass.css — the glass material (`.lg`, `.cpill`, the Tier-2 recipe).
+   Engine: components/glass.js (resolver, displacement maps, area budget).
+
+   The file name is load-bearing: build-css concatenates partials in filename
+   order, so 96- sorts after every screen partial and the material wins.
+
+   Rules that fail silently:
+   · A `.lg` container never takes backdrop-filter, isolation or opacity < 1 —
+     any of them makes it a Backdrop Root and its lens renders nothing.
+   · A zeroed blur is not "off": it still creates a compositing layer and a
+     containing block. Off means the property is removed (data-glass="off").
+   · Accessibility fallbacks are resolved in JS (glass.js), because an @media
+     block loses to the inline --glass the slider writes on <html>.
+   · No text or numeral sits on translucency: plates are floor-clamped, and
+     glass nested inside glass has its lens killed.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SIZE TIERS. Three rungs of the geometry terms the tier classes consume:
+   sm = pills (.cpill, hero), md = chrome strips and popovers, lg = sheets
+   (.lg--sheet). Refraction rises with size (lg >= md >= sm) so popovers read
+   slightly thicker than pills. sm's bezel of 10 is the geometric ceiling for a
+   38px pill (glass.js BAND_CAP) and must not rise. Only the lg rung carries a
+   contact-shadow depth and spread, consumed by .lg--sheet.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* sm — pills / capsules */
+  --g-tier-sm-thickness: 14;
+  --g-tier-sm-refract: 1.85;
+  --g-tier-sm-bezel: 10;
+
+  /* md — chrome rails, menus, popovers */
+  --g-tier-md-thickness: 14;
+  --g-tier-md-refract: 1.90;
+  --g-tier-md-bezel: 9;
+
+  /* lg — palettes / sheets / panels (.lg--sheet) */
+  --g-tier-lg-thickness: 18;
+  --g-tier-lg-refract: 1.95;
+  --g-tier-lg-bezel: 11;
+  --g-tier-lg-shadow: .38;
+  --g-tier-lg-diffuse: 22px;
+
+  /* The lift every summoned-surface plate and beak adds to the glass floor so
+     popovers are opaque to the text behind them (owner ruling). Sized so the
+     darker floor (.44) plus the lift reaches 1.00: every consumer's
+     clamp(0%, (base + lift) * 100%, 100%) hits its ceiling in both themes at
+     every slider position. Applied only inside plate/beak fills — never to
+     --g-a itself, which pills and rails read and which must stay translucent. */
+  --g-overlay-a-lift: .56;
+}
+
+/* ---------------------------------------------------------------------------
+   THE CONTAINER. Transparent background, a shadow, a transition — and nothing
+   that creates a Backdrop Root (no backdrop-filter, isolation, opacity, filter,
+   mix-blend-mode or transform). The filtered layers are its children.
+   --------------------------------------------------------------------------- */
+/* --g-edge-l / --g-edge-sh-l: the per-theme lightness of the substrate-hued
+   edge and shadow. Dark wants a lit edge; light a toned one (a bright ring on
+   a near-white card reads as a sticker). */
+.lg {
+  position: relative;
+  border-radius: var(--g-radius);
+  background: transparent;
+  --g-edge-l: 80%;
+  --g-edge-sh-l: 8%;
+  /* The light-facing edge highlight is a radial at the live specular origin
+     (--g-spec-x/y, written by light-origin.js). --g-arc-size is its radius;
+     --g-edge-ox/oy offset the inner ring a pixel away from the light so it
+     reads heavier on the shadow side. (percentage / percentage = number, then
+     × px — box-shadow offsets cannot take percentages.) */
+  --g-arc-size: 58%;
+  --g-edge-ox: calc((var(--g-spec-x) - 50%) / 1% * -0.05px);
+  --g-edge-oy: calc((var(--g-spec-y) - 50%) / 1% * -0.05px);
+  /* Context factors (scrolled / inactive window / expanding). Each is a
+     product of independent sub-factors so combined states compose instead of
+     racing on source order. Identity (0/0 sub-factors) is the plain render. */
+  --g-ctx-scroll: 0;
+  --g-ctx-expand: 0;
+  --g-ctx-edge: calc((1 - var(--g-recede, 0) * .45) * (1 + var(--g-ctx-scroll) * .22) * (1 + var(--g-ctx-expand) * .18));
+  --g-ctx-shadow: calc((1 - var(--g-recede, 0) * .35) * (1 + var(--g-ctx-scroll) * .28) * (1 + var(--g-ctx-expand) * .24));
+  /* Gloss carries recession only: opacity clamps at 1, so a factor above 1
+     would be a no-op. */
+  --g-ctx-gloss: calc(1 - var(--g-recede, 0) * .30);
+  /* Rim and bloom scale the resolver's unmodulated *-base mirrors; reading
+     --g-edge-a to define --g-edge-a would be cyclic and resolve to nothing. */
+  --g-edge-a: calc(var(--g-edge-a-base, 0) * var(--g-ctx-edge));
+  --g-bloom-a: calc(var(--g-bloom-a-base, 0) * var(--g-ctx-edge));
+  /* Contact, lift, and a substrate-hued ambience term. At --g-edge-c 0 the
+     third term is plain grey. --g-ctx-shadow scales the neutral terms here
+     rather than --g-shadow, so each rung keeps its literal depth. */
+  box-shadow:
+    0 1px 2px oklch(0% 0 0 / calc(var(--g-shadow, .28) * .5 * var(--g-ctx-shadow, 1))),
+    0 14px 34px -14px oklch(0% 0 0 / calc(var(--g-shadow, .28) * var(--g-ctx-shadow, 1))),
+    0 10px 22px -12px oklch(var(--g-edge-sh-l) var(--g-edge-c) var(--g-edge-h) / calc(var(--g-edge-a) * var(--glass)));
+  transition: box-shadow var(--dur) var(--ease);
+}
+html:not([data-mode="dark"]) .lg {
+  --g-shadow: .14;
+  --g-edge-l: 58%;
+  --g-edge-sh-l: 32%;
+}
+
+/* POSITION TRAPS. `.lg` must never be assumed to leave positioning alone:
+   its `position: relative` is only a default for an in-flow surface. Any
+   surface already positioned elsewhere at the same
+   specificity loses its position to it (96- sorts last), so each such pairing
+   needs a compound (0,2,0) rule here:
+   · .pop.lg — popovers stay absolute (else they push their anchor group). */
+.pop.lg { position: absolute; }
+
+/* · .activity-panel.lg — the panel stays fixed to the viewport. */
+.activity-panel.lg { position: fixed; }
+
+/* · .modal.lg — a modal inside .modal-overlay is centred by the overlay's
+     flex; .modal's own top/left/translate self-centring must be neutralised or
+     it shifts the dialog off-screen. */
+.modal.lg {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  z-index: auto;
+}
+
+.lg > .lg__lens,
+.lg > .lg__plate,
+.lg > .lg__tint,
+.lg > .lg__gloss,
+.lg > .lg__rim,
+.lg > .lg__grain { border-radius: inherit; }
+
+/* ---------------------------------------------------------------------------
+   THE LAYERS, all siblings: lens (z0, the one backdrop-filter element, written
+   by the engine) · plate (z2, floor-clamped) · tint (z3) · gloss (z4, specular
+   + inner bloom) · rim (z5, 1px mask-composite ring) · grain (z6) · content
+   (z7, the only layer that takes pointer events).
+   --------------------------------------------------------------------------- */
+.lg__lens { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Every numeral sits on a known fill: the plate alpha is floor-clamped by
+   --glass-floor, so worst-case contrast is closed-form at any slider position. */
+.lg__plate {
+  position: absolute;
+  inset: calc(var(--g-bezel) * 1px);
+  z-index: 2;
+  pointer-events: none;
+  border-radius: calc(var(--g-radius) - var(--g-bezel) * 1px);
+  background: color-mix(in oklab, var(--sf-raised) calc(var(--g-a) * 100%), transparent);
+}
+
+.lg__tint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgb(var(--g-tint-color) / calc(var(--g-tint) * var(--glass) * .40)),
+    rgb(var(--g-tint-color) / calc(var(--g-tint) * var(--glass) * .14)) 55%,
+    rgb(var(--g-tint-color) / calc(var(--g-tint) * var(--glass) * .28)));
+}
+
+.lg__gloss {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at var(--g-spec-x) var(--g-spec-y),
+      rgb(255 255 255 / calc((.30 + var(--g-edge-lit-a) * .15) * var(--g-spec) * var(--glass))) 0%,
+      rgb(255 255 255 / calc(.05 * var(--g-spec))) 34%, transparent 62%),
+    radial-gradient(var(--g-arc-size) var(--g-arc-size) at var(--g-spec-x) var(--g-spec-y),
+      rgb(255 255 255 / calc(.12 * var(--g-spec) * var(--glass))) 0%, transparent 60%);
+  /* Inner bloom: a substrate-hued halo just inside the rim. The resolver caps
+     its alpha at the rim's, and zeroes it for neutral substrates, matte and
+     Increase Contrast. */
+  box-shadow:
+    inset 0 0 var(--g-bloom-w) 0 oklch(var(--g-edge-l) var(--g-edge-c) var(--g-edge-h) / calc(var(--g-bloom-a) * var(--glass))),
+    inset 0 0 26px -12px rgb(255 255 255 / calc(.30 * var(--glass))),
+    /* Directional ring: heavier on the side away from the light. */
+    inset var(--g-edge-ox) var(--g-edge-oy) 1px rgb(0 0 0 / calc(.14 + var(--g-edge-dark-a) * .06)),
+    /* Thickness: a bright top lip and a soft shade along the lower edge. */
+    inset 0 1px 0 rgb(255 255 255 / calc(.16 * var(--glass))),
+    inset 0 -8px 14px -10px rgb(0 0 0 / calc(.32 * var(--glass)));
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Soften specular moves into a settle (light-origin.js also eases). */
+  .lg__rim, .lg__gloss { transition: box-shadow var(--dur) var(--ease); }
+}
+
+.lg__rim {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  padding: 1px;
+  /* Two layers: a substrate tint painted over the specular ramp. At most two
+     hues (first two wells, the second at 40%) — no per-corner or rotating hue. */
+  background:
+    linear-gradient(145deg,
+      oklch(var(--g-edge-l) var(--g-edge-c) var(--g-edge-h) / calc(var(--g-edge-a) * var(--glass))) 0%,
+      transparent 46%,
+      oklch(var(--g-edge-l) var(--g-edge-c2) var(--g-edge-h2) / calc(var(--g-edge-a) * var(--glass) * .40)) 100%),
+    /* Bright arc at the live origin, a darker arc at its antipode. Never a
+     uniform bright ring. */
+    radial-gradient(var(--g-arc-size) var(--g-arc-size) at var(--g-spec-x) var(--g-spec-y),
+      rgb(255 255 255 / calc(var(--g-spec) * var(--glass) * (.85 + var(--g-edge-lit-a)))) 0%,
+      transparent 70%),
+    radial-gradient(var(--g-arc-size) var(--g-arc-size) at calc(100% - var(--g-spec-x)) calc(100% - var(--g-spec-y)),
+      transparent 55%,
+      oklch(var(--g-edge-sh-l) var(--g-edge-c) var(--g-edge-h) / calc(var(--g-edge-dark-a) * var(--glass))) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+/* LIGHT. A white rim is invisible on a near-white plate, so light inverts:
+   bright at the light, ruled on the shadow side, plus a hairline ring that
+   gives a resting card its extent. The peak stays at .40 (owner ruling: higher
+   reads as a die-cut sticker); the hairline is not reduced. */
+html:not([data-mode="dark"]) .lg__rim {
+  background:
+    linear-gradient(160deg,
+      oklch(var(--g-edge-l) var(--g-edge-c) var(--g-edge-h) / calc(var(--g-edge-a) * var(--glass))) 0%,
+      transparent 46%,
+      oklch(var(--g-edge-l) var(--g-edge-c2) var(--g-edge-h2) / calc(var(--g-edge-a) * var(--glass) * .40)) 100%),
+    radial-gradient(var(--g-arc-size) var(--g-arc-size) at var(--g-spec-x) var(--g-spec-y),
+      rgb(255 255 255 / calc(.40 * var(--glass))) 0%,
+      rgb(255 255 255 / calc(.15 + var(--g-edge-lit-a) * .10)) 30%,
+      transparent 62%),
+    radial-gradient(var(--g-arc-size) var(--g-arc-size) at calc(100% - var(--g-spec-x)) calc(100% - var(--g-spec-y)),
+      transparent 40%,
+      oklch(45% .03 var(--sub-h) / calc(.15 + var(--g-edge-dark-a) * .10)) 100%);
+  box-shadow: inset 0 0 0 1px oklch(62% .018 var(--sub-h) / .22);
+}
+/* Light gloss: the same terms at lighter weights. */
+html:not([data-mode="dark"]) .lg__gloss {
+  background:
+    radial-gradient(120% 90% at var(--g-spec-x) var(--g-spec-y),
+      rgb(255 255 255 / calc((.14 + var(--g-edge-lit-a) * .08) * var(--g-spec) * var(--glass))) 0%,
+      rgb(255 255 255 / calc(.03 * var(--g-spec))) 34%, transparent 62%),
+    radial-gradient(var(--g-arc-size) var(--g-arc-size) at var(--g-spec-x) var(--g-spec-y),
+      rgb(255 255 255 / calc(.05 * var(--g-spec) * var(--glass))) 0%, transparent 60%);
+  box-shadow:
+    inset 0 0 var(--g-bloom-w) 0 oklch(var(--g-edge-l) var(--g-edge-c) var(--g-edge-h) / calc(var(--g-bloom-a) * var(--glass))),
+    inset 0 0 26px -12px rgb(255 255 255 / calc(.16 * var(--glass))),
+    inset var(--g-edge-ox) var(--g-edge-oy) 1px rgb(0 0 0 / calc(.045 + var(--g-edge-dark-a) * .03)),
+    /* Thickness at light's weights: a crisp lip, a faint cool shade. */
+    inset 0 1px 0 rgb(255 255 255 / calc(.70 * var(--glass))),
+    inset 0 -8px 14px -10px rgb(40 30 80 / calc(.14 * var(--glass)));
+}
+
+.lg__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: var(--g-grain);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'  stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* §2.7 PERFORMANCE (2026-09-25 optimize-16 w1d fix round, measured on the
+   live app, 2560x1440 DPR 1, 120 Hz, wheel input; SP/builds/u1d-integrate/
+   perf-120-wheel-2560-fr-*.json). The toolbar's capsules are the only glass
+   that sits over SCROLLING content, and their grain layer's overlay blend
+   re-composites against the moving backdrop on every frame. It was the
+   largest single cost the glass added: with every backdrop-filter removed
+   but the grain kept, frames were missed as often as with the full material;
+   with only the grain removed the gap to the Reduce Transparency control
+   closed. At 1–3% opacity the grain is not visible on a 38px capsule (the
+   ambient's own grain, §2.3, still shows through the lens), so the toolbar
+   drops it. Menus and sheets (the overlay tier) keep theirs: nothing scrolls
+   under them while they are on screen. (The sidebar's grain is already hidden
+   further down.) This overrides the Advanced › Materials grain setting for the
+   toolbar capsules only. */
+#chrome .lg__grain:not(.lg--overlay *) { display: none; }
+
+.lg__content { position: relative; z-index: 7; height: 100%; min-width: 0; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CHROME AND RAILS. `.lg--chrome` is floating chrome that is neither a pill nor
+   a popover (view-switcher strips, the Settings rail). Full stack: one lens plus
+   a floor-clamped plate, both at inset 0 so the surface has no bezel seam.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.lg--chrome .lg__plate { inset: 0; border-radius: inherit; }
+/* Until the glass scan mounts the Settings rail it must stay a readable
+ * solid control plane, not a transparent column. */
+.sn-rail.lg:not([data-lg-mounted]) {
+  background: var(--plane-control);
+  border: 1px solid var(--plane-control-rule);
+}
+.lg--chrome {
+  --g-refract: var(--g-tier-md-refract);
+  --g-bezel: var(--g-tier-md-bezel);
+  --g-thickness: var(--g-tier-md-thickness);
+}
+
+/* SETTINGS RAIL. A tall navigation plane under the general chrome plate
+   reads as an opaque card, so the rail gets its own optical recipe (same
+   resolver, same matte authority): a more open plate that closes toward
+   Solid, slightly stronger bend and specular, and a tint whose hue comes from
+   the substrate edge. The data-glass="off" fallback below still wins. */
+.sn-rail.lg {
+  --sn-rail-plate-a: clamp(.48, calc(1 - var(--glass) * .52), .86);
+  --g-refract: 2.08;
+  --g-bezel: 11;
+  --g-thickness: 16;
+  --g-spec: .76;
+  --g-tint: .44;
+  --g-shadow: .20;
+}
+.sn-rail.lg > .lg__plate {
+  background: color-mix(in oklab,
+    var(--sf-raised) calc(var(--sn-rail-plate-a) * 100%), transparent);
+}
+.sn-rail.lg > .lg__tint {
+  background: linear-gradient(160deg,
+    rgb(255 255 255 / calc(.16 * var(--glass))),
+    oklch(88% var(--g-edge-c) var(--g-edge-h) / calc(.12 * var(--glass))) 42%,
+    rgb(255 255 255 / calc(.05 * var(--glass))));
+}
+/* Dark keeps more of its smoke veil. */
+html[data-mode="dark"] .sn-rail.lg {
+  --sn-rail-plate-a: clamp(.58, calc(1 - var(--glass) * .42), .90);
+}
+/* The dark rail's white wash is halved: in dark it is the brightest thing
+   under the rail's glyphs. Halving each stop equals opacity .5 on this one
+   layer. Light mode and every other glass value are unchanged; the remaining
+   contrast margin comes from the rail's ink (20-settings.css). */
+html[data-mode="dark"] .sn-rail.lg > .lg__tint {
+  background: linear-gradient(160deg,
+    rgb(255 255 255 / calc(.08 * var(--glass))),
+    oklch(88% var(--g-edge-c) var(--g-edge-h) / calc(.06 * var(--glass))) 42%,
+    rgb(255 255 255 / calc(.025 * var(--glass))));
+}
+
+/* ---- THE CAPSULE (`.cpill`; `.cap` is taken by post captions) -----------
+   Outer radius --r-pill, inner controls fully rounded, so radii are
+   concentric. No plate: the pill's job is to show the page moving under it,
+   so its veil is the tint alone. */
+.cpill {
+  pointer-events: auto;
+  height: var(--pill-h);
+  flex: none;
+  --g-radius: var(--r-pill);
+  --g-bezel: var(--g-tier-sm-bezel);
+  --g-thickness: var(--g-tier-sm-thickness);
+  /* §2.4 Tinted .38 | Clear .30 (see SIDEBAR & TOOLBAR below). */
+  --g-tint: var(--cap-tint, .38);
+  --g-refract: var(--g-tier-sm-refract);
+  /* A 38px pill reads a wide arc as a highlight, not a hot spot. */
+  --g-arc-size: 72%;
+  /* Contact, lift and ambience, substrate-hued. One blur reads as a sticker. */
+  box-shadow:
+    0 1px 2px oklch(32% .027 var(--sub-h) / calc(.07 * var(--g-ctx-shadow, 1))),
+    0 5px 12px -5px oklch(32% .031 var(--sub-h) / calc(.11 * var(--g-ctx-shadow, 1))),
+    0 18px 34px -16px oklch(32% .036 var(--sub-h) / calc(.17 * var(--g-ctx-shadow, 1)));
+}
+html[data-mode="dark"] .cpill {
+  box-shadow:
+    0 1px 2px oklch(0% 0 0 / calc(.34 * var(--g-ctx-shadow, 1))),
+    0 6px 14px -6px oklch(0% 0 0 / calc(.42 * var(--g-ctx-shadow, 1))),
+    0 22px 44px -18px oklch(0% 0 0 / calc(.56 * var(--g-ctx-shadow, 1)));
+}
+.cpill > .lg__content { display: flex; align-items: center; height: 100%; padding: 0 5px; }
+/* Circles: square box + pill radius; the icon sits well inside the bend band. */
+.cpill--circ { width: var(--pill-h); }
+.cpill--circ > .lg__content { padding: 0; justify-content: center; }
+
+/* Hover/focus widens and brightens the pill's rim. Motion-gated: reduced
+   motion gets none of it. */
+.cpill > .lg__rim {
+  opacity: .88;
+  transition: opacity var(--dur) var(--ease), padding var(--dur) var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Keyboard focus gets the same treatment as hover. */
+  .cpill:has(.wspill:hover, .iconbtn:hover, .tab:hover, .srchbtn:hover,
+             .wspill:focus-visible, .iconbtn:focus-visible, .tab:focus-visible,
+             .srchbtn:focus-visible, .srchin:focus-visible) > .lg__rim {
+    opacity: 1;
+    padding: 2px;
+  }
+}
+/* While content scrolls under a plateless pill, a stronger tint keeps its
+   labels on a ground (milk lightens in light, smoke darkens in dark). */
+html[data-scrolled="1"] .cpill { --g-tint: calc(var(--cap-tint, .38) + .08); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN-1.6 §2.4 · SIDEBAR & TOOLBAR: TINTED | CLEAR (w1ai-b 2026-09-25).
+   glass.js stamps html[data-chrome-tint] from the stored level (≥ .75 reads
+   as Clear). Two numbers move and nothing else: the sidebar plate's alpha
+   over its theme surface, and the capsule tint above (+.08 while scrolled).
+                 Sidebar plate                         Capsule tint
+     Tinted      Dusk sf-base 80 %, Midnight 84 %,     .38
+                 Daylight sf-raised 74 %
+     Clear       Dusk 58 %, Midnight 62 %, Daylight 52 %   .30
+   Each rule is at least as specific as the one before it, so the theme and
+   the choice compose in source order. Matte (data-glass="off") is excluded
+   below; Increase Contrast and forced colours win with their !important
+   solid fills. */
+html { --sb-plate-sf: var(--sf-raised); --sb-plate-a: .74; --cap-tint: .38; }
+html[data-chrome-tint="clear"] { --sb-plate-a: .52; --cap-tint: .30; }
+html[data-mode="dark"] { --sb-plate-sf: var(--sf-base); --sb-plate-a: .80; }
+html[data-mode="dark"][data-chrome-tint="clear"] { --sb-plate-a: .58; }
+html[data-mode="dark"][data-tone="midnight"] { --sb-plate-a: .84; }
+html[data-mode="dark"][data-tone="midnight"][data-chrome-tint="clear"] { --sb-plate-a: .62; }
+html:not([data-glass="off"]) #sidebar .sb-plate > .lg__plate {
+  background: color-mix(in oklab, var(--sb-plate-sf) calc(var(--sb-plate-a) * 100%), transparent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONTEXT RESPONSE. Each rule below only sets a sub-factor; `.lg` multiplies
+   them into --g-ctx-edge / --g-ctx-shadow / --g-ctx-gloss. Attribute writers:
+   data-scrolled (scroll-engine.js), data-window / data-substrate /
+   data-expanding (glass.js). None of these touch --g-a* or --glass-floor (the
+   contrast floor) and none regenerate a filter.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Scrolled: chrome reads more definitely in front — sharper edge (+22%),
+   deeper contact shadow (+28%). */
+html[data-scrolled="1"] .cpill,
+html[data-scrolled="1"] .lg--chrome { --g-ctx-scroll: 1; }
+
+/* Inactive window: rim dims, gloss softens, shadow settles. --g-recede is
+   0 while the window has focus. */
+html[data-window="inactive"] .lg > .lg__gloss,
+html[data-window="inactive"] .cpill > .lg__gloss { opacity: var(--g-ctx-gloss, 1); }
+
+/* A11y H (2026-09-24 optimize-16) · TEXT UNDER THE DARK SPECULAR. The gloss
+   (z4) paints ABOVE the floor-clamped plate, so it is outside the plate's
+   closed-form contrast guarantee. On dark chrome that carries labels (the
+   sidebar, the Reports preset strip) the white peak at the light origin lifted
+   the ground from ~RGB 40 to ~RGB 90 and pulled --text-2 nav labels to
+   4.20:1 (min) in Dusk and the selected accent preset to 3.76:1. At .6 the
+   same labels measure >= 5.6:1 and the preset >= 4.6:1; the specular still
+   reads. Composes with the inactive-window recession above. */
+html[data-mode="dark"] .lg--chrome > .lg__gloss { opacity: calc(.6 * var(--g-ctx-gloss, 1)); }
+
+/* Expanding (a surface travelling from its trigger): briefly thicker rim
+   (+18%) and shadow (+24%), smaller than the scrolled deltas. */
+html[data-expanding="1"] .lg,
+html[data-expanding="1"] .cpill { --g-ctx-expand: 1; }
+
+/* Off: no material, so every factor returns to identity. Must stay after
+   the rules above (equal specificity, source order breaks the tie). */
+html[data-glass="off"] .lg,
+html[data-glass="off"] .cpill {
+  --g-ctx-scroll: 0;
+  --g-ctx-expand: 0;
+  --g-ctx-edge: 1;
+  --g-ctx-shadow: 1;
+  --g-ctx-gloss: 1;
+}
+html[data-glass="off"] .lg > .lg__gloss,
+html[data-glass="off"] .cpill > .lg__gloss { opacity: 1; }
+
+/* Transitions exist only without reduced motion; the states still apply. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-window] .lg > .lg__gloss,
+  html[data-window] .cpill > .lg__gloss {
+    transition: opacity var(--dur) var(--ease);
+  }
+}
+
+/* will-change only on the persistent pills — never on strips or cards that
+   mount and unmount (a board would pin a layer per card). */
+.cpill > .lg__lens { will-change: backdrop-filter; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OVERLAYS (`.lg--overlay`, `.pop`) — menus, popovers, the Appearance sheet.
+   The most opaque tier: the plate is drawn from --sf-overlay and lifted by
+   --g-overlay-a-lift to fully opaque, so page text never ghosts through a menu.
+   The glass read comes from what stays translucent — bezel, rim, gloss, lens.
+   (Raising --g-blur would not help: glass.js clamps sigma to the filter pad.)
+   `.pop` geometry lives in 12-dropdown.css; this file sets material only.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.lg--overlay,
+.pop {
+  --g-radius: var(--r-lg);
+  --g-bezel: var(--g-tier-md-bezel);
+  --g-tint: .34;
+  --g-refract: var(--g-tier-md-refract);
+  --g-thickness: var(--g-tier-md-thickness);
+}
+.lg--overlay > .lg__plate,
+.pop > .lg__plate {
+  background: color-mix(in oklab,
+    var(--sf-overlay) calc(clamp(0%, (var(--g-a) + var(--g-overlay-a-lift)) * 100%, 100%)), transparent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE WIDGET FRAME (and route workbench) — one continuous surface: the lens
+   and the floor-clamped veil both span the whole card, so there is no seam at
+   the bezel line. Every scalar interpolates on --g-content: at the Standard
+   detent (--g-content 0) a card carries no backdrop-filter at all (glass.js
+   isQuietFrame), and pushing the slider up walks it back to full material.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:is(.lg--frame, .lg--workbench) .lg__plate { inset: 0; border-radius: inherit; }
+:is(.lg--frame, .lg--workbench) {
+  --glass: var(--g-frame-glass, .16);
+  --g-a: var(--g-a-frame, 1);
+  --g-refract: var(--g-refract-frame, .30);
+  --g-spec: calc(.06 + .49 * var(--g-content, 0));
+  --g-grain: calc(.010 + .016 * var(--g-content, 0));
+  --g-tint: calc(.06 + .24 * var(--g-content, 0));
+  /* No --g-bezel/--g-thickness here: frames use the root defaults. */
+}
+/* The gloss is nearly gone at rest and arrives on interaction (opacity is
+   the transitioned channel; a var() inside a gradient does not interpolate).
+   Screens own the hover/active hooks that move the specular origin. */
+:is(.lg--frame, .lg--workbench) .lg__gloss {
+  opacity: calc(.30 + .70 * var(--g-content, 0));
+  transition: opacity var(--dur) var(--ease);
+}
+
+/* ROUTE WORKBENCH — one stationary glass plane per screen, behind
+ * `.route-workbench__content`. Its lens stays quiet (a viewport-sized filter
+ * would exhaust the area budget); plate, rim, tint and grain carry the look. */
+.lg--workbench {
+  --g-radius: var(--r-md);
+  /* Roughly half the field shows through at Standard, more toward Showcase. */
+  /* `--glass` is rebound to the quiet frame weight above, so this reads the
+ * unshadowed resolver outputs: Standard .52, toward .76 at lower material,
+ * .42 at Showcase. */
+  --g-a: clamp(.42, calc(.76 - var(--g-chrome-glass) * .24 - var(--g-content) * .10), .76);
+  --g-spec: calc(.28 + .30 * var(--g-content, 0));
+  --g-grain: calc(.016 + .018 * var(--g-content, 0));
+  --g-tint: calc(.10 + .13 * var(--g-content, 0));
+}
+.route-workbench-host { position: relative; min-width: 0; }
+.route-workbench {
+  position: absolute;
+  /* `.lg` has no isolation, so without this z0 stacking context the
+ * material layers would paint above the content plane at z1. */
+  z-index: 0;
+  inset: 0;
+  min-width: 0;
+  min-height: 100%;
+  pointer-events: none;
+}
+.route-workbench__content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---- HERO MOMENTS. One card per screen may keep full material while the
+   rest are quiet (`.lg--hero`, the chrome weights). No screen emits it at
+   present; glass.js isQuietFrame still honours it. */
+.lg--frame.lg--hero {
+  --glass: var(--g-chrome-glass, 1);
+  --g-a: var(--g-a-chrome, 1);
+  /* Heroes take the sm rung whole (bezel, thickness and refraction). */
+  --g-refract: var(--g-tier-sm-refract);
+  --g-bezel: var(--g-tier-sm-bezel);
+  --g-thickness: var(--g-tier-sm-thickness);
+  --g-spec: .55;
+  --g-grain: .026;
+  --g-tint: .30;
+}
+.lg--frame.lg--hero .lg__gloss { opacity: 1; }
+
+/* ---- THE LG RUNG (`.lg--sheet`): the Activity panel, the ⌘K palette and
+   the `?` sheet. Deeper substrate-hued contact shadow, softer spread. */
+.lg--sheet {
+  --g-radius: var(--r-lg);
+  --g-refract: var(--g-tier-lg-refract);
+  --g-bezel: var(--g-tier-lg-bezel);
+  --g-thickness: var(--g-tier-lg-thickness);
+  --g-shadow: var(--g-tier-lg-shadow);
+  /* A larger negative spread over a fixed blur reads as softer. */
+  box-shadow:
+    0 1px 2px oklch(0% 0 0 / calc(var(--g-shadow) * .5 * var(--g-ctx-shadow, 1))),
+    0 22px 48px calc(-1 * var(--g-tier-lg-diffuse)) oklch(0% 0 0 / calc(var(--g-shadow) * var(--g-ctx-shadow, 1))),
+    0 12px 26px -12px oklch(var(--g-edge-sh-l) var(--g-edge-c) var(--g-edge-h) / calc(var(--g-edge-a) * var(--glass)));
+}
+html:not([data-mode="dark"]) .lg--sheet { --g-shadow: .19; }
+
+/* ---- Transient family content layer. Text must live in `.lg__content`
+   (z7) or the tint, gloss and rim paint over it; this gives that wrapper the
+   flex column the surfaces need. height:auto — they are max-height-capped. */
+.activity-panel > .lg__content,
+.pal-dialog > .lg__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: auto;
+  min-block-size: 0;
+  max-block-size: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* The plate is inset 6px instead of the lg bezel (11px): the family's
+   tightest content inset is 8px, so a bezel-inset plate would leave footer
+   hints and the last table row on the translucent band. The bezel itself is
+   unchanged, so the frame still bends as tuned. */
+.lg--sheet > .lg__plate {
+  inset: 6px;
+  border-radius: calc(var(--g-radius) - 6px);
+}
+
+/* …and the content layer is inset by the same 6px, so full-bleed rows and
+   hairlines end on the plate rather than past it. */
+.lg--sheet > .lg__content {
+  padding: 6px;
+  border-radius: calc(var(--g-radius) - 6px);
+}
+
+/* Light cards: a white tint over a near-white veil only hides the field,
+   so light gets a whisper at Standard and reaches .10 at Showcase. */
+html:not([data-mode="dark"]) .lg--frame { --g-tint: calc(.04 + .06 * var(--g-content, 0)); }
+html:not([data-mode="dark"]) .lg--frame.lg--hero { --g-tint: .10; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE CONTENT PLANE — opaque, always. No glass on glass: a nested lens would
+   only see its parent's plate, so it is killed. `.lg--specimen` (the Material
+   preview in Appearance, which paints its own opaque swatch underneath) is the
+   one exception. Glass also never goes over a scrolling table or chart.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.lg .lg:not(.lg--specimen) .lg__lens {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE MATTE FALLBACK. data-glass="off" is written by the resolver for the
+   slider at 0, Reduce Transparency, and platforms without backdrop-filter.
+   Solid fill, hairline and shadow do the whole job.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-glass="off"] .lg__lens,
+html[data-glass="off"] .lg__gloss,
+html[data-glass="off"] .lg__grain,
+html[data-glass="off"] .lg__tint { display: none !important; }
+html[data-glass="off"] .lg__plate { background: var(--sf-raised); }
+/* Restated at the rail's own specificity so matte is truly solid. */
+html[data-glass="off"] .sn-rail.lg > .lg__plate { background: var(--sf-raised); }
+html[data-glass="off"] .lg { background: var(--sf-raised); box-shadow: none; border: 1px solid var(--rule); }
+html[data-glass="off"] .lg__rim { display: none; }
+/* Pills keep their lift in matte — a pill without a shadow looks stuck on. */
+html[data-glass="off"] .cpill { background: var(--sf-raised); border: 1px solid var(--rule); box-shadow: var(--elev-2); }
+/* Matte overlays still draw from the reserved overlay ceiling. */
+html[data-glass="off"] .lg--overlay > .lg__plate,
+html[data-glass="off"] .pop > .lg__plate { background: var(--sf-overlay); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   A11y H (2026-09-24 optimize-16) · INCREASE CONTRAST + FORCED COLOURS.
+   glass.js already caps the material at .35 and strips the decoration under
+   prefers-contrast: more (u51/u56 pin that). This block finishes the job in
+   CSS, the way the matte fallback above does it: every glass surface goes
+   solid, and the hairline becomes a visible --rule-strong border. Only layers
+   are hidden and fills set — --glass is never touched, so the resolver's
+   inline writes and its closed-form contrast guarantee are unchanged.
+   Forced colours (Windows High Contrast; also any OS "force colours" mode)
+   gets the same solid treatment plus system-colour borders, so no surface
+   depends on translucency or a box-shadow to show its extent. The animated
+   backdrop is removed there: the forced palette cannot repaint its gradients.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-contrast: more), (forced-colors: active) {
+  .lg > .lg__lens,
+  .lg > .lg__tint,
+  .lg > .lg__gloss,
+  .lg > .lg__grain,
+  .lg > .lg__rim,
+  .cpill > .lg__lens,
+  .cpill > .lg__tint,
+  .cpill > .lg__gloss,
+  .cpill > .lg__grain,
+  .cpill > .lg__rim { display: none !important; }
+  .lg > .lg__plate,
+  .cpill > .lg__plate { background: var(--sf-raised) !important; }
+  .lg--overlay > .lg__plate,
+  .pop > .lg__plate { background: var(--sf-overlay) !important; }
+  .lg,
+  .cpill { background: var(--sf-raised); border: 1px solid var(--rule-strong); }
+  .lg--overlay,
+  .pop.lg { background: var(--sf-overlay); }
+}
+@media (prefers-contrast: more) {
+  /* Borders become visible: the faint and default hairlines take the strong
+     rung. The tertiary ink steps up to the secondary one (7:1 -> 9.8:1+). */
+  html, html[data-mode], html[data-mode][data-tone] {
+    --rule-faint: var(--rule-strong);
+    --rule: var(--rule-strong);
+    --text-3: var(--text-2);
+  }
+}
+@media (forced-colors: active) {
+  .lg,
+  .cpill { border-color: CanvasText; }
+  #field { display: none !important; }
+  #ambient { display: none !important; }
+  /* A forced palette drops box-shadow, so a shadow-only selection or focus
+     cue would vanish. Selected nav/tab items keep a system-colour outline. */
+  [aria-current="page"],
+  [aria-selected="true"] { outline: 1px solid Highlight; outline-offset: -1px; }
+  :focus-visible { outline: 2px solid Highlight !important; outline-offset: 2px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CHROME-ONLY TIER (data-glass="chrome", glass.js setGlassTier). Pills and
+   rails keep glass; frames, workbenches and overlays go opaque with identical
+   geometry. Not the default. `.lg--specimen` is excluded so the Appearance
+   preview never shows the fallback.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-glass="chrome"] .lg--frame:not(.lg--specimen) > .lg__lens,
+html[data-glass="chrome"] .lg--frame:not(.lg--specimen) > .lg__tint,
+html[data-glass="chrome"] .lg--frame:not(.lg--specimen) > .lg__gloss,
+html[data-glass="chrome"] .lg--frame:not(.lg--specimen) > .lg__grain,
+html[data-glass="chrome"] .lg--workbench > .lg__lens,
+html[data-glass="chrome"] .lg--workbench > .lg__tint,
+html[data-glass="chrome"] .lg--workbench > .lg__gloss,
+html[data-glass="chrome"] .lg--workbench > .lg__grain,
+html[data-glass="chrome"] .lg--overlay:not(.lg--specimen) > .lg__lens,
+html[data-glass="chrome"] .lg--overlay:not(.lg--specimen) > .lg__tint,
+html[data-glass="chrome"] .lg--overlay:not(.lg--specimen) > .lg__gloss,
+html[data-glass="chrome"] .lg--overlay:not(.lg--specimen) > .lg__grain { display: none !important; }
+html[data-glass="chrome"] .lg--frame:not(.lg--specimen) > .lg__plate { background: var(--sf-raised); }
+html[data-glass="chrome"] .lg--workbench > .lg__plate { background: var(--sf-raised); }
+html[data-glass="chrome"] .lg--overlay:not(.lg--specimen) > .lg__plate { background: var(--sf-overlay); }
+html[data-glass="chrome"] .lg--frame:not(.lg--specimen) > .lg__rim { display: none; }
+html[data-glass="chrome"] .lg--workbench > .lg__rim { display: none; }
+html[data-glass="chrome"] .lg--frame:not(.lg--specimen) {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+}
+html[data-glass="chrome"] .lg--workbench {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+}
+
+/* While the Material slider is dragged, the resolver writes root custom
+   properties only; this kills layer transitions until release. */
+html[data-dragging="glass"] .lg,
+html[data-dragging="glass"] .lg__lens,
+html[data-dragging="glass"] .lg__plate,
+html[data-dragging="glass"] .lg__tint,
+html[data-dragging="glass"] .lg__gloss,
+html[data-dragging="glass"] .lg__rim,
+html[data-dragging="glass"] .lg__grain { transition: none !important; }
+
+/* Static fallback for engines without backdrop-filter. The resolver's
+   data-glass="off" is the real guarantee; this does not depend on JS. */
+@supports not (backdrop-filter: blur(1px)) {
+  .lg__lens { display: none; }
+  .lg__plate { background: var(--sf-raised); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TIER 2 — the one-lens recipe, for surfaces that cannot host the engine's
+   layer stack (`#cfg`, `.xq-chippop`, `.cnx-fwrap`, `.dock`: their views
+   cannot add a `.lg__content` wrapper). Material is painted directly on the
+   surface from the resolver's own tokens (--g-blur, --g-sat, --g-a-chrome), so
+   the slider and every accessibility fallback reach it too.
+   --g2-filter is either blur()+saturate() or `none` — never a zeroed blur. If
+   the resolver has not run, the var() is invalid and backdrop-filter falls
+   back to none. Each plain `background` precedes its color-mix() so an
+   unresolved token degrades to the opaque plate.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --g2-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+  /* Tier 2 is separated from cards by radius and elevation, which survive
+     with glass off. */
+  --g2-radius: 16px;
+}
+html[data-glass="off"] { --g2-filter: none; }
+@media (prefers-reduced-transparency: reduce) { :root { --g2-filter: none; } }
+
+/* ---- Transient plane (the palette and `?` sheet are real `.lg--sheet`s;
+   the segmented sub-navs are real `.lg` capsules via the `.xcap` wrapper and
+   must not also take this recipe — two backdrop-filters on one surface).
+   release-18 glass audit: `.cnxb .cnx-fwrap` and `.dock` used to share this
+   rule and were turned opaque again further down; they sit in the content
+   plane, so they no longer declare the material at all (see "Content control
+   planes" below for their opaque fill). */
+#cfg,
+.expl-chassis .xq-chippop {
+  background: var(--plane-control);
+  background: color-mix(in oklab, var(--plane-control) calc(clamp(0%, (var(--g-a-chrome) + var(--g-overlay-a-lift)) * 100%, 100%)), transparent);
+  -webkit-backdrop-filter: var(--g2-filter);
+          backdrop-filter: var(--g2-filter);
+  border: 1px solid var(--plane-control-rule);
+}
+/* Transient-plane fill, lifted by --g-overlay-a-lift like every summoned
+   surface. Wins over the control-plane fill above by source order. */
+#cfg,
+.expl-chassis .xq-chippop {
+  background: var(--plane-transient);
+  background: color-mix(in oklab, var(--plane-transient) calc(clamp(0%, (var(--g-a-chrome) + var(--g-overlay-a-lift)) * 100%, 100%)), transparent);
+  border: 1px solid var(--plane-transient-rule);
+}
+
+/* Distance: the transient surfaces cast the same shadow pair as
+   `.lg--overlay`/`.pop`, so every summoned surface shares one scale. */
+.cnxb .cnx-fwrap,
+.dock { box-shadow: var(--elev-3); }
+#cfg,
+.expl-chassis .xq-chippop {
+  /* Non-`.lg` consumers restate the per-mode --g-shadow pair (.28 / .14). */
+  --g-shadow: .28;
+  box-shadow:
+    0 1px 2px oklch(0% 0 0 / calc(var(--g-shadow) * .5)),
+    0 14px 34px -14px oklch(0% 0 0 / var(--g-shadow));
+}
+html:not([data-mode="dark"]) #cfg,
+html:not([data-mode="dark"]) .expl-chassis .xq-chippop { --g-shadow: .14; }
+
+/* Extent: the control plane steps up to --g2-radius (reads as floating even
+   with glass off); the transient plane uses --r-lg like every popover. */
+.cnxb .cnx-fwrap,
+.dock { border-radius: var(--g2-radius); }
+#cfg,
+.expl-chassis .xq-chippop { border-radius: var(--r-lg); }
+/* `.expl-chassis .xseg` keeps its own pill radius (20-explore.css). */
+
+/* ---- Fills on glass are opaque. A translucent fill on a translucent capsule
+   is two veils; the active segment mixes the accent into the capsule's own
+   plane instead. Ink is --text, not --accent-tint-ink: the latter is written
+   inline by theme.js and can lag a mode flip. */
+.ctnt-subnav .xtabs .tab[aria-selected="true"],
+.mus-subnav .xtabs .tab[aria-selected="true"] {
+  background: color-mix(in oklab, var(--accent) 14%, var(--plane-control));
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 34%, transparent);
+}
+.ctnt-subnav .xtabs .tab[aria-selected="true"]:hover,
+.mus-subnav .xtabs .tab[aria-selected="true"]:hover { color: var(--text); }
+
+/* The Posts|Table|Calendar view switch uses the same active grammar. */
+.ctnt-tbar .xtabs .tab[aria-selected="true"] {
+  background: color-mix(in oklab, var(--accent) 14%, var(--plane-control));
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 34%, transparent);
+}
+.ctnt-tbar .xtabs .tab[aria-selected="true"]:hover { color: var(--text); }
+
+/* Selected chips on glass hosts: the same 10% accent, mixed opaque into the
+   host's plane rather than stacked as an alpha fill. */
+.cnxb .cnx-fwrap :is(.chp, .chip, .pill).on,
+.cnxb .cnx-fwrap .seg button.on,
+.dock :is(.chp, .chip, .pill).on {
+  background: color-mix(in oklab, var(--accent) 10%, var(--plane-control));
+}
+#cfg :is(.chp, .chip, .pill).on,
+.expl-chassis .xq-chippop :is(.chp, .chip, .pill).on,
+#pop :is(.chp, .chip, .pill).on,
+.pop.lg :is(.chp, .chip, .pill).on {
+  background: color-mix(in oklab, var(--accent) 10%, var(--plane-transient));
+}
+
+/* ═══ THE BEAK — summoned surfaces point at their trigger, 6px gap ═════════
+   --beak-pos (trigger centre along the edge) is written by popover.js /
+   cfg-sheet.js and clamped here clear of the corner radius. clip-path rather
+   than a rotated bordered square, which shows interior edges through glass. */
+[data-beak] { position: relative; overflow: visible; }
+[data-beak]::after,
+.expl-chassis .xq-chippop::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--plane-transient);
+  /* Lifted with the plate it belongs to, or a seam shows at its base. */
+  background: color-mix(in oklab, var(--plane-transient) calc(clamp(0%, (var(--g-a-chrome) + var(--g-overlay-a-lift)) * 100%, 100%)), transparent);
+  -webkit-backdrop-filter: var(--g2-filter);
+          backdrop-filter: var(--g2-filter);
+}
+[data-beak="up"]::after,
+[data-beak="down"]::after,
+.expl-chassis .xq-chippop::after {
+  width: 14px; height: 7px;
+  left: clamp(8px, var(--beak-pos, 24px) - 7px, 100% - 22px);
+}
+[data-beak="left"]::after,
+[data-beak="right"]::after {
+  width: 7px; height: 14px;
+  top: clamp(8px, var(--beak-pos, 24px) - 7px, 100% - 22px);
+}
+/* A clipped shape cannot take a border, so the extent hairline is a 1px
+   drop-shadow applied after the clip. */
+[data-beak="up"]::after,
+.expl-chassis .xq-chippop::after,
+#cfgbeak[data-beak="up"]    { clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(0 -1px 0 var(--plane-transient-rule)); }
+[data-beak="up"]::after,
+.expl-chassis .xq-chippop::after { top: -7px; }
+[data-beak="down"]::after,
+#cfgbeak[data-beak="down"]  { clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 1px 0 var(--plane-transient-rule)); }
+[data-beak="down"]::after  { bottom: -7px; }
+[data-beak="left"]::after,
+#cfgbeak[data-beak="left"]  { clip-path: polygon(100% 0, 100% 100%, 0 50%); filter: drop-shadow(-1px 0 0 var(--plane-transient-rule)); }
+[data-beak="left"]::after  { left: -7px; }
+[data-beak="right"]::after,
+#cfgbeak[data-beak="right"] { clip-path: polygon(0 0, 0 100%, 100% 50%); filter: drop-shadow(1px 0 0 var(--plane-transient-rule)); }
+[data-beak="right"]::after { right: -7px; }
+
+/* `#pop` is `.lg`-skinned (transparent box), so its beak paints the plate. */
+/* The beak uses the overlay plate's own expression; a pseudo-element cannot
+   read a sibling layer's background, and the two must move together. */
+#pop[data-beak]::after {
+  background: color-mix(in oklab,
+    var(--sf-overlay) calc(clamp(0%, (var(--g-a) + var(--g-overlay-a-lift)) * 100%, 100%)), transparent);
+}
+html[data-glass="off"] #pop[data-beak]::after { background: var(--sf-overlay); }
+
+/* Pre-measure defaults only: explore/handlers.js positions the popover and
+   its beak from the chip's rect. overflow:clip + clip-margin keeps rows
+   clipped to the radius while letting the beak through. */
+.expl-chassis .xq-chippop { top: calc(100% + 6px); overflow: clip; overflow-clip-margin: 10px; }
+
+/* `#cfg` scrolls (overflow-y:auto), which would clip a pseudo beak, so its
+   beak is a real fixed-position sibling placed by cfg-sheet.js. */
+#cfgbeak {
+  position: fixed;
+  z-index: 94;
+  pointer-events: none;
+  background: var(--plane-transient);
+  background: color-mix(in oklab, var(--plane-transient) calc(clamp(0%, (var(--g-a-chrome) + var(--g-overlay-a-lift)) * 100%, 100%)), transparent);
+  -webkit-backdrop-filter: var(--g2-filter);
+          backdrop-filter: var(--g2-filter);
+}
+#cfgbeak[hidden] { display: none; }
+/* The beak is visible only while an open `#cfg` exists — routing away can
+   remove `#cfg` without running closeCfg(). */
+html:not(:has(#cfg:not([hidden]))) #cfgbeak { display: none; }
+#cfgbeak[data-beak="up"],
+#cfgbeak[data-beak="down"]  { width: 14px; height: 7px; }
+#cfgbeak[data-beak="left"],
+#cfgbeak[data-beak="right"] { width: 7px; height: 14px; }
+html[data-glass="off"] #cfgbeak { background: var(--plane-transient); }
+
+/* Matte keeps geometry and beaks; only the material goes. */
+html[data-glass="off"] .cnxb .cnx-fwrap,
+html[data-glass="off"] .dock { background: var(--plane-control); }
+html[data-glass="off"] #cfg,
+html[data-glass="off"] .expl-chassis .xq-chippop,
+html[data-glass="off"] .expl-chassis .xq-chippop::after,
+html[data-glass="off"] [data-beak]::after { background: var(--plane-transient); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE SCRIM PLANE. Full-viewport scrims keep their own blur radii (2 / 2.5 /
+   3px — not converged on purpose), but every scrim must switch off under
+   data-glass="off". tests sweep the built bundle for scrims missing from the
+   off list below.
+   Never write the star-slash sequence inside a comment body in this file.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.activity-backdrop { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.modal-overlay { backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px); }
+.sa-confirm-backdrop { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+/* The palette / `?` sheet scrim, at the modal rung. */
+.pal-overlay { backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px); }
+
+/* Scrims whose blur is declared in their own partials still switch off here. */
+html[data-glass="off"] .activity-backdrop,
+html[data-glass="off"] .modal-overlay,
+html[data-glass="off"] .pal-overlay,
+html[data-glass="off"] .sa-confirm-backdrop,
+html[data-glass="off"] .am-backdrop,
+html[data-glass="off"] .wn-backdrop,
+html[data-glass="off"] .drawer-backdrop,
+html[data-glass="off"] .mm-backdrop,
+html[data-glass="off"] .collect-overlay {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   release-18 glass audit · REDUCE TRANSPARENCY WITHOUT THE RESOLVER.
+   glass.js answers the OS switch by writing data-glass="off" (the matte
+   fallback above), but until it runs — and if it never does — nothing in CSS
+   honoured prefers-reduced-transparency except --g2-filter and the scroll
+   edge. This restates the matte fallback under the media query: no lens or
+   decoration layers, opaque plates, opaque Tier-2 transient planes and rail
+   flyout, and scrims that dim without blurring.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-transparency: reduce) {
+  /* Plate fills are scoped to html:not([data-glass="off"]): they cover only
+     the pre-boot window. Once glass.js answers the OS switch with
+     data-glass="off", the matte family (§2.6: the ambient-tinted --sf-sunken
+     sidebar, --sf-raised-2 capsules) must win, so RT and Appearance ›
+     Surfaces: Solid paint identically. */
+  :is(.lg, .cpill) > :is(.lg__lens, .lg__tint, .lg__gloss, .lg__grain) { display: none !important; }
+  html:not([data-glass="off"]) :is(.lg, .cpill) > .lg__plate { background: var(--sf-raised) !important; }
+  html:not([data-glass="off"]) :is(.lg--overlay, .pop.lg) > .lg__plate { background: var(--sf-overlay) !important; }
+  html:not([data-glass="off"]) .lg { background: var(--sf-raised); }
+  html:not([data-glass="off"]) :is(.lg--overlay, .pop.lg) { background: var(--sf-overlay); }
+  #cfg,
+  #cfgbeak,
+  .expl-chassis .xq-chippop,
+  .expl-chassis .xq-chippop::after,
+  [data-beak]::after,
+  #sidebar .sb-sub { background: var(--plane-transient); }
+  /* `html` lifts these over each scrim's own rule wherever that is declared
+     (00-base.css, 30-whats-new.css and the scrim plane above). */
+  html .activity-backdrop,
+  html .modal-overlay,
+  html .pal-overlay,
+  html .sa-confirm-backdrop,
+  html .am-backdrop,
+  html .wn-backdrop,
+  html .drawer-backdrop,
+  html .mm-backdrop,
+  html .collect-overlay {
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN-1.6 §2 · GLASS B, APPLE-TRUE (2026-09-25 optimize-16 w1d, unit 1.6).
+   Glass lives ONLY on chrome: the sidebar (frost), the toolbar capsules
+   (lensed), menus, popovers, the ⌘K palette, sheet frames and toasts (the
+   overlay tier). Content — cards, tables, charts, numbers, legends, sticky
+   rails, Settings panes, the Journal dock body, the About card, the Present
+   stage — sits OPAQUE on the window. tests/no-content-glass.test.js holds it.
+   This block sits after every legacy material block on purpose (equal
+   specificity resolves by source order; unit 3.2 deletes what it
+   supersedes) and BEFORE the selection-materiality section, which
+   tests/u62 scans to the end of the file.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ---- 1 · CONTENT GLASS IS GONE. The route workbench, content frames and
+   hero cards keep their DOM (screen units remove the markup) but render as
+   no box at all: display:contents, their material layers hidden, no fill.
+   `.route-workbench__content` keeps its box and its stacking context (the
+   overlay-slot contract depends on it); it never had a material. */
+:is(.lg--frame, .lg--hero, .lg--workbench, .route-workbench):not(.lg--specimen) {
+  display: contents;
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+:is(.lg--frame, .lg--hero, .lg--workbench):not(.lg--specimen) > :is(.lg__lens, .lg__plate, .lg__tint, .lg__gloss, .lg__rim, .lg__grain) {
+  display: none !important;
+}
+/* Settings panes are content and never glass (§2.1: `.sn-pane` becomes
+   opaque --sf-raised). THREE rungs, as SP/design/glass/B-dusk-settings.png
+   draws them (measured, Dusk: window 15,17,22 · pane 22,24,29 · plates
+   27,29,35): the window is --sf-base, the pane is ONE step up — an opaque
+   --sf-raised region with a hairline, inset from the window's edges — and
+   the rows plates sit one step above the pane on --sf-raised-2, so pane and
+   plates never share a rung (w1d integration, 2026-09-25: the fix round's
+   pane on --sf-base made the pane invisible; the first cut's pane on
+   --sf-raised put pane and plates on the same rung). Paint only; 20-settings.css
+   keeps the layout. tests/no-content-glass.test.js proves the pane opaque. */
+.sn-pane {
+  background: var(--sf-raised);
+  border: 1px solid var(--plane-content-rule, var(--rule-faint));
+  margin: 0 var(--space-6) var(--space-6);
+}
+.sn-pane .sn-plate {
+  background: var(--sf-raised-2);
+  border-color: var(--rule-faint);
+}
+
+/* Content control planes that took the Tier-2 recipe are content, not
+   chrome: the Connections filter wrap and the Today widget dock go opaque
+   (no backdrop-filter, no translucent fill). */
+.cnxb .cnx-fwrap,
+.dock {
+  background: var(--sf-raised);
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+  border: 1px solid var(--plane-control-rule);
+}
+
+/* Glass capsules rendered inside the content plane or on the Present stage
+   are content (glass.js isContentPlaneGlass gives them no lens): the matte
+   recipe, so no label sits on a translucent ground. Overlays, sheets, the
+   compare tray, the Appearance specimen and a sub-nav docked into the
+   toolbar band ([data-glass-docked]) keep their material. */
+:is(#main-content, .mm-stage) .lg:not(.lg--specimen, .lg--overlay, .lg--sheet, .pop, .cpt-tray, [data-glass-docked] *, [data-glass-docked]) {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  box-shadow: none;
+}
+:is(#main-content, .mm-stage) .lg:not(.lg--specimen, .lg--overlay, .lg--sheet, .pop, .cpt-tray, [data-glass-docked] *, [data-glass-docked]) > :is(.lg__lens, .lg__tint, .lg__gloss, .lg__grain, .lg__rim) {
+  display: none !important;
+}
+:is(#main-content, .mm-stage) .lg:not(.lg--specimen, .lg--overlay, .lg--sheet, .pop, .cpt-tray, [data-glass-docked] *, [data-glass-docked]) > .lg__plate {
+  background: var(--sf-raised);
+}
+
+/* ---- 2 · THE SIDEBAR (§2.1, §2.2). Regular glass, FROST ONLY — glass.js
+   gives `#sidebar .sb-plate` a plain blur(12px) saturate(1.6) brightness(1.01)
+   backdrop-filter with no displacement map. The plate alpha is the §2.4
+   Tinted | Clear pair above. No rim ring; the gloss at .55; a trailing edge
+   made of a hairline and a thin shadow, per theme. */
+#sidebar .sb-plate > .lg__rim { display: none; }
+#sidebar .sb-plate > .lg__grain { display: none; }
+#sidebar .sb-plate > .lg__gloss { opacity: calc(.55 * var(--g-ctx-gloss, 1)); }
+#sidebar .sb-plate {
+  box-shadow:
+    inset -1px 0 0 color-mix(in oklab, var(--text) 10%, transparent),
+    1px 0 0 oklch(0% 0 0 / .22);
+}
+html:not([data-mode="dark"]) #sidebar .sb-plate {
+  box-shadow:
+    inset -1px 0 0 rgb(255 255 255 / .6),
+    1px 0 0 oklch(40% .02 var(--sub-h) / .14);
+}
+/* The frost lens needs no will-change pin: it never regenerates a map. */
+#sidebar .sb-plate > .lg__lens { will-change: auto; }
+
+/* ---- 2b · CAPSULE GROUPS (§2.7 plan of record). glass.js mounts ONE
+   `.lg-group__lens` as the first child of each toolbar group (and of any
+   [data-glass-group]) and places, sizes and clips it to the union of the
+   group's capsules; its backdrop-filter carries the combined map. The
+   member capsules keep their veil, gloss and rim on top; their own lens is
+   quiet. Matte, Increase Contrast and forced colours remove it with the
+   rest of the lens layer. */
+.lg-group__lens {
+  position: absolute;
+  z-index: auto;
+  pointer-events: none;
+  will-change: backdrop-filter;
+}
+[data-lg-grouped] > .lg__lens { will-change: auto; }
+html[data-glass="off"] .lg-group__lens,
+html[data-ic="1"] .lg-group__lens { display: none; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .lg-group__lens { display: none !important; }
+}
+@media print { .lg-group__lens { display: none; } }
+
+/* ---- 3 · OVERLAYS (§2.1, §2.8) — menus, popovers, the palette, sheet
+   frames, toasts. The plate is lifted opaque; lens and gloss show on the
+   BEZEL only (the plate feathers to 88% there — w1d fix round: 78% let
+   the row under a menu's lower edge read through), and the plate never ends on a
+   hard inset edge, so the surface has ONE outline (the rim), never the
+   double outline an inset plate drew against its own bezel. */
+:is(.lg--overlay, .pop.lg) > .lg__plate {
+  inset: 0;
+  border-radius: inherit;
+  --ov-b: calc(var(--g-bezel, 9) * 1px);
+  -webkit-mask-image:
+    linear-gradient(90deg, rgb(0 0 0 / .88) 0, #000 var(--ov-b), #000 calc(100% - var(--ov-b)), rgb(0 0 0 / .88) 100%),
+    linear-gradient(180deg, rgb(0 0 0 / .88) 0, #000 var(--ov-b), #000 calc(100% - var(--ov-b)), rgb(0 0 0 / .88) 100%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(90deg, rgb(0 0 0 / .88) 0, #000 var(--ov-b), #000 calc(100% - var(--ov-b)), rgb(0 0 0 / .88) 100%),
+    linear-gradient(180deg, rgb(0 0 0 / .88) 0, #000 var(--ov-b), #000 calc(100% - var(--ov-b)), rgb(0 0 0 / .88) 100%);
+          mask-composite: intersect;
+}
+/* The sheet rung keeps its tighter 6px content inset (see THE LG RUNG). */
+.lg--sheet > .lg__plate { --ov-b: 6px; }
+/* The tint is the pill's veil; on a lifted overlay it only drew a lighter
+   band around the plate (the second outline). The gloss keeps the specular,
+   on the bezel ring only. */
+:is(.lg--overlay, .pop.lg) > .lg__tint { display: none; }
+/* w1d fix round (§2.8 "single outline, no inner plate"): the gloss used to be
+   cut to the bezel ring by a HARD content-box mask, so in Dusk the lit bezel
+   (rgb ≈ 71–78) dropped to the plate (48,51,59) in one pixel — a second,
+   inner outline. The mask is now a RAMP: full at the outer edge, gone by twice
+   the bezel, the union of a horizontal and a vertical ramp (mask-composite
+   add). The light falls off; it never ends on a line. */
+:is(.lg--overlay, .pop.lg) > .lg__gloss {
+  --ov-g: calc(var(--g-bezel, 9) * 2px);
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 0, transparent var(--ov-g), transparent calc(100% - var(--ov-g)), #000 100%),
+    linear-gradient(180deg, #000 0, transparent var(--ov-g), transparent calc(100% - var(--ov-g)), #000 100%);
+  -webkit-mask-composite: source-over;
+          mask-image:
+    linear-gradient(90deg, #000 0, transparent var(--ov-g), transparent calc(100% - var(--ov-g)), #000 100%),
+    linear-gradient(180deg, #000 0, transparent var(--ov-g), transparent calc(100% - var(--ov-g)), #000 100%);
+          mask-composite: add;
+}
+.lg--sheet > .lg__gloss { --ov-g: 12px; }
+/* Matte and Increase Contrast: the overlay is one solid plate, unmasked. */
+html[data-glass="off"] :is(.lg--overlay, .pop.lg) > .lg__plate,
+html[data-ic="1"] :is(.lg--overlay, .pop.lg) > .lg__plate {
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+
+/* §2.8 · THE ARTIST MENU drops from the switcher's bottom edge with a 6px
+   gap, at the switcher's width, over the sidebar and never over the
+   switcher. Anchored to the switcher itself (CSS anchor positioning, Chrome
+   125+; this Electron ships 146), so it follows whatever geometry the shell
+   gives the sidebar. With the rail collapsed to icons the switcher is a
+   48px avatar, so the menu keeps its own minimum width there. */
+#sidebar #wscap { anchor-name: --sa-wscap; }
+#sidebar #wsmenu {
+  position-anchor: --sa-wscap;
+  top: calc(anchor(--sa-wscap bottom) + 6px);
+  left: anchor(--sa-wscap left);
+}
+html:not([data-rail="collapsed"]) #sidebar #wsmenu {
+  right: anchor(--sa-wscap right);
+  min-width: 0;
+  width: auto;
+}
+/* The selection indicator sits below the overlay layer and is hidden while a
+   menu owns the sidebar (it leaked through the menu's bezel). */
+#sidebar #tabs .tab-liquid { z-index: 0; }
+#sidebar:has(#wsmenu:not([hidden])) #tabs .tab-liquid { opacity: 0; }
+
+/* ---- 4 · THE SCROLL EDGE `#scroll-edge` (§2.5). The shell renders the
+   host; this is its material. SOFT by default: a 76px frost band (blur 16px)
+   holding --sf-base at 92% from 0 to 52px (the capsule centreline is at 35px)
+   and fading to nothing at 76px; it ramps in over 240ms once the content
+   plane has scrolled (html[data-scrolled="1"]). At rest content starts at
+   76px, so no text sits in the band. HARD — opaque --sf-base plus a 1px
+   --rule — on any view with a pinned header or sticky number row (a screen
+   marks itself with data-scroll-edge="hard" on its root, or the shell sets
+   html[data-scroll-edge="hard"]), in Present, and always under Reduce
+   Transparency and Increase Contrast. One edge per view. */
+/* §2.5 (the band's 0 → 1 ramp) and §2.3 (the inactive window's chroma × .6)
+   both named 240ms and the glass layer owned its own token for them. 1.9 F3:
+   five speeds only, so both ramps are cross-fades on --dur-slow (280ms).
+   Reduce Motion drops the ramps where they are used. */
+#scroll-edge {
+  position: fixed;
+  top: 0;
+  left: calc(var(--sb-w, 0px) + var(--sb-x, 0px));
+  right: 0;
+  height: 76px;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  background: color-mix(in oklab, var(--sf-base) 92%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+          backdrop-filter: blur(16px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 52px, transparent 76px);
+          mask-image: linear-gradient(180deg, #000 0, #000 52px, transparent 76px);
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+html[data-scrolled="1"] #scroll-edge { opacity: 1; }
+html[data-scroll-edge="hard"] #scroll-edge,
+html:has(#main-content [data-scroll-edge="hard"]) #scroll-edge,
+html[data-present] #scroll-edge,
+html:has(.mm-stage) #scroll-edge,
+html[data-glass="off"] #scroll-edge,
+html[data-ic="1"] #scroll-edge {
+  background: var(--sf-base);
+  box-shadow: 0 1px 0 var(--rule);
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  #scroll-edge {
+    background: var(--sf-base);
+    box-shadow: 0 1px 0 var(--rule);
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+}
+/* Reduce Motion: the band appears without a ramp (§3.4). */
+@media (prefers-reduced-motion: reduce) { #scroll-edge { transition: none; } }
+html[data-motion="instant"] #scroll-edge { transition: none; }
+@media print { #scroll-edge { display: none; } }
+@media (forced-colors: active) {
+  #scroll-edge { background: Canvas; box-shadow: 0 1px 0 CanvasText; backdrop-filter: none; mask-image: none; }
+}
+
+/* ---- 4b · PRESENT (§2.1 "never glass: the Present stage", §2.7). While the
+   full-viewport stage is up, the chrome it covers keeps no lens: an occluded
+   backdrop-filter is still a compositing pass on every frame of a slide
+   change. Inline engine styles are overridden, so nothing re-resolves. */
+html:has(.mm-stage) :is(#chrome, #sidebar) :is(.lg__lens, .lg-group__lens) {
+  -webkit-backdrop-filter: none !important;
+          backdrop-filter: none !important;
+}
+
+/* ---- 5 · REDUCE TRANSPARENCY (§2.6) = data-glass="off" (OS switch, the
+   nativeTheme bridge, or Appearance › Surfaces: Solid). No lens anywhere (the
+   matte block above), a sidebar of --sf-sunken tinted 8% toward the ambient
+   hue, capsules on --sf-raised-2, no toolbar band (97-backdrop.css) and the
+   hard scroll edge (above). */
+html[data-glass="off"] #sidebar .sb-plate > .lg__plate {
+  background: color-mix(in oklab, var(--sf-sunken) 92%, oklch(var(--amb-l, 40%) .12 var(--amb-chrome-h, var(--g-edge-h))));
+}
+html[data-glass="off"] .cpill { background: var(--sf-raised-2); }
+
+/* ---- 6 · INCREASE CONTRAST (§2.6) from ANY source: glass.js stamps
+   html[data-ic="1"] for the OS switch, the nativeTheme bridge and
+   Appearance › Contrast: More (the @media block above still covers the OS
+   switch before the engine runs). All glass solid; the sidebar --sf-raised
+   with a 1px --rule-strong trailing edge; selection --accent 24% plus an
+   inset --rule-strong ring; glyphs in --text. #ambient and the toolbar band
+   are removed in 97-backdrop.css. */
+html[data-ic="1"] :is(.lg, .cpill) > :is(.lg__lens, .lg__tint, .lg__gloss, .lg__grain, .lg__rim) { display: none !important; }
+html[data-ic="1"] :is(.lg, .cpill) > .lg__plate { background: var(--sf-raised) !important; }
+html[data-ic="1"] :is(.lg--overlay, .pop.lg) > .lg__plate { background: var(--sf-overlay) !important; }
+html[data-ic="1"] :is(.lg, .cpill) { background: var(--sf-raised); border: 1px solid var(--rule-strong); }
+html[data-ic="1"] :is(.lg--overlay, .pop.lg) { background: var(--sf-overlay); }
+html[data-ic="1"] {
+  --rule-faint: var(--rule-strong);
+  --rule: var(--rule-strong);
+  --text-3: var(--text-2);
+  --sel-material: 0;
+}
+html[data-ic="1"] #sidebar .sb-plate {
+  border: 0;
+  box-shadow: inset -1px 0 0 var(--rule-strong);
+}
+html[data-ic="1"] #sidebar .sb-plate > .lg__plate { background: var(--sf-raised) !important; }
+html[data-ic="1"] #sidebar #tabs .tab-liquid,
+html[data-ic="1"] #sidebar .sb-foot .tab[aria-current="page"] {
+  background: color-mix(in oklab, var(--accent) 24%, var(--sf-raised));
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+html[data-ic="1"] #sidebar .sb-ic { color: var(--text); }
+html[data-ic="1"] #sidebar .tab[aria-current="page"],
+html[data-ic="1"] #sidebar .tab[data-holds="1"] { color: var(--text); }
+@media (prefers-contrast: more) {
+  #sidebar .sb-plate { box-shadow: inset -1px 0 0 var(--rule-strong); }
+}
+
+/* ---- 7 · FOCUS on glass capsules: 2px --accent-ring, inset (§2.6). */
+.cpill :focus-visible { outline: var(--focus-w, 2px) solid var(--accent-ring, var(--interact)); outline-offset: -2px; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SELECTION MATERIALITY. Selected fills stay opaque (no text on translucency);
+   this adds decoration on top — specular hairline, an arc that follows the
+   light origin, a substrate-hued contact — so a selection reads as an object,
+   not a sticker. Volume descends: shell indicator, segmented controls,
+   in-plate selections (edge only). Every term is multiplied by
+   --sel-material, which matte and Increase Contrast set to 0; fills and inks
+   are never touched. No transforms (the indicator engine owns them).
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --sel-material: 1;
+  /* inner-top hairline, faded well above the label's cap height */
+  --sel-spec-top: .17;
+  /* the roaming arc — quietest, because it moves */
+  --sel-spec-a: .12;
+  --sel-spec-size: 76%;
+  --sel-sh-contact: .10;
+  --sel-sh-lift: .14;
+  --sel-seg-top: .11;
+  --sel-seg-sh: .09;
+  /* in-plate edge, mixed from the live accent */
+  --sel-edge-a: 30%;
+  /* press: a brightness step, not a transform */
+  --sel-press-b: .95;
+}
+html[data-mode="dark"] {
+  /* dark: more highlight, darker neutral contact */
+  --sel-spec-top: .22;
+  --sel-spec-a: .15;
+  --sel-sh-contact: .34;
+  --sel-sh-lift: .44;
+  --sel-seg-top: .14;
+  --sel-seg-sh: .30;
+  --sel-press-b: 1.06;
+}
+/* Restated under prefers-contrast so the flat state does not depend on JS. */
+html[data-glass="off"] { --sel-material: 0; }
+@media (prefers-contrast: more) { :root { --sel-material: 0; } }
+
+/* ---- 1 · the shell's liquid indicator (geometry in 02-shell-topbar.css) */
+#tabs .tab-liquid {
+  box-shadow:
+    0 1px 2px oklch(32% .027 var(--sub-h) / calc(var(--sel-sh-contact) * var(--sel-material))),
+    0 5px 12px -5px oklch(32% .031 var(--sub-h) / calc(var(--sel-sh-lift) * var(--sel-material)));
+}
+html[data-mode="dark"] #tabs .tab-liquid {
+  box-shadow:
+    0 1px 2px oklch(0% 0 0 / calc(var(--sel-sh-contact) * var(--sel-material))),
+    0 6px 14px -6px oklch(0% 0 0 / calc(var(--sel-sh-lift) * var(--sel-material)));
+}
+/* The sheen is a pseudo-element so the element's fill stays untouched. */
+#tabs .tab-liquid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgb(255 255 255 / calc(var(--sel-spec-top) * var(--sel-material))) 0,
+      transparent 46%),
+    /* Arc centred on the live light origin, like the rim and gloss. */
+    radial-gradient(var(--sel-spec-size) var(--sel-spec-size)
+      at var(--g-spec-x) var(--g-spec-y),
+      rgb(255 255 255 / calc(var(--sel-spec-a) * var(--sel-material))) 0,
+      transparent 72%);
+  transition: opacity var(--dur) var(--ease);
+}
+
+/* Light: a lower highlight keeps the small nav label above AA at every
+   glass level. */
+html:not([data-mode="dark"]) #tabs .tab-liquid::before {
+  --sel-spec-top: .08;
+  --sel-spec-a: .06;
+}
+
+/* ---- 2 · segmented controls. The `.seg button.on` ring is restated only
+   because box-shadow cannot be extended. */
+.ctnt-subnav .xtabs .tab[aria-selected="true"]::after,
+.mus-subnav .xtabs .tab[aria-selected="true"]::after,
+.ctnt-tbar .xtabs .tab[aria-selected="true"]::after,
+/* Explore's sliding pill is its segment's fill. */
+.expl-chassis .xseg-pill::after,
+.seg button.on::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* z-index -1 paints the sheen over the fill but under the label; the parent
+     must be a stacking context. */
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgb(255 255 255 / calc(var(--sel-seg-top) * var(--sel-material))) 0,
+    transparent 52%);
+}
+/* `.seg button.on` becomes a positioned stacking context for the sheen. */
+.seg button.on { position: relative; z-index: 0; }
+.ctnt-subnav .xtabs .tab[aria-selected="true"],
+.mus-subnav .xtabs .tab[aria-selected="true"],
+.ctnt-tbar .xtabs .tab[aria-selected="true"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--accent) 34%, transparent),
+    0 1px 2px oklch(32% .027 var(--sub-h) / calc(var(--sel-seg-sh) * var(--sel-material)));
+}
+html[data-mode="dark"] :is(.ctnt-subnav, .mus-subnav, .ctnt-tbar) .xtabs .tab[aria-selected="true"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--accent) 34%, transparent),
+    0 1px 2px oklch(0% 0 0 / calc(var(--sel-seg-sh) * var(--sel-material)));
+}
+.seg button.on {
+  box-shadow:
+    0 0 0 1px var(--rule-strong),
+    0 1px 2px oklch(32% .027 var(--sub-h) / calc(var(--sel-seg-sh) * var(--sel-material)));
+}
+html[data-mode="dark"] .seg button.on {
+  box-shadow:
+    0 0 0 1px var(--rule-strong),
+    0 1px 2px oklch(0% 0 0 / calc(var(--sel-seg-sh) * var(--sel-material)));
+}
+.expl-chassis .xseg-pill {
+  box-shadow: 0 1px 2px oklch(32% .027 var(--sub-h) / calc(var(--sel-seg-sh) * var(--sel-material)));
+}
+html[data-mode="dark"] .expl-chassis .xseg-pill {
+  box-shadow: 0 1px 2px oklch(0% 0 0 / calc(var(--sel-seg-sh) * var(--sel-material)));
+}
+
+/* ---- 3 · in-plate selections: edge only, no shadow or specular — a rail
+   item or table row is part of its plate, not floating above it. The row edge
+   is drawn on the cells (box-shadow on a collapsed-table <tr> is not painted). */
+.sn-item.sn-on {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab,
+    var(--accent) calc(var(--sel-edge-a) * var(--sel-material)), transparent);
+}
+.ctnt-chassis #content-ptable tbody tr.open td {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--accent) calc(var(--sel-edge-a) * var(--sel-material)), transparent),
+    inset 0 -1px 0 color-mix(in oklab, var(--accent) calc(var(--sel-edge-a) * var(--sel-material)), transparent);
+}
+
+/* ---- 4 · press on the already-selected tab: a brightness step, because the
+   indicator's transform belongs to its engine. */
+#tabs:has(.tab[aria-current="page"]:active) .tab-liquid {
+  /* Gated by --sel-material: at 0 this is brightness(1). */
+  filter: brightness(calc(1 + (var(--sel-press-b) - 1) * var(--sel-material)));
+  transition: filter var(--dur-micro) var(--ease);
+}
+
+/* ---- reduced motion: states stay, transitions go. */
+@media (prefers-reduced-motion: reduce) {
+  #tabs .tab-liquid::before,
+  #tabs:has(.tab[aria-current="page"]:active) .tab-liquid { transition: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SUBNAV CAPSULES. A tablist cannot host the engine's layer divs, so `.xcap`
+   wraps it as a real `.lg--chrome` capsule with the tablist inside
+   `.lg__content` (same shape as `.cpill`). Fills and alignment stay in each
+   route's partial; this section adds structure and decoration only.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.xcap {
+  /* Radius on both the box and --g-radius (the layers read the variable). */
+  display: inline-flex;
+  flex: none;
+  border-radius: var(--r-pill);
+  --g-radius: var(--r-pill);
+}
+.xcap > .lg__content { display: flex; }
+
+/* Once the liquid indicator is live it is the fill, so the ring and contact
+   move onto it (and onto Explore's pill, which now shares the tinted plate). */
+:is(.ctnt-subnav, .mus-subnav, .ctnt-tbar) .xtabs .tab-liquid,
+.expl-chassis .xseg-pill {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--accent) 34%, transparent),
+    0 1px 2px oklch(32% .027 var(--sub-h) / calc(var(--sel-seg-sh) * var(--sel-material)));
+}
+html[data-mode="dark"] :is(.ctnt-subnav, .mus-subnav, .ctnt-tbar) .xtabs .tab-liquid,
+html[data-mode="dark"] .expl-chassis .xseg-pill {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--accent) 34%, transparent),
+    0 1px 2px oklch(0% 0 0 / calc(var(--sel-seg-sh) * var(--sel-material)));
+}
+/* The indicator's sheen needs no z-index -1: it has no label inside. */
+:is(.ctnt-subnav, .mus-subnav, .ctnt-tbar) .xtabs .tab-liquid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgb(255 255 255 / calc(var(--sel-seg-top) * var(--sel-material))) 0,
+    transparent 52%);
+}
+/* Handover: once liquid-indicator.js sets data-liquid="on", the selected
+   tab stops painting its own ring and sheen. Until then the tab paints them. */
+:is(.ctnt-subnav, .mus-subnav, .ctnt-tbar) .xtabs[data-liquid="on"] .tab[aria-selected="true"] {
+  box-shadow: none;
+}
+:is(.ctnt-subnav, .mus-subnav, .ctnt-tbar) .xtabs[data-liquid="on"] .tab[aria-selected="true"]::after {
+  display: none;
+}
+
+/* Backdrop-root trap: a travelling glass surface stays at opacity 1 and its
+   layers fade instead (materialize.js), so the lens keeps refracting the page
+   during the travel. Only an ancestor's opacity roots the backdrop. */
+.lg[data-mat-fade] > * { opacity: var(--mat-o, 1); }

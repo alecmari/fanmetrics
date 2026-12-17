@@ -1,0 +1,88 @@
+{
+  "accountId": "acc-removed-read",
+  "total": 2,
+  "posts": [
+    {
+      "id": "live1",
+      "platform": "instagram",
+      "basePlatform": "instagram",
+      "externalPostId": "ig-live-1",
+      "postType": "reel",
+      "coverUrl": null,
+      "handle": "rr_instagram",
+      "platformLabel": null,
+      "profileUrl": null,
+      "caption": "Live reel one",
+      "captionMissing": false,
+      "groupId": null,
+      "autoGroupKey": null,
+      "publishedAt": "2026-11-10T12:00:00.000Z",
+      "url": "https://example.invalid/instagram/ig-live-1",
+      "likes": 40,
+      "comments": 4,
+      "views": 900,
+      "shares": null,
+      "saves": null,
+      "engagementRate": 4.89,
+      "capturedAt": "2026-11-12T09:00:00.000Z",
+      "sourceFacts": {
+        "source": null,
+        "capturedAt": "2026-11-12T09:00:00.000Z",
+        "capturedBy": null,
+        "dataThrough": "2026-11-12",
+        "dataThroughBasis": "read-day",
+        "precision": "exact",
+        "basis": null
+      },
+      "typicalMultiple": null,
+      "typicalRange": null
+    },
+    {
+      "id": "live2",
+      "platform": "tiktok",
+      "basePlatform": "tiktok",
+      "externalPostId": "tt-live-2",
+      "postType": "reel",
+      "coverUrl": null,
+      "handle": "rr_tiktok",
+      "platformLabel": null,
+      "profileUrl": null,
+      "caption": "Live clip two",
+      "captionMissing": false,
+      "groupId": null,
+      "autoGroupKey": null,
+      "publishedAt": "2026-11-08T12:00:00.000Z",
+      "url": "https://example.invalid/tiktok/tt-live-2",
+      "likes": null,
+      "comments": null,
+      "views": null,
+      "shares": null,
+      "saves": null,
+      "engagementRate": null,
+      "capturedAt": null,
+      "sourceFacts": null,
+      "typicalMultiple": null,
+      "typicalRange": null
+    }
+  ],
+  "aggregates": {
+    "count": 2,
+    "totalViews": 900,
+    "totalLikes": 40,
+    "totalComments": 4,
+    "avgEngagement": 4.888888888888889,
+    "viewsUncoveredCount": 0,
+    "topPost": {
+      "id": "live1",
+      "caption": "Live reel one",
+      "views": 900
+    }
+  },
+  "window": {
+    "anchorDate": "2026-11-12",
+    "anchorSource": "post-capture",
+    "rangeDays": null,
+    "startDate": null,
+    "endDate": "2026-11-12"
+  }
+}

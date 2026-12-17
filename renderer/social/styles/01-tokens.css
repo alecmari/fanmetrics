@@ -1,0 +1,461 @@
+/*
+ * 01-tokens.css — THE PUBLISHED LADDERS.
+ *
+ * POLISH ITER-1 · lane L01 (prerequisite lane). Sorts after 00-base.css /
+ * 00-skins.css / 01-fonts.css and before every 02+ partial, so the ladders are
+ * defined before any consumer and the @font-face rules they name already exist.
+ *
+ * WHY THIS FILE EXISTS
+ * ────────────────────
+ * Four independent censuses of the shipping app found the same defect from four
+ * directions: every screen is hand-tuning its own type scale instead of stepping
+ * a shared one.
+ *   · B120 (TODAY edit dock)   24 type registers; two Fraunces steps 0.5px apart
+ *   · B153 (CONTENT · Library) 14 sizes on one screen, 7 of them in a 94px bar
+ *   · B267 (EXPLORE · Audience) 9 mono sizes + 10 hand-tuned tracking values
+ *   · B301 (CONNECTIONS board) 27 family/size/weight combos, 45% of text <10px
+ * Live re-measurement of CONNECTIONS at 1440x900 before this lane: 50 distinct
+ * computed font specs across 14 sizes, 162 of 444 text nodes under 10px
+ * (rig/l01/shots-before/light.json). DESIGN-STANDARD §4 ("hierarchy is a matched
+ * set — scale steps from the token ladder; never hand-tune one axis"; "three
+ * levels max per surface") and §7 ("at most three visual registers at rest")
+ * make that a defect, not a style.
+ *
+ * B172 found the same shape in the surface dimension: CONTENT's toolbar paints
+ * `var(--sf-base)` — byte-identical to the page it floats above — because the
+ * six-rung substrate ladder has RUNG names but no PLANE names, so screens pick a
+ * rung by eye. §1 defines four planes; this file gives them tokens.
+ *
+ * WHAT THIS FILE IS NOT
+ * ─────────────────────
+ * It defines. It does not apply. Replacing the literal `font-size: 9.5px` /
+ * `background: var(--sf-base)` declarations inside styles/20-*.css belongs to the
+ * screen lanes (L04/L05/L06/L08/L09/L11), one screen per lane, so two writers
+ * never touch one partial. Nothing below changes a pixel on its own: every token
+ * here is a NEW name with no consumer yet, and the four `.ty-*` classes are
+ * likewise unreferenced today. That is deliberate — this lane is the
+ * prerequisite, and it must be landable without moving any screen.
+ *
+ * HOW TO CONSUME (screen lanes)
+ * ─────────────────────────────
+ *   .some-kicker {
+ *     font-size:      var(--fs-kicker);
+ *     line-height:    var(--lh-kicker);
+ *     font-weight:    var(--fw-kicker);
+ *     letter-spacing: var(--tr-kicker);
+ *     color:          var(--text-3);
+ *   }
+ * The label treatment (2026-09-30 1.6 W3, B8): sentence case, 12px / 500,
+ * no tracking, muted colour. Never text-transform: uppercase.
+ * (The opt-in .ty-* utility classes were removed 2026-09-24 as unused; use the
+ * recipe above.) What is NOT allowed is a fresh px literal.
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   1 · THE TYPE LADDER — three steps per face, and nothing else
+   ───────────────────────────────────────────────────────────────────────────
+   Three Fraunces steps, three Hanken steps, three JetBrains Mono steps. Each
+   step is a MATCHED SET (§4): size + leading + weight + tracking move together
+   and are never hand-tuned apart. Tracking is expressed in `em` so it stays
+   size-proportional — the censuses' 0.34 / 0.36 / 0.38 / 0.45 / 0.475 / 0.5 /
+   0.51 / 0.55 / 0.63 / 0.72px spread (B267) is what happens when it is not.
+
+   The nine steps use eight distinct sizes (40 / 22 / 16 / 15 / 13 / 12 / 11 /
+   9.5). No surface should reach for more than SIX at rest — the cap the rig
+   assertion enforces (ops/rig/assertions/type-ladder.js).
+
+   SIZES WERE SNAPPED, NOT INVENTED. Each step is the nearest existing live
+   value in its cluster, so screen migrations are one-line swaps and the visual
+   delta is sub-pixel in most places:
+     40   ← the board's live display numeral (40/700)
+     22   ← 19 / 22 / 26
+     16   ← 15 / 15.5 / 17
+     15   ← 14 / 14.5 / 15
+     13   ← 13 / 13.5
+     12   ← 12 / 12.5
+     11   ← 11
+      9.5 ← 8 / 8.5 / 9 / 9.5 / 10 / 10.5
+   The half-pixel steps that survived (9.5) are the signature the censuses
+   flagged; 9.5 is kept as the SINGLE sub-11 step (see the kicker rule below)
+   rather than rounded, because rounding it to 10 would push five caps kickers
+   into a visibly heavier band mid-campaign for no legibility gain.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Fraunces — the display voice (§9: our one sanctioned embellishment over
+     Apple's SF). Three steps, never four. ─────────────────────────────────── */
+  --fs-display: 40px;   --lh-display: 1.02;  --fw-display: 700;  --tr-display: -0.024em;
+  --fs-title:   22px;   --lh-title:   1.15;  --fw-title:   600;  --tr-title:   -0.018em;
+  --fs-heading: 16px;   --lh-heading: 1.28;  --fw-heading: 600;  --tr-heading: -0.012em;
+
+  /* ── Hanken Grotesk — size-specific tracking (r18 type unit). ───────────
+     SF-style optical tracking, one value per point size, taken from Apple's
+     macOS text-style table (thousandths of an em) as a STARTING POINT for
+     Hanken. Only the sizes a Hanken role actually sits on are written, and
+     each role writes its value INLINE in em (the L01 ladder contract reads
+     role tracking literally): 12px 0, 13px -0.006em, 15px -0.016em (--tr-num,
+     Hanken since the --font-num reversal). Further table values (14px -11,
+     16px -20, 17px -26, 20px -23, 22px -12, 24px +3, 26px +8) are not tokens
+     until a Hanken role sits on that size. Fraunces and JetBrains Mono roles
+     keep their own hand-set tracking. Tracking is applied by role consumers
+     only, never inherited from <body>: an em letter-spacing is resolved to px
+     where it is declared, so a body-level value would leak onto mono, display
+     and 12px caption text. */
+
+  /* ── Hanken Grotesk — UI and body. §4: body tracking sits near 0. ───────── */
+  --fs-body:    13px;   --lh-body:    calc(1.50 * var(--lh-scale));  --fw-body:    400;  --tr-body:    -0.006em;
+  --fs-label:   12px;   --lh-label:   calc(1.38 * var(--lh-scale));  --fw-label:   500;  --tr-label:    0em;
+  --fs-meta:    12px;   --lh-meta:    calc(1.32 * var(--lh-scale));  --fw-meta:    400;  --tr-meta:     0em;
+
+  /* ── JetBrains Mono — numerals, provenance stamps, kickers.
+     2026-09-30 1.6 W3 (B8 "Type and labels", DESIGN-1.6 §4.8): the caption
+     floor is 12px EVERYWHERE and there is no ALL CAPS. --fs-meta, --fs-stamp
+     and --fs-kicker all sit at the 12px floor. --fs-kicker / --fw-kicker /
+     --tr-kicker are now THE app-wide label treatment (eyebrows, kickers, table
+     heads, axis captions): sentence case, 12px / 500, tracking normal, muted
+     colour from the consuming rule (--text-2 or --text-3). Hierarchy comes
+     from weight + colour, never from caps or tracking.
+     ────────────────────────────────────────────────────────────────────────── */
+  --fs-num:     calc(15px * var(--num-scale)); --lh-num:     1.20;  --fw-num:     500;  --tr-num:     -0.016em;
+  --fs-stamp:   12px;   --lh-stamp:   1.28;  --fw-stamp:   400;  --tr-stamp:    0.010em;
+  --fs-kicker:  12px;   --lh-kicker:  1.25;  --fw-kicker:  500;  --tr-kicker:   0em;
+
+  /* B128 IS NOT A DEFECT — this token records why, it does not repair anything.
+     The finding compared the mockups' 'Fraunces 9pt Soft' against the app's
+     computed 'Fraunces' and read a face mismatch. There is none: 01-fonts.css
+     registers 'Fraunces' (:65-78) and 'Fraunces 9pt Soft' (:103-116) over the
+     IDENTICAL two files (Fraunces9ptSoft-SemiBold.woff2 / -Bold.woff2), so both
+     spellings paint the same glyphs from one cached download — and that was
+     already true at HEAD; 01-fonts.css is untouched by this lane. There is also
+     no variable `opsz` axis on disk to drive: these are static optical-size
+     cuts, and 9pt Soft is the intended cut at EVERY step of the ladder above.
+     This alias therefore has, and is expected to have, ZERO consumers. It
+     exists so the next reader who diffs the mockups against the app finds the
+     answer here instead of re-opening B128. Consumers resolve the face through
+     --font-display and never name a cut inline.
+     tests/type-ladder-contract.test.js pins the spelling. */
+  --font-display-cut: 'Fraunces 9pt Soft';
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2 · THE PLANE LADDER — §1's four planes, given names
+   ───────────────────────────────────────────────────────────────────────────
+   DESIGN-STANDARD §1 names four planes: backdrop, content, control, transient.
+   00-base.css's U-01 ladder gives six RUNGS (--sf-sunken-2 … --sf-overlay) but
+   no plane names, so a screen that wants "the control plate" has to guess a rung
+   — and CONTENT guessed --sf-base, the page's own rung, which is why its toolbar
+   is byte-identical to the body it floats above in BOTH modes (B172; measured
+   `.ctnt-tbar` bg == `body` bg == oklch(0.15 0.012 270.4) dark).
+
+   These four names are var() indirections onto the ratified rungs, NOT a new
+   parallel scale. That matters twice over: the ladder stays single-sourced, and
+   because --sf-* are already mode-aware, every plane token below automatically
+   has BOTH a light and a dark value — §5's "no single-mode definitions" is
+   satisfied by construction rather than by a second block that can drift.
+
+   Resolved values:                     LIGHT        DARK
+     --plane-page      = --sf-base      96.4%        15.0%
+     --plane-content   = --sf-raised    98.2%        20.0%
+     --plane-control   = --sf-raised-2  99.3%        24.5%
+     --plane-transient = --sf-overlay  100.0%        29.5%
+   Monotone in both modes, so the control plate is always at least one step
+   above the pane it covers and the ladder never inverts.
+
+   DEVIATION, RECORDED: the L01 brief prescribed dark literals 0.15 / 0.19 /
+   0.22 / 0.26. The ratified rungs give 0.15 / 0.20 / 0.245 / 0.295 — the same
+   shape with slightly more separation. The ratified ladder is reused rather
+   than re-anchored so there is exactly one dark surface scale in the tree
+   (§3's "one clearance source", applied to tone).
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --plane-page:      var(--sf-base);
+  --plane-content:   var(--sf-raised);
+  --plane-control:   var(--sf-raised-2);
+  --plane-transient: var(--sf-overlay);
+
+  /* Each plane gets its own hairline weight, so the separation is carried by
+     TONE first and the border only states extent (00-base.css's U-01 note:
+     "borders define extent, shadows define distance, TONE defines rank"). */
+  --plane-content-rule:   var(--rule-faint);
+  --plane-control-rule:   var(--rule);
+  --plane-transient-rule: var(--rule-strong);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   3 · THE RATIO LADDER — one aspect-ratio per shape family
+   ───────────────────────────────────────────────────────────────────────────
+   154-3 (A5): seven hard-coded aspect-ratios were scattered across cover/
+   thumbnail surfaces — 9/16, 4/5, 9/15.5, 1/1, 3/2, plus a fixed 52x52px —
+   each hand-tuned per screen with no shared name. Collapsed to three named
+   ratios for MEDIA covers (object-fit: cover retained on every consumer):
+     --ratio-feed     4/5  — feed-like cells: a single dominant cover image
+                              (content grid thumb, side-rail hero, post-detail
+                              hero, Today widget post thumbs).
+     --ratio-compact  1/1  — compact/square cards (posts grid card, the
+                              export report's 52px row thumbnail).
+     --ratio-vertical 9/16 — reserved for a surface that is EXPLICITLY
+                              vertical-video (e.g. a Reels-only rail). Not
+                              consumed by any general "mixed content" grid,
+                              because a content grid holds images and videos
+                              alike and a video-shaped box for an image cover
+                              crops it hard. No current surface qualifies —
+                              defined here so a future one has a name to reach
+                              for instead of inventing another one-off number.
+   `--ratio-cal-cell` (3/2) is DELIBERATELY separate: CONTENT · Calendar's
+   `.cell` is a day-grid layout box (day number + platform ticks), not a
+   media cover — it carries no `object-fit` and its ratio is load-bearing for
+   the POLISH ITER-1 B173 clamp(84px, width/1.5, 116px) row-height math
+   (22-content-cal.css). Tokenized alongside the media ratios for the same
+   "no fresh magic number" discipline, not merged into the media family. */
+:root {
+  --ratio-feed:     4 / 5;
+  --ratio-compact:  1 / 1;
+  --ratio-vertical: 9 / 16;
+  --ratio-cal-cell: 3 / 2;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   4 · THE PASSPORT TOKENS — one numeral voice, and the clarity system
+   ───────────────────────────────────────────────────────────────────────────
+   optimize-16 wave 1b, unit 1.8 (2026-09-25). DESIGN-1.6 §4.8. This unit is
+   the SOLE writer of this file for 1.6.
+
+   G-NUM (adopted): Hanken Grotesk tabular lining figures for every in-app
+   number, behind --font-num. JetBrains Mono stays for `.ident` only (IDs,
+   ISRC, run IDs, file paths, keycaps). The owner's one-line reversal is
+   `--font-num: var(--font-mono);`. Consumers: `.n` and `.ident`
+   (05-passport.css), and every passport component. The legacy mono ladder
+   above (--fs-num / --fs-stamp / --fs-kicker) is untouched here; screens
+   leave it as they adopt the passport in wave 2, and wave 3 retires it.
+
+   NOT declared here, on purpose: --accent-sf and --accent-tint. Both are
+   written INLINE on <html> by the accent engine (components/accent-engine.js
+   and theme.js), with the accent hue in all three themes, so a :root
+   declaration here would be dead. The passport styles mix the accent
+   directly where they need a tint.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* one numeral voice */
+  --font-num: var(--font-sans);          /* reversal: var(--font-mono) */
+  --num-feat: "tnum" 1, "lnum" 1;
+
+  /* passport type ramp (px; type never scales with width, §6) */
+  --pp-hero: 30px;       --pp-hero-w: 600;   /* tile value */
+  --pp-card-hero: 34px;                      /* About card value */
+  --pp-row: 13px;                            /* table value */
+  --pp-meta: 12px;                           /* provenance, as of, basis: the caption floor */
+  --pp-col: 12px;                            /* table column head, sentence case */
+  --pp-label: 13px;                          /* metric label */
+  --pp-head: 15px;                           /* block head h3 */
+  --pp-section: 20px;                        /* section h2 */
+  --pp-section-gap: 48px;                    /* space above a section h2 (and its hairline) */
+
+  /* tiles: capped, never stretched (§6 "tile width is capped at about 420px");
+     a tile row of N is capped at N × max + gaps (05-passport.css) */
+  --pp-tile-min: 260px;  --pp-tile-max: 420px;  --pp-tile-gap: 12px;
+  /* the jump card: two tile widths, then width stays empty (§6) */
+  --pp-jump-max: calc(2 * var(--pp-tile-max) + var(--pp-tile-gap));
+
+  /* freshness grades: shape and word carry them; colour only reinforces */
+  --fresh-aging: var(--warn);
+  --fresh-stale: var(--bad);
+
+  /* gap hatch (chart kernel §4.9) */
+  --gap-hatch: color-mix(in oklch, var(--text-3) 22%, transparent);
+  --gap-fill:  color-mix(in oklch, var(--text-3) 6%, transparent);
+
+  /* width policy (§6): width adds content, never bigger boxes */
+  --gutter: clamp(24px, 2.4vw, 56px);
+  --measure-reading: 760px;
+
+  /* concentric radii for content (capsules are reserved for glass chrome) */
+  /* 1.9 (owner approved the 1.9 direction 2026-11-12; G-1 re-decided, PLAN-1.9
+     §5.3/§9.2): tray 20 · card 14 · control 10 · cell 6 · pill. Concentric:
+     --r-tray minus --tray-pad equals --r-card, so a card sits in a tray
+     without looking pinched. --r-row aliases the ramp (same 10px). */
+  --r-tray: 20px;  --tray-pad: 6px;
+  --r-card: 14px;  --r-ctl: var(--r-md);  --r-row: var(--r-md);  --r-cell: 6px;
+
+  /* coverage map */
+  --cov-cell: 40px;  --cov-gap: 4px;
+  --cov-measured: color-mix(in oklch, var(--good) 30%, var(--sf-raised)); /* quiet baseline, >= 3:1 vs empty */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   9 · THE CUSTOMIZER TOKENS (1.6 B4) — the axes page zoom cannot express
+   ───────────────────────────────────────────────────────────────────────────
+   Text size is webContents zoom (electron/app-menu.js, per display) and is NOT
+   a token. These seven are the other dials the Customizer and Settings ›
+   Appearance turn (components/appearance-panel.js writes them inline on <html>
+   from `sa_appearance` and removes them again at the default, so this block is
+   always the authoritative default). At the defaults below every one of them
+   is a no-op: the rendered page is pixel-identical to before they existed.
+
+     --num-scale       1 · 1.15 · 1.3   numerals (--fs-num) and big figures
+     --fs-figure       40px × --num-scale   hero NUMBERS only; the Fraunces
+                       headings keep --fs-display and stay put
+     --lh-scale        1 · 1.15 · 1.3   body / label / meta leading only;
+                       display / title / num leading stay tight on purpose
+     --hit             28 · 36 · 44     the click-target floor; consumers add
+                       --hit-x (the growth over 28) to their own height
+     --chart-line-k    1 · 1.333 · 1.778   line-weight multiplier
+     --chart-line-w    the default series stroke (2.25px × k)
+     --chart-grid-w    1px · 1px · 1.5px
+     --motion-distance a 1 / 0 flag for travel: 0 in Reduced, which ALSO zeroes
+                       every --dist-* token (00-skins.css), so keyframes that
+                       read those tokens stop travelling and fades stay
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --num-scale: 1;
+  --fs-figure: calc(40px * var(--num-scale));
+  --lh-scale: 1;
+  --hit: 28px;
+  --hit-x: calc(var(--hit) - 28px);
+  --chart-line-k: 1;
+  --chart-line-w: calc(2.25px * var(--chart-line-k));
+  --chart-grid-w: 1px;
+  --motion-distance: 1;
+}
+
+/* ═══ COMPONENT PROPERTIES MOVED HERE BY THE RAW-VALUE GATE (1.9 Plan B, R26) ═══
+ * Each block below is a component's own custom property holding a raw value.
+ * It keeps its name, selector and value; only the file changed, so the raw
+ * value sits in a token file (tests/r19-b-raw-values.test.js). Each block
+ * keeps its own selector, so the earlier position does not change what the
+ * cascade resolves. Most of these properties are declared nowhere else; the
+ * exception is --pf-spotify and --pf-youtube, which 06-platform-hues.css also
+ * declares on :root and in the colour-vision blocks. The .mus-page block
+ * below is element-scoped and still wins inside .mus-page, as it did before
+ * the move (whether it should yield to the colour-vision palette is open for
+ * the owner). Consumers stay in their partials.
+ * ═════════════════════════════════════════════════════════════════════════ */
+
+/* from 05-service-viz.css */
+/* ── brand colours (bar segments + legend ticks) ─────────────────────────
+   Each token is the hue of the service's LOGO (platform-palette brandHex:
+   Spotify #1DB954, Apple Music #FC3C44, YouTube Music #FF0000, Amazon Music
+   #25D1DA, Pandora #3668FF, SoundCloud #FF5500), with lightness tuned per theme
+   so the segment keeps >= 3:1 on the bar track (light track L 94.8, dark 15.5,
+   midnight 5; measured, not guessed). The two reds are kept apart by hue AND
+   lightness: YouTube Music is the true, deeper red (hue 29); Apple Music is the
+   lighter, pinker tint (hue 10). Light-mode Apple sits just under 3:1 on
+   purpose: it is the lighter tint that separates it, and a 1px track gap (2px
+   between two reds) keeps the edge. */
+:root {
+  --svc-spotify: oklch(0.60 0.16 149);
+  --svc-applemusic: oklch(0.68 0.17 10);
+  --svc-youtubemusic: oklch(0.58 0.22 29);
+  --svc-youtube: var(--svc-youtubemusic);
+  --svc-amazon: oklch(0.60 0.095 201);
+  --svc-pandora: oklch(0.577 0.22 265);
+  --svc-soundcloud: oklch(0.64 0.2 39);
+}
+:root[data-mode="dark"] {
+  --svc-spotify: oklch(0.69 0.187 149);
+  --svc-applemusic: oklch(0.80 0.12 10);
+  --svc-youtubemusic: oklch(0.64 0.24 29);
+  --svc-youtube: var(--svc-youtubemusic);
+  --svc-amazon: oklch(0.785 0.125 201);
+  --svc-pandora: oklch(0.66 0.19 265);
+  --svc-soundcloud: oklch(0.676 0.217 39);
+}
+
+/* from 20-settings.css (theme tiles: real mini-windows; mirror of the 00-base.css ladders, locked by tests/opt-w1a-u12-settings-ia.test.js) */
+.sn-mw[data-mw="light"] {
+  --mw-sb: oklch(94.8% .0081 91);
+  --mw-base: oklch(96.4% .0045 91);
+  --mw-raised: oklch(98.2% .0025 91);
+  --mw-rule: oklch(87.5% .0117 91);
+  --mw-ink: oklch(20% .0135 260);
+}
+.sn-mw[data-mw="dark"] {
+  --mw-sb: oklch(15.5% .011 264);
+  --mw-base: oklch(18.0% .012 264);
+  --mw-raised: oklch(23.0% .014 264);
+  --mw-rule: oklch(35% .014 264);
+  --mw-ink: oklch(96% .006 260);
+}
+.sn-mw[data-mw="midnight"] {
+  --mw-sb: oklch( 5.0% .004 264);
+  --mw-base: oklch( 4.0% .004 264);
+  --mw-raised: oklch( 8.5% .005 264);
+  --mw-rule: oklch(32% .014 264);
+  --mw-ink: oklch(96% .006 260);
+}
+
+/* from 22-music-catalog.css */
+/* ---- B234: the Music data hue (kept; consumed by the release surface) --- */
+:root {
+  --mus-trend: oklch(0.52 0.115 235);
+  --mus-trend-tint: color-mix(in oklch, var(--mus-trend) 12%, transparent);
+  --mus-trend-tint-hover: color-mix(in oklch, var(--mus-trend) 20%, transparent);
+}
+html[data-mode="dark"],
+:root[data-mode="dark"] {
+  --mus-trend: oklch(0.76 0.115 235);
+  --mus-trend-tint: color-mix(in oklch, var(--mus-trend) 14%, transparent);
+  --mus-trend-tint-hover: color-mix(in oklch, var(--mus-trend) 22%, transparent);
+}
+
+/* ---- B212: platform series colours held off the status hues (kept) ------ */
+.mus-page {
+  --pf-spotify: oklch(0.40 0.115 190);
+  --pf-youtube: oklch(0.50 0.115 45);
+}
+html[data-mode="dark"] .mus-page,
+:root[data-mode="dark"] .mus-page {
+  --pf-spotify: oklch(0.72 0.115 190);
+  --pf-youtube: oklch(0.74 0.115 45);
+}
+
+/* from 22-today-w5.css (the stand-in tag ink on the fixed black --scrim; does not follow the theme) */
+.wcard .pth .ptag {
+  --ptag-ink: oklch(100% 0 0);
+}
+
+/* from 30-present.css (the presentation stage themes, chosen per deck, not by the app theme) */
+.pr-stage[data-pr-theme="dark"],
+.pr-rehearse[data-pr-theme="dark"] {
+  --pr-bg: oklch(.155 .008 255);
+  --pr-bg-2: oklch(.205 .008 255);
+  --pr-ink: oklch(.975 .004 255);
+  --pr-ink-2: oklch(.80 .006 255);
+  --pr-rule: oklch(.52 .008 255);
+  --pr-hatch: oklch(.40 .008 255);
+}
+
+.pr-stage[data-pr-theme="light"],
+.pr-rehearse[data-pr-theme="light"] {
+  --pr-bg: oklch(.962 .012 85);
+  --pr-bg-2: oklch(.925 .012 85);
+  --pr-ink: oklch(.19 .01 85);
+  --pr-ink-2: oklch(.38 .012 85);
+  --pr-rule: oklch(.56 .012 85);
+  --pr-hatch: oklch(.76 .012 85);
+}
+
+/* 1.9 K15 (Plan B Task 15, ruling R79): the artist colour. No colour is
+   stored on an artist; the hue comes from the kit's artistHue(name) (or a
+   caller's colour) as the inline --kit-artist-h, and these tokens give its
+   lightness and chroma (styles/13-kit-tile.css). The disc keeps the values
+   the shared .avatar-chip has used since S8-AXE-CLOSE-2, so no artist changes
+   colour; the initial on it measures 4.5:1 or better at every hue in both
+   themes (tests/r19-kit-tile.test.js sweeps 0..345 in 15s). A cover with no
+   art is a light tint (dark: a deep one) with the letter in the artist hue. */
+:root {
+  --artist-l: 46%;
+  --artist-c: 0.12;
+  --artist-ink-l: 97%;
+  --artist-ink-c: 0.02;
+  --cover-tint-l: 92%;
+  --cover-tint-c: 0.045;
+  --cover-ink-l: 42%;
+}
+:root[data-mode="dark"] {
+  --artist-l: 46%;
+  --artist-c: 0.12;
+  --artist-ink-l: 97%;
+  --artist-ink-c: 0.02;
+  --cover-tint-l: 30%;
+  --cover-tint-c: 0.05;
+  --cover-ink-l: 86%;
+}

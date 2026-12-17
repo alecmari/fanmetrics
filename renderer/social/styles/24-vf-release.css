@@ -1,0 +1,45 @@
+/* 24-vf-release.css — VISUAL-FIRST-17: release page "Streams across all services".
+   The gain hero carries one stacked bar; Total so far carries a coverage row; the
+   per-service table leads with brand logos. Tokens only (docs/v5-redesign/VISUAL-FIRST-17.md). */
+.rp-panel--streams .vf-rel-bar { display: block; margin-top: var(--space-3); max-width: none; width: 100%; }
+.rp-panel--streams .vf-rel-bar .sv-bar-track { height: 10px; }
+.rp-panel--streams .vf-cov { margin-top: var(--space-2); min-height: 20px; display: flex; align-items: center; }
+.rp-breakdown .rp-lane--excluded .rp-note { white-space: normal; max-width: 36ch; }
+/* r2: bar spans the panel; service cell stays a table-cell; stale marks stay legible */
+.rp-panel--streams .rp-combined__bar { grid-column: 1 / -1; min-width: 0; }
+.rp-panel--streams .rp-combined__bar .vf-rel-bar { margin-top: 0; }
+.rp-panel--streams .rp-combined__bar .sv-legend { flex-wrap: wrap; }
+.rp-panel--streams .rp-combined-n .fk-tip { margin-left: var(--space-1); vertical-align: middle; }
+.rp-breakdown th.vf-svc, .rp-breakdown thead th:first-child { width: 1%; white-space: nowrap; }
+.rp-breakdown .vf-svc-in { display: inline-flex; align-items: center; gap: var(--space-2); vertical-align: middle; }
+.rp-panel--streams .sv-logo--dim { opacity: 0.6; filter: none; }
+/* r2: exception rings sit INSIDE the logo's box so every logo in the column keeps one size;
+   the table lays out tight under the bar (caption is visually hidden, no loose gap). */
+.rp-panel--streams .sv-logo--behind { box-shadow: none; outline: 1.5px solid var(--warn); outline-offset: -1px; border-radius: var(--r-pill); }
+.rp-panel--streams .sv-logo--stale { box-shadow: none; outline: 1.5px solid var(--text-3); outline-offset: -1px; border-radius: var(--r-pill); }
+.rp-panel--streams .sv-logo--dim { opacity: 0.55; }
+.rp-breakdown { margin-top: var(--space-3); }
+.rp-breakdown thead th { color: var(--text-3); font-weight: 500; }
+.rp-breakdown caption { margin: 0; padding: 0; }
+.rp-breakdown td, .rp-breakdown th[scope="row"] { vertical-align: middle; }
+.rp-breakdown th:first-child, .rp-breakdown td:first-child { padding-left: 0; }
+
+/* r2 round 2: one header size/baseline; tight bar-to-table gap; compact usual-week marks */
+.rp-breakdown thead th, .rp-breakdown thead th.rp-num { font-size: var(--fs-meta); line-height: 1.3; vertical-align: bottom; }
+.rp-panel--streams .rp-combined { margin-bottom: var(--space-2); padding-bottom: var(--space-2); }
+.rp-panel--streams .rp-combined__bar .sv-bar { gap: var(--space-2); }
+.rp-lanes td.rp-mark { text-align: left; vertical-align: middle; white-space: nowrap; }
+.rp-lanes th.vf-svc { width: 1%; padding-left: 0; vertical-align: middle; }
+.rp-lanes th.vf-svc .vf-svc-in { display: inline-flex; align-items: center; line-height: 0; }
+.rp-lanes th, .rp-lanes td { height: 40px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
+.rp-lanes .rp-chip { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 20px; min-width: 84px; padding: 0 var(--space-2); border-radius: var(--r-pill); font-size: 12px; font-weight: 600; line-height: 1; vertical-align: middle; color: var(--text-2); background: color-mix(in oklch, var(--text-2) 12%, transparent); }
+.rp-lanes .rp-chip--above { color: var(--good-ink); background: color-mix(in oklch, var(--good-ink) 14%, transparent); }
+.rp-lanes .rp-chip--below { color: var(--bad-ink); background: color-mix(in oklch, var(--bad-ink) 14%, transparent); }
+.rp-lanes .rp-chip--none, .rp-lanes .rp-chip--nohistory, .rp-lanes .rp-chip--unclear, .rp-lanes .rp-chip--stale { color: var(--text-3); background: transparent; box-shadow: inset 0 0 0 1px var(--rule-faint); }
+.rp-lanes .rp-diff { margin-left: var(--space-3); font-size: var(--fs-body); color: var(--text-2); vertical-align: middle; }
+.rp-lanes .rp-lane--stale .rp-diff { color: var(--text-3); }
+.rp-panel--lanes .sv-logo--dim { opacity: 0.55; }
+.rp-panel--lanes .sv-logo--stale { box-shadow: none; outline: 1.5px solid var(--text-3); outline-offset: -1px; border-radius: var(--r-pill); }
+.rp-panel--lanes .sv-logo--behind { box-shadow: none; outline: 1.5px solid var(--warn); outline-offset: -1px; border-radius: var(--r-pill); }
+/* one rule under a table header, never two */
+.rp-breakdown tbody tr:first-child > * { border-top: 0; }

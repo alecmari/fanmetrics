@@ -1,0 +1,206 @@
+/* 13-kit-tile.css — K15, the platform tile, the artist avatar, the cover
+   tile and the curator badge (1.9 Plan B, Task 15; components/kit/tile.js;
+   mockups/1.9/design-direction.src.html ".pf", ".av", ".art").
+
+   THE PLATFORM TILE (the mockup's .pf): a neutral plane, --sf-sunken-2 with
+   a --rule-faint inset edge, --r-cell corners, for every platform (law C-6:
+   no platform hue behind a logo). 20px holds a 14px mark, 24px a 16px mark.
+   Quiet: every painted part of the mark takes currentColor (--text-2); the
+   white details are knocked back to the plane; a mark whose plate is a
+   picture (Instagram's gradient square) loses the picture and keeps its
+   lines, with the box's own edge standing in for the plate.
+
+   THE AVATAR (the mockup's .av): a disc in the artist colour, the initial in
+   the artist ink. The colour is oklch(--artist-l --artist-c hue), the hue
+   from the inline --kit-artist-h (a hue number only, ruling R111). One letter at 12px under 28px, two letters at 12px at 28
+   and 13px from 30 (ruling R80). A picture fills the disc.
+
+   THE COVER (the mockup's .art): --kit-cover-r-sm (8px: the card radius
+   less the tray padding) or --r-card (14px); a hairline inset ring in
+   --rule; the art fills it. No art: the first letter on a tint of the artist
+   colour (--cover-tint-l / --cover-tint-c, ink --cover-ink-l). No gradient.
+
+   THE CURATOR BADGE: the tile plane, square, --r-cell, a mono monogram.
+
+   Tokens only (tests/r19-kit-tile.test.js). */
+
+/* ── platform tile ────────────────────────────────────────────────────── */
+.kit-ptile {
+  --kit-ptile-mark: 14px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: var(--r-cell);
+  background: var(--sf-sunken-2);
+  box-shadow: inset 0 0 0 1px var(--rule-faint);
+  color: var(--text-2);
+  line-height: 0;
+  vertical-align: middle;
+}
+.kit-ptile--24 {
+  --kit-ptile-mark: 16px;
+  inline-size: 24px;
+  block-size: 24px;
+}
+.kit-ptile__mark {
+  display: block;
+  inline-size: var(--kit-ptile-mark);
+  block-size: var(--kit-ptile-mark);
+  border-radius: calc(var(--r-cell) / 2);
+}
+.kit-ptile__mark > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.kit-ptile--quiet .kit-ptile__mark [fill]:not([fill="none"]) { fill: currentColor; }
+.kit-ptile--quiet .kit-ptile__mark [stroke]:not([stroke="none"]) { stroke: currentColor; }
+.kit-ptile--quiet .kit-ptile__mark [fill^="#"][fill$="fff" i] { fill: var(--sf-sunken-2); }
+.kit-ptile--quiet .kit-ptile__mark [stroke^="#"][stroke$="fff" i] { stroke: var(--sf-sunken-2); }
+.kit-ptile--quiet .kit-ptile__mark image { opacity: 0; }
+.kit-ptile--quiet .kit-ptile__mark:has(image) { box-shadow: inset 0 0 0 1.5px currentColor; }
+.kit-ptile--quiet .kit-ptile__mark:has(image) [fill^="#"][fill$="fff" i] { fill: currentColor; }
+.kit-ptile--quiet .kit-ptile__mark:has(image) [stroke^="#"][stroke$="fff" i] { stroke: currentColor; }
+
+/* The kit page's stand-in marks (tile.js STAND_INS): token colours. */
+.kit-sw-a-line { stroke: var(--accent); }
+.kit-sw-b { fill: var(--good); }
+.kit-sw-c { fill: var(--warn); }
+.kit-sw-paper { fill: var(--accent-ink); }
+.kit-sw-paper-line { stroke: var(--accent-ink); }
+.kit-ptile--quiet .kit-ptile__mark .kit-sw-b,
+.kit-ptile--quiet .kit-ptile__mark .kit-sw-c { fill: currentColor; }
+.kit-ptile--quiet .kit-ptile__mark .kit-sw-a-line { stroke: currentColor; }
+.kit-ptile--quiet .kit-ptile__mark .kit-sw-paper { fill: var(--sf-sunken-2); }
+.kit-ptile--quiet .kit-ptile__mark .kit-sw-paper-line { stroke: var(--sf-sunken-2); }
+
+/* ── artist avatar ────────────────────────────────────────────────────── */
+.kit-av,
+.kit-cover {
+  --kit-artist: oklch(var(--artist-l) var(--artist-c) var(--kit-artist-h, 250));
+  --kit-artist-ink: oklch(var(--artist-ink-l) var(--artist-ink-c) var(--kit-artist-h, 250));
+}
+.kit-av {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--kit-av-size, 24px);
+  block-size: var(--kit-av-size, 24px);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--kit-artist);
+  color: var(--kit-artist-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-heading);
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: middle;
+  user-select: none;
+}
+.kit-av--16 { --kit-av-size: 16px; }
+.kit-av--18 { --kit-av-size: 18px; }
+.kit-av--20 { --kit-av-size: 20px; }
+.kit-av--22 { --kit-av-size: 22px; }
+.kit-av--24 { --kit-av-size: 24px; }
+.kit-av--28 { --kit-av-size: 28px; }
+.kit-av--30 { --kit-av-size: 30px; font-size: var(--fs-body); }
+.kit-av--32 { --kit-av-size: 32px; font-size: var(--fs-body); }
+.kit-av--img { background: var(--sf-sunken-2); }
+.kit-av__img,
+.kit-cover__img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* ── cover tile ───────────────────────────────────────────────────────── */
+.kit-cover {
+  --kit-cover-r-sm: calc(var(--r-card) - var(--tray-pad));
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--kit-cover-box, 34px);
+  block-size: var(--kit-cover-box, 34px);
+  border-radius: var(--kit-cover-r-sm);
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-heading);
+  font-size: max(var(--fs-meta), calc(var(--kit-cover-box, 34px) * 0.4));
+  line-height: 1;
+  vertical-align: middle;
+}
+.kit-cover--lg {
+  inline-size: var(--kit-cover-box, 72px);
+  block-size: var(--kit-cover-box, 72px);
+  border-radius: var(--r-card);
+  font-size: max(var(--fs-meta), calc(var(--kit-cover-box, 72px) * 0.4));
+}
+/* The hairline inner edge: a ring above the art, never a border. */
+.kit-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  pointer-events: none;
+}
+.kit-cover--none {
+  background: oklch(var(--cover-tint-l) var(--cover-tint-c) var(--kit-artist-h, 250));
+  color: oklch(var(--cover-ink-l) var(--artist-c) var(--kit-artist-h, 250));
+}
+
+/* ── curator badge (D26) ──────────────────────────────────────────────── */
+.kit-curator {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: var(--r-cell);
+  background: var(--sf-sunken-2);
+  box-shadow: inset 0 0 0 1px var(--rule-faint);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-label);
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+/* ── the kit page's rows ─────────────────────────────────────────────── */
+.kit-tile-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ── the icon sheet (the kit page's icon-set specimen) ───────────────── */
+.kit-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: var(--space-3) var(--space-2);
+  color: var(--text);
+}
+.kit-icons__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+.kit-icons__cell > svg { flex: none; }
+.kit-icons__name {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.kit-icons--none { font-size: var(--fs-meta); color: var(--text-3); }

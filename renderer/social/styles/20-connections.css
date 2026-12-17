@@ -1,0 +1,2291 @@
+/* styles/20-connections.css — Connections screen partial (TASK 8-CONNECTIONS,
+ * docs/v5-redesign/OVERNIGHT-SHELL-REDESIGN/KICKOFF.md unit 8; PHASE2-B
+ * follow-up per docs/v5-redesign/OVERNIGHT-SHELL-REDESIGN/GROUND-TRUTH-DIGEST.md).
+ *
+ * V5 REWRITE — what changed from the pre-redesign partial:
+ *   - No page chrome (never was one here — settings-rehome.test.js §10 pins
+ *     no <h1>/.page-title in the output; the Settings screen's topbar SUBBAR
+ *     owns section switching, never a local nav rail).
+ *   - `.conn-table-card` is no longer a single boxed `.card` wrapping every
+ *     row behind hairline dividers. Each `.conn-row.conn-card` is now its OWN
+ *     BOUNDED REGION — one border, --radius-region, --surface background, NO
+ *     shadow (the house treatment for an independently-actionable object,
+ *     THEME §6: containment follows relationship) — stacked with a gap.
+ *     `.conn-table-card` itself is just the flex column holding them.
+ *   - Status is no longer a colored `.badge` PILL. `.conn-state` is a small
+ *     glyph + text, colored via `color` only — never a filled tint
+ *     background ("dimming/glyph for state, not a colored badge", KICKOFF
+ *     unit 8 brief). A row with nothing configured (`.conn-row-dim`) also
+ *     dims its identity block (glyph+name only — the action button is a
+ *     SIBLING cell, never inside the dimmed element, so it stays fully
+ *     legible/clickable) — the same "dimming IS the signal" law
+ *     section-grammar's staleNote already ships (07-section-grammar.css).
+ *   - PHASE2-B: the section HEAD (title + hairline) is no longer hand-rolled
+ *     here at all. `screens/connections/view.js` now routes its 4 section
+ *     heads (Official API / Social APIs / AI / App services) through the
+ *     shared `components/section-grammar.js` `section()` helper, which emits
+ *     `.sg-sec`/`.sg-sec-head`/`.sg-sec-title` (styled once, centrally, in
+ *     07-section-grammar.css) — the `.conn-section`/`.conn-section-head`/
+ *     `.conn-section-title`/`.conn-section-sub` rules that used to live here
+ *     (including the always-visible descriptive-subtitle caption, the exact
+ *     in-body chrome the owner's pixel review rejected) are gone; this file
+ *     no longer owns any section-head styling.
+ *   - `.conn-row-tag` (§4.8, X paid add-on / SoundCloud CSV-import-only) is
+ *     new — a dry mono meta line, never a button, never a tint.
+ *   - PHASE2-B: the §4.7 "Managed on the web portal" note no longer has a
+ *     partial-owned class at all. It used to be a `.conn-portal-note` mono
+ *     line duplicated inside 3 of the 8 auth panels; it is now stated ONCE,
+ *     for the whole Official API section, through section()'s right-aligned
+ *     mono honesty-note slot (`.sg-sec-note`, 07-section-grammar.css). The
+ *     `.conn-portal-note` rule is deleted with its last consumer — this
+ *     partial never re-grows a second styling of the same one fact.
+ *   - PHASE2-B de-caption: the App Services rows dropped their always-visible
+ *     purpose/methodology sentences from the status column (microcopy law:
+ *     rows carry FACTS, education goes behind hover). The status column now
+ *     only ever holds short factual lines, which is why `.conn-row-freshness`
+ *     can keep its single-line ellipsis without truncating prose.
+ *   - All radii migrated to the 4 canonical tokens (--radius-control /
+ *     --radius-region) — no more `--radius-sm` legacy alias references.
+ *
+ * ZERO hardcoded hex — every color is a theme var or color-mix. Shared
+ * primitives (`.btn`/.primary/.sm/.ghost, `.muted`, `.sm`, `.mono`, `.warn`,
+ * `.page`) live in 00-base.css; `.sg-sec*`/`.sg-guided*` (section chrome +
+ * empty state) live in 07-section-grammar.css. This partial owns ONLY
+ * connections-scoped classes so parallel screen edits never collide — see
+ * screens/connections/view.js's header comment for the full anatomy list.
+ */
+
+/* B301 SCOPE NOTE (POLISH iteration 1). Everything from here down to the
+ * `.cnxb` BOARD section below styles the LEGACY Settings > Connections
+ * sub-section (`renderConnectionsView`, registered by screens/settings/
+ * index.js). Its six px literals (13.5 / 12.5 / 10.5 / 12.5 / 11.5 / 13) are
+ * off L01's ladder exactly as the board's were, but that surface is NOT
+ * reachable in this build — `#/settings`, `#/settings/connections` and
+ * `#/settings?section=connections` all render the Connections BOARD on the
+ * live rig, so `.conn-row` never mounts and no change here can be proven
+ * before-and-after. The POLISH campaign's own law is that every fix is
+ * reproduced live and proven live, so these six are left exactly as they are
+ * and handed on as a residual rather than changed blind. B301's measured
+ * evidence is `.page.cnxb` only, and that surface is fully migrated below.
+ */
+
+/* ── Page ────────────────────────────────────────────────────────────────── */
+
+.conn-page {
+  max-width: var(--measure-working);
+}
+
+/* U6.4 — the route's whole-page absence. It is the ONLY thing on the screen in
+ * this state, so with no fill it was two paragraphs of prose composited onto
+ * the animated backdrop (B151: "the content plane is a surface, never the
+ * backdrop"). The markup now wears the shared `.absence-plate`
+ * (11-absence.css), which supplies fill + hairline + corner; the padding here
+ * is dropped so the shared class's own symmetric `--space-4` applies — the old
+ * `var(--space-4) 0` would have left the plate with no horizontal inset and
+ * the text on its edge. */
+.conn-empty {
+  margin: var(--space-4) 0;
+}
+
+/* ── 2026-09-24 optimize-16 · Creds T — Settings › API connections ───────────
+ * Recomposed in the Settings row grammar (Apple System Settings register):
+ * each group is ONE bounded region with hairline-separated compact rows (the
+ * `.sn-panel` / `.sn-row` rhythm, 20-settings.css), not a stack of boxed
+ * cards. A row is glyph · name · one status sentence, with a trailing button
+ * that opens the row's credential form as an inline disclosure (`hidden`
+ * attribute; the chassis' `disc` action flips it). Status tone is carried by
+ * a small dot, never by red prose or a pill. Hanken throughout; the only mono
+ * on this surface is a saved key's suffix (`.key-suffix`, 20-settings.css).
+ * The retired `.conn-row-dim` / `.conn-row-tag` / `.conn-state*` /
+ * `.conn-row-freshness` / `.conn-row-capture-note` / `.conn-row-status` /
+ * `.conn-row-token-panel` rules are deleted with their last emitter. */
+
+/* ── Group region ─────────────────────────────────────────────────────────── */
+
+.conn-table-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--space-1) var(--space-2);
+}
+
+/* The quiet subheading above the "No setup needed" group. */
+.conn-subhead {
+  margin: var(--space-5) 0 var(--space-2);
+  padding: 0 var(--space-1);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+/* ── Row ──────────────────────────────────────────────────────────────────── */
+
+.conn-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--hairline);
+}
+.conn-row:last-child { border-bottom: none; }
+
+.conn-row-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Full-colour brand glyph — never dimmed (an unconfigured service is not a
+ * faded one). */
+.conn-row-glyph {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+}
+
+.conn-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.conn-row-name {
+  font-weight: 600;
+  font-size: var(--fs-body);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hover disclosure: a name carrying a `title` gets the help cursor. */
+.conn-row-name[title] {
+  cursor: help;
+}
+
+/* The ONE status sentence. */
+.conn-sum {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  color: var(--text-2);
+  min-width: 0;
+}
+.conn-sum-text { min-width: 0; }
+.conn-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--text-3);
+}
+.conn-sum-good .conn-dot { background: var(--good); }
+.conn-sum-warn .conn-dot { background: var(--warn); }
+.conn-sum-bad .conn-dot { background: var(--bad); }
+.conn-sum-bad .conn-sum-text { color: var(--bad-ink); }
+/* A service with nothing set up is not a fault: a hollow ring, no colour. */
+.conn-sum-muted .conn-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--text-3);
+}
+
+/* A secondary fact (freshness, catalog, paused note) under the sentence. */
+.conn-row-detail {
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  line-height: 1.4;
+}
+
+.conn-row-error {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-label);
+  color: var(--warn-ink);
+}
+
+/* Full-width notes under the row (remedy, an actionable token card), aligned
+ * with the text column (glyph 28px + the identity gap). */
+.conn-row-note {
+  grid-column: 1 / -1;
+  margin-left: calc(28px + var(--space-3));
+}
+
+/* REDESIGN-SEAM: connection-remedy row. The explanation line plus its single
+   action, for a connected credential that still cannot do its job (a scope that
+   was never granted, a revoked token). Same muted line register as the
+   row's detail line — the status sentence above already carries the tone,
+   so this line adds only the WHAT-TO-DO and must not shout a second time. No
+   new visual invention: existing spacing/typography primitives only, and the
+   button is the shared `.btn.sm` ghost. */
+.conn-row-remedy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  /* .muted .sm on the inner span supply color/size via 00-base */
+}
+
+.conn-row-remedy-action {
+  /* .btn .btn-sm supply the control treatment via 00-base; only the row-local
+     alignment is set here so a reskin can restyle the button globally. */
+  flex: 0 0 auto;
+}
+
+/* ── Action column ───────────────────────────────────────────────────────── */
+
+.conn-row-action {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.conn-row-action:empty { display: none; }
+
+/* ── Disclosure panel (the credential form, collapsed by default) ────────── */
+
+.conn-row-panel {
+  grid-column: 1 / -1;
+  margin-left: calc(28px + var(--space-3));
+  padding: var(--space-3) var(--space-4);
+  background: var(--sf-raised-2);
+  border-radius: var(--r-sm);
+}
+.conn-row-panel[hidden] { display: none; }
+.conn-row-panel > .conn-token-card { margin-bottom: var(--space-3); }
+
+/* ── Token-state card (P4-2) ─────────────────────────────────────────────── */
+/* Meta (instagram/facebook) 4-state lifecycle + TikTok credential state.
+ * Tint strength mirrors the existing .badge tone convention (10-18% mix,
+ * paired with the matching `-ink` text token for AA contrast). 'throttled'
+ * and 'key-required' use --info (calm, neutral), never --bad — a throttle is
+ * not an error and must never read as one. tests/connections-token-state.test.js
+ * pins the markup shape. */
+
+.conn-token-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-label);
+  line-height: 1.45;
+}
+
+.conn-token-card > svg {
+  flex: 0 0 auto;
+}
+
+.conn-token-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.conn-token-card > .btn {
+  flex: 0 0 auto;
+}
+
+.conn-token-connected {
+  background: color-mix(in oklch, var(--good) 10%, var(--bg));
+  color: var(--good-ink);
+}
+
+.conn-token-expiring {
+  background: color-mix(in oklch, var(--warn) 12%, var(--bg));
+  color: var(--warn-ink);
+}
+
+.conn-token-revoked {
+  background: color-mix(in oklch, var(--bad) 12%, var(--bg));
+  color: var(--bad-ink);
+}
+
+.conn-token-throttled,
+.conn-token-key-required {
+  background: color-mix(in oklch, var(--info) 10%, var(--bg));
+  color: var(--info-ink);
+}
+
+/* ── Form content ─────────────────────────────────────────────────────────── */
+
+.conn-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 520px;
+}
+
+.conn-panel-intro,
+.conn-panel-prereq-note {
+  margin: 0;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.conn-bm-instructions,
+.conn-privacy {
+  margin: 0;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+/* A redirect URI the owner copies into a developer console: selectable in
+ * one click, in the UI face (no mono register). */
+.conn-uri {
+  color: var(--text-2);
+  font-weight: 500;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.conn-panel-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--fs-label);
+  color: var(--warn-ink);
+}
+
+/* ── Field rows (label over input) ────────────────────────────────────────── */
+
+.conn-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 380px;
+}
+
+.conn-field-label {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.conn-field-input {
+  height: calc(var(--ctl-h) + var(--hit-x)); /* release-18 controls: the --ctl-h form rung */
+  padding: 0 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-sm);
+  background: var(--sf-raised);
+  color: var(--text);
+  font-size: var(--fs-body);
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+.conn-field-input::placeholder { color: var(--text-3); }
+
+.conn-field-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-tint);
+}
+
+/* Secrets use the standard input face: proportional, normal tracking. */
+.conn-field-input.conn-field-secret {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+}
+
+.conn-field-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* "Remove key" / "Disconnect" sits apart at the foot of the open form. */
+.conn-field-actions.conn-remove {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
+}
+
+/* ── Disconnect button ───────────────────────────────────────────────────── */
+
+/* Shared .btn.ghost.sm from 00-base; add a mild danger tint on hover.
+   Color routed through --bad-ink (text stays AA on both modes). */
+.conn-disconnect-btn:hover {
+  color: var(--bad-ink);
+  border-color: color-mix(in oklch, var(--bad) 40%, var(--rule));
+  background: color-mix(in oklch, var(--bad) 6%, transparent);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 560px) {
+  .conn-row { grid-template-columns: minmax(0, 1fr); }
+  .conn-row-action { justify-content: flex-start; margin-left: calc(28px + var(--space-3)); }
+  .conn-row-note,
+  .conn-row-panel { margin-left: 0; }
+}
+
+/* ==========================================================================
+   U-60 · THE PORT — the capture-surface board (CONNECTIONS-REFINED.html)
+   ==========================================================================
+
+   Everything ABOVE this banner is the LEGACY Connections partial (the Settings
+   sub-section's `.conn-*` family). It is untouched; this block is ADDITIVE and
+   shares no selector with it.
+
+   SCOPING RULE, and why every rule below is a descendant of `.cnxb`.
+   The artifact's class vocabulary is a set of very short, very generic names —
+   `.panel` `.step` `.seg` `.pip` `.cards` `.chips` `.na` `.gl` `.hz`. Several
+   already exist at top level in this bundle and mean other things. Renaming
+   them would put this screen's markup out of step with the contract it is
+   ported from; declaring them at top level would repaint unrelated surfaces.
+   So they are declared ONLY as descendants of the board root, exactly the
+   precedent U-10 set for `#pop .ph / .pl / .g` and U-07 for `.gscale .lo`.
+   `.cnxb` is the ONE new top-level name this unit claims.
+
+   NO HARDCODED COLOUR, NO LITERAL DURATION, NO LITERAL EASING. The artifact's
+   own palette maps onto the ratified roles: its green accent → `--good`, its
+   amber → `--warn`, its red → `--bad`, its blue → `--accent`. A board therefore
+   follows the owner's accent and both theme ladders for free.
+
+   ONE FRAUNCES ANCHOR (v5-design-gate check 6, and it outranks transcription).
+   The artifact sets its display serif on three selectors — the group heading,
+   the card title and the absent card's title. The gate allows ONE anchor per
+   screen partial, so the anchor is the GROUP HEADING (the largest, and the one
+   narrative line on the surface) and both card titles carry `--font-body` at
+   650. Weight, size and position are the artifact's; only the face moves.
+   RADII (v5-design-gate check 5). The gate's allowed quad is the LEGACY
+   `--radius-control/-region/-overlay/-round` names, which U-01 §1.2 records as
+   value-preserving aliases of `--r-sm/-md/-lg/-pill`. Same four values, the
+   names the gate enforces. The artifact's lone raw 9px on the capture button
+   snaps to `--radius-region` (10px) — the ramp is CLOSED at four (G-1).
+
+   THE FOURTH HEALTH READING. `.ungraded` is not in the artifact, because the
+   artifact's fixture grades every row. It is drawn as a HOLLOW pip — a ring,
+   not a fill — so it can never be mistaken for the `ok` state it is not.
+   ========================================================================== */
+
+.cnxb { display: block; }
+
+/* OSB fix round — owner send-back: "Connections screen is too busy" (OSB-5)
+ * surfaced a second, narrower defect the same sweep that fixed Explore's
+ * width already found and parked for this screen (20-explore.css's OSB-4
+ * comment, "Connections/Data/Admin all measure the identical 1360px-of-1920px
+ * cap live and are NOT touched by this unit"): `view.js` wraps this board in
+ * the shared `.page` class (00-base.css: `max-width:1360px; margin:0 auto`),
+ * but CONNECTIONS-REFINED.html's own `#page` (:84-87) carries no such cap —
+ * it is a FLUID `flex:1 1 auto; display:grid;
+ * grid-template-columns:minmax(0,1fr) 340px` that fills the true content
+ * edge, with the 340px right pane and the `.cards` auto-fill grid
+ * (`repeat(auto-fill, minmax(min(410px,100%),1fr))`, below) supplying their
+ * own width discipline instead of an outer clamp. Same conformance OSB-4
+ * gave Explore (`.page.expl-chassis { max-width: none; }`), scoped here to
+ * `.cnxb` only — every other screen keeps the shared `.page` cap untouched. */
+.page.cnxb {
+  max-width: none;
+}
+
+/* ---- A242 · the top band (switcher + filter bar), REBUILT by B302 ----
+   `#main-content` (`.content`, 00-base.css) is the ONE shared scroller this
+   shell gives every screen — this board cannot claim a non-scrolling band
+   above it the way the artifact's own `body` layout does. A242 reproduced the
+   artifact's intent by making the whole band `position:sticky` with
+   `background: var(--bg)` and negative margins that cancelled `.content`'s own
+   30/34px page padding so it read edge-to-edge once pinned.
+
+   B302 (POLISH iteration 1, P0) — that construction broke two invariants of
+   DESIGN-STANDARD:
+
+     · §1.1, "the backdrop is atmosphere … full-viewport always; never dies
+       into a flat band (D9 class)". `background: var(--bg)` painted a
+       1430×158 (1910×158 at 1920, 1990×158 at 2000) opaque plate whose fill
+       measured oklch(0.964 0.0045 60) — byte-identical to `body` — directly
+       on top of the animated backdrop, producing an unmistakable hard
+       horizontal edge at y=204 across the full window, at rest, in both modes.
+
+     · §3, "content scrolls under the chrome with the scrim ramp (D8 is a
+       permanent invariant)" and "no dead bands". The pinned plate was 158px —
+       17.5% of a 900px viewport — held for the entire scroll range, and it was
+       the whole switcher + capsule + footnote stack, not the controls.
+
+   THE REBUILD, in three parts:
+
+   1. `.cnx-topband` stops being a box at all (`display:contents`). It paints
+      nothing, so the backdrop is continuous from the chrome to the columns,
+      and it constrains nothing — which is what lets the control group below
+      stay pinned for the whole 2500px page instead of only for the band's own
+      height (a sticky child is clamped to its nearest block-container
+      ancestor's box; with `display:contents` that ancestor is `.page.cnxb`).
+      With no box there are no insets to cancel, so the literal
+      -30px/-34px/30px/34px set is gone rather than re-expressed (§3, "one
+      clearance source" — the clearance is `.content`'s, and this screen no
+      longer has an opinion about it).
+
+   2. the SCRIM is the shell's, not a plate of our own. `#scrimtop`
+      (02-shell-topbar.css) is already a fixed, scroll-linked six-stop ramp
+      holding ≥97% of `--scrim-c` through chrome-bottom + 8px (62px) and
+      decaying to nothing by 150px — the D8 ramp this screen was re-painting
+      flat. Content passing the chrome now recedes into that ramp exactly as
+      it does on every other screen.
+
+   3. only the lane/health control group pins (`.cnx-fwrap`, below). */
+.cnxb .cnx-topband {
+  display: contents;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   B301 (POLISH iteration 1) · THE BOARD'S TYPE REGISTERS
+   ──────────────────────────────────────────────────────────────────────────
+   Measured before, live at 1440x900 over every leaf text node inside
+   `.page.cnxb`: 444 text nodes carrying 29 distinct family/size/weight
+   combinations across 14 distinct sizes (8 · 8.5 · 9 · 9.5 · 10 · 10.5 · 11 ·
+   12 · 12.5 · 14 · 14.5 · 15 · 17 · 19px), 162 of them (36%) under 10px, and
+   the absence/provenance register alone drawn at FOUR sizes (`.vk` 8.5, `.sect`
+   9, `.gnote`/`.legendnote` 9.5, `.dv` 11). Every one of those was a
+   hand-tuned px literal. DESIGN-STANDARD §4 — "hierarchy is a matched set:
+   size + weight + leading + tracking move together as scale steps from the
+   token ladder; never hand-tune one axis" and "three levels max per surface"
+   — makes that a defect rather than density.
+
+   The board now steps L01's published ladder (01-tokens.css) and nothing else.
+   SIX registers, and the whole surface is built from them:
+
+     R1 TITLE   --fs-title    Fraunces 22   panel titles, the node panel head
+     R2 CARD    --fs-heading  Fraunces 16   a card's own name
+     R3 BODY    --fs-body     Hanken 13     prose, values, controls
+     R4 LABEL   --fs-label    Hanken 12     row labels, tallies, compact lists
+     R5 STAMP   --fs-stamp    Mono 11       every mono that carries a FACT
+     R6 KICKER  --fs-kicker   Mono 9.5      the ONE sub-11 step: uppercase,
+                                            non-fact section/state kickers only
+
+   §4's three-level LABEL ladder is R3/R4/R5 (primary / secondary / tertiary);
+   R1/R2 are the display voice and R6 is the kicker step the ladder sanctions.
+   The 11px floor for fact-carrying mono is B301's own and is what retires the
+   8/8.5/9/9.5px provenance band: `.chost`, `.lscale`, `.gnote`, `.cnx-fnote`,
+   `.legendnote`, `.filtnote`, `.dwhy`, `.ndisp` all carry readings and all now
+   sit at R5. Only uppercase kickers, which carry no number, may sit below it.
+
+   SECOND PASS — the floor was stated but not held in four places, all of them
+   kicker rows that had quietly grown a number: `.dvsum`'s verb count and its
+   `0 of N`, the node panel's `everything else the node reports · 11`, the
+   `Dispositions · 0 at error` section heading, and `.lose .lname`'s
+   `capture or lose · 28d window`. The rule now applied: a kicker LABEL stays
+   R6; the reading it carries is wrapped by `nw()` (which emits `.nd`) and that
+   span steps to R5, and where the reading IS the whole label the element moves
+   register outright (`.lname`, below). The section heading's count moved onto
+   the `.sfact` span `sectd()` already used, so open and collapsed section
+   headings state their headline fact with one grammar.
+
+   RECORDED ELEVATION (FR-P4) — the display face reaches the CARDS. Before this
+   lane, Fraunces appeared on exactly TWO elements in the whole board (the two
+   panel titles, 2 of 444 text nodes) while twelve capture cards titled
+   themselves in 15px Hanken, a size the ladder does not carry. The mockup
+   draws card names in the UI face; §4's face assignment ("Fraunces —
+   display/headlines") and §7's "one primary focus per state" both point the
+   other way, and a card's own name IS its headline. `.cnxb .surf .cname` and
+   `.cnxb .absent .aname` therefore step R2. Reversible in one rule: the single
+   Fraunces anchor below is the only place the family is named.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* THE ONE FRAUNCES ANCHOR for this screen (v5-design-gate check 6 counts
+   RULES, not selectors — one rule, one anchor). Sizes are set per register
+   below; only the family is named here. */
+
+.cnxb .surf .cname,
+.cnxb .absent .aname  {
+  font-family: var(--font-sans);
+}
+
+/* R2 · CARD */
+.cnxb .surf .cname,
+.cnxb .absent .aname {
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-heading);
+  letter-spacing: var(--tr-heading);
+}
+
+/* R3 · BODY */
+
+.cnxb .scope,
+.cnxb .cfresh,
+.cnxb .pendbox,
+.cnxb .absent .abody,
+.cnxb .boardempty .beline  {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
+}
+
+/* R4 · LABEL */
+.cnxb .tally,
+.cnxb .gatenote .gl,
+.cnxb .filtnote .gl {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+}
+
+/* R5 · STAMP — mono, 11px floor, every one of these carries a reading */
+.cnxb .cnx-fnote,
+.cnxb .anchornote,
+.cnxb .gatenote,
+.cnxb .gnote,
+.cnxb .legendnote,
+.cnxb .filtnote,
+.cnxb .boardempty .bemeta,
+.cnxb .seg button b,
+.cnxb .surf .chost,
+.cnxb .scope .hand,
+.cnxb .scope .acct-src,
+.cnxb .lose .lnum,
+.cnxb .lose .lname,
+.cnxb .lose .lscale span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  font-weight: var(--fw-stamp);
+  letter-spacing: var(--tr-stamp);
+}
+/* B301 (second pass) — `.lname` moved R6 → R5 and keeps its caps. The meter's
+   name is not a bare kicker: in its third variant it reads `capture or lose ·
+   28d window` (card.js:218), a WINDOW LENGTH, wrapped whole in `nw()` so the
+   entire label is one `.nd`. A reading may not sit below the 11px floor, and
+   floating only the `.nd` would have printed the same label at two sizes
+   depending on which variant drew it — §7's "rows share one grammar per
+   surface" wants one. Case is restored here because it left the R6 block. */
+.cnxb .lose .lname { }
+
+/* R6 · KICKER — uppercase, no numbers, the one sanctioned sub-11 step */
+.cnxb .cnx-vswitch .vk,
+.cnxb .cnx-vswitch .von,
+.cnxb .surf .chealth,
+.cnxb .pendbox .pk,
+.cnxb .absent .atag,
+.cnxb .howbtn,
+.cnxb .scope .sav  {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker);
+  letter-spacing: var(--tr-kicker);
+}
+
+/* ---- the variant switcher (:461-466) ---- */
+.cnxb .cnx-vswitch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-3);
+}
+/* B301 — face/size/leading/weight/tracking come from R6 above. The three
+   literals here (8.5px + 0.2em, 9.5px + 0.13em) were two different cuts of one
+   register; they are now one step. */
+.cnxb .cnx-vswitch .vk {
+  color: var(--text-3);
+}
+.cnxb .cnx-vswitch .von {
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-pill);
+  padding: 3px 11px;
+}
+.cnxb .cnx-vswitch .von {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+  border-color: var(--accent-border);
+}
+/* ---- the filter bar (#fbar / #fnote, :468-471 · renderBar :1404) ----
+   B302 — THE PINNED THING IS THIS, and only this. The screen-level lane/health
+   control group is what has to survive the scroll (§3's reachable chrome); the
+   variant switcher above it and the filter clause below it do not, and they
+   scroll normally. Measured: the pinned height falls from 158px (17.5% of a
+   900px viewport, the whole switcher + capsule + footnote stack) to ~53px.
+
+   `top: 0` is the whole clearance story, and it is deliberately not a number.
+   A sticky offset is measured from the SCROLLPORT — `.content`'s padding box —
+   and `.content` already pays the chrome clearance as its own padding-top
+   (`calc(var(--chrome-h) + 22px)`, 02-shell-topbar.css's A290 rule). So `0`
+   resolves to exactly the shell's rest gap below the nav island (measured
+   y=76 with today's ladder, 22px under the island's bottom edge) and tracks
+   it if that ladder ever changes. This screen states no clearance of its own
+   (§3, "one clearance source"); the four literals A242 needed
+   (-30px/-34px/30px/34px) are gone rather than re-expressed.
+
+   `z-index: 56` is deliberate and is the reason a transparent band works at
+   all. `#scrimtop` is the shell's scroll-edge dim at z 55, below `#chrome`
+   (z 60). A pinned CONTROL belongs on the chrome's side of that dim, exactly
+   as the nav island is: content passing beneath recedes into the ramp, while
+   the control that governs it stays at full strength. At the band's old z 3
+   the dim washed over the pinned controls themselves — which is part of why
+   the band needed an opaque plate to look right in the first place.
+
+   B303, DECIDED AND EXECUTED (L13, polish iter-1): this surface used to declare
+   `--sf-raised` + `--rule` + `--radius-region` here — byte-identical to
+   `.cnxb .panel`, the content group panel it floats above, which is precisely
+   the finding. L13 promoted it to the CONTROL plane, and its fill, hairline and
+   radius are now stated ONCE in 96-glass.css's Tier-2 block (glass at the 0.70
+   Standard clamp, `--g2-radius`, `--elev-3`, with the opaque `--plane-control`
+   plate under `html[data-glass="off"]`). The three declarations are REMOVED
+   rather than overridden: leaving them would have kept the shared recipe alive
+   in the tree and made the fix depend on file order. Only the geometry that is
+   genuinely this screen's — sticky, stacking, width, padding — stays below. */
+/* B304 — the capsule SHRINK-WRAPS. While a container is retained (its plane
+   recipe is L13's call, B303), it must never draw a rectangle around emptiness:
+   at 1920/2000 the full-bleed box left 853/933px of bordered void, and even
+   with the as-of stamp pushed to its trailing edge the INTERNAL void still grew
+   1:1 with the window (measured 499px at 1920, 579px at 2000). `width:
+   max-content` sizes the box to the controls it actually holds, so widening the
+   window can no longer widen anything inside it — §3, "wide windows get more
+   content, not more margin". `max-width: 100%` keeps the narrow behaviour
+   unchanged: below ~1300px the bar still wraps to two rows inside the column
+   width rather than overflowing. Left-aligned, not centred: the box shares the
+   page's dominant x=34 edge with the switcher above it, the `#fnote` clause
+   below it and the columns (§3 alignment). */
+.cnxb .cnx-fwrap {
+  position: sticky;
+  top: 0;
+  z-index: 56;
+  width: max-content;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+}
+.cnxb .cnx-fbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.cnxb .seg {
+  display: flex;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--sf-raised);
+}
+.cnxb .seg button {
+  /* B301 · R3 BODY — set here rather than in the register block above because
+     `font: inherit` is a shorthand that would otherwise re-reset size/leading. */
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
+  background: none;
+  border: none;
+  border-right: 1px solid var(--rule-faint);
+  padding: 5px 14px;
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.cnxb .seg button:last-child { border-right: none; }
+.cnxb .seg button:hover { background: var(--sf-raised-2); color: var(--text); }
+.cnxb .seg button:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: calc(var(--focus-off) * -1);
+}
+.cnxb .seg button.on {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+  font-weight: 650;
+}
+.cnxb .seg button b {
+  /* B301 · R5 STAMP — this is the lane's COUNT, a fact, so it sits at the
+     11px mono floor rather than the old 10.5px literal. */
+  margin-left: 7px;
+}
+/* B305 — a lane/health control whose count is 0. Not removed, not silent: the
+   count still prints, the reason is on the control itself, and it takes the
+   same dashed hairline treatment `.cnx-vswitch .voff` already owns for an
+   unavailable variant on this very screen. `aria-disabled` (not `disabled`)
+   keeps it keyboard-reachable so the reason is readable; it carries no
+   `data-action`, so a click resolves to no handler at all. */
+.cnxb .seg button.off,
+.cnxb .seg button.off:hover {
+  color: var(--text-3);
+  background: var(--sf-sunken);
+  border-right-style: dashed;
+  cursor: default;
+}
+.cnxb .seg button.off b { color: var(--text-3); font-weight: var(--fw-stamp); }
+.cnxb .seg button.off:last-child { border-right: none; }
+/* A241 — a tally is a READOUT (ok/warn/error/ungraded counts, the hand-run
+   error ratio), never a control: none of them carry a `data-action`. Giving
+   it the same bordered, radius-round, `--sf-raised`-filled pill geometry as
+   the `.seg` lane/health BUTTONS beside it — the actual filters on this bar —
+   made eight dead pills and six live ones indistinguishable by shape. The
+   tally now reads as plain inline text (glyph + label + bold count), with no
+   border, no fill and no button padding, so only a real control ever looks
+   like a button on this bar. */
+.cnxb .tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+}
+.cnxb .tally b {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  font-weight: var(--fw-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text-2);
+}
+/* B305 — the merged counted-zero clause. No pip: a status hue is reserved for
+   a state that occurred (§5, "'unspecified'/absence buckets are neutral, never
+   the danger hue"). It keeps the tally register so it reads as one of them. */
+/* `display:inline`, not the tally's own inline-flex: with no pip to align there
+   is nothing to lay out, and flex would strip the separators' own spaces. */
+.cnxb .tally.zeroes { display: inline; }
+.cnxb .tally.zeroes b { color: var(--text-3); }
+/* B310 — `#fnote` now sits BELOW the capsule rather than inside it, on the
+   page's own left edge (the switcher's, the columns'), so the only two mono
+   provenance lines on this header no longer sit 36px apart at two different
+   left edges. `--space-3` matches the switcher's own bottom rhythm above the
+   capsule. */
+.cnxb .cnx-fnote {
+  margin-top: var(--space-3);
+  color: var(--text-3);
+}
+.cnxb .cnx-fnote b { color: var(--text-2); font-weight: 500; }
+
+/* ---- the health pip. FOUR readings, four treatments. ---- */
+.cnxb .pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+}
+.cnxb .tally .pip { width: 8px; height: 8px; }
+.cnxb .pip.ok { background: var(--good); }
+.cnxb .pip.warn { background: var(--warn); }
+.cnxb .pip.error { background: var(--bad); }
+/* H-4 fix (cold-audit finding) — 'stale' is a card graded error by the
+   freshness board's cadence clock with NO failed run on record for it
+   (connections-adapter.js's `healthWord`). It is deliberately never --bad:
+   the card is overdue, not broken, and the danger hue is reserved for a
+   genuine failure — same posture the token-state cards already established
+   for 'throttled'/'key-required' above (--info, calm/neutral). */
+.cnxb .pip.stale { background: var(--info); }
+/* Hollow, never filled: an ungraded connection has not passed anything. */
+.cnxb .pip.ungraded { background: transparent; border: 1.5px dashed var(--text-3); }
+
+/* ---- the anchor + gate notes (RUL-08 / D-10) ----
+   OSB5-FIX2 (director ruling, OSB surgical round 2): `.anchornote` is
+   restored. FR-P7's premise for retiring it — "the board header already
+   carries the as-of stamp" — was false: nothing else on this board states
+   the anchor date, so its removal left the board with no as-of provenance
+   at all (verifier: asOfAnywhere=false). Same plain mono register as
+   `#fnote`, not the `.gatenote` pill below — that treatment is `.gatenote`'s
+   own, not shared. */
+.cnxb .anchornote,
+.cnxb .gatenote {
+  color: var(--text-3);
+  margin-top: var(--space-2);
+}
+.cnxb .anchornote b { color: var(--text-2); font-weight: 500; }
+/* B310/B304 — as the trailing member of the pinned lane bar the anchor stamp
+   is a row-mate, not a stacked sibling: no top margin, pushed to the bar's far
+   edge the way `.ghead .gstamp` (this screen's own header-stamp grammar) is.
+   The trailing void itself is closed by the shrink-wrap above, not by this
+   rule — `margin-left: auto` now only does work on the wrapped narrow layout,
+   where it keeps the stamp on the bar's own right edge. It keeps the `.cnx-fnote` register it has always
+   had — this is a placement change, not a new register (§4's three-level
+   label ladder is unchanged). */
+.cnxb .cnx-fbar > .anchornote {
+  margin-top: 0;
+  margin-left: auto;
+  text-align: right;
+  padding-left: var(--space-4);
+}
+.cnxb .gatenote {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  border: 1px dashed var(--rule);
+  border-radius: var(--r-pill);
+  padding: 4px 13px;
+  background: var(--sf-raised);
+}
+.cnxb .gatenote .gl { color: var(--text-2); }
+
+/* ---- the group panel (groupPanel :1212) ---- */
+.cnxb .panel {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  margin-top: var(--space-4);
+}
+.cnxb .ghead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.cnxb .ghead .gstamp { margin-left: auto; text-align: right; }
+.cnxb .gnote {
+  color: var(--text-3);
+  margin: 0 0 var(--space-3);
+}
+.cnxb .gnote b { color: var(--text); font-weight: 500; }
+.cnxb .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(410px, 100%), 1fr));
+  gap: 11px;
+  align-items: start;
+}
+.cnxb .filtnote {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--text-3);
+  background: var(--sf-raised);
+  border: 1px dashed var(--rule);
+  border-radius: var(--r-pill);
+  padding: 4px 13px;
+  margin-top: 11px;
+}
+.cnxb .filtnote .gl { color: var(--text-2); }
+.cnxb .legendnote {
+  color: var(--text-3);
+  margin-top: var(--space-4);
+}
+.cnxb .legendnote b { color: var(--text-2); font-weight: 500; }
+
+/* ---- B306 · the whole-board typed absence ----
+   ONE block, not three panel chromes. It keeps the board's own absence grammar
+   (the sentence, the ⊘ count with its denominator, the hover reason) and adds
+   the one thing three empty panels never offered: the control that undoes the
+   filter a person is inside. §7 — "empty states are designed, honest, and
+   compact … never a full-size blank card field". */
+/* U6.4 — the block wears the shared `.absence-plate` (11-absence.css): with
+ * every panel filtered away this prose was the only thing left on the board
+ * and it composited onto the backdrop. The padding below is the LOCAL metric
+ * (the plate contributes fill + hairline + corner, never the metrics) and now
+ * carries a horizontal inset, which `var(--space-4) 0` did not. */
+.cnxb .boardempty {
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 72ch;
+}
+.cnxb .boardempty .beline { color: var(--text-2); }
+.cnxb .boardempty .bemeta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--text-3);
+}
+.cnxb .boardempty .bemeta b { color: var(--text-2); font-weight: 500; }
+.cnxb .boardempty .bemeta .gl { color: var(--text-2); }
+.cnxb .beclear {
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--tr-label);
+  color: var(--text);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  padding: 6px 15px;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+.cnxb .beclear:hover { background: var(--interact); color: var(--accent-ink); border-color: var(--interact); }
+.cnxb .beclear:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+
+/* ---- the capture-surface card (.surf, card :1169) ---- */
+.cnxb .surf {
+  position: relative;
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-md);
+  padding: 13px 15px 14px;
+  background: var(--sf-raised);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.cnxb .surf:hover { border-color: var(--rule); background: var(--sf-raised-2); }
+.cnxb .surf::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  background: var(--cnx-edge, transparent);
+}
+.cnxb .surf.ok { --cnx-edge: var(--good); }
+.cnxb .surf.warn { --cnx-edge: var(--warn); }
+.cnxb .surf.error { --cnx-edge: var(--bad); }
+/* H-4 fix — see the .pip.stale note above this file. */
+.cnxb .surf.stale { --cnx-edge: var(--info); }
+.cnxb .surf.ungraded { --cnx-edge: var(--rule-strong); }
+
+.cnxb .surf .chead {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 1px 11px;
+  align-items: center;
+}
+.cnxb .surf .chead .clogo {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cnxb .surf .cname {
+  grid-column: 2;
+  grid-row: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cnxb .surf .chost {
+  grid-column: 2;
+  grid-row: 2;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cnxb .surf .chealth {
+  grid-row: 1 / 3;
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cnxb .surf .chealth.ok { color: var(--good-ink); }
+.cnxb .surf .chealth.warn { color: var(--warn-ink); }
+.cnxb .surf .chealth.error { color: var(--bad-ink); }
+/* H-4 fix — see the .pip.stale note above this file. */
+.cnxb .surf .chealth.stale { color: var(--info-ink); }
+.cnxb .surf .chealth.ungraded { color: var(--text-3); }
+
+.cnxb .scope {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+  color: var(--text-2);
+}
+.cnxb .scope .sav {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+.cnxb .scope b { color: var(--text); font-weight: 650; }
+.cnxb .scope .hand { color: var(--text); }
+/* the artist a persona belongs to — printed after the persona, in the quieter
+   register, so the two naming systems stay told apart */
+.cnxb .scope .sowner { color: var(--text-3); }
+.cnxb .scope .nohandle { color: var(--text-3); font-style: italic; }
+/* A236 — a stored URL is not a handle: no '@', its own muted mono register,
+   and free to wrap (a long channel URL must not force the card to overflow
+   or force the header row to break its rhythm). */
+.cnxb .scope .acct-src {
+  color: var(--text-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cnxb .cfresh { color: var(--text-2); margin-top: 7px; }
+.cnxb .cfresh b { color: var(--text); font-weight: 650; }
+.cnxb .cfresh .na { color: var(--text-3); font-weight: 400; }
+
+/* ---- the capture-or-lose meter. THREE STATES, ONE GEOMETRY. ---- */
+.cnxb .lose { margin-top: 11px; border-top: 1px solid var(--rule-faint); padding-top: var(--space-3); }
+.cnxb .lose .lhead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.cnxb .lose .lname {
+  color: var(--text-2);
+}
+.cnxb .lose .lnum { color: var(--text); white-space: nowrap; }
+.cnxb .lose .lnum .hard { color: var(--bad-ink); }
+.cnxb .lose .lnum .warn { color: var(--warn-ink); }
+.cnxb .lose .ltrk {
+  position: relative;
+  height: 11px;
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+  overflow: hidden;
+  margin-top: 7px;
+}
+.cnxb .lose .lfill {
+  height: 100%;
+  width: calc(var(--w, 0) * 100%);
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+.cnxb .lose .lfill--narrow { background: var(--warn); }
+.cnxb .lose .lfill--past { background: var(--bad); }
+.cnxb .lose .ltick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--sf-raised); }
+/* A235 fix — the three ticks were `position:absolute` + `left:N%` +
+   `translateX` centring, with NO in-flow sibling for an absolutely
+   positioned, blockified span to size against. In this build's renderer that
+   computed to a genuine ZERO-WIDTH box for the span itself (confirmed:
+   offsetWidth/clientWidth/scrollWidth AND getBoundingClientRect all read 0
+   even though the text painted, and an explicit `width:max-content` did not
+   change it) — the first tick's date then overflowed its own collapsed,
+   `transform:none` box to the left, past `.surf`'s own `overflow:hidden`
+   edge, down to a bare "18". A three-item flex row with `space-between`
+   sidesteps the collapsing box entirely: no `position:absolute`, no
+   percentage `left`, no shrink-to-fit computation for the layout engine to
+   get wrong — the first/last labels sit flush at the track's own edges and
+   the middle ("14d" — always exactly half the stated window) falls between
+   them, which is the same three-point reading the artifact draws. */
+.cnxb .lose .lscale {
+  position: relative;
+  /* B301 — the row was a fixed 12px box built around an 8.5px literal; the
+     three scale labels now sit at the R5 mono floor (11px) and the row is
+     sized by its content instead of by a number tuned to the old cut. */
+  margin-top: 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.cnxb .lose .lscale span {
+  color: var(--text-3);
+  white-space: nowrap;
+  flex: none;
+}
+/* The two absent states keep the meter's geometry and lose its bar — the
+   identical-geometry rule U-09 makes structural for typed absence. */
+.cnxb .lose.unknown .ltrk,
+.cnxb .lose.uncaptured .ltrk { background: transparent; border: 1px dashed var(--rule); }
+.cnxb .lose.unknown .lnum,
+.cnxb .lose.uncaptured .lnum { color: var(--text-3); }
+
+/* ---- the block slots owned by U-61 / U-62 / U-63 ----
+   An UNFILLED slot occupies no space and draws nothing. It is a seam, not a
+   placeholder: a grey bar here would be a claim about runs nobody read. */
+.cnxb .crail-slot:empty,
+.cnxb .crailfoot-slot:empty,
+.cnxb .cdisp-slot:empty,
+.cnxb .steps:empty,
+.cnxb .node:empty { display: none; }
+
+/* ---- the chip row. The chips themselves are U-12's `.chp` family. ---- */
+.cnxb .chps.chips { margin-top: 9px; }
+
+/* ---- the capture actions + the procedure control ---- */
+.cnxb .cact { margin-top: var(--space-3); display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.cnxb .gobtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* B301 · R3 BODY — declared here because `font: inherit` is a shorthand. */
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
+  font-weight: 650;
+  color: var(--text);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  padding: 7px 14px;
+  cursor: pointer;
+  /* D-U60V-1: this is a real <a href="#/sync"> anchor, so the UA underline and
+     link colour have to be neutralised — the control reads as the artifact's
+     `.gobtn`, not as body-copy link text. */
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+.cnxb .gobtn:hover { background: var(--interact); color: var(--accent-ink); border-color: var(--interact); }
+.cnxb .gobtn:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.cnxb .gobtn .arw { transition: transform var(--dur-fast) var(--ease); }
+.cnxb .gobtn:hover .arw { transform: translateX(3px); }
+/* The heaviest ink on the page marks the surfaces that have actually run past
+   their thresholds, rather than twelve identical pills that carry no status. */
+/* H-4 fix — .stale rides the same accented button as .error: the card's TINT
+   changed (it no longer reads as broken), not its urgency to act. A stale
+   card still carries the same "capture is overdue" next action the audit
+   praised, and the button that starts it should stay just as easy to find. */
+.cnxb .surf.error .gobtn,
+.cnxb .surf.stale .gobtn { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.cnxb .howbtn {
+  color: var(--accent-tint-ink);
+  cursor: pointer;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r-pill);
+  padding: 4.5px 12px;
+  background: var(--accent-tint);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+.cnxb .howbtn:hover { background: var(--interact); color: var(--accent-ink); border-color: var(--interact); }
+.cnxb .howbtn:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.cnxb .howbtn.open { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+/* The pending pill still OPENS something, so it is styled as live rather than
+   as a disabled control that silently acts. */
+.cnxb .howbtn.pending {
+  color: var(--text-3);
+  background: var(--sf-raised);
+  border-color: var(--rule-faint);
+  border-style: dashed;
+}
+.cnxb .howbtn.pending:hover { background: var(--sf-raised-2); color: var(--text-2); border-color: var(--rule); }
+.cnxb .howbtn.pending.on { background: var(--sf-raised-2); color: var(--text-2); border-style: solid; }
+.cnxb .pendbox {
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  padding-top: 11px;
+  color: var(--text-2);
+}
+.cnxb .pendbox .pk {
+  color: var(--text-3);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+.cnxb .pendbox b { color: var(--text); font-weight: 650; }
+
+/* ---- the absent-surface card (:1259-1266). MANDATORY, never omitted. ---- */
+.cnxb .absent {
+  border: 1px dashed var(--rule);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  background: transparent;
+}
+.cnxb .absent .ahead { display: flex; align-items: center; gap: 11px; }
+.cnxb .absent .plogo { width: 22px; height: 22px; display: inline-flex; align-items: center; opacity: 0.55; }
+.cnxb .absent .aname { color: var(--text-2); }
+.cnxb .absent .atag {
+  margin-left: auto;
+  color: var(--text-3);
+}
+.cnxb .absent .abody { color: var(--text-2); margin-top: var(--space-2); }
+.cnxb .absent .abody b { color: var(--text); font-weight: 650; }
+
+/* ---- the `.hz` help idiom, and the one shared cursor for it ---- */
+.cnxb .hz { cursor: help; }
+.cnxb .hz:hover { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cnxb .gobtn,
+  .cnxb .gobtn .arw,
+  .cnxb .howbtn,
+  .cnxb .seg button,
+  .cnxb .surf { transition: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CARD DENSITY — OWNER RULING 2026-08-20 item 6
+   "Unbelievably busy... condense or put into the hover format." Target: a card
+   that reads in about two seconds.
+
+   Two moves, no data removed from the VM and none removed from the DOM.
+
+   1 · `.cdet` — the fact-chip row (rows · synced · peer · shared session ·
+       thresholds) folds into a native disclosure that ships CLOSED, carrying
+       its own TRUE count in the summary so the card states how much is folded
+       before the reader opens it. Built in screens/connections/card.js's
+       `renderConnectionChips`; this rule owns only its chrome, and reuses the
+       `.xe-disc` grammar from the evidence rail rather than inventing a
+       second disclosure dialect for the product.
+
+   2 · `.lscale` — the capture-or-lose strip's three-date scale is the strip's
+       verbose annotation, and it is the "hover format" half of the ruling: it
+       is out of the resting card and comes back on hover, on keyboard focus
+       anywhere in the card, and whenever that card's own details disclosure is
+       open. Three ways in, so this is a progressive disclosure and not a
+       mouse-only secret — a keyboard user tabbing to the card's own capture
+       button reveals it, and a touch user who opens the details gets it too.
+       The strip's HEAD, its numeral and its track are untouched: the fact that
+       a window is closing stays on the resting card, and only the three exact
+       dates behind it move. The `title` on the strip is unchanged and still
+       carries the full sentence in every state.
+   ══════════════════════════════════════════════════════════════════════════ */
+.cnxb .surf > .cdet { margin-top: var(--space-2); }
+.cnxb .surf > .cdet > .cdet-sum {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker);
+  letter-spacing: var(--tr-kicker);
+  color: var(--text-3);
+}
+.cnxb .surf > .cdet > .cdet-sum::-webkit-details-marker { display: none; }
+.cnxb .surf > .cdet > .cdet-sum::after {
+  content: '⌄';
+  transition: transform var(--dur-fast) var(--ease);
+}
+.cnxb .surf > .cdet[open] > .cdet-sum::after { transform: rotate(180deg); }
+.cnxb .surf > .cdet > .cdet-sum:hover { color: var(--text-2); }
+.cnxb .surf > .cdet > .cdet-sum:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+.cnxb .surf > .cdet > .cdet-sum > .cdet-n { color: var(--text-2); }
+.cnxb .surf > .cdet > .chips { margin-top: var(--space-2); }
+
+.cnxb .lose .lscale { display: none; }
+.cnxb .surf:hover .lose .lscale,
+.cnxb .surf:focus-within .lose .lscale,
+.cnxb .surf:has(> .cdet[open]) .lose .lscale { display: flex; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   optimize-16 · U6 · item 56 (2026-09-24) — THE STATUS TABLE
+   ──────────────────────────────────────────────────────────────────────────
+   One row per connection (status-table.js) replaces the per-lane card
+   panels: platform · account · lane · last capture · window left · state ·
+   action, with the full card folded into a per-row details row. 1.5 grammar:
+   a raised --sf plate, hairline section rows per lane, Hanken for names and
+   mono only where a cell carries a date or a count. Zero Fraunces here.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ---- the headline strip ---- */
+.cnxb .cst-head {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  display: grid;
+  gap: var(--space-2);
+}
+.cnxb .cst-hmain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+  font-weight: 600;
+  color: var(--text);
+}
+.cnxb .cst-hmain .cst-htext { min-width: 0; }
+.cnxb .cst-hmain .gobtn { margin-left: auto; }
+.cnxb .cst-hmeta {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--text-2);
+}
+.cnxb .cst-hwin { color: var(--text); font-weight: 600; }
+
+/* ---- the table ---- */
+.cnxb .cst {
+  --cst-cols: minmax(0, 1.35fr) minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, .95fr) minmax(0, 1fr) minmax(0, 1.05fr) auto;
+  margin-top: var(--space-4);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.cnxb .cst-hrow,
+.cnxb .cst-row {
+  display: grid;
+  grid-template-columns: var(--cst-cols);
+  align-items: center;
+  column-gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+}
+.cnxb .cst-hrow {
+  background: var(--sf-sunken-2);
+  border-bottom: 1px solid var(--rule);
+}
+.cnxb .cst-th {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.cnxb .cst-grow {
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border-top: 1px solid var(--rule);
+}
+.cnxb .cst-group:first-of-type .cst-grow { border-top: none; }
+.cnxb .cst-gcell {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+.cnxb .cst-gname {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 650;
+  color: var(--text);
+}
+.cnxb .cst-gcount {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  color: var(--text-3);
+}
+.cnxb .cst-gnote {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--text-3);
+  flex: 1 1 18rem;
+}
+.cnxb .cst-gnote b { color: var(--text-2); font-weight: 600; }
+.cnxb .cst-row {
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+  transition: background var(--dur-fast) var(--ease);
+}
+.cnxb .cst-row:hover { background: var(--sf-raised-2); }
+.cnxb .cst-row.open { background: var(--sf-raised-2); }
+.cnxb .cst-row.empty { grid-template-columns: 1fr; }
+.cnxb .cst-c { min-width: 0; display: flex; flex-direction: column; }
+.cnxb .cst-plat { flex-direction: row; align-items: center; gap: var(--space-2); }
+.cnxb .cst-mark { flex: none; display: inline-flex; }
+.cnxb .cst-pname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cnxb .cst-who b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cnxb .cst-lane { color: var(--text-2); font-size: var(--fs-label); }
+.cnxb .cst-sub {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  color: var(--text-3);
+}
+.cnxb .cst-last b { font-weight: 500; }
+.cnxb .cst-win { font-family: var(--font-mono); font-size: var(--fs-stamp); line-height: var(--lh-stamp); color: var(--text); }
+/* optimize-16 fix D — the cell never paints into the State column: the text is
+   the compact "25/28 days" (full sentence in the title), and anything longer
+   still clips to its own track instead of overflowing it. */
+.cnxb .cst-wincell { overflow: hidden; }
+.cnxb .cst-wincell .cst-win { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cnxb .cst-win.warn { color: var(--warn-ink, var(--text)); font-weight: 600; }
+.cnxb .cst-win.hard { color: var(--bad-ink, var(--text)); font-weight: 600; }
+.cnxb .cst-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 500;
+}
+.cnxb .cst-state.error { color: var(--bad-ink, var(--text)); }
+.cnxb .cst-state.ungraded { color: var(--text-3); }
+.cnxb .cst-flag {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--text-2);
+}
+.cnxb .cst-neutral { color: var(--text-2); }
+.cnxb .cst-act { flex-direction: row; align-items: center; justify-content: flex-end; gap: var(--space-2); }
+.cnxb .cst-act .gobtn { padding: var(--space-1) var(--space-3); white-space: nowrap; }
+.cnxb .cst-mirror { font-size: var(--fs-label); color: var(--text-3); }
+.cnxb .cst-more {
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: var(--space-1) var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.cnxb .cst-more:hover,
+.cnxb .cst-more.on { background: var(--sf-sunken); color: var(--text); }
+.cnxb .cst-more:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.cnxb .cst-chev { display: inline-block; transition: transform var(--dur-fast) var(--ease); }
+.cnxb .cst-more.on .cst-chev { transform: rotate(180deg); }
+
+/* ---- a row's details: the connection's own card, unchanged ---- */
+.cnxb .cst-det {
+  padding: 0 var(--space-4) var(--space-4);
+  background: var(--sf-raised-2);
+}
+.cnxb .cst-det .surf,
+.cnxb .cst-det .nodecard { margin: 0; }
+[data-nav="fresh"] .cnxb .cst-det { animation: cst-det-in var(--dur-fast) var(--ease-enter) both; }
+@keyframes cst-det-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ---- narrow: the row becomes a two-line block ---- */
+@media (max-width: 900px) {
+  .cnxb .cst-hrow { display: none; }
+  .cnxb .cst-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--space-1);
+  }
+  .cnxb .cst-lane,
+  .cnxb .cst-wincell { display: none; }
+  .cnxb .cst-act { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cnxb .cst-row,
+  .cnxb .cst-more,
+  .cnxb .cst-chev { transition: none; }
+  [data-nav="fresh"] .cnxb .cst-det { animation: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CONNECTIONS 1.6 — the capture queue, the coverage map, the sources plate,
+   run history (DESIGN-1.6 §5.8, §2.1, §3.2, §6, §7; optimize-16 w2a1, unit
+   2.9, 2026-09-25). Scoped under `.cx16` (screens/connections/cx-view.js).
+   Everything here is CONTENT: opaque surfaces, no backdrop-filter (§2.1).
+   Every layout rule is a container query on the screen root (`cx`) or the
+   map (`cxmap`), never the viewport (§6). Type never scales with width; the
+   TV floor holds (body ≥13px, captions ≥12px, glyphs in cells ≥12px/600).
+   The U-60 board rules above stay until the wave-3 deletion unit (3.2).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.cx16 {
+  container: cx / inline-size;
+  --cx-gap: 20px;
+  --cx-pad: 20px;
+  /* the screen's type ramp (§4.8): named once, used by name. --cx-fs-table
+     is the TV floor for table numbers (§6: ≥14px). */
+  --cx-fs-title: 26px;
+  --cx-fs-table: 14px;
+  --cx-sticky: 76px; /* the hard scroll edge's band (§2.5): the map axis sits directly under it */
+  /* The measured fill, mixed in OKLab. 01-tokens.css mixes --cov-measured in
+     OKLCH, whose hue interpolation between --good (163°) and the surface hue
+     lands on khaki in Daylight and blue in Dusk. Same recipe, straight-line
+     mix, so the quiet fill stays a desaturated green in all three themes
+     (the token fix is requested from unit 1.8). */
+  --cx-measured: color-mix(in oklab, var(--good) 42%, var(--sf-raised));
+  /* §7: a mark's edge clears 3:1 against its plate in all three themes
+     (measured 2026-09-25: 3.2 Daylight, 4.8 Dusk, 5.1 Midnight at 75%), so
+     the fill itself can stay quiet. */
+  --cx-measured-edge: color-mix(in oklab, var(--good) 75%, var(--sf-raised));
+  --cx-warn-edge: color-mix(in oklab, var(--warn) 85%, var(--sf-raised));
+  padding: 0 0 64px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--pp-row);
+  line-height: 1.45;
+  min-width: 0;
+}
+.cx16 p { margin: 0; }
+.cx16 ol, .cx16 ul { list-style: none; margin: 0; padding: 0; }
+
+/* ── header ─────────────────────────────────────────────────────────────── */
+.cx-head { margin: 4px 0 22px; max-width: 78ch; }
+.cx-title { margin: 0; font: 650 var(--cx-fs-title)/1.15 var(--font-sans); letter-spacing: -0.012em; color: var(--text); }
+.cx-side { display: grid; gap: var(--cx-gap); align-content: start; min-width: 0; }
+/* ── plates ─────────────────────────────────────────────────────────────── */
+.cx-plate {
+  min-width: 0;
+  background: var(--sf-raised);
+  border: 1px solid var(--plane-content-rule, var(--rule));
+  border-radius: var(--r-md);
+  box-shadow: var(--elev-1);
+  padding: 18px var(--cx-pad) var(--cx-pad);
+}
+.cx-ph { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
+.cx-ph__txt { min-width: 0; flex: 1 1 260px; }
+.cx-ph__t { margin: 0; font: 600 var(--fs-heading)/1.3 var(--font-sans); letter-spacing: -0.008em; color: var(--text); }
+.cx-ph__sub { margin-top: 3px; font-size: var(--fs-body); line-height: 1.4; color: var(--text-2); }
+.cx-ph__r { flex: none; }
+
+.cx-link {
+  display: inline-flex; align-items: center; gap: 3px;
+  font: 500 var(--fs-body)/1.3 var(--font-sans); color: var(--accent-text, var(--accent));
+  background: none; border: 0; padding: 2px 0; min-height: 24px; cursor: pointer; text-decoration: none;
+}
+.cx-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.cx-chev { width: 11px; height: 11px; flex: none; transition: transform var(--dur) var(--ease-standard); }
+[aria-expanded="true"] > .cx-chev { transform: rotate(90deg); }
+.cx-ic { width: 14px; height: 14px; flex: none; }
+:is(.cx-link, .cx-seg__b, .cx-cap, .cx-disc, .cx-c, .cx-pop__fix, .cx-done__x):focus-visible {
+  outline: var(--focus-w, 2px) solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+/* the segmented control: fill changes only (§3.2, no press bounce) */
+.cx-seg {
+  display: inline-flex; gap: 2px; padding: 2px;
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+}
+.cx-seg__b {
+  font: 500 var(--fs-body)/1 var(--font-sans); color: var(--text-2);
+  padding: 5px 11px; min-height: 26px; border: 0; border-radius: var(--r-sm); background: transparent; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.cx-seg__b:hover { color: var(--text); }
+.cx-seg__b.is-on { background: var(--sf-raised-2); color: var(--text); box-shadow: var(--elev-1), inset 0 0 0 .5px var(--rule); }
+
+/* plain status words and dots (colour always with a word) */
+.cx-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.cx-dot--good { background: var(--good); }
+.cx-dot--warn { background: var(--warn); }
+.cx-err { display: flex; align-items: baseline; gap: 6px; margin-top: 14px; font-size: var(--fs-body); color: var(--text-2); }
+.cx-err__d { font-weight: 500; color: var(--text-2); }
+.cx-empty { margin-top: 14px; font-size: var(--pp-row); color: var(--text-2); }
+.cx-warn { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: var(--fs-body); line-height: 1.4; color: var(--text); }
+.cx-warn .cx-ic { color: var(--warn); margin-top: 2px; }
+.cx-flag {
+  display: flex; gap: 8px; align-items: flex-start;
+  margin-top: 12px; padding: 9px 12px;
+  border-radius: var(--r-md);
+  background: color-mix(in oklab, var(--info) 9%, var(--sf-raised));
+  font-size: var(--fs-body); line-height: 1.4; color: var(--text);
+}
+.cx-flag .cx-ic { color: var(--info); margin-top: 2px; }
+.cx-mono {
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  display: inline-grid; place-items: center;
+  font: 600 var(--pp-meta)/1 var(--font-sans); color: var(--text-2);
+  background: color-mix(in oklab, var(--text) 10%, transparent);
+}
+
+/* ── the queue ──────────────────────────────────────────────────────────── */
+.cx-status {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 14px; padding: 9px 12px;
+  border-radius: var(--r-md);
+  background: color-mix(in oklab, var(--text) 5%, transparent);
+  font-size: var(--fs-body); line-height: 1.4; color: var(--text);
+}
+.cx-items { margin-top: 6px; }
+.cx-item {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px;
+  padding: 16px 0 14px;
+  border-top: 1px solid var(--rule);
+}
+.cx-items > .cx-item:first-child { border-top: 0; }
+.cx-item__b { min-width: 0; }
+.cx-item__g { font: 600 var(--pp-head)/1.4 var(--font-sans); color: var(--text); }
+.cx-item__g .cx-chip { margin-left: 8px; vertical-align: 1px; }
+.cx-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 7px; border-radius: var(--r-sm);
+  font: 600 var(--pp-meta)/1.2 var(--font-sans);
+  color: var(--text-2); background: color-mix(in oklab, var(--text) 8%, transparent);
+}
+.cx-chip .cx-ic { width: 12px; height: 12px; }
+.cx-chip--required_missing, .cx-chip--closing_window { color: var(--warn); background: color-mix(in oklab, var(--warn) 14%, transparent); }
+.cx-item__u { margin-top: 6px; font-size: var(--fs-body); color: var(--text); }
+.cx-item__u b { font-weight: 600; }
+.cx-item__what { color: var(--text-2); }
+
+/* artist sub-rows: inset rows with hairlines, no boxed slabs.
+   2026-09-27: this row lives inside the ~400px `.cx-side` column now, not a
+   full-width `.cx-grid` queue — it never gets the roomy width the old
+   4-track template (`84px name` + a flexible spacer track) was sized for,
+   so the capture button had nowhere to land and wrapped/clipped. Fixed
+   width: avatar | name (ellipsizes) | age chip | ⓘ | button, all one row,
+   nothing wraps. */
+.cx-subs { margin-top: 10px; border-top: 1px solid var(--rule); }
+.cx-sub {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto auto;
+  align-items: center; gap: 4px 8px;
+  padding: 7px 0 7px 2px;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-body);
+}
+.cx-sub--one { margin-top: 10px; padding: 7px 0 7px 2px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.cx-sub__n { min-width: 0; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cx-sub__s { flex: none; white-space: nowrap; color: var(--text-2); }
+
+/* the capture buttons: one tinted (item 1, first artist), the rest quiet */
+.cx-cap {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 28px; padding: 0 12px; border-radius: var(--r-sm);
+  font: 500 var(--fs-body)/1 var(--font-sans); white-space: nowrap; text-decoration: none; cursor: pointer;
+  color: var(--text); background: var(--sf-raised-2);
+  box-shadow: inset 0 0 0 1px var(--rule-strong, var(--rule));
+  transition: transform var(--dur-slow) var(--ease-standard), filter var(--dur-fast) var(--ease-standard);
+}
+.cx-cap:hover { filter: brightness(1.04); }
+.cx-cap:active { transform: scale(.96); filter: brightness(.94); transition-duration: var(--dur-micro); }
+.cx-cap--tint { color: var(--accent-ink); background: var(--accent); box-shadow: none; }
+
+.cx-disc {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 8px; padding: 2px 0; min-height: 24px;
+  font: 500 var(--fs-body)/1.3 var(--font-sans); color: var(--text-2);
+  background: none; border: 0; cursor: pointer;
+}
+.cx-disc:hover { color: var(--text); }
+
+/* the fold */
+.cx-fold { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.cx-fold__l { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: var(--fs-body); color: var(--text-2); }
+.cx-fold__g { display: inline-flex; gap: 4px; color: var(--text-2); }
+.cx-fold__l .cx-link { margin-left: auto; }
+.cx-fold__rows { margin-top: 8px; }
+.cx-fold__rows li { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: var(--fs-body); border-top: 1px solid var(--rule); }
+.cx-fold__d { margin-left: auto; color: var(--text-3); font-size: var(--fs-body); }
+
+/* the walkthrough preview */
+.cx-walk { margin: 10px 0 2px; padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--text) 5%, transparent); }
+.cx-walk__last { font-size: var(--fs-body); font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.cx-walk__day { color: var(--text-2); font-weight: 400; }
+.cx-walk__note { font-size: var(--fs-body); color: var(--text-2); margin-bottom: 8px; }
+.cx-walk__list { counter-reset: none; }
+.cx-walk__s { padding: 7px 0 7px 10px; border-left: 2px solid transparent; }
+.cx-walk__s + .cx-walk__s { border-top: 1px solid var(--rule); }
+.cx-walk__s.is-focus { border-left-color: var(--accent); }
+.cx-walk__k { font-size: var(--pp-meta); color: var(--text-3); }
+.cx-walk__s.is-needed .cx-walk__k { color: var(--warn); font-weight: 600; }
+.cx-walk__t { font-size: var(--pp-row); font-weight: 500; color: var(--text); }
+.cx-walk__u { font-size: var(--fs-body); color: var(--text-2); }
+.cx-walk__u b { font-weight: 600; color: var(--text); }
+.cx-walk__s.is-skip .cx-walk__t { color: var(--text-2); font-weight: 400; }
+.cx-walk__foot { margin-top: 8px; font-size: var(--pp-meta); color: var(--text-3); }
+
+/* the Next capture card */
+.cx-done {
+  position: relative;
+  margin: 0 0 var(--cx-gap);
+  padding: 14px 44px 14px 18px;
+  border-radius: var(--r-md);
+  background: var(--accent-sf, var(--sf-raised));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 28%, transparent);
+  animation: cx-fade-in var(--dur-slow) var(--ease-enter) both;
+}
+.cx-done__k { font-size: var(--fs-body); color: var(--text-2); }
+.cx-done__t { margin-top: 3px; font-size: var(--pp-head); font-weight: 600; color: var(--text); }
+.cx-done__s { margin-top: 2px; font-size: var(--fs-body); color: var(--text-2); }
+.cx-done__a { margin-top: 10px; }
+.cx-done__x {
+  position: absolute; top: 10px; right: 10px;
+  width: 24px; height: 24px; display: grid; place-items: center;
+  border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-2); cursor: pointer;
+}
+.cx-done__x svg { width: 10px; height: 10px; }
+.cx-done__x:hover { background: color-mix(in oklab, var(--text) 8%, transparent); }
+
+/* capture completed (§3.2): the row leaves, this week's squares crossfade */
+.cx-item.is-leaving { animation: cx-leave var(--dur) var(--ease-standard) forwards; }
+.cx16.is-fresh .cx-gc[data-back="0"] .cx-c { animation: cx-fade-in var(--dur-slow) var(--ease-enter) both; }
+@keyframes cx-leave { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes cx-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── side cards ─────────────────────────────────────────────────────────── */
+.cx-card { padding-bottom: 18px; }
+.cx-sched { margin-top: 12px; }
+.cx-sched__a { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 8px 0; }
+.cx-sched__a + .cx-sched__a { border-top: 1px solid var(--rule); }
+.cx-sched__l { font-size: var(--fs-body); line-height: 1.45; color: var(--text); }
+.cx-sched__l b { font-weight: 600; }
+.cx-sched__o { margin-top: 2px; font-size: var(--fs-body); color: var(--text-2); }
+.cx-fact { margin-top: 8px; font-size: var(--fs-body); color: var(--text-2); }
+.cx-card__act { margin-top: 12px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cx-card__hint { font-size: var(--pp-meta); color: var(--text-3); }
+
+/* ── the coverage map (role=grid) ───────────────────────────────────────── */
+.cx-mapbox { container: cxmap / inline-size; margin-top: 14px; min-width: 0; }
+.cx-map { display: flex; flex-direction: column; min-width: 0; }
+.cx-mr { display: flex; align-items: center; min-height: 34px; }
+.cx-ml { flex: 0 0 250px; width: 250px; min-width: 0; display: flex; align-items: center; gap: 8px; padding-right: 12px; }
+.cx-ml .pp-src { color: var(--text-2); }
+.cx-ml__t { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-body); line-height: 1.3; }
+.cx-ml__t b { font-weight: 600; }
+.cx-ml__k { color: var(--text-3); }
+.cx-ml__n { display: block; font-size: var(--pp-meta); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; }
+.cx-cells { flex: 0 1 auto; display: flex; gap: var(--cov-gap, 4px); min-width: 0; }
+.cx-gc { flex: 0 0 var(--cov-cell, 40px); width: var(--cov-cell, 40px); position: relative; }
+.cx-now { flex: 0 0 130px; width: 130px; padding-left: 14px; font-size: var(--fs-body); line-height: 1.3; color: var(--text-2); overflow-wrap: anywhere; }
+.cx-now--incomplete { color: var(--warn); font-weight: 600; }
+.cx-now--missing { color: var(--bad); font-weight: 600; }
+.cx-now--stopped { color: var(--text-2); font-weight: 600; }
+
+/* the one sticky axis over the map (and the run history under it) */
+.cx-mr--head {
+  position: sticky; top: var(--cx-sticky); z-index: 4;
+  min-height: 28px;
+  background: var(--sf-raised);
+  box-shadow: 0 1px 0 var(--rule);
+}
+.cx-mr--head .cx-ml { font-size: var(--pp-meta); color: var(--text-3); }
+.cx-wk { text-align: center; font-size: var(--pp-meta); color: var(--text-3); white-space: nowrap; }
+.cx-wk.is-now { color: var(--text); font-weight: 600; }
+.cx-now--head { font-size: var(--pp-meta); font-weight: 500; color: var(--text-3); }
+
+.cx-lane { margin-top: 12px; }
+.cx-lane > [role="rowheader"] {
+  flex: 1; padding: 8px 0 4px;
+  font: 600 var(--fs-body)/1.3 var(--font-sans); color: var(--text-2);
+}
+.cx-mr.is-focus { background: color-mix(in oklab, var(--accent) 8%, transparent); border-radius: var(--r-sm); }
+
+/* a square: fill family + pattern + glyph (§7) */
+.cx-c {
+  position: relative;
+  width: var(--cov-cell, 40px); height: 26px;
+  display: grid; place-items: center;
+  padding: 0; margin: 0; border: 0; border-radius: var(--r-sm);
+  font: 600 var(--pp-meta)/1 var(--font-sans); color: var(--text);
+  background: transparent; cursor: pointer;
+  transition: filter var(--dur-fast) var(--ease-standard);
+}
+.cx-c:hover { filter: brightness(1.08); }
+.cx-c.is-open { box-shadow: 0 0 0 2px var(--accent); }
+.cx-c .cx-g { width: 12px; height: 12px; }
+.cx-c .cx-g.t { width: auto; height: auto; font-size: var(--pp-meta); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Collected (quiet) */
+.cx-s--measured, .cx-s--no_new_posts, .cx-s--imported { background: var(--cx-measured); box-shadow: inset 0 0 0 1px var(--cx-measured-edge); }
+.cx-s--imported { color: var(--text-2); }
+.cx-ov--np { position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--text) 55%, transparent); }
+/* Incomplete (warn family) */
+.cx-s--partial { background: linear-gradient(135deg, var(--cx-measured) 0 50%, color-mix(in oklab, var(--warn) 58%, var(--sf-raised)) 50% 100%); box-shadow: inset 0 0 0 1px var(--cx-warn-edge); color: var(--text); }
+.cx-s--zero_read { background: color-mix(in oklab, var(--warn) 22%, var(--sf-raised)); box-shadow: inset 0 0 0 1.5px var(--warn); color: var(--warn); }
+.cx-s--skipped { background: color-mix(in oklab, var(--warn) 8%, transparent); box-shadow: inset 0 0 0 1.5px var(--warn); color: var(--warn); }
+.cx-s--carried { background: transparent; outline: 1.5px dotted var(--warn); outline-offset: -1.5px; color: var(--text-3); }
+/* Missing (bad / neutral) */
+.cx-s--failed {
+  background: repeating-linear-gradient(45deg, color-mix(in oklab, var(--bad) 62%, var(--sf-raised)) 0 2px, color-mix(in oklab, var(--bad) 16%, var(--sf-raised)) 2px 6px);
+  color: var(--text);
+}
+.cx-s--failed .cx-g.t { background: var(--sf-raised); border-radius: var(--r-sm); padding: 1px 4px; color: var(--bad); }
+.cx-s--gap {
+  background: repeating-linear-gradient(135deg, var(--gap-hatch) 0 1.5px, var(--gap-fill) 1.5px 5px);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text-3) 80%, transparent);
+}
+.cx-s--cancelled { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-3); color: var(--text-2); }
+.cx-s--never { background: transparent; outline: 1px dashed color-mix(in oklab, var(--text-3) 70%, transparent); outline-offset: -1px; }
+/* marks: ↻ source changed, ⇄ method seam, a canary dot (health_events only) */
+.cx-mk {
+  position: absolute; top: -6px; right: -5px; z-index: 1;
+  min-width: 15px; height: 15px; padding: 0 2px; border-radius: var(--r-sm);
+  display: grid; place-items: center;
+  font: 600 var(--pp-meta)/1 var(--font-sans); color: var(--text);
+  background: var(--sf-raised); box-shadow: 0 0 0 1px var(--rule-strong, var(--rule));
+}
+.cx-canary { position: absolute; top: -3px; left: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 1.5px var(--sf-raised); }
+
+/* the cell popover: opaque, anchored to its square (§3.2: scale .96 → 1 and opacity over 160ms) */
+.cx-pop {
+  position: absolute; z-index: 20;
+  top: calc(100% + 8px); left: 50%;
+  width: 340px; max-width: min(340px, 80cqw);
+  padding: 14px 16px;
+  text-align: left;
+  background: var(--sf-overlay, var(--sf-raised));
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--elev-modal);
+  transform: translateX(-50%);
+  transform-origin: top center;
+  animation: cx-pop-in var(--dur) var(--ease-enter) both;
+}
+.cx-pop--end { left: auto; right: -4px; transform: none; transform-origin: top right; animation-name: cx-pop-in-end; }
+@keyframes cx-pop-in { from { opacity: 0; transform: translateX(-50%) scale(.96); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes cx-pop-in-end { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.cx-pop__h { font-size: var(--pp-row); color: var(--text-2); }
+.cx-pop__h b { color: var(--text); font-weight: 600; }
+.cx-pop__s { margin-top: 2px; font-size: var(--fs-body); color: var(--text-2); }
+.cx-pop__st { font-weight: 600; color: var(--text); }
+.cx-pop__st.cx-fam--incomplete { color: var(--warn); }
+.cx-pop__st.cx-fam--missing { color: var(--bad); }
+.cx-pop__days { margin-top: 10px; max-height: 260px; overflow: auto; }
+.cx-pop__days li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: var(--fs-body); }
+.cx-pop__day { color: var(--text-2); }
+.cx-pop__what b { display: block; font-weight: 500; color: var(--text); }
+.cx-pop__what span { display: block; font-size: var(--fs-body); color: var(--text-2); }
+.cx-pop__none, .cx-pop__note { margin-top: 10px; font-size: var(--fs-body); color: var(--text-2); }
+.cx-pop__fix {
+  display: inline-flex; align-items: center; margin-top: 12px; min-height: 28px; padding: 0 12px;
+  border: 0; border-radius: var(--r-sm); cursor: pointer; text-decoration: none;
+  font: 500 var(--fs-body)/1 var(--font-sans); color: var(--accent-ink); background: var(--accent);
+}
+
+.cx-mapcap { margin-top: 10px; font-size: var(--pp-meta); color: var(--text-3); }
+
+/* the legend: in-view states grouped by family, one row where it fits */
+.cx-lg { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.cx-lg__fams { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.cx-lg__f { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: var(--fs-body); color: var(--text-2); }
+.cx-lg__fw { font-weight: 600; color: var(--text); }
+.cx-lg__i { display: inline-flex; align-items: center; gap: 6px; }
+.cx-sw { width: 34px; height: 20px; border-radius: var(--r-sm); cursor: default; flex: none; }
+.cx-sw--mk { display: inline-grid; place-items: center; font: 600 var(--pp-meta)/1 var(--font-sans); color: var(--text); background: var(--sf-raised); box-shadow: 0 0 0 1px var(--rule-strong, var(--rule)); position: relative; }
+.cx-sw--mk .cx-canary { position: static; }
+.cx-lg .cx-link { margin-top: 6px; }
+.cx-lg__more { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: var(--fs-body); color: var(--text-2); }
+
+/* ── run history, on the map's week columns ─────────────────────────────── */
+.cx-histbox { margin-top: 10px; }
+.cx-histbox .cx-mr--head { top: var(--cx-sticky); }
+.cx-hrows { margin-top: 2px; }
+.cx-hr { padding: 10px 0 8px; border-top: 1px solid var(--rule); }
+.cx-hrows > .cx-hr:first-child { border-top: 0; }
+.cx-hr__t { font-size: var(--pp-row); font-weight: 600; line-height: 1.4; color: var(--text); }
+.cx-hr__d { margin-top: 1px; font-size: var(--fs-body); color: var(--text-2); }
+.cx-mr--hist { min-height: 22px; margin-top: 4px; }
+.cx-hr__w { font-size: var(--fs-body); color: var(--text-2); white-space: nowrap; }
+.cx-hc { height: 10px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--text) 5%, transparent); }
+.cx-hb { position: absolute; top: 0; bottom: 0; left: calc(var(--a, 0) * 100%); right: calc(var(--b, 0) * 100%); min-width: 3px; border-radius: var(--r-sm); }
+.cx-hb--outage { background: repeating-linear-gradient(45deg, color-mix(in oklab, var(--bad) 75%, var(--sf-raised)) 0 2px, color-mix(in oklab, var(--bad) 30%, var(--sf-raised)) 2px 5px); }
+.cx-hb--stopped { background: color-mix(in oklab, var(--text-3) 60%, var(--sf-raised)); }
+.cx-hb--quiet { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--text-3) 70%, transparent) 0 1.5px, var(--gap-fill) 1.5px 4px); }
+.cx-hr__days { font-size: var(--fs-body); font-weight: 600; color: var(--text); }
+.cx-hist__all { margin-top: 8px; }
+.cx-runs-wrap { margin-top: 10px; max-height: 420px; overflow: auto; overscroll-behavior: contain; border-top: 1px solid var(--rule); }
+.cx-runs-wrap:focus-visible { outline: var(--focus-w, 2px) solid var(--accent-ring); outline-offset: 2px; }
+.cx-runs { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: var(--fs-body); }
+.cx-runs caption { text-align: left; font-size: var(--pp-meta); color: var(--text-3); padding-bottom: 6px; }
+.cx-runs th { position: sticky; top: 0; background: var(--sf-raised); text-align: left; font: 500 var(--pp-meta)/1.3 var(--font-sans); color: var(--text-2); padding: 6px 12px 6px 0; border-bottom: 1px solid var(--rule); }
+.cx-runs td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--rule); color: var(--text); }
+.cx-runs td.n { font-size: var(--cx-fs-table); white-space: nowrap; }
+
+/* ── loading: skeletons at the final geometry (static; no looping motion) ── */
+.cx-skl { margin-top: 12px; }
+.cx-sk { display: block; height: 12px; width: var(--w, 60%); margin: 9px 0; border-radius: var(--r-sm); background: color-mix(in oklab, var(--text) 8%, transparent); }
+/* ── accessibility of materials and motion ──────────────────────────────── */
+@media (prefers-contrast: more) {
+  .cx-plate { border-color: var(--rule-strong, var(--rule)); }
+  .cx-s--gap { box-shadow: inset 0 0 0 1px var(--text-2); }
+}
+html[data-ic="1"] .cx-plate { border-color: var(--rule-strong, var(--rule)); }
+@media (forced-colors: active) {
+  .cx-c { forced-color-adjust: none; border: 1px solid CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-pop, .cx-pop--end { animation: cx-fade-in var(--dur-fast) linear both; }
+  .cx-item.is-leaving { animation: cx-fade-out var(--dur-fast) linear forwards; }
+  .cx16.is-fresh .cx-gc[data-back="0"] .cx-c, .cx-done { animation: cx-fade-in var(--dur-fast) linear both; }
+  .cx-cap, .cx-cap:active { transform: none; transition: filter var(--dur-micro) linear; }
+  .cx-chev { transition: none; }
+}
+html[data-motion="instant"] :is(.cx-pop, .cx-item.is-leaving, .cx-done, .cx16.is-fresh .cx-c) { animation: none; }
+@keyframes cx-fade-out { to { opacity: 0; } }
+
+/* the map shows as many weeks as fit (DESIGN §5.8: floor((w − 250 − 130) / 44),
+   capped at 26); the oldest week is hidden first. Generated: one rule per
+   week counted back from this week (`data-back`). */
+@container cxmap (width < 600px) { .cx-mapbox [data-back="4"] { display: none; } }
+@container cxmap (width < 644px) { .cx-mapbox [data-back="5"] { display: none; } }
+@container cxmap (width < 688px) { .cx-mapbox [data-back="6"] { display: none; } }
+@container cxmap (width < 732px) { .cx-mapbox [data-back="7"] { display: none; } }
+@container cxmap (width < 776px) { .cx-mapbox [data-back="8"] { display: none; } }
+@container cxmap (width < 820px) { .cx-mapbox [data-back="9"] { display: none; } }
+@container cxmap (width < 864px) { .cx-mapbox [data-back="10"] { display: none; } }
+@container cxmap (width < 908px) { .cx-mapbox [data-back="11"] { display: none; } }
+@container cxmap (width < 952px) { .cx-mapbox [data-back="12"] { display: none; } }
+@container cxmap (width < 996px) { .cx-mapbox [data-back="13"] { display: none; } }
+@container cxmap (width < 1040px) { .cx-mapbox [data-back="14"] { display: none; } }
+@container cxmap (width < 1084px) { .cx-mapbox [data-back="15"] { display: none; } }
+@container cxmap (width < 1128px) { .cx-mapbox [data-back="16"] { display: none; } }
+@container cxmap (width < 1172px) { .cx-mapbox [data-back="17"] { display: none; } }
+@container cxmap (width < 1216px) { .cx-mapbox [data-back="18"] { display: none; } }
+@container cxmap (width < 1260px) { .cx-mapbox [data-back="19"] { display: none; } }
+@container cxmap (width < 1304px) { .cx-mapbox [data-back="20"] { display: none; } }
+@container cxmap (width < 1348px) { .cx-mapbox [data-back="21"] { display: none; } }
+@container cxmap (width < 1392px) { .cx-mapbox [data-back="22"] { display: none; } }
+@container cxmap (width < 1436px) { .cx-mapbox [data-back="23"] { display: none; } }
+@container cxmap (width < 1480px) { .cx-mapbox [data-back="24"] { display: none; } }
+@container cxmap (width < 1524px) { .cx-mapbox [data-back="25"] { display: none; } }
+
+/* The legend names only states in view: an entry carries data-back (the
+   newest week it appears in) and hides with that week above. Under "More
+   states", an in-model state that has fallen out of view (data-mback) shows
+   only while its week is hidden. */
+@container cxmap (width >= 600px) { .cx-mapbox [data-mback="4"] { display: none; } }
+@container cxmap (width >= 644px) { .cx-mapbox [data-mback="5"] { display: none; } }
+@container cxmap (width >= 688px) { .cx-mapbox [data-mback="6"] { display: none; } }
+@container cxmap (width >= 732px) { .cx-mapbox [data-mback="7"] { display: none; } }
+@container cxmap (width >= 776px) { .cx-mapbox [data-mback="8"] { display: none; } }
+@container cxmap (width >= 820px) { .cx-mapbox [data-mback="9"] { display: none; } }
+@container cxmap (width >= 864px) { .cx-mapbox [data-mback="10"] { display: none; } }
+@container cxmap (width >= 908px) { .cx-mapbox [data-mback="11"] { display: none; } }
+@container cxmap (width >= 952px) { .cx-mapbox [data-mback="12"] { display: none; } }
+@container cxmap (width >= 996px) { .cx-mapbox [data-mback="13"] { display: none; } }
+@container cxmap (width >= 1040px) { .cx-mapbox [data-mback="14"] { display: none; } }
+@container cxmap (width >= 1084px) { .cx-mapbox [data-mback="15"] { display: none; } }
+@container cxmap (width >= 1128px) { .cx-mapbox [data-mback="16"] { display: none; } }
+@container cxmap (width >= 1172px) { .cx-mapbox [data-mback="17"] { display: none; } }
+@container cxmap (width >= 1216px) { .cx-mapbox [data-mback="18"] { display: none; } }
+@container cxmap (width >= 1260px) { .cx-mapbox [data-mback="19"] { display: none; } }
+@container cxmap (width >= 1304px) { .cx-mapbox [data-mback="20"] { display: none; } }
+@container cxmap (width >= 1348px) { .cx-mapbox [data-mback="21"] { display: none; } }
+@container cxmap (width >= 1392px) { .cx-mapbox [data-mback="22"] { display: none; } }
+@container cxmap (width >= 1436px) { .cx-mapbox [data-mback="23"] { display: none; } }
+@container cxmap (width >= 1480px) { .cx-mapbox [data-mback="24"] { display: none; } }
+@container cxmap (width >= 1524px) { .cx-mapbox [data-mback="25"] { display: none; } }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CONNECTIONS — owner-approved redesign, 2026-09-27 (.sa-work/mocks/
+   connections). The health bar, the platform tile map, the This week /
+   window / runs / sign-ins column and the platform detail sheet. Content
+   surfaces: opaque, no backdrop-filter, sentence case, token colours only.
+   ══════════════════════════════════════════════════════════════════════════ */
+.cx16 { --cx-signin: color-mix(in oklab, var(--warn) 55%, var(--bad)); }
+.cx-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; max-width: none; }
+.cx-head__main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+/* 1.9 Task 21: the workspace's captures to do (the sidebar's and Today's number). */
+.cx-head__count { margin: 0; font-size: var(--fs-body); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.cx-sp { flex: 1 1 auto; }
+.cx-sdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--good); }
+.cx-sdot--due { background: var(--warn); }
+.cx-sdot--signin { background: var(--cx-signin); }
+.cx-sdot--broken { background: var(--bad); }
+.cx-sdot--unscheduled { background: transparent; box-shadow: inset 0 0 0 1.5px var(--rule-strong); }
+.cx-health { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; }
+.cx-hbar { display: flex; gap: 2px; width: 280px; height: 10px; border-radius: var(--r-pill); overflow: hidden; }
+.cx-hbar i { display: block; height: 100%; width: var(--w); }
+.cx-hb-fine { background: var(--good); opacity: .75; }
+.cx-hb-due { background: var(--warn); }
+.cx-hb-signin { background: var(--cx-signin); }
+.cx-hb-broken { background: var(--bad); }
+.cx-hb-unscheduled { background: var(--rule); }
+.cx-hlegend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-label); color: var(--text-2); font-weight: 500; }
+.cx-hl { display: inline-flex; align-items: center; gap: 6px; }
+.cx-hl b { color: var(--text); font-weight: 700; }
+.cx-hl.is-zero, .cx-hl.is-zero b { color: var(--text-3); }
+
+.cx-grid2 { display: grid; gap: var(--cx-gap); grid-template-columns: minmax(0, 1fr) 420px; align-items: start; }
+.cx-grid2 > .cx-side { grid-template-columns: minmax(0, 1fr); }  /* one column, always; the old .cx-grid 2-up rule is now scoped under `.cx-grid` (line ~1663) so it can't reach here — this is just belt-and-suspenders */
+@container cx (width < 1000px) { .cx-grid2 { grid-template-columns: minmax(0, 1fr); } }
+.cx-platforms { display: grid; gap: var(--cx-gap); min-width: 0; }
+
+.cx-art__h { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.cx-art__t { margin: 0; font: 650 var(--pp-head)/1.2 var(--font-sans); letter-spacing: -0.01em; color: var(--text); }
+.cx-art__m { font-size: var(--fs-label); color: var(--text-3); }
+.cx-lane2 { display: flex; align-items: center; gap: 6px; margin: 16px 0 8px; font-size: var(--fs-label); font-weight: 600; color: var(--text-3); }
+.cx-art__h + .cx-lane2 { margin-top: 4px; }
+.cx-lane2__r { flex: 1; height: 1px; background: var(--rule-faint); }
+.cx-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 8px; }
+.cx-tile { position: relative; min-width: 0; border-radius: var(--r-lg); background: var(--sf-sunken); border: 1px solid transparent;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
+.cx-tile:hover { background: var(--sf-raised-2); border-color: var(--rule); box-shadow: var(--elev-1); }
+.cx-tile.is-open { background: var(--sf-raised-2); border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--accent-sf); }
+.cx-tile--due, .cx-tile--signin { background: color-mix(in oklab, var(--warn-sf) 70%, var(--sf-sunken)); border-color: color-mix(in oklab, var(--warn) 30%, transparent); }
+.cx-tile--broken { background: color-mix(in oklab, var(--bad-sf) 70%, var(--sf-sunken)); border-color: color-mix(in oklab, var(--bad) 30%, transparent); }
+.cx-tile--sk { height: 104px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+.cx-tile__main { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 12px 12px 10px; cursor: pointer; border-radius: inherit; min-width: 0; }
+.cx-tile__main:focus-visible { outline: 2px solid var(--interact); outline-offset: 2px; }
+.cx-tile__top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cx-tile__n { flex: 1; min-width: 0; font-weight: 650; font-size: var(--fs-body); color: var(--text); overflow-wrap: break-word; }
+.cx-tile__h { font-size: var(--fs-label); color: var(--text-3); overflow-wrap: anywhere; }
+.cx-tile__h em { font-style: normal; color: var(--text-2); font-weight: 500; }
+.cx-tile__why { font-size: var(--fs-label); font-weight: 600; color: var(--warn-ink); }
+.cx-tile--broken .cx-tile__why { color: var(--bad-ink); }
+.cx-fbar { display: block; height: 4px; border-radius: var(--r-pill); background: color-mix(in oklab, var(--rule-faint) 70%, var(--sf-sunken)); overflow: hidden; }
+.cx-fbar i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--good); opacity: .7; }
+.cx-fbar--unscheduled { background: var(--rule-faint); }
+.cx-tile__foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-height: 22px; }
+.cx-tile__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); max-width: 100%; }
+.cx-tile:has(.cx-tact) .cx-tile__foot { padding-bottom: calc(var(--space-6) + var(--space-1)); }
+.cx-tile:has(.cx-tact) .cx-tile__chips { padding-right: calc(var(--space-8) + var(--space-6)); }
+.cx-tile__age { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); min-width: 0; }
+.cx-tile__open {  font-size: var(--fs-label); font-weight: 650; color: var(--accent-text); }
+.cx-tact { position: absolute; right: 10px; bottom: 9px; font-size: var(--fs-label); font-weight: 650; color: var(--accent-text); padding: 2px 8px; border-radius: var(--r-sm); text-decoration: none; }
+.cx-tact:hover { background: var(--accent-sf); }
+.cx-tact--tint { background: var(--accent); color: var(--accent-ink); }
+.cx-tact--tint:hover { background: var(--accent); filter: brightness(1.06); }
+.cx-tact--warn { color: var(--warn-ink); }
+.cx-tact:focus-visible { outline: 2px solid var(--interact); outline-offset: 2px; }
+.cx-chip--scope { font-size: var(--fs-label); padding: 0 6px; }
+.cx-chip--fine, .cx-chip--st-fine { background: var(--good-sf); color: var(--good-ink); }
+.cx-chip--st-due, .cx-chip--st-signin { background: var(--warn-sf); color: var(--warn-ink); }
+.cx-chip--st-broken { background: var(--bad-sf); color: var(--bad-ink); }
+.cx-chip--acc { background: var(--accent-sf); color: var(--accent-text); }
+.cx-chip .cx-sdot { margin-right: 5px; }
+
+.cx-ch { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 12px; }
+.cx-ch__t { flex: 1 1 auto; min-width: 0; margin: 0; font: 650 var(--pp-head)/1.2 var(--font-sans); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cx-ch__m { font-size: var(--fs-label); color: var(--text-3); white-space: nowrap; }
+.cx-q .cx-item { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--rule-faint); }
+.cx-q .cx-item:first-child { border-top: 0; }
+.cx-item__ck { width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; border: 1.5px solid var(--rule-strong); }
+.cx-q .cx-item__g { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.cx-q .cx-item__gt { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.cx-q .cx-item__gt b { font-weight: 600; color: var(--text); }
+.cx-item__what { font-size: var(--fs-label); color: var(--text-2); }
+.cx-q .cx-sub__s { font-size: var(--fs-label); color: var(--text-2); }
+
+.cx-cd__n { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.cx-cd__big { font-size: var(--fs-figure); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+.cx-cd__of { color: var(--text-3); font-weight: 500; flex: 1; }
+.cx-cd { display: grid; grid-template-columns: repeat(28, 1fr); gap: 2px; height: 14px; }
+.cx-cd i { border-radius: var(--r-sm); background: color-mix(in oklab, var(--good) 55%, var(--sf-raised)); }
+.cx-cd i.is-used { background: var(--rule-faint); }
+.cx-cd i.is-today { background: var(--text-2); }
+.cx-cd__ax { display: flex; justify-content: space-between; margin-top: 6px; font-size: var(--fs-label); color: var(--text-3); }
+
+.cx-wk { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cx-wd { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0 6px; border-radius: var(--r-md); background: var(--sf-sunken); }
+.cx-wd.is-today { box-shadow: inset 0 0 0 1.5px var(--rule-strong); }
+.cx-wd__n { font-size: var(--fs-label); font-weight: 600; color: var(--text-3); }
+.cx-wd__d { font-size: var(--fs-label); font-weight: 650; color: var(--text); }
+.cx-wd__r { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 17px; max-width: 30px; align-content: center; }
+.cx-rdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--text-3); }
+.cx-rdot--team { width: 17px; border-radius: var(--r-sm); background: var(--accent); box-shadow: none; }
+.cx-wleg { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: var(--fs-label); color: var(--text-3); }
+.cx-wleg > span { display: inline-flex; align-items: center; gap: 5px; }
+.cx-wchip { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.cx-wchip .cx-chip { display: inline-flex; align-items: center; gap: 5px; }
+.cx-sil { display: flex; align-items: center; gap: 8px; }
+.cx-sil b { font-weight: 600; }
+.cx-sess { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: var(--fs-label); color: var(--text-3); }
+.cx-si-list { margin-top: 8px; display: grid; gap: 4px; font-size: var(--fs-label); color: var(--text-2); }
+.cx-si-list li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; }
+
+.cx-back { margin-bottom: 14px; }
+.cx-back .cx-chev { transform: rotate(180deg); }
+.cx-pane { display: grid; gap: var(--cx-gap); }
+.cx-pane > .cx-plate { grid-area: auto; }
+
+/* 2026-09-27: sits below the topbar, the same `top: var(--topbar-h)` recipe
+   the Journal dock and Explore's compare drawer use (30-journal.css,
+   22-explore-cmp.css) — the sheet was painting straight over the toolbar's
+   Search pill / Journal / bell / avatar instead of clearing them. */
+.cx-scrim { position: fixed; top: var(--topbar-h); right: 0; bottom: 0; left: 0; z-index: 40; background: color-mix(in oklab, var(--text) 22%, transparent); animation: cx-fade-in var(--dur) ease both; }
+.cx-sheet { position: fixed; top: calc(var(--topbar-h) + 12px); right: 12px; bottom: 12px; z-index: 41; width: min(560px, calc(100vw - 24px)); display: flex; flex-direction: column;
+  background: var(--sf-raised-2); border: 1px solid var(--rule-faint); border-radius: var(--r-lg); box-shadow: var(--elev-2); overflow: hidden;
+  animation: cx-sheet-in var(--dur-slow) var(--ease-enter) both; }
+@keyframes cx-sheet-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.cx-sheet__top { display: flex; align-items: flex-start; gap: 14px; padding: 20px 22px 16px; border-bottom: 1px solid var(--rule-faint); }
+.cx-sheet__id { flex: 1; min-width: 0; }
+.cx-sheet__t { margin: 0; font: 600 var(--fs-title)/1.1 var(--font-sans); letter-spacing: -0.02em; color: var(--text); }
+.cx-sheet__sub { margin-top: 3px; font-size: var(--fs-label); color: var(--text-3); }
+.cx-sheet__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.cx-sheet__chips .cx-chip { display: inline-flex; align-items: center; }
+.cx-sheet__x { position: static; }
+.cx-sheet__body { flex: 1; overflow: auto; padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 22px; }
+.cx-sheet__acts { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cx-dsec h4 { margin: 0 0 10px; font-size: var(--fs-label); font-weight: 650; color: var(--text-3); }
+.cx-dhist { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
+.cx-dh { height: 26px; border-radius: var(--r-sm); background: var(--cx-measured); box-shadow: inset 0 0 0 1px var(--cx-measured-edge); }
+.cx-dh.cx-fam--incomplete { background: color-mix(in oklab, var(--warn) 35%, var(--sf-raised)); box-shadow: inset 0 0 0 1px var(--cx-warn-edge); }
+.cx-dh.cx-fam--missing { background: repeating-linear-gradient(45deg, color-mix(in oklab, var(--bad) 55%, var(--sf-raised)) 0 3px, var(--sf-raised) 3px 6px); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bad) 60%, var(--sf-raised)); }
+.cx-dh.is-now { outline: 1.5px solid var(--text-2); outline-offset: 1px; }
+.cx-dax { display: flex; justify-content: space-between; margin-top: 5px; font-size: var(--fs-label); color: var(--text-3); }
+.cx-unl { display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-dnote { font-size: var(--fs-label); color: var(--text-2); }
+.cx-seg--wide { display: flex; flex-wrap: wrap; margin-bottom: 8px; }
+.cx-how { display: grid; gap: 6px; margin-top: 10px; }
+.cx-how li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: var(--fs-body); color: var(--text); }
+.cx-how__n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--sf-sunken); font-size: var(--fs-label); font-weight: 700; color: var(--text-2); }
+.cx-dnotes { display: grid; gap: 4px; margin-bottom: 8px; font-size: var(--fs-label); color: var(--warn-ink); }
+.cx-errs { display: grid; gap: 6px; }
+.cx-er { display: grid; grid-template-columns: 76px 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; border-radius: var(--r-md); background: var(--sf-sunken); }
+.cx-er__d { font-size: var(--fs-label); font-weight: 650; color: var(--text); }
+.cx-er__m { display: flex; flex-direction: column; min-width: 0; font-size: var(--fs-label); color: var(--text-2); }
+.cx-er__m b { font-size: var(--fs-body); font-weight: 600; color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .cx-sheet, .cx-scrim { animation: cx-fade-in var(--dur-fast) linear both; } .cx-tile { transition: none; } }
+
+/* site changes (2026-09-30): a platform changed how it serves the numbers.
+   One compact row: logo, "Site changed" chip, plain message, ⓘ, two links. */
+.cx-scs { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cx-sc { display: flex; flex-direction: column; gap: 4px; padding: 9px 12px; border-radius: var(--r-md); background: var(--sf-sunken); }
+.cx-sc__top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.cx-sc__top .cx-chip { display: inline-flex; align-items: center; gap: 5px; }
+.cx-sc__who { font-size: var(--fs-label); color: var(--text-2); }
+.cx-sc__d { margin-left: auto; font-size: var(--fs-label); color: var(--text-3); }
+.cx-sc__m { margin: 0; font-size: var(--fs-body); line-height: 1.4; color: var(--text); overflow-wrap: anywhere; }
+.cx-sc__acts { display: flex; gap: 14px; }
+.cx-sc__b { background: none; border: 0; padding: 2px 0; font: inherit; font-size: var(--fs-label); cursor: pointer; }
+.cx-done--drift .cx-done__k { display: flex; align-items: center; gap: 8px; }
+.cx-done--drift .cx-chip { display: inline-flex; align-items: center; }
+
+
+/* ── anatomy 1.7 (U14): meter in its own panel, balanced columns, panel foot ── */
+.cx-hplate { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.cx-hp { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.cx-hp__t { margin: 0; font: 650 var(--pp-head)/1.2 var(--font-sans); color: var(--text); }
+.cx-hp .cx-health { flex: 1 1 auto; min-width: 0; }
+.cx-hp .cx-hbar { width: min(280px, 100%); }
+.cx-grid2 { align-items: stretch; }
+.cx-platforms, .cx-grid2 > .cx-side { display: flex; flex-direction: column; align-content: normal; }
+.cx-platforms > .cx-plate:last-child, .cx-grid2 > .cx-side > .cx-plate:last-child { flex: 1 1 auto; }
+.cx-pfoot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--rule-faint); }
+.cx-pfoot__warn { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cx-pfoot__links { margin-left: auto; display: flex; align-items: center; gap: var(--space-3); white-space: nowrap; }
+.cx-pfoot .cx-wchip { margin-top: 0; }
+
+/* ── PLAN-TEAM-SYNC U8 · WHO'S RUNNING WHAT (team-capture-view.js) ─────────
+   One row anatomy for every state: service │ the state in words │ Start, with
+   the reason under a disabled Start. No status dots, no icon walls: the only
+   mark is the service's own logo beside its name. Labeled counts head the
+   plate. Nothing animates in on the 30 s re-read (no column flicker); the
+   held row is told apart by its words and a quiet tint, never colour alone. */
+.tcap { display: grid; gap: var(--cx-gap); align-content: start; }
+.tcap .cx-head { margin-bottom: 2px; }
+.tcap-lede { margin-top: 6px; font-size: var(--fs-body); line-height: 1.45; color: var(--text-2); max-width: 62ch; }
+.tcap-plate { padding-bottom: 8px; }
+.tcap-figs { display: flex; gap: 18px; align-items: baseline; }
+.tcap-fig { display: inline-flex; align-items: baseline; gap: 6px; }
+.tcap-fig__n { font: 650 var(--fs-title)/1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--text); }
+.tcap-fig__l { font-size: var(--fs-body); color: var(--text-2); }
+.tcap-rows { margin-top: 12px; }
+.tcap-row {
+  display: grid;
+  grid-template-columns: minmax(128px, 168px) minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--plane-content-rule, var(--rule));
+}
+.tcap-row:first-child { border-top: 0; }
+.tcap-row__svc { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; color: var(--text); }
+.tcap-row__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tcap-row__txt { min-width: 0; }
+.tcap-row__line { color: var(--text); line-height: 1.4; overflow-wrap: anywhere; }
+.tcap-row__sub { margin-top: 2px; font-size: var(--fs-meta); color: var(--text-2); }
+.tcap-row[data-state="held"] .tcap-row__line,
+.tcap-row[data-state="mine"] .tcap-row__line { font-weight: 600; }
+.tcap-row__act { display: grid; justify-items: end; gap: 4px; max-width: 30ch; text-align: right; }
+.tcap-row__why { font-size: var(--fs-meta); line-height: 1.35; color: var(--text-2); }
+.tcap-start { min-width: 76px; }
+.tcap-row--sk { grid-template-columns: minmax(128px, 168px) minmax(0, 1fr); }
+.tcap-row--sync { grid-template-columns: minmax(160px, 240px) minmax(0, 1fr); }
+.tcap-row--sync[data-state="failed"] .tcap-row__line { color: var(--bad); }
+/* §5.3b: the owner's reorganisation on this Mac, one row in words (no buttons);
+   a teammate's head waiting for the rest of it; an unreadable record. */
+.tcap-row--struct[data-state="sharing"] .tcap-row__line,
+.tcap-row--struct[data-state="unknown"] .tcap-row__line { font-weight: 600; }
+.tcap-row--struct[data-state="not_shared"] .tcap-row__line { color: var(--warn-ink, var(--text)); font-weight: 600; }
+.tcap-row--sync[data-state="waiting"] .tcap-row__line { color: var(--text-2); }
+.tcap-row[data-state="corrupt"] .tcap-row__line { color: var(--bad); }
+.tcap-empty { margin-top: 10px; color: var(--text-2); font-size: var(--fs-body); }
+/* U7's last word on a capture: one line of words above the rows. */
+.tcap-notice { margin-top: 10px; font-size: var(--fs-body); line-height: 1.4; color: var(--text-2); overflow-wrap: anywhere; }
+.tcap-notice[data-tone="warn"] { color: var(--warn-ink, var(--text)); font-weight: 600; }
+@container cx (width < 560px) {
+  .tcap-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .tcap-row__txt { grid-column: 1 / -1; grid-row: 2; }
+  .tcap-row__act { grid-row: 1; grid-column: 2; }
+}

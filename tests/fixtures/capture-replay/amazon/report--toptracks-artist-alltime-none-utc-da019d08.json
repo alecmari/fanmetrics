@@ -1,0 +1,119 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/report--toptracks-artist-alltime-none-utc-da019d08",
+  "platform": "amazon",
+  "family": "report",
+  "role": "report",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 195,
+    "recordedAtMs": 1786935877237,
+    "recordedAt": "2026-08-17T03:04:37.237Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://reporting.artists.amazon.com/V1/web/report/-",
+    "urlTemplate": "reporting.artists.amazon.com/V1/web/report/-",
+    "pageUrl": "https://artists.amazon.com/reports/songs",
+    "postDataSummary": {
+      "bytes": 119,
+      "form": "json",
+      "shape": {
+        "artistAsin": "B0N4SQTC4G",
+        "topTracksQueryV2": {
+          "endTime": "2026-08-17T03:04:36.912Z",
+          "resultSize": 300,
+          "timeZone": "UTC"
+        }
+      }
+    },
+    "postDataReconstructed": "{\"artistAsin\":\"B0N4SQTC4G\",\"topTracksQueryV2\":{\"endTime\":\"2026-08-17T03:04:36.912Z\",\"resultSize\":300,\"timeZone\":\"UTC\"}}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1445,
+    "serializedBytes": 897,
+    "recorderTruncated": false
+  },
+  "variant": "topTracks--artist--alltime--none--UTC",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "topTracksInfo": {
+      "trackInfoList": [
+        {
+          "asin": "B0T5LVI3M6",
+          "delta": 0,
+          "globalAsin": "B0T5LVI3M6",
+          "listeners": 0,
+          "streams": 1708
+        },
+        {
+          "asin": "B0KP1DA34X",
+          "delta": 0,
+          "globalAsin": "B0KP1DA34X",
+          "listeners": 0,
+          "streams": 655
+        },
+        {
+          "asin": "B0DNKLRFQG",
+          "delta": 0,
+          "globalAsin": "B0DNKLRFQG",
+          "listeners": 0,
+          "streams": 526
+        },
+        {
+          "asin": "B0VAYS4KQT",
+          "delta": 0,
+          "globalAsin": "B0VAYS4KQT",
+          "listeners": 0,
+          "streams": 386
+        },
+        {
+          "asin": "B0DNKNRCPB",
+          "delta": 0,
+          "globalAsin": "B0DNKNRCPB",
+          "listeners": 0,
+          "streams": 374
+        },
+        {
+          "asin": "B091TKQPQS",
+          "delta": 0,
+          "globalAsin": "B091TKQPQS",
+          "listeners": 0,
+          "streams": 346
+        },
+        {
+          "asin": "B0BHCAX0KE",
+          "delta": 0,
+          "globalAsin": "B0BHCAX0KE",
+          "listeners": 0,
+          "streams": 342
+        },
+        {
+          "asin": "B0EARRT2C6",
+          "delta": 0,
+          "globalAsin": "B0EARRT2C6",
+          "listeners": 0,
+          "streams": 334
+        },
+        {
+          "asin": "T3LKM3N6RD",
+          "delta": 0,
+          "globalAsin": "B0FZH9Q210",
+          "listeners": 0,
+          "streams": 101
+        },
+        {
+          "asin": "B0PAJD4UYX",
+          "delta": 0,
+          "globalAsin": "B0PAJD4UYX",
+          "listeners": 0,
+          "streams": 23
+        }
+      ]
+    }
+  }
+}

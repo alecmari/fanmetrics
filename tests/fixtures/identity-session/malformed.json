@@ -1,0 +1,13 @@
+{
+  "_comment": "LOGIN-UX-1 fixture (finding 5 / judgment A). Every field is wrong-typed, INCLUDING validatedAt (a number here, not even a bogus string) -> binding sanitizes fully to null (a binding is only valid when installationId/role/validatedAt are ALL individually valid) AND session is a bare string, not an object, so it is malformed too -> the whole envelope degrades to 'unavailable', never throws, never fabricates signed-in or owner capabilities.",
+  "binding": {
+    "installationId": 12345,
+    "role": "superuser",
+    "label": 999,
+    "validatedAt": 20260101
+  },
+  "session": "active",
+  "attempt": "yes please",
+  "connection": ["connected"],
+  "lastError": "oops"
+}

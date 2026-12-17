@@ -1,0 +1,45 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/aux-api-measure-configuration--api-measure-configuration-3ac6cb27",
+  "platform": "apple",
+  "family": "aux-api-measure-configuration",
+  "role": null,
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 50,
+    "recordedAtMs": 1786936333463,
+    "recordedAt": "2026-08-17T03:12:13.463Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/configuration",
+    "urlTemplate": "artists.apple.com/api/measure/configuration",
+    "pageUrl": "https://artists.apple.com/ui/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 983,
+    "serializedBytes": 300,
+    "recorderTruncated": false
+  },
+  "variant": "api-measure-configuration",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "listeningNow": "enabled",
+    "shareToSnapchat": "enabled",
+    "shareToFacebook": "enabled",
+    "shareToTwitter": "enabled",
+    "newReleaseInsights": "enabled",
+    "shareToInstagram": "enabled",
+    "insightsModule": "enabled",
+    "instagram": "enabled",
+    "shareArrow": "enabled",
+    "shazamRadioSpins": "enabled",
+    "shareableInsights": "enabled"
+  }
+}

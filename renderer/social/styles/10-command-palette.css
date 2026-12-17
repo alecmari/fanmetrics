@@ -1,0 +1,605 @@
+/* styles/10-command-palette.css — the NAVIGATE verb's command palette + the
+ * `?` keyboard cheat-sheet + coach-marks (W-INT-5,
+ * docs/v5-redesign/INTERACTION-SPEC.md Section 2 VERB 5, Section 7).
+ *
+ * .pal-overlay/.pal-dialog reuse the SAME fixed-scrim-plus-centered-card shape
+ * as .modal-overlay/.modal (00-base.css) — a distinct namespace (not a second
+ * copy of those rules) because the palette needs its own z-index tier (must
+ * sit above a normal modal — a user may summon it while one is open) and its
+ * own listbox-specific chrome (.pal-item/.pal-listbox have no .modal
+ * equivalent). Tokens only — no hardcoded hex/rgb.
+ *
+ * GUARD: never write the two-character sequence star-slash inside a comment
+ * body (CSS comment-poisoning kills every rule after the comment).
+ */
+
+.pal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 950;
+  padding: 12vh 24px 24px;
+  /* dialog.open (MOTION-SPEC §4.2: "scrim leads one frame"). Retimed onto the
+     token ladder — the bare `ease` keyword here was the one raw easing literal
+     left in the shell and it made the palette the only overlay in the app that
+     ignored the motion profile entirely.
+
+     U5.7 · THE SCRIM KEEPS ITS FADE; THE DIALOG DOES NOT GET ONE. A scrim has
+     no source to arrive from — it is the whole viewport dimming, and opacity is
+     the honest and complete description of that. What §8.7 rejects is a
+     SOURCE-ANCHORED surface arriving on opacity alone, which is the
+     `.pal-dialog` next door: it is deliberately left with no entrance at all
+     here rather than given a `slideIn`, because U5.9 wires it to
+     materialize.js and a keyframe applied from this file would be a second
+     clock running against those frames. See the note on `.pal-dialog` below. */
+  animation: fadeIn var(--dur-fast) var(--ease-enter);
+}
+
+/* MATERIAL IS NOT DECLARED HERE. Owner ruling 2026-08-20 item 7 moved this
+   surface's fill, hairline, radius, backdrop-filter and shadow onto the
+   TRANSIENT PLANE in 96-glass.css, alongside `#cfg` and `.xq-chippop`, so the
+   product's one search surface is made of the same material as every other
+   summoned surface. What stays here is geometry only. Do not re-add a
+   `background`/`border`/`box-shadow` to this rule: 96- sorts after 10-, so a
+   duplicate would lose anyway and would only leave two descriptions of one
+   surface to drift apart. */
+.pal-dialog {
+  width: 560px;
+  max-width: 100%;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pal-search-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--plane-transient-rule);
+  flex: 0 0 auto;
+}
+.pal-search-icon { color: var(--text-3); flex: 0 0 auto; display: inline-flex; }
+/* U-LC1 · the input's own containing block for the ghost-completion overlay
+   below — a plain wrapper, no material of its own. */
+.pal-input-wrap { position: relative; flex: 1; display: flex; align-items: center; min-width: 0; }
+.pal-search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--text);
+  position: relative;
+  z-index: 1;
+}
+.pal-search-input::placeholder { color: var(--text-3); }
+/* SEND-BACK DEFECT 16 · a hard 2px rectangular ring (00-base.css's global
+   `input:focus-visible` / `[data-action]:focus-visible`) sat on the hero glass
+   like a stamped box. Softened, not removed: it keeps a real `outline` (so
+   forced-colors mode still paints it), gains the field's own radius, steps
+   further out, and carries a translucent mix of the same --interact hue. */
+/* The 24px line box the satellites' vertical centring is derived from. */
+.pal-search-input { border-radius: var(--r-sm); height: 24px; }
+.pal-search-input:focus-visible {
+  outline-color: color-mix(in oklab, var(--interact) 55%, transparent);
+  outline-offset: 4px;
+}
+.pal-esc-hint { flex: 0 0 auto; }
+
+/* ── U-LC1 · inline ghost completion (APPLE-MOTION-SPEC.md §1.3) ────────────
+   "The field answers first": before any list exists, the top hit's remaining
+   characters ghost inline. `.pal-ghost-q` is an INVISIBLE spacer — it exists
+   only to push `.pal-ghost-rest` past however wide the real typed query
+   rendered, so the dimmed completion lands immediately after the caret with
+   no second measurement. The real `<input>` paints its own query text on top
+   (z-index above), so the shared prefix is covered by the input's own glyphs
+   and only the untyped remainder is visible from the ghost layer beneath. */
+.pal-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  white-space: pre;
+  pointer-events: none;
+  z-index: 0;
+}
+.pal-ghost-q { visibility: hidden; }
+.pal-ghost-rest { color: var(--text-3); }
+.pal-ghost-ic { margin-left: 6px; display: inline-flex; color: var(--text-3); flex: 0 0 auto; }
+
+.pal-cluster:has(.pal-sat[data-scope="screens"]:hover) .pal-scope-hint-item[data-hint="screens"],
+.pal-cluster:has(.pal-sat[data-scope="artists"]:hover) .pal-scope-hint-item[data-hint="artists"],
+.pal-cluster:has(.pal-sat[data-scope="platforms"]:hover) .pal-scope-hint-item[data-hint="platforms"],
+.pal-cluster:has(.pal-sat[data-scope="actions"]:hover) .pal-scope-hint-item[data-hint="actions"] {
+  opacity: 1;
+}
+
+.pal-cluster:has(.pal-sat:hover) .pal-input-wrap:has(.pal-search-input:placeholder-shown) .pal-search-input::placeholder {
+  color: transparent;
+}
+.pal-cluster:has(.pal-sat[data-scope="screens"]:hover) .pal-input-wrap:has(.pal-search-input:placeholder-shown) .pal-ph-item[data-ph="screens"],
+.pal-cluster:has(.pal-sat[data-scope="artists"]:hover) .pal-input-wrap:has(.pal-search-input:placeholder-shown) .pal-ph-item[data-ph="artists"],
+.pal-cluster:has(.pal-sat[data-scope="platforms"]:hover) .pal-input-wrap:has(.pal-search-input:placeholder-shown) .pal-ph-item[data-ph="platforms"],
+.pal-cluster:has(.pal-sat[data-scope="actions"]:hover) .pal-input-wrap:has(.pal-search-input:placeholder-shown) .pal-ph-item[data-ph="actions"] {
+  opacity: 1;
+}
+
+/* ── U-LC1 · the cluster: pill + satellites, one travelling group (§1.2) ────
+   "Four circular glass satellite buttons sit to the pill's RIGHT… they ride
+   with the pill." They are emitted BEFORE the dialog in the markup (tab order,
+   and the U5.9-5 nested-glass scan reads the string, not the DOM) and put back
+   on its right here with `order`. `align-items: flex-start` keeps them level
+   with the search row while the results container grows downward past them. */
+.pal-cluster {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.pal-cluster > .pal-dialog { order: 1; }
+/* optimize-16 item 68 (2026-09-24): the satellites moved INSIDE the pill's
+   search row (they floated outside the dialog as four unlabelled circles).
+   A flat inline group on the pill's own plate — no glass, no centring maths. */
+.pal-satellites {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+}
+/* ── Satellite scope buttons: Screens ⌘1 / Artists ⌘2 / Platforms ⌘3 /
+   Actions ⌘4 — plain icon buttons in the search row (optimize-16 item 68). */
+.pal-sat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.pal-sat:hover { color: var(--text); background: var(--accent-tint); }
+.pal-sat:focus-visible { outline: 2px solid var(--interact); outline-offset: var(--focus-ring-offset-tight); }
+
+/* No hairline (send-back defect 14): the verb-hint row is a caption under the
+   field, not a section of a settings list. ONE rule survives in this dialog —
+   the one under the search field — and it is the seam the pill genuinely has. */
+.pal-hint {
+  padding: var(--space-2) var(--space-4);
+  flex: 0 0 auto;
+}
+.pal-hint .kbd { margin-right: 2px; }
+/* U-LC1 rescue · the wrapper is always emitted so the open palette's skeleton
+   is invariant (components/palette-mount.js patches a fixed region list). An
+   EMPTY wrapper must contribute nothing — no padding, no rule. */
+.pal-hint:empty { display: none; }
+
+/* ── U-LC1 · filter-tab row (§1.3 — "a second, finer scope surface") ────────
+   Renders under the field once results exist; the SAME 'palette-scope'
+   action the satellites use, so a tab click and a satellite click narrow the
+   list identically. */
+.pal-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  flex: 0 0 auto;
+  overflow-x: auto;
+}
+/* Same invariant-skeleton rule as `.pal-hint` above. */
+.pal-filter-tabs:empty { display: none; }
+.pal-ftab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule-strong);
+  background: none;
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pal-ftab:hover { background: var(--bg-2); }
+/* SEND-BACK DEFECT 13 · the count is a BADGE, not a numeral abutting the
+   label — "Screens 1" read as the ⌘1 accelerator. Its own plate, its own
+   measure, and a gap that separates it from the word. */
+.pal-ftab-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: var(--r-pill);
+  background: var(--bg-2);
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  line-height: 16px;
+}
+/* ── U-LC1 · results growth + the two-phase Escape choreography (§1.3/§1.4) ─
+   `.pal-results-grow` wraps `.pal-listbox` (which keeps its own class/id
+   unchanged — the liquid-indicator tablist registration in command-palette.js
+   still resolves `.pal-listbox`/`.pal-item` exactly as before, one level
+   deeper). Every full render replaces this subtree wholesale (app.js's
+   `#app.innerHTML` swap), so a plain CSS *transition* has nothing to
+   transition FROM — these are one-shot entrance/exit `animation`s instead,
+   applied only for the ONE render where the corresponding view-level flag
+   (`justGrew` / `dismissPhase`) is true; the render after that carries no
+   class and the element simply IS its settled state. Reduced motion is the
+   universal `@media (prefers-reduced-motion: reduce)` block in 00-base.css
+   (`animation-duration: 0.001ms !important`) — no separate override needed
+   here. */
+/* GROWTH AND RETRACTION ANIMATE THE REAL HEIGHT, via the one-row `fr` grid.
+   Both beats used to animate `max-height` against a fixed ceiling, and a
+   ceiling is wrong in both directions: BELOW the content it snaps at the end
+   (send-back defect 6's measured 360px vs a 395.5px list), ABOVE it the
+   easing's shape is spent on range the container never covers — and the
+   RETRACTION could not work at all, because an emptied vessel sitting at 49px
+   simply waits until a max-height sweeping down from 70vh finally passes it,
+   which live-QA filmed as thirteen motionless frames.
+
+   A single-row grid at `1fr` resolves to exactly the content's height, and
+   `1fr -> 0fr` interpolates. So the container sweeps between ZERO and ITS OWN
+   NATURAL HEIGHT, whatever that is on the day — no ceiling to guess, no snap,
+   and the whole beat is visible motion. `.pal-grow-inner` is the grid item
+   that has to be able to shrink past its content (`min-height: 0`) and clip
+   while it does (`overflow: hidden`); it also carries the flex column the
+   listbox's own scroll depends on. */
+.pal-results-grow {
+  display: grid;
+  grid-template-rows: 1fr;
+  min-height: 0;
+  overflow: hidden;
+}
+.pal-grow-inner {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+@keyframes pal-grow {
+  from { grid-template-rows: 0fr; opacity: 0.4; }
+  to   { grid-template-rows: 1fr; opacity: 1; }
+}
+/* --ease-standard, not --ease-enter: the expo-out curve covers most of its
+   range in the first sixth of the beat, which reads as a pop with a long tail
+   rather than as growth. */
+.pal-results-grow--in { animation: pal-grow var(--dur-slow) var(--ease-standard); }
+@keyframes pal-retract {
+  from { grid-template-rows: 1fr; opacity: 1; }
+  to   { grid-template-rows: 0fr; opacity: 0; }
+}
+.pal-results-grow--retracting { animation: pal-retract var(--dur) var(--ease-exit) both; }
+@keyframes pal-evaporate {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.98); }
+}
+/* The evaporate marker sits on `.pal-grow-inner`, not on the listbox, so it
+   reaches the FILTER-TAB ROW as well as the rows. The tab row used to be
+   dropped outright at the evaporate edge, which took 40px out of the box in one
+   un-animated frame at the head of the retraction (filmed: 89 → 49). It is
+   content, so it evaporates with the content and then retracts inside the same
+   vessel. */
+.pal-grow-inner--evaporating .pal-item,
+.pal-grow-inner--evaporating .pal-ftab,
+.pal-grow-inner--evaporating .pal-empty {
+  animation: pal-evaporate var(--dur-micro) var(--ease-exit) both;
+}
+
+.pal-listbox {
+  overflow-y: auto;
+  padding: var(--space-2);
+  flex: 1 1 auto;
+  /* U6.7: the containing block for the vertical liquid indicator below. The
+     listbox already scrolls its own content; this only names a coordinate
+     origin and changes no layout. */
+  position: relative;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   U6.7 · THE ACTIVE ROW'S HIGHLIGHT TRAVELS (vertical liquid indicator)
+
+   WHY AN ELEMENT. The rows are rebuilt from a string on every keystroke and
+   on every arrow step, so the highlight — the row's own `background` — has no
+   surviving node to transition on. Identical to `#tabs`'s problem
+   (02-shell-topbar.css) and it takes the identical answer: ONE persistent fill
+   that components/liquid-indicator.js moves, here on `axis: 'y'`.
+
+   WHAT IT CARRIES. `--accent-tint`, W5's active-row tint, unchanged — the
+   indicator paints the SAME value `.pal-item.pal-active` paints below, so the
+   handover changes where the tint is, never what it looks like. The row keeps
+   `--accent-tint-ink` and its two muted children keep their solved colours:
+   the ink never moves, only the plate under it.
+
+   THE INSET IS THE LISTBOX'S OWN PADDING. An absolutely positioned child is
+   laid out against the padding BOX, so `left/right: var(--space-2)` puts the
+   fill exactly on the rows' content column — no new measure, and no raw px.
+
+   NO-JS FALLBACK. `[data-liquid="on"]` is written by the engine in the same
+   synchronous pass that positions the fill. Until then the span is invisible
+   and `.pal-item.pal-active`'s own background is the highlight, exactly as
+   before this unit.
+   ══════════════════════════════════════════════════════════════════════ */
+.pal-liquid {
+  position: absolute;
+  left: var(--space-2);
+  right: var(--space-2);
+  top: 0;
+  height: 0;
+  border-radius: var(--r-sm);
+  background: var(--accent-tint);
+  /* Both edges are driven from the element's own TOP edge, so the transform
+     maps [0, height] onto the [l, r] the engine computes. */
+  transform-origin: 0 0;
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.pal-listbox[data-liquid="on"] .pal-liquid { opacity: 1; }
+.pal-listbox[data-liquid-travel="1"] .pal-liquid { will-change: transform; }
+
+.pal-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--r-sm);
+  border: none;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+/* B-7 FIX — HOVER AND KEYBOARD-ACTIVE ARE NOT THE SAME STATE, so they may not
+   resolve the same declaration. They did: one `background: var(--bg-2)` for
+   both, which meant that the moment the pointer rested anywhere in the list
+   TWO rows read as selected and `aria-activedescendant` pointed at only one of
+   them — the row Enter would actually run was undecidable by eye.
+
+   The split is the house pattern for exactly this pair, not a new invention:
+     · hover  = a neutral wash          (`#content-ptable tbody tr:hover`
+                                         → `--sf-sunken`, 22-content-table.css)
+     · on     = the accent tint + ink   (`tr.open` → `--accent-tint` /
+                                         `--accent-tint-ink`, and
+                                         `.sa-dd-item[aria-selected="true"]`,
+                                         12-dropdown.css:215-217)
+   `--accent-tint-ink` is theme.js's solved foreground FOR `--accent-tint` (it
+   clears the contrast target per seed and per mode), so taking the pair
+   together is what keeps this AA rather than taking the tint alone.
+
+   ORDER IS LOAD-BEARING: both selectors are (0,2,0), so the active rule must
+   stay BELOW the hover rule — a hovered active row must keep reading as the
+   active one. */
+.pal-item:hover {
+  background: var(--bg-2);
+}
+.pal-item.pal-active {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+}
+/* U6.7 · THE HANDOVER, and it keeps the order note above intact: this rule
+   carries one extra attribute (0,3,0 against the active row's 0,2,0), so the
+   indicator becomes the only tint on screen without disturbing the
+   hover-then-active ordering the B-7 fix depends on. The row's INK is
+   untouched — only the plate moved. */
+.pal-listbox[data-liquid="on"] .pal-item.pal-active {
+  background: transparent;
+}
+/* the row's two muted children inherit `color: currentColor` nowhere — they
+   name `--text-3` through `.muted` — so the active row re-points them at its
+   own ink at a reduced weight rather than leaving grey text on a tinted
+   plate. `color-mix` toward the tint, not an alpha, so it composites
+   identically over the opaque inner plate in both modes. */
+.pal-item.pal-active .pal-item-icon,
+.pal-item.pal-active .pal-item-sub,
+.pal-item.pal-active .pal-item-keys {
+  color: color-mix(in oklch, var(--accent-tint-ink) 78%, var(--accent-tint));
+}
+.pal-item-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+}
+.pal-item-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pal-item-label {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pal-item-sub { margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pal-item-keys { flex: 0 0 auto; margin-left: auto; white-space: nowrap; font-family: var(--font-sans); }
+
+.pal-empty {
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+}
+
+/* SEND-BACK DEFECT 14 (taste attempt, final call deferred to Gate B) · four
+   stacked full-width rules — search / satellites / tabs / footer — read as a
+   settings list rather than a Spotlight pill. Three of them are gone: the
+   satellites row left the dialog entirely, and the tab row and this footer
+   drop their hairlines. ONE rule survives, under the search field, because
+   that is the seam the pill genuinely has: field above, results below. */
+.pal-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  flex: 0 0 auto;
+}
+.pal-foot .kbd { margin-right: 2px; }
+
+/* ── `?` keyboard cheat-sheet ── */
+/* U3.4 (audit F-39). The sheet was a 480px card with `max-height: 80vh` inside
+   a `.pal-dialog` that is `overflow: hidden`, holding a table with NO scroll
+   container of its own. Every row past the cap was therefore unreachable —
+   not clipped-but-scrollable, GONE — and at 400% zoom the overlay's own
+   `12vh` top padding ate most of what was left. Three changes, geometry only:
+     1. the inline size shrinks instead of overflowing;
+     2. `.sheet-scroll` is the sheet's single internal scroller (the markup
+        wrapper lives in components/command-palette.js's shortcutSheetHtml);
+     3. the two `nowrap` columns are allowed to wrap once there is no room to
+        keep them on one line.
+   `min-block-size: 0` on the scroller is load-bearing: without it a flex item
+   refuses to shrink below its content and the overflow never engages. */
+.sheet-dialog { inline-size: 480px; max-inline-size: 100%; max-block-size: 80vh; }
+.sheet-scroll {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--plane-transient-rule);
+}
+.sheet-head h2 { font-size: 16px; font-weight: 700; }
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+.sheet-table td {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-meta);
+  border-bottom: 1px solid var(--plane-transient-rule);
+  vertical-align: middle;
+}
+.sheet-table tr:last-child td { border-bottom: none; }
+.sheet-keys { white-space: nowrap; width: 1%; }
+.sheet-keys .kbd { margin-right: 2px; }
+.sheet-verb { width: 1%; white-space: nowrap; letter-spacing: normal; }
+
+/* U3.4 (audit F-39) — HIGH-ZOOM REFLOW. `nowrap` on two of three columns is a
+   fine default at 480px and a defect at a 320px-wide layout viewport (a 1280px
+   window at 400% zoom): the key column alone runs wider than the dialog and
+   pushes the action text off its right edge with nothing to scroll. Below the
+   width where the sheet can still hold its three columns, the two shrink-wrap
+   columns give up `nowrap` and their `width: 1%` claim, and the overlay stops
+   spending 12vh of a very short viewport on top padding. Nothing is hidden and
+   no row is lost — the sheet just gets taller and scrolls inside itself. */
+@media (max-width: 560px) {
+  .sheet-keys,
+  .sheet-verb { white-space: normal; width: auto; }
+  .sheet-table td { padding: var(--space-2); }
+}
+@media (max-height: 620px) {
+  .pal-overlay { padding: var(--space-4) var(--space-4) var(--space-4); }
+  .sheet-dialog { max-block-size: calc(100vh - var(--space-4) * 2); }
+  .pal-dialog { max-height: calc(100vh - var(--space-4) * 2); }
+}
+/* 2026-08-24 · THE SURFACE THAT HAS TO FIT IS THE CLUSTER, NOT THE PILL.
+   U-LC1 made `.pal-cluster` the modal surface — core/overlay-modality.js
+   registers the covering overlay and the focus trap on the cluster, and the
+   four satellites are focusable members of it. The short-viewport escape hatch
+   above budgets the viewport for `.pal-dialog` alone, and below the wrap point
+   the satellites take their own line UNDER the pill, so the cluster stood
+   exactly one satellite row taller than the space it had. Measured by
+   ops/release-gates/reflow-gate.cjs: in a 360x225 viewport the cluster ran
+   from y=16 to y=268 and the wrapped satellite row was off the bottom of the
+   screen (same 43px overrun at 200% and 300% zoom).
+   The pill gives the row its space back. Every term below is this file's own,
+   not a measurement:
+     var(--space-3)                     the cluster's gap, now a ROW gap
+     calc(6px + var(--space-3) + 12px - 17px)   `.pal-satellites`'s centring
+                                        margin, verbatim from its own rule
+     34px                               `.pal-sat`'s height
+   WIDTH BOUND — where the satellites start wrapping. The cluster needs
+   560px (pill) + var(--space-3) gap + 160px of satellites (4 x 34px + 3 x
+   var(--space-2)) = 732px of content box, and this block's padding leaves
+   `100vw - var(--space-4) * 2`, so wrapping begins below 764px of viewport.
+   Applying the shorter ceiling slightly wide of that point only makes the pill
+   shorter than it strictly had to be; it can never make the cluster overflow,
+   which is the direction an inexact bound must fail in. */
+@media (max-height: 620px) and (max-width: 764px) {
+  .pal-dialog {
+    max-height: calc(
+      100vh - var(--space-4) * 2
+      - var(--space-3)
+      - calc(6px + var(--space-3) + 12px - 17px)
+      - 34px
+    );
+  }
+}
+/* 2026-08-24 · AND AT 400% ZOOM THE CAPTIONS YIELD TO THE RESULTS.
+   Measured in the same 360x225 viewport: the pill's four rows are the search
+   field (49px), the verb-hint caption (53px — it wraps to three lines at this
+   width), the results list, and the keyboard footer (53px). 102px of caption
+   inside a 134px pill left the LIST — the only row the palette exists to show
+   — at 0px, which is not a small results list but a broken surface: the gate
+   could not even scroll it.
+   So at viewports this short the two caption rows stand down and the list gets
+   the space back (~85px, about two rows plus its own scroll). This is a real
+   loss and it is named: both rows are teaching aids for keys that keep working
+   — arrows, Enter, Esc, and the verb shortcuts — and every one of them is
+   listed in the `?` cheat-sheet, which is one key away and is measured by the
+   reflow gate as its own surface. Nothing that can only be reached HERE is
+   hidden. Bounded to the same width as the block above, so a short-but-wide
+   window (where the satellites do not wrap and the pill still has room) keeps
+   both captions. */
+@media (max-height: 320px) and (max-width: 764px) {
+  .pal-hint,
+  .pal-foot { display: none; }
+}
+
+/* ── Coach-marks (session-once ghost hints, spec Section 4.2) ── */
+/* OE-U3: color routed through --accent-tint-ink (was: raw --accent as text
+   on its own tint — measured ~3.5-3.9:1, below AA). */
+.coach-mark {
+  display: inline-flex;
+  align-items: center;
+  margin-left: var(--space-2);
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: color-mix(in oklch, var(--accent) 12%, transparent);
+  color: var(--accent-tint-ink);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+}
+.coach-mark:hover { background: color-mix(in oklch, var(--accent) 20%, transparent); }
+.coach-mark:focus-visible { outline: 2px solid var(--interact); outline-offset: var(--focus-ring-offset-tight); }
+
+/* 2026-09-27 optimize-16 cmdk — Spotlight-style groups: Top hit, Answers,
+   Things, Actions; Suggested + Recent when empty; honest "No good match". */
+.pal-group-h {
+  padding: var(--sp-2, 8px) var(--sp-3, 12px) var(--sp-1, 4px);
+  font-size: var(--fs-11, 11px);
+  font-weight: 600;
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+.pal-item--top .pal-item-label { font-weight: 600; }
+.pal-none {
+  padding: var(--sp-3, 12px) var(--sp-3, 12px) var(--sp-1, 4px);
+  color: var(--text-2);
+  font-size: var(--fs-13, 13px);
+}
+.pal-none-s { color: var(--text-3); }

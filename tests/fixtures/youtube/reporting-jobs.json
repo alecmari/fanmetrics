@@ -1,0 +1,15 @@
+{
+  "_comment": "Captured-shape YouTube Reporting API jobs responses. listEmpty = a fresh channel with no jobs; listExisting = a re-connect where every report type already has a job; createdJob = a single POST /jobs response. Six report types: channel_basic_a2, channel_demographics_a1, channel_province_a1, channel_traffic_source_a2, channel_reach_a1, channel_reach_b1.",
+  "listEmpty": { "jobs": [] },
+  "listExisting": {
+    "jobs": [
+      { "id": "job-basic-1", "reportTypeId": "channel_basic_a2", "name": "sa_channel_basic_a2", "createTime": "2026-05-01T00:00:00Z" },
+      { "id": "job-demo-1", "reportTypeId": "channel_demographics_a1", "name": "sa_channel_demographics_a1", "createTime": "2026-05-01T00:00:00Z" },
+      { "id": "job-geo-1", "reportTypeId": "channel_province_a1", "name": "sa_channel_province_a1", "createTime": "2026-05-01T00:00:00Z" },
+      { "id": "job-traffic-1", "reportTypeId": "channel_traffic_source_a2", "name": "sa_channel_traffic_source_a2", "createTime": "2026-05-01T00:00:00Z" },
+      { "id": "job-reach-a-1", "reportTypeId": "channel_reach_a1", "name": "sa_channel_reach_a1", "createTime": "2026-05-01T00:00:00Z" },
+      { "id": "job-reach-b-1", "reportTypeId": "channel_reach_b1", "name": "sa_channel_reach_b1", "createTime": "2026-05-01T00:00:00Z" }
+    ]
+  },
+  "createdJobBasic": { "id": "job-basic-NEW", "reportTypeId": "channel_basic_a2", "name": "sa_channel_basic_a2", "createTime": "2026-06-10T00:00:00Z" }
+}

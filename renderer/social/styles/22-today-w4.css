@@ -1,0 +1,324 @@
+/*
+ * 22-today-w4.css — U-24 · Today widget templates, Accounts / charts batch.
+ *
+ * Owns the body styling for five templates and nothing else:
+ *   account-card · metric-chart · follower-mix · goal-tracker · countdown
+ *
+ * PORTED FROM TODAY-REFINED.html's own stylesheet: the KPI/delta anatomy
+ * :540-551 and :1032-1034 · the capture chart :1040-1060 · the strip legend
+ * :1318-1321 · the capture list :1242-1250 · the KPI one-line fork :1152-1155 ·
+ * the follower mix :788-825 and :1330-1338 · the goal tracker :874-886 and
+ * :1310-1313 · the countdown :894-899 and :1303-1308.
+ *
+ * EVERY SELECTOR IS SCOPED UNDER `.wcard`, matching the convention the w1/w2/w5
+ * partials already landed. Two reasons, and the second is load-bearing:
+ *   1. these are the artifact's own one- and two-letter class names (`.kd`,
+ *      `.gl`, `.cl`, `.cp`, `.mb`, `.cd`) and unscoped they would collide with
+ *      half a dozen screens inside one concatenated bundle — `.chart`, `.kpi`,
+ *      `.kv`, `.goal` and `.gl` all already exist elsewhere in this app;
+ *   2. `.mu`, `.mu .ml`, `.mu .mh` and `.mu .mb` are SHARED with sibling
+ *      batches (movement/matchup in w5, head-to-head in w3). They are
+ *      transcribed byte-faithfully from the artifact and scoped identically, so
+ *      a duplicate declaration resolves to the same rule whichever sorts last.
+ *      THIS FILE ADDS ONLY `.mbp` — the mix's own platform-tinted bar fork —
+ *      and never redeclares the shared primitive.
+ * `.wcard` also covers the TRAY PREVIEW, which is the point: `dock.js`'s
+ * `previewHTML()` wraps its probe in `<section class="wcard">` and calls the
+ * same `renderBody`, so a preview can never grow a different body from the
+ * widget it previews.
+ *
+ * TOKEN TRANSLATION (recorded deviation D-U24-CSS-1, mechanical, not a
+ * redesign) — the artifact's private token names, spoken in this app's one
+ * vocabulary:
+ *     --mono → --font-mono      --disp → --font-display   --ink → --text
+ *     --muted → --text-2        --faint → --text-3        --hairline → --rule
+ *     --hairline2 → --rule-faint  --surface → --sf-raised  --surface2 → --sf-sunken
+ *     --accent (up/ahead) → --good-ink   --red (dn) → --bad-ink
+ *     --amber (behind) → --warn-ink      --blue → --accent
+ * Radii use the canonical --radius-* tokens (v5-design-gate check 5).
+ *
+ * PLATFORM COLOUR arrives as a `--fmpf` custom property or as an inline
+ * `stroke`/`fill` carrying `var(--pf-*)` — the app's own contrast-tuned PAINT
+ * channel (styles/06-platform-hues.css), never a brand hex authored here.
+ */
+
+/* ── KPI anatomy · account-card ──────────────────────────────────────────── */
+.wcard .kpi .kv {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.675rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-top: 3px;
+  letter-spacing: -0.02em;
+}
+.wcard .kpi.kc .kv { font-size: 1.5rem; }
+
+/* The delta chip. Three typed outcomes, three tones — and `.none` is a DASHED
+   outline rather than a tint, because "no capture in this window" is not a
+   measurement and must not wear a measurement's colour. */
+.wcard .kd {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  border-radius: var(--r-pill);
+  padding: 2px 9px;
+  margin-top: 7px;
+}
+.wcard .kd.up { background: color-mix(in oklab, var(--good) 12%, transparent); color: var(--good-ink); }
+.wcard .kd.dn { background: color-mix(in oklab, var(--bad) 12%, transparent); color: var(--bad-ink); }
+.wcard .kd.flat { background: var(--sf-sunken); color: var(--text-2); }
+.wcard .kd.none { background: none; border: 1px dashed var(--rule); color: var(--text-3); }
+.wcard .kdn {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  margin-top: 7px;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+
+/* The 2x1 fork: value and delta on ONE line. */
+.wcard .kline { display: flex; align-items: baseline; gap: 10px; flex-wrap: nowrap; }
+.wcard .kline .kv { margin-top: 2px; }
+.wcard .kline .kd { margin-top: 0; flex: none; }
+
+/* The 1x2 capture list — what makes the tall card a different card. */
+.wcard .caplist { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--rule-faint); }
+.wcard .caphead {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-3);
+  margin-bottom: 5px;
+}
+.wcard .caprow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0 10px;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.wcard .caprow:last-of-type { border-bottom: none; }
+.wcard .caprow .cpd { color: var(--text-2); letter-spacing: normal; }
+.wcard .caprow .cpv { font-variant-numeric: tabular-nums; color: var(--text); }
+.wcard .caprow .cpc { font-size: var(--fs-meta); color: var(--text-3); white-space: nowrap; }
+
+/* ── the capture chart · account-card + metric-chart ─────────────────────── */
+/* The captures ARE the points, the line between two of them is a connector and
+   nothing more, and a stretch with no captures is a BREAK in the path — never a
+   segment drawn across it. There is no fill under the line, because a filled
+   area reads as a continuous quantity. */
+.wcard .chart { width: 100%; height: auto; margin-top: 2px; display: block; }
+.wcard .chart line.gl { stroke: var(--rule-faint); stroke-width: 1; }
+.wcard .chart text.ax {
+  fill: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+}
+.wcard .chart path.cl {
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.wcard .chart circle.cp { stroke: none; }
+.wcard .chart rect.cb { stroke: none; }
+/* the last capture of an account that has since gone silent: HOLLOW, so the
+   series visibly STOPS rather than appearing to continue to the right edge */
+.wcard .chart circle.cend { fill: var(--sf-raised); stroke-width: 1.7; }
+
+.wcard .cscale {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.wcard .clegend { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.wcard .cleg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: 2px 8px 2px 6px;
+  white-space: nowrap;
+}
+.wcard .cleg .swl { width: 13px; border-top-width: 2.5px; border-top-style: solid; }
+.wcard .cleg b { color: var(--text); font-weight: 500; }
+.wcard .cleg em { font-style: normal; color: var(--bad-ink); }
+
+/* THE STRIP FORM — the one-line legend the `row` budget is built around. */
+.wcard .cstrip { display: flex; align-items: center; gap: 6px; margin-top: 6px; overflow: hidden; }
+.wcard .cstrip .cscale { margin-top: 0; flex: none; }
+.wcard .cstrip .cleg { flex: none; }
+
+/* ── follower mix ───────────────────────────────────────────────────────── */
+/* The centre carries the largest share AND the capture date it was read on,
+   because a percentage without its capture date is a claim about now. */
+.wcard .fmix { display: grid; gap: 16px; align-items: start; }
+.wcard .fmix[data-cols="2"] { grid-template-columns: minmax(112px, 168px) minmax(0, 1fr); }
+/* F-20: was `0.14s`. Dimming a donut slice is a hover response, so it takes
+   --dur-hover, the ruled control.hover rung. */
+/* The in-slice brand mark (artifact :5668). The artifact haloes it with a hard
+   white drop-shadow; here the halo is the CARD's own surface, so the mark stays
+   legible against a dark slice in dark mode too — a fixed white glow would be a
+   bright ring on a dark card. */
+/* The label lives INSIDE the hole, so its box is the hole: 25% inset either side
+   keeps every line clear of the ring rather than letting a long persona name run
+   out over the slices. */
+/* F-06 · was 7px. This line is `<persona> · captured <date>` — a CAPTURE DATE,
+   which is the provenance fact the whole widget's honesty rests on, and B301's
+   floor for a mono site carrying a fact is --fs-stamp (11px). It was set at
+   seven. The container is what moved: the label's box is the donut hole, and
+   `.fmc`'s 0 25% inset left only ~95px of a 190px wrapper, which is why the
+   type had been squeezed instead. At 0 14% the box is ~136px, wide enough for
+   the stamp rung to wrap to two honest lines instead of one unreadable one. */
+/* A second persona on the same platform is HATCHED, not recoloured: the colour
+   names the platform and the hatch names the persona. */
+/* The one line the matrix requires on the face: how many accounts the list does
+   not draw, and where the rest are named. */
+/* bars fork — the `.mu` idiom (owned by the w5 partial) with the two additions
+   the mix needs: the bar takes the platform's own paint, so donut and bars
+   encode identically rather than one teaching a colour the other contradicts,
+   and the second persona repeats the donut's hatch. */
+
+/* ── goal tracker ───────────────────────────────────────────────────────── */
+/* Deliberately plain. No pip, no severity tint, no celebration: this is the
+   owner's own target, not a finding, and the kicker says so. The bar draws once
+   to its real length; nothing counts up. */
+.wcard .goal .gv {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-top: 3px;
+}
+.wcard .goal .gv .gvt {
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  color: var(--text-3);
+  letter-spacing: normal;
+}
+.wcard .gtrk {
+  height: 9px;
+  border-radius: var(--r-pill);
+  background: var(--rule-faint);
+  margin-top: 11px;
+  overflow: hidden;
+}
+.wcard .gtrk i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+.wcard .gmark {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  margin-top: 6px;
+}
+.wcard .gpace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--rule-faint);
+}
+.wcard .gpace .gp { min-width: 0; }
+.wcard .gpace.gpline .gp { display: flex; align-items: baseline; gap: 6px; }
+.wcard .gpk {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-2);
+}
+.wcard .gpace.gpline .gpk { font-size: var(--fs-meta); }
+.wcard .gpv {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  margin-top: 4px;
+}
+.wcard .gpace.gpline .gpv { font-size: var(--fs-meta); margin-top: 0; line-height: 1.3; }
+/* Three tones, and the unmodified one is NEUTRAL on purpose: a pace that cannot
+   be measured is not "behind", and colouring it as one would be a verdict the
+   card has just said it cannot reach. */
+.wcard .gverdict {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  line-height: 1.7;
+  margin-top: 10px;
+  color: var(--text-2);
+}
+.wcard .gverdict.gvc { margin-top: 4px; font-size: var(--fs-meta); line-height: 1.5; }
+.wcard .gverdict.ahead { color: var(--good-ink); }
+.wcard .gverdict.behind { color: var(--warn-ink); }
+
+/* ── countdown ──────────────────────────────────────────────────────────── */
+.wcard .cd .cdn {
+  font-family: var(--font-sans); /* U14: Hanken, was Fraunces */
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.wcard .cd .cdu {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-2);
+  margin-top: 9px;
+}
+.wcard .cd .cde { font-size: var(--fs-body); font-weight: 600; line-height: 1.35; margin-top: 11px; }
+.wcard .cd .cdapx {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  color: var(--text-3);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+.wcard .cdcomp { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--rule-faint); }
+.wcard .cd.cdc .cdn { font-size: 34px; }
+.wcard .cd.cdc .cdu { margin-top: 6px; }
+/* A two-column form at 2x1, so the event name and the optional companion figure
+   sit BESIDE the numeral rather than under it — going sideways is what buys the
+   extra facts inside the same 81px. */
+.wcard .cd.cd2 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 18px;
+  align-items: center;
+}
+.wcard .cd.cd2 .cdn { grid-column: 1; grid-row: 1 / 5; font-size: 36px; }
+.wcard .cd.cd2 .cdu { grid-column: 2; margin-top: 0; }
+.wcard .cd.cd2 .cde { grid-column: 2; margin-top: 4px; font-size: var(--fs-meta); }
+.wcard .cd.cd2 .cdapx { grid-column: 2; margin-top: 2px; }
+.wcard .cd.cd2 .cdcomp { grid-column: 2; margin-top: 6px; padding-top: 6px; }
+.wcard .cd.cd2 .cdcomp .gpv { font-size: var(--fs-meta); margin-top: 2px; }

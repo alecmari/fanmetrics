@@ -1,0 +1,158 @@
+/* 24-anat-ask.css — SCREEN-ANATOMY-17 for Ask: the answer header band, the
+   follow-up panel, panel foots, and the Questions home panel. Tokens only.
+   (20-explore.css belongs to another unit; overrides live here.) */
+
+/* ── answer header band: headline + figure + grounding line, one surface ── */
+.xf-band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--card-pad-y, var(--space-4)) var(--card-pad-x, var(--space-5));
+  margin: 0 0 var(--space-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.xf-band > .xf-headline { margin: 0; }
+.xf-band > .xf-figure { margin: 0; }
+.xf-band-meta {
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule-faint, var(--rule-strong));
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--text-3);
+  max-width: var(--measure-working);
+}
+
+/* the scope chips are the band's head row: one hairline, no loose chip row */
+.xf-band-scopes {
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule-faint, var(--rule-strong));
+}
+.expl-chassis .xf-band-scopes .xscopes { margin: 0; max-width: none; }
+
+/* ── panels: one gap between siblings, heads/foots on one line, sans labels ── */
+.xf-panel { box-shadow: var(--shadow-sm); min-width: 0; }
+.xf-panel + .xf-panel { margin-top: var(--space-5); }
+.xf-panel .xf-phead { flex-wrap: nowrap; }
+.xf-panel .xf-kicker {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+/* a head with nothing under it (Timing's scope strip) drops its rule */
+.xf-panel > .xf-phead:only-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+/* single-line kickers stay on one line; their tail lives behind an ⓘ */
+.xf-panel > .xf-phead > .xf-kicker:only-child { min-width: 0; }
+.xf-phead--dual .xf-kicker { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-1); }
+.xf-phead--dual .xf-kicker--spark { grid-column: 3 / 4; justify-content: flex-start; }
+
+/* notes inside a panel read as its foot: label size, sans, one hairline */
+.xf-panel .xf-note,
+.xf-panel .xf-excl,
+.xf-foot > .xf-excl,
+.xf-foot > .xf-note {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--text-3);
+}
+.xf-panel .xf-excl { border-top: 0; padding-top: 0; margin-top: var(--space-2); }
+.xf-foot {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule-faint, var(--rule-strong));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.xf-foot > p { margin: 0; }
+.xf-panel--notes > .xf-foot { margin-top: 0; padding-top: 0; border-top: 0; }
+.xf-panel .xf-liftchart + .xf-note { margin-top: var(--space-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+
+/* growth rows: one meta line, the ⓘ stays on it */
+.xf-subrow { display: flex; align-items: center; gap: var(--space-1); min-width: 0; }
+.xf-subrow > .xf-sub { min-width: 0; flex: 0 1 auto; }
+.xf-subrow > .fk-tip { flex: none; }
+.xf-match-id .xf-when { display: inline-flex; align-items: center; gap: var(--space-1); flex-wrap: nowrap; }
+.xf-drv-label > .xf-note { font-family: var(--font-sans); }
+
+/* ── follow-up panel: Explain, Ask next and the method disclosure together ── */
+.expl-chassis .xask-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--card-pad-y, var(--space-4)) var(--card-pad-x, var(--space-5));
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  box-shadow: var(--shadow-sm);
+  margin-top: 0;
+}
+.expl-chassis .xask-panel-body { display: flex; flex-direction: column; gap: var(--space-4); }
+.expl-chassis .xask-panel .xask-h {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text);
+}
+.expl-chassis .xask-panel .xask-method { border-top: 1px solid var(--rule-faint, var(--rule)); }
+.expl-chassis .xask-panel .xask-panel-body:empty + .xask-method { border-top: 0; padding-top: 0; }
+
+/* ── Ask home: the content edge, and All questions as one panel ── */
+.qlib { max-width: var(--page-max, 1440px); }
+.qlib-cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.qlib-panel {
+  padding: var(--card-pad-y, var(--space-4)) var(--card-pad-x, var(--space-5));
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  box-shadow: var(--shadow-sm);
+}
+.qlib-panel .qlib-gh {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule-faint, var(--rule));
+}
+/* two wide columns; each row is the question, then its figure and chart on a
+   second line that starts at the same x on every row */
+.qlib-panel .qlib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); }
+@media (max-width: 720px) { .qlib-panel .qlib-grid { grid-template-columns: minmax(0, 1fr); } }
+.qlib-panel .qlib-row { flex-direction: column; align-items: stretch; gap: var(--space-1); }
+.qlib-panel .qlib-row-q { min-width: 0; }
+.qlib-panel .qlib-row-f { width: auto; justify-content: space-between; gap: var(--space-3); min-height: 20px; }
+.qlib-panel .qlib-row-p { flex: 1 1 auto; text-align: left; }
+.qlib-panel .qlib-row-c { flex: none; width: 48px; display: inline-flex; justify-content: flex-end; }
+.qlib-panel .qlib-row-c .qlib-mini { width: 48px; height: 16px; }
+
+/* ── growth rows: one sans meta line; the share bar is a thin foot rule ── */
+.xf-grow-row .xf-sub { font-family: var(--font-sans); font-size: var(--fs-label); }
+.xf-grow-row .xf-numsub { font-family: var(--font-sans); font-size: var(--fs-label); }
+.xf-grow-row .xf-vbar {
+  grid-column: 1 / -1;
+  inset: auto auto 0 0;
+  height: 2px;
+  width: calc(var(--w, 0) * 100%);
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  opacity: 0.55;
+}
+.xf-grow-row:hover { background: var(--accent-tint); border-radius: var(--r-sm); }
+/* "Released in window" / "No prior total" are words, not mono pills */
+.xf-badge.new {
+  border-color: transparent;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+}
+
+/* ── drivers rows: relation line is one sans line with its ⓘ ── */
+.xf-drv-rel { font-family: var(--font-sans); font-size: var(--fs-label); }
+.xf-drv-label .xf-subrow { flex-wrap: nowrap; }

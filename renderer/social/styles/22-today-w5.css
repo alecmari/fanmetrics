@@ -1,0 +1,530 @@
+/*
+ * 22-today-w5.css — U-25 · Today widget templates, Social / pins batch.
+ *
+ * Owns the body styling for six templates and nothing else:
+ *   latest-posts · pinned-post · cross-platform-matchup · movement ·
+ *   explore-pin · unsupported-widget
+ *
+ * PORTED FROM TODAY-REFINED.html's own stylesheet: post tiles :630-660 and
+ * :1160-1174 · pinned-post arrangements :735-760 and :1177-1195 · matchup
+ * :900-911 and :1203-1205 · movement :764-774 · the M1 marker :1092-1098 ·
+ * explore pin :888-892.
+ *
+ * TOKEN TRANSLATION (recorded deviation D-U25-CSS-1, mechanical, not a redesign).
+ * The artifact's stylesheet uses its own private token names; this app has one
+ * token vocabulary and the port speaks it:
+ *     --mono → --font-mono      --disp → --font-display   --ink → --text
+ *     --muted → --text-2        --faint → --text-3        --hairline → --rule
+ *     --hairline2 → --rule-faint  --surface2 → --sf-sunken
+ *     --accent (up) → --good-ink  --red → --bad-ink       --blue → --accent
+ * Radii use the canonical --radius-* tokens (v5-design-gate check 5), never raw
+ * px and never the --r-* family.
+ *
+ * NO ENTRANCE MOTION (recorded deviation D-U25-3). The artifact draws the matchup
+ * bars in with `animation: barx` plus a per-bar `animation-delay` ladder. Both
+ * are gone: an index-scaled entrance delay is a mount stagger, banned by
+ * v5-design-gate check 11, and a data bar that animates its own length on mount
+ * is the same claim by another name. The bars render at their measured width.
+ *
+ * NO tile-authored chrome: no card background, no border box, no shadow. The
+ * card is the board's; these rules style content only (B8/B14 — white cards,
+ * content differentiates).
+ *
+ * EVERY SELECTOR IS SCOPED UNDER `.wcard`, matching the convention the w1
+ * partial already landed. Two reasons, and the second is the load-bearing one:
+ *   1. these are the artifact's own very short class names (`.mu`, `.ml`, `.mb`,
+ *      `.xp`, `.pth`) and unscoped they would leak across every screen in a
+ *      single concatenated bundle;
+ *   2. `.mu`, `.mu .ml` and `.mu .mb` are SHARED with sibling batches —
+ *      head-to-head (w3) and follower-mix (w4) emit the same bar primitive. They
+ *      are transcribed byte-faithfully from the artifact and scoped identically,
+ *      so a duplicate declaration in a sibling partial resolves to the same rule
+ *      whichever sorts last. `.artfall` is additionally scoped under `.pth`, so
+ *      this file can never win a cascade over a sibling's own art fallback.
+ * `.wcard` also covers the TRAY PREVIEW, which is the point: `dock.js`'s
+ * `previewHTML()` wraps its probe in `<section class="wcard">` inside `.tprev`
+ * and calls the same `renderBody`, so a preview can never grow a different body
+ * from the widget it previews.
+ */
+
+/* ── post tiles · B2 ────────────────────────────────────────────────────────
+   THE IMAGE RULE, in CSS as well as in copy. A tile shows one of exactly two
+   things: a release cover borrowed from the same artist's catalogue, which
+   always carries the .ptag "stand-in art" badge on its face; or the
+   platform-tinted .artfall card, which carries words and no picture. There is
+   no third state in which an image is present and unlabelled. */
+.wcard .pgrid { display: grid; gap: 14px 14px; }
+
+.wcard .ptile {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+.wcard .ptile:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+  border-radius: var(--r-md);
+}
+
+.wcard .pth {
+  position: relative;
+  display: block;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background-color: var(--sf-sunken);
+}
+.wcard .pth img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.wcard .pth .artfall {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.wcard .pth .artfall .afl { display: flex; }
+.wcard .pth .artfall .afm {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.7;
+  padding: 0 8px;
+}
+
+/* The stand-in tag is not decoration — it is the sentence "this is not the
+   post's own picture", printed on the picture. It rides every density.
+   ITS INK DOES NOT FOLLOW THE THEME, and that is deliberate: the tag sits on
+   `--scrim`, which is a fixed black wash (00-base.css:205) because it has to
+   read over ARBITRARY ARTWORK rather than over a themed surface. A theme-
+   following ink would go dark-on-dark the moment the app switched to dark mode
+   and the one label that must never be missed would disappear. Declared as an
+   element-scoped token so the fixed value is named and auditable rather than
+   inlined at the call site; the declaration lives in 01-tokens.css. */
+.wcard .pth .ptag {
+  position: absolute;
+  left: 7px;
+  bottom: 7px;
+  font-family: var(--font-mono);
+  /* F-06 · was 8px. "Stand-in art" is the one label on this surface that must
+     never be missed, and it was set a pixel and a half below the smallest size
+     the ladder admits. It takes --fs-kicker, the ladder's own uppercase-mono
+     rung: the badge is uppercase, and the post-grid tile it sits on is wide
+     enough that the longer string still fits on one line. */
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--ptag-ink);
+  background: var(--scrim);
+  border-radius: var(--r-pill);
+  padding: 2px 7px;
+}
+.wcard .pth .plg {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  display: flex;
+  background: var(--sf-raised);
+  border-radius: var(--r-sm);
+  padding: 2px;
+}
+
+.wcard .ptile .pmeta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-2);
+  margin-top: 8px;
+}
+.wcard .ptile .pval {
+  display: block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-stamp);
+  color: var(--text);
+  letter-spacing: normal;
+  margin-top: 3px;
+}
+.wcard .ptile .pval span { color: var(--text-3); }
+
+/* ── the posts carousel · WAVE-B-2 (owner request 2026-08-20) ───────────────
+   "the tile sizing is good; make the Posts strip a horizontal carousel that
+   scrolls left/right."
+
+   THE TILE IS UNCHANGED. Every rule here is about the CONTAINER: the same 4:5
+   portrait thumb, the same 8.5px meta line and the same column module the
+   `.pgrid.gport` grid used, now laid on an auto-flow-column track that
+   overflows instead of wrapping. `--pn` still names how many are VISIBLE, so
+   four columns of 281.5px still show four posts — twelve are in the strip.
+
+   THE MOTION IS THE PLATFORM'S. `scroll-snap-type: x mandatory` plus the OS's
+   own momentum is the whole carousel: no JS scroll loop, no transform ladder,
+   nothing that can fight a trackpad mid-gesture. `handlers.js`'s `posts-page`
+   verb calls `scrollBy({behavior:'smooth'})` so the chevrons ride the same
+   scroller rather than animating a second way. No keyframes are declared here,
+   so nothing loops (design gate check 10) and nothing staggers (check 11). */
+.wcard .pcar-wrap { position: relative; }
+
+.wcard .pcar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--pn, 4) - 1) * 14px) / var(--pn, 4));
+  gap: 0 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 0;
+  scrollbar-width: none;
+  /* The strip is the focusable control (the chevrons are aria-hidden pointer
+     affordances), so it carries the ring rather than a child. */
+  border-radius: var(--r-md);
+}
+.wcard .pcar::-webkit-scrollbar { width: 0; height: 0; }
+.wcard .pcar:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+.wcard .pcar > .ptile { display: block; scroll-snap-align: start; }
+.wcard .pcar .pth { aspect-ratio: var(--ratio-feed); height: auto; min-height: 0; }
+.wcard .pcar .pmeta { margin-top: 7px; font-size: var(--fs-meta); letter-spacing: 0.02em; }
+
+/* The edge affordance: a small round chevron over the thumb's vertical middle,
+   only as loud as it needs to be to say the strip continues. It sits on the
+   card's own surface rather than on a scrim, because a scrim over a post's
+   picture would darken the one thing the tile exists to show. */
+.wcard .pcar-nav {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  top: 32%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--sf-raised-2);
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  line-height: 1;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard);
+}
+.wcard .pcar-nav.prev { left: -7px; }
+.wcard .pcar-nav.next { right: -7px; }
+.wcard .pcar-nav:hover { color: var(--text); }
+.wcard:hover .pcar-nav,
+.wcard .pcar:focus-visible ~ .pcar-nav { opacity: 1; }
+/* An arranged card is an object, not a scroller: the chevrons disappear with
+   every other view-mode affordance while the board is being edited. */
+.board-page.editing .wcard .pcar-nav { display: none; }
+
+.wcard .pstack { display: grid; gap: 8px; }
+.wcard .pstack .ptile {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 2px 11px;
+  align-items: center;
+}
+.wcard .pstack .pth { grid-column: 1; grid-row: 1 / 4; width: 88px; aspect-ratio: var(--ratio-feed); }
+.wcard .pstack .pmeta { grid-column: 2; margin-top: 0; }
+.wcard .pstack .pval { grid-column: 2; margin-top: 4px; }
+.wcard .pstack .ppp { grid-column: 2; }
+
+/* ── pinned post · C4 ───────────────────────────────────────────────────────
+   Reuses the post tile parts wholesale — .pth, .artfall, .ptag, .pmeta, .pval
+   all come from the posts strip — and adds exactly one thing of its own: .ppp,
+   the progress line, which is a TYPED SENTENCE rather than a number when the
+   captures cannot support a number. */
+.wcard .pplist .ptile {
+  display: grid;
+  /* F-06 container fix — see `.pplist .pth .ptag` below. 44 -> 64px is what
+     buys the stand-in-art badge a legible rung; the text column is
+     minmax(0, 1fr) and simply takes 20px less. */
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 1px 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule-faint);
+  align-items: center;
+}
+.wcard .pplist .ptile:first-of-type { padding-top: 0; }
+.wcard .pplist .ptile:last-of-type { border-bottom: none; padding-bottom: 0; }
+/* At this density the fallback's wording will not fit, but the "stand-in art"
+   tag still must — an image that is not the post's own picture says so at every
+   density.
+
+   F-06 · THE TAG USED TO SAY SO AT 6px. That is not a small type size, it is
+   below the size at which this typeface renders as words, and it was carrying
+   the one fact on the tile that changes what the picture MEANS. Shrinking the
+   type until the label fit the box was the wrong half of the trade to give up.
+   The box moved instead: the thumb goes 44 -> 64px (the text column absorbs
+   it), the override drops its font-size entirely so the badge inherits the
+   tile's --fs-kicker rung, and the badge is allowed to WRAP inside the tile
+   rather than being scaled down until it does not. */
+.wcard .pplist .pth {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  align-self: start;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-sm);
+}
+.wcard .pplist .pth .afm { display: none; }
+.wcard .pplist .pth .ptag {
+  left: 3px;
+  bottom: 3px;
+  right: 3px;
+  padding: 1px 4px;
+  letter-spacing: normal;
+  white-space: normal;
+  line-height: 1.05;
+  text-align: center;
+}
+.wcard .pplist .pmeta { grid-column: 2; margin-top: 0; }
+.wcard .pplist .pval { grid-column: 2; margin-top: 1px; }
+.wcard .pplist .ppp { grid-column: 2; }
+
+.wcard .ptile .ppp {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  line-height: 1.65;
+  margin-top: 3px;
+  color: var(--text-2);
+}
+.wcard .ptile .ppp.up { color: var(--good-ink); }
+.wcard .ptile .ppp.dn { color: var(--bad-ink); }
+.wcard .ptile .ppp.flat,
+.wcard .ptile .ppp.none { color: var(--text-3); }
+
+/* Three portrait arrangements, one per (size, count) the budget allows. Every
+   thumb is 4:5 or taller; none of them is a landscape crop. */
+.wcard .ppone .pth { width: 124px; aspect-ratio: var(--ratio-feed); height: auto; }
+.wcard .ppone .pmeta { margin-top: 8px; }
+
+.wcard .ppwide .ptile {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 2px 14px;
+  align-items: center;
+}
+.wcard .ppwide .pth { grid-column: 1; grid-row: 1 / 5; width: 190px; aspect-ratio: var(--ratio-feed); height: auto; }
+.wcard .ppwide .pmeta { grid-column: 2; margin-top: 0; }
+.wcard .ppwide .pval { grid-column: 2; }
+.wcard .ppwide .ppp { grid-column: 2; }
+
+.wcard .pprows { display: grid; gap: 12px; }
+/* 84px, not 92: two 4:5 tiles + the provenance line + the +N row must SUM inside
+   the 267px budget — at 92px the +N overflowed the card by 1.5px and was
+   unreachable. The +N affordance is load-bearing: it is the only route to the
+   pins past the budget. */
+.wcard .pprows .ptile {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 2px 11px;
+  align-items: center;
+}
+.wcard .pprows .pth { grid-column: 1; grid-row: 1 / 5; width: 84px; aspect-ratio: var(--ratio-feed); height: auto; }
+.wcard .pprows .pmeta { grid-column: 2; margin-top: 0; }
+.wcard .pprows .pval { grid-column: 2; }
+.wcard .pprows .ppp { grid-column: 2; }
+
+.wcard .ppprov {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  line-height: 1.6;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule-faint);
+}
+
+/* ── cross-platform matchup ─────────────────────────────────────────────────
+   B5: the label sits ABOVE its bar, never beside or over it. */
+.wcard .mu { padding: 9px 0; border-bottom: 1px solid var(--rule-faint); }
+.wcard .mu:last-of-type { border-bottom: none; padding-bottom: 0; }
+.wcard .mu .ml { display: flex; align-items: center; gap: 8px; font-size: var(--fs-meta); }
+.wcard .mu .ml b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  margin-left: auto;
+  font-size: var(--fs-kicker);
+}
+/* The bar is a VALUE, not a platform identity. On this board blue means
+   watch/interactive and green means ok, so painting Instagram blue and YouTube
+   green would spend two status colours on two things that have no status. The
+   logo already names the platform; the bar is left neutral and only its length
+   carries meaning. */
+.wcard .mu .mb {
+  height: 7px;
+  border-radius: var(--r-pill);
+  margin-top: 6px;
+  background: var(--rule-strong);
+}
+/* 2026-09-24 optimize-16 Layout F: two rows + "+N more" measured 2px past the
+   2x1 body at both widths — the more-link's bottom edge was cut. */
+
+/* 2026-09-24 optimize-16 Layout F: at 2x1 the shared digest grid
+   (auto-fit, 132px floor) fits only two cells once the card is under ~444px of
+   content (a 1280 window), so Likes wrapped to a second row under the body's
+   clip edge — a hidden number. Movement always has exactly three cells: three
+   fixed columns, and the numeral steps down with the row's own width
+   (container units) instead of overflowing it. */
+
+/* ── movement · C1 ──────────────────────────────────────────────────────────
+   No new number idiom: this is the digest's own .dnums/.dnum/.dn/.dl (owned by
+   the w1 partial), which is why the register reads identically. One thing is
+   added — .dsub, the measurability line — because a movement total that does not
+   print how many items it could actually measure is a total that quietly counts
+   silence as zero.
+   The number stays INK even when negative. Elsewhere on this board a red number
+   is a finding; a follower count that went down between captures is a direction,
+   not a status, and at 40px red would read as an alarm. The sign carries it. */
+.wcard .dnum .dsub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  margin-top: 5px;
+  line-height: 1.6;
+}
+/* TODAY-REFINED.html:774. The `.wcard` scoping prefix belongs ONLY on the
+   selector — a previous pass injected it inside `repeat()`, where `.wcard` is
+   not a legal value token, so the whole declaration was dropped by the parser
+   and `movement` lost its auto-fit track definition at `row` and `2x1`. */
+
+/* M1 · the ONE surviving on-face marker. It rides the header's right cluster, so
+   the honesty statement it carries costs the body no height at any size. */
+
+/* ── explore pin · B10 ──────────────────────────────────────────────────────
+   The answer sentence is the widget's TITLE; the body is the figure and its unit
+   line, and nothing else. The series, the chips and the re-run contract are all
+   in the ⓘ. */
+.wcard .xp .xpv {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.675rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+/* TODAY-REFINED.html:1301 — `.xp .xpv.xpc { font-size:1.5rem; }`. The COMPACT
+   figure: `explore-pin` is a 2x1-only template and its renderer always emits
+   `class="xpv xpc"`, so this rule is the size the answer figure actually draws
+   at. It was dropped from the first port of this partial, which silently left
+   every pinned answer at the 1.675rem base. */
+.wcard .xp .xpv.xpc { font-size: 1.5rem; }
+.wcard .xp .xpu {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-2);
+  margin-top: 6px;
+}
+.wcard .xp .xpn { font-size: var(--fs-body); font-weight: 600; line-height: 1.4; }
+
+/* ── saved investigations · the "Questions" list card ───────────────────────
+   The LIST of kept questions — never their answers (that is `explore-pin`).
+   Each row is a name plus the SCOPE it was asked under; the scope is on the
+   face at 2x1 because two rows with the same name under two scopes are two
+   different questions, and a list that hides that is the old saved-views
+   defect wearing a new title. At 1x1 the budget holds one name only and the
+   scope rides the ⓘ, which always carries it in full. */
+.wcard .qw { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wcard .qrow { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.wcard .qrow .qn {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wcard .qrow .qs,
+.wcard .qmore {
+  /* L01's kicker rung taken WHOLE (size, leading, weight, tracking) rather
+     than the neighbouring `.xpu`'s hand-rolled 9.5px/0.1em pair — a scope
+     label and a "+N more" count are uppercase non-fact labels, which is
+     exactly what --fs-kicker is for (01-tokens.css:85-104). */
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-2);
+}
+.wcard .qrow .qs { flex: none; }
+
+/* ── THE EXPLORE PIN'S FIGURE + UNIT LINE (S9 U6 lift) ────────────────────
+   The ANSWER is never touched: it is the claim, and truncating it would falsify
+   the finding. The UNIT is a label, so it ellipsises and carries its full text
+   in `title`. The figure and the unit each give back a few px of leading, which
+   is the tighter unit line this card's budget asks for and buys back the bottom
+   row. The figure itself is never cut. */
+.xp.xp-tight { min-width: 0; }
+.xp.xp-tight .xpv { line-height: 1.05; }
+.xp.xp-tight .xpu {
+  margin-top: 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   optimize-16 · U14 (2026-09-24) · THE HERO FIGURE, ONE VOICE
+   Last in the Today cascade on purpose: every batch declared its own numeral
+   (Fraunces 700 in digest/countdown, mono 500 in the KPI cards). A widget's
+   ONE glanceable figure is now Hanken semibold with tabular numerals in every
+   batch, its change chip is a sentence-case Hanken pill, and the supporting
+   line under it reads as plain language. Colour stays STATUS ONLY — the chip's
+   up/down/flat/none tones are unchanged, so colour follows the content.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.wcard .kpi .kv,
+.wcard .dnum .dn,
+.wcard .cd .cdn,
+.wcard .xp .xpv {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.wcard .kpi .kv { font-size: calc(var(--fs-title) * 1.25); line-height: 1.1; }
+.wcard .kpi.kc .kv { font-size: var(--fs-title); }
+/* 1x1 is figure-first: the figure gets the most room it will ever have. */
+.wcard[data-size="1x1"] .kpi .kv { font-size: calc(var(--fs-title) * 1.45); }
+.wcard .kd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.wcard .kd.none { font-weight: 400; }
+.wcard .kdn { color: var(--text-2); line-height: var(--lh-meta); }
+.wcard .kpi .kl::first-letter,
+.wcard .kdn::first-letter,
+.wcard .dnum .dl::first-letter,
+.wcard .cd .cdu::first-letter,
+.wcard .caphead::first-letter,
+.wcard .xp .xpu::first-letter { }
+
+/* The series under the figure: an emphasised endpoint on the last MEASURED
+   point and a faint baseline (screens/today/spark-end.js adds both nodes). */
+.wcard .sx svg { overflow: visible; }
+.wcard .wspark-end { stroke: var(--sf-raised); stroke-width: 1.5; }
+.wcard .wspark-base { stroke: var(--rule-faint); stroke-width: 1; }
+.wchg-spark .wchg-end { fill: currentColor; stroke: none; }

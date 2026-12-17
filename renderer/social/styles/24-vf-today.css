@@ -1,0 +1,51 @@
+/*
+ * 24-vf-today.css — VISUAL-FIRST-17 unit vf-today-streams (screens/today/widgets/streams.js).
+ * The Streams widget draws its breakdown: one slim stacked service bar with a
+ * colour-keyed logo legend (M), a logo coverage row (S), the bar plus compact logo
+ * rows (L). The long clauses sit behind the one ⓘ on the face. Tokens only; every
+ * number stays at the 12px label size. Height budget (card body ~100px at M and S,
+ * ~290px at L): nothing here may push the content past the card.
+ */
+.wcard .wk-vf { display: block; min-width: 0; margin-top: 0; }
+.wcard .wk-vf .sv-bar { gap: var(--space-1); flex: 1 1 auto; min-width: 0; }
+.wcard .wk-vf .sv-bar-track { height: 6px; }
+.wcard .wk-vf .sv-bar-row { gap: 0; }
+.wcard .wk-vf .sv-chip-in { gap: 4px; }
+.wcard .wk-vf .sv-chip-v { font-weight: 500; color: var(--text-2); }
+.wcard .wk-vf .sv-chip--out .sv-chip-v { color: var(--text-3); }
+
+/* M: bar, then the legend on ONE line with the ⓘ at its end. */
+.wcard .wk--M .wk-vf { display: flex; flex-direction: column; gap: var(--space-1); }
+.wcard .vf-legrow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+.wcard .vf-legrow .sv-legend { flex: 1 1 auto; flex-wrap: nowrap; overflow: clip; overflow-clip-margin: 4px; padding-block: 3px; gap: var(--space-2); }
+.wcard .vf-legrow .fk-tip { flex: none; }
+.wcard .vf-k { display: inline-flex; align-items: center; gap: 4px; flex: none; min-width: 0; }
+/* The colour key: the bar segment's own paint, so a segment maps to its logo. */
+.wcard .vf-sw { display: inline-block; flex: none; width: 6px; height: 6px; border-radius: var(--r-pill); background: var(--sv-c, var(--text-3)); }
+
+/* M: the total is one quiet figure at the hero's right. */
+.wcard .vf-total { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; padding-bottom: 4px; }
+.wcard .vf-total small { margin-left: 4px; color: var(--text-3); font-size: var(--fs-label); }
+
+/* S: the logo row sits under the hero; rings get room so neighbours do not collide. */
+.wcard .wk--S .wk-vf { margin-top: var(--space-1); padding-block: 3px; }
+.wcard .wk-vf .sv-cov-logos { gap: 6px; }
+
+/* L: bar + its ⓘ on one row; compact one-line logo rows. */
+.wcard .vf-barrow { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.wcard .wk--L .wk-vf { margin-top: var(--space-1); }
+.wcard .wk--L .wk-top { margin-top: 0; }
+.wcard .wk--L .wk-list { margin-top: var(--space-2); }
+.wcard .wk--L .wk-list li { padding: 3px 0; gap: var(--space-2); }
+.wcard .wk--L .wk-lead { display: inline-flex; align-items: center; justify-content: flex-start; gap: 6px; width: auto; flex: none; padding-inline: 3px; }
+.wcard .wk--L .wk-lbl { color: var(--text-3); font-size: var(--fs-label); }
+.wcard .wk--L .wk-val { color: var(--text); font-weight: 500; }
+
+/* The bar fits its track: segments may shrink (a min of 3px) instead of spilling past the end. */
+.wcard .wk-vf .sv-bar-seg { flex: 0 1 var(--sv-w, 0%); }
+/* Figure-less logos (small gains, left out): one quiet row; a differing window rides as a muted tail. */
+.wcard .vf-tail { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.wcard .vf-tl { display: inline-flex; align-items: center; gap: 3px; }
+.wcard .vf-legrow .vf-tail { flex: none; margin-left: var(--space-1); }
+.wcard .wk--L .wk-list li { min-height: 30px; }
+.wcard .wk--L .wk-vf { margin-block: var(--space-2); }

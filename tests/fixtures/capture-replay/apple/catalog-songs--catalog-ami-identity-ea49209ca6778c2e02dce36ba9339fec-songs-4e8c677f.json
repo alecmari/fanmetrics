@@ -1,0 +1,203 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/catalog-songs--catalog-ami-identity-ea49209ca6778c2e02dce36ba9339fec-songs-4e8c677f",
+  "platform": "apple",
+  "family": "catalog-songs",
+  "role": "catalog-songs",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 215,
+    "recordedAtMs": 1786936387715,
+    "recordedAt": "2026-08-17T03:13:07.715Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/catalog/ami:identity:ea49209ca6778c2e02dce36ba9339fec/songs",
+    "urlTemplate": "artists.apple.com/api/measure/catalog/ami:identity:ea49209ca6778c2e02dce36ba9339fec/songs",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/trends?period=ltd&sortKey=total&sortOrder=desc",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2633,
+    "serializedBytes": 8260,
+    "recorderTruncated": false
+  },
+  "variant": "catalog-ami:identity:ea49209ca6778c2e02dce36ba9339fec-songs",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.data.contentGroups": 17
+  },
+  "body": {
+    "data": {
+      "timeTaken": 9.492516,
+      "metadataTableVersion": "content_group_metadata_20260809",
+      "contentGroups": [
+        {
+          "artists": [],
+          "hash": "367786a25fa91e3afef6f5e4a9d2c398",
+          "contentGroupId": "8982229535",
+          "contentGroupName": "Marlow",
+          "album": null,
+          "contentGroupAlbum": "The Daydreamer - EP",
+          "contentGroupArtwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+          "contentGroupReleaseDate": "2025-02-28T00:00:00Z",
+          "contentSource": "CATALOG",
+          "contentType": "AUDIO",
+          "traits": [
+            "STANDARD"
+          ],
+          "contentItems": []
+        },
+        {
+          "artists": [],
+          "hash": "8a9cc91dc03404e2aa18d06c3498dc1a",
+          "contentGroupId": "7847842740",
+          "contentGroupName": "Rooms I Outgrew",
+          "album": null,
+          "contentGroupAlbum": "The Daydreamer - EP",
+          "contentGroupArtwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+          "contentGroupReleaseDate": "2025-02-28T00:00:00Z",
+          "contentSource": "CATALOG",
+          "contentType": "AUDIO",
+          "traits": [
+            "STANDARD"
+          ],
+          "contentItems": []
+        },
+        {
+          "artists": [],
+          "hash": "774a64bbe7ddef46de87000d9d75c3e5",
+          "contentGroupId": "8721797631",
+          "contentGroupName": "Middle of Nowhere - Single",
+          "album": null,
+          "contentGroupAlbum": "Middle of Nowhere - Single",
+          "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/44/d1/ea/44d1ea9c-f922-4752-846e-649eda35179d/753898844015.jpg/{w}x{h}{c}.jpg",
+          "contentGroupReleaseDate": "2026-01-16T00:00:00Z",
+          "contentSource": "PLAYLIST",
+          "contentType": "AUDIO",
+          "traits": [
+            "STANDARD"
+          ],
+          "contentItems": []
+        },
+        {
+          "artists": [],
+          "hash": "07862130522937f5198123e3db0dc2d5",
+          "contentGroupId": "7843216849",
+          "contentGroupName": "Come Around Again",
+          "album": null,
+          "contentGroupAlbum": "Come Around Again - Single",
+          "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/09/d5/d7/09d5d78d-c1f9-cd38-5fdc-da6261cb2657/849458406652.jpg/{w}x{h}{c}.jpg",
+          "contentGroupReleaseDate": "2026-02-27T00:00:00Z",
+          "contentSource": "CATALOG",
+          "contentType": "AUDIO",
+          "traits": [
+            "STANDARD"
+          ],
+          "contentItems": []
+        },
+        {
+          "artists": [],
+          "hash": "e55a8d18bb8771e3181be93babbe48ff",
+          "contentGroupId": "2949482412",
+          "contentGroupName": "The Daydreamer - EP",
+          "album": null,
+          "contentGroupAlbum": "The Daydreamer - EP",
+          "contentGroupArtwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+          "contentGroupReleaseDate": "2025-02-28T00:00:00Z",
+          "contentSource": "PLAYLIST",
+          "contentType": "AUDIO",
+          "traits": [
+            "STANDARD"
+          ],
+          "contentItems": []
+        },
+        {
+          "artists": [],
+          "hash": "995bd2efe4eac75d6038548598670582",
+          "contentGroupId": "2685235143",
+          "contentGroupName": "Come Around Again - Single",
+          "album": null,
+          "contentGroupAlbum": "Come Around Again - Single",
+          "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/09/d5/d7/09d5d78d-c1f9-cd38-5fdc-da6261cb2657/849458406652.jpg/{w}x{h}{c}.jpg",
+          "contentGroupReleaseDate": "2026-02-27T00:00:00Z",
+          "contentSource": "PLAYLIST",
+          "contentType": "AUDIO",
+          "traits": [
+            "STANDARD"
+          ],
+          "contentItems": []
+        },
+        {
+          "artists": [],
+          "hash": "8dba63e8f7a1bddec50d7629ce130cee",
+          "contentGroupId": "5064773936",
+          "contentGroupName": "Watch the Clock",
+          "album": null,
+          "contentGroupAlbum": "The Daydreamer - EP",
+          "contentGroupArtwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+          "contentGroupReleaseDate": "2025-02-28T00:00:00Z",
+          "contentSource": "CATALOG",
+          "contentType": "AUDIO",
+          "traits": [
+            "STANDARD"
+          ],
+          "contentItems": []
+        },
+        {
+          "artists": [],
+          "hash": "904887a91ae884af81d9ab066e7cd68e",
+          "contentGroupId": "4405538623",
+          "contentGroupName": "Amber Signal",
+          "album": null,
+          "contentGroupAlbum": "Amber Signal - Single",
+          "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music211/v4/91/49/47/914947ee-f5f2-98de-6d75-d54037f461aa/779181158648.jpg/{w}x{h}{c}.jpg",
+          "contentGroupReleaseDate": "2025-09-19T00:00:00Z",
+          "contentSource": "CATALOG",
+          "contentType": "AUDIO",
+          "traits": [
+            "STANDARD"
+          ],
+          "contentItems": []
+        },
+        {
+          "artists": [],
+          "hash": "6e8a38a19a41f1f82a121678473485c9",
+          "contentGroupId": "2077261776",
+          "contentGroupName": "September (feat. Ava Lindqvist) - Single",
+          "album": null,
+          "contentGroupAlbum": "September (feat. Ava Lindqvist) - Single",
+          "contentGroupArtwork": "https://is3-ssl.mzstatic.com/image/thumb/Music211/v4/93/d1/d7/93d1d761-aa57-9bf2-eb51-3eb799841a34/787615054356.jpg/{w}x{h}{c}.jpg",
+          "contentGroupReleaseDate": "2026-05-08T00:00:00Z",
+          "contentSource": "PLAYLIST",
+          "contentType": "AUDIO",
+          "traits": [
+            "STANDARD"
+          ],
+          "contentItems": []
+        },
+        {
+          "artists": [],
+          "hash": "a4e9b0434ec2baf03c46835c2bf11369",
+          "contentGroupId": "7537586343",
+          "contentGroupName": "The Daydreamer",
+          "album": null,
+          "contentGroupAlbum": "The Daydreamer - EP",
+          "contentGroupArtwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+          "contentGroupReleaseDate": "2025-02-28T00:00:00Z",
+          "contentSource": "CATALOG",
+          "contentType": "AUDIO",
+          "traits": [
+            "STANDARD"
+          ],
+          "contentItems": []
+        }
+      ]
+    },
+    "messages": []
+  }
+}

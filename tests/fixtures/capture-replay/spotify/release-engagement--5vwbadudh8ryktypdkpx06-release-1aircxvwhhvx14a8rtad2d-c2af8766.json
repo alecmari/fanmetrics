@@ -1,0 +1,293 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/release-engagement--5vwbadudh8ryktypdkpx06-release-1aircxvwhhvx14a8rtad2d-c2af8766",
+  "platform": "spotify",
+  "family": "release-engagement",
+  "role": "release-engagement",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1260,
+    "recordedAtMs": 1786935036030,
+    "recordedAt": "2026-08-17T02:50:36.030Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/fanatic-release-engagement/v2/artist/dlcBTt8hKFL2r8D17YJlBf/release/z3ybwcy5BfwWAuX8gq1TBQ?",
+    "urlTemplate": "generic.wg.spotify.com/fanatic-release-engagement/v2/artist/dlcBTt8hKFL2r8D17YJlBf/release/z3ybwcy5BfwWAuX8gq1TBQ",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/release-engagement/z3ybwcy5BfwWAuX8gq1TBQ?country=",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1098,
+    "serializedBytes": 8039,
+    "recorderTruncated": false
+  },
+  "variant": "dlcBTt8hKFL2r8D17YJlBf-release-z3ybwcy5BfwWAuX8gq1TBQ",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.metricTimeline": 28
+  },
+  "body": {
+    "albumId": "z3ybwcy5BfwWAuX8gq1TBQ",
+    "artistId": "dlcBTt8hKFL2r8D17YJlBf",
+    "listenersBeforeRelease": {
+      "total": "2022",
+      "super": "106",
+      "moderate": "671",
+      "light": "1245"
+    },
+    "mostRecentMetrics": {
+      "date": "2026-03-26",
+      "day": "28",
+      "listeners": {
+        "total": {
+          "activeStreamers": "381",
+          "allStreamers": "445"
+        },
+        "super": {
+          "activeStreamers": "62",
+          "allStreamers": "71"
+        },
+        "moderate": {
+          "activeStreamers": "194",
+          "allStreamers": "221"
+        },
+        "light": {
+          "activeStreamers": "208",
+          "allStreamers": "245"
+        }
+      }
+    },
+    "metricTimeline": [
+      {
+        "date": "2026-02-27",
+        "day": "1",
+        "listeners": {
+          "total": {
+            "activeStreamers": "60",
+            "allStreamers": "70"
+          },
+          "super": {
+            "activeStreamers": "7",
+            "allStreamers": "7"
+          },
+          "moderate": {
+            "activeStreamers": "19",
+            "allStreamers": "24"
+          },
+          "light": {
+            "activeStreamers": "34",
+            "allStreamers": "39"
+          }
+        }
+      },
+      {
+        "date": "2026-02-28",
+        "day": "2",
+        "listeners": {
+          "total": {
+            "activeStreamers": "97",
+            "allStreamers": "107"
+          },
+          "super": {
+            "activeStreamers": "15",
+            "allStreamers": "15"
+          },
+          "moderate": {
+            "activeStreamers": "33",
+            "allStreamers": "40"
+          },
+          "light": {
+            "activeStreamers": "53",
+            "allStreamers": "57"
+          }
+        }
+      },
+      {
+        "date": "2026-03-01",
+        "day": "3",
+        "listeners": {
+          "total": {
+            "activeStreamers": "125",
+            "allStreamers": "137"
+          },
+          "super": {
+            "activeStreamers": "22",
+            "allStreamers": "23"
+          },
+          "moderate": {
+            "activeStreamers": "43",
+            "allStreamers": "50"
+          },
+          "light": {
+            "activeStreamers": "68",
+            "allStreamers": "74"
+          }
+        }
+      },
+      {
+        "date": "2026-03-02",
+        "day": "4",
+        "listeners": {
+          "total": {
+            "activeStreamers": "151",
+            "allStreamers": "168"
+          },
+          "super": {
+            "activeStreamers": "27",
+            "allStreamers": "28"
+          },
+          "moderate": {
+            "activeStreamers": "59",
+            "allStreamers": "69"
+          },
+          "light": {
+            "activeStreamers": "80",
+            "allStreamers": "88"
+          }
+        }
+      },
+      {
+        "date": "2026-03-03",
+        "day": "5",
+        "listeners": {
+          "total": {
+            "activeStreamers": "187",
+            "allStreamers": "206"
+          },
+          "super": {
+            "activeStreamers": "32",
+            "allStreamers": "36"
+          },
+          "moderate": {
+            "activeStreamers": "69",
+            "allStreamers": "79"
+          },
+          "light": {
+            "activeStreamers": "104",
+            "allStreamers": "112"
+          }
+        }
+      },
+      {
+        "date": "2026-03-04",
+        "day": "6",
+        "listeners": {
+          "total": {
+            "activeStreamers": "204",
+            "allStreamers": "227"
+          },
+          "super": {
+            "activeStreamers": "35",
+            "allStreamers": "39"
+          },
+          "moderate": {
+            "activeStreamers": "79",
+            "allStreamers": "92"
+          },
+          "light": {
+            "activeStreamers": "115",
+            "allStreamers": "124"
+          }
+        }
+      },
+      {
+        "date": "2026-03-05",
+        "day": "7",
+        "listeners": {
+          "total": {
+            "activeStreamers": "222",
+            "allStreamers": "248"
+          },
+          "super": {
+            "activeStreamers": "35",
+            "allStreamers": "40"
+          },
+          "moderate": {
+            "activeStreamers": "88",
+            "allStreamers": "102"
+          },
+          "light": {
+            "activeStreamers": "125",
+            "allStreamers": "137"
+          }
+        }
+      },
+      {
+        "date": "2026-03-06",
+        "day": "8",
+        "listeners": {
+          "total": {
+            "activeStreamers": "239",
+            "allStreamers": "268"
+          },
+          "super": {
+            "activeStreamers": "37",
+            "allStreamers": "43"
+          },
+          "moderate": {
+            "activeStreamers": "95",
+            "allStreamers": "110"
+          },
+          "light": {
+            "activeStreamers": "136",
+            "allStreamers": "149"
+          }
+        }
+      },
+      {
+        "date": "2026-03-07",
+        "day": "9",
+        "listeners": {
+          "total": {
+            "activeStreamers": "250",
+            "allStreamers": "280"
+          },
+          "super": {
+            "activeStreamers": "38",
+            "allStreamers": "44"
+          },
+          "moderate": {
+            "activeStreamers": "102",
+            "allStreamers": "118"
+          },
+          "light": {
+            "activeStreamers": "141",
+            "allStreamers": "155"
+          }
+        }
+      },
+      {
+        "date": "2026-03-08",
+        "day": "10",
+        "listeners": {
+          "total": {
+            "activeStreamers": "264",
+            "allStreamers": "298"
+          },
+          "super": {
+            "activeStreamers": "39",
+            "allStreamers": "46"
+          },
+          "moderate": {
+            "activeStreamers": "110",
+            "allStreamers": "126"
+          },
+          "light": {
+            "activeStreamers": "150",
+            "allStreamers": "167"
+          }
+        }
+      }
+    ],
+    "hasSplitRights": false,
+    "isDisabled": false,
+    "countries": [],
+    "hasCountryRights": true,
+    "hasRunCampaign": false
+  }
+}

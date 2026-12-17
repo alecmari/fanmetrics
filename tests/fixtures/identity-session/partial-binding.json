@@ -1,0 +1,11 @@
+{
+  "_comment": "LOGIN-UX-1 fixture (finding 5 / judgment A). Keeps the old partially-valid binding shape (role + a bogus validatedAt only, no installationId) that used to sanitize into a partial, capability-bearing-looking binding. Post-fix, a binding is valid ONLY when installationId, role, AND validatedAt are ALL individually valid -- one missing/invalid field means NO binding at all, so this classifies honestly as 'unbound', never 'signed-out' or 'signed-in'.",
+  "binding": {
+    "role": "owner",
+    "validatedAt": "not-a-timestamp"
+  },
+  "session": null,
+  "attempt": null,
+  "connection": "connected",
+  "lastError": null
+}

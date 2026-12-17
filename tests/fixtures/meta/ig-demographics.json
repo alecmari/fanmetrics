@@ -1,0 +1,55 @@
+{
+  "data": [
+    {
+      "name": "follower_demographics",
+      "period": "lifetime",
+      "title": "Follower demographics",
+      "description": "The demographic characteristics of followers, including countries, cities and gender distribution.",
+      "total_value": {
+        "breakdowns": [
+          {
+            "dimension_keys": ["age"],
+            "results": [
+              { "dimension_values": ["18-24"], "value": 240 },
+              { "dimension_values": ["25-34"], "value": 410 },
+              { "dimension_values": ["35-44"], "value": 180 },
+              { "dimension_values": ["45-54"], "value": 90 },
+              { "dimension_values": ["55-64"], "value": 60 },
+              { "dimension_values": ["65+"], "value": 20 }
+            ]
+          },
+          {
+            "dimension_keys": ["gender"],
+            "results": [
+              { "dimension_values": ["F"], "value": 520 },
+              { "dimension_values": ["M"], "value": 460 },
+              { "dimension_values": ["U"], "value": 20 }
+            ]
+          },
+          {
+            "dimension_keys": ["country"],
+            "results": [
+              { "dimension_values": ["US"], "value": 410 },
+              { "dimension_values": ["GB"], "value": 190 },
+              { "dimension_values": ["DE"], "value": 120 },
+              { "dimension_values": ["CA"], "value": 80 }
+            ]
+          },
+          {
+            "dimension_keys": ["city"],
+            "results": [
+              { "dimension_values": ["London, England"], "value": 95 },
+              { "dimension_values": ["New York, New York"], "value": 88 },
+              { "dimension_values": ["Berlin, Berlin"], "value": 60 }
+            ]
+          }
+        ]
+      },
+      "id": "17841400000001234/insights/follower_demographics/lifetime"
+    }
+  ],
+  "paging": {
+    "previous": "https://graph.facebook.com/v22.0/...",
+    "next": "https://graph.facebook.com/v22.0/..."
+  }
+}

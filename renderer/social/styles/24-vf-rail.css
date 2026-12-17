@@ -1,0 +1,48 @@
+/*
+ * 24-vf-rail.css — VISUAL-FIRST-17 unit vf-rail (screens/music/rail.js).
+ * The Releases side rail: under each row's cover/title/meta/hero figure sits ONE
+ * slim stacked service bar (components/service-viz.js, styles 05-service-viz.css)
+ * followed by a logos-only strip (numbers ride in titles and aria). Tokens only.
+ */
+.mrl-bar {
+  display: block;
+  min-width: 0;
+  margin-top: var(--space-1);
+}
+.mrl-bar .sv-bar { gap: var(--space-1); }
+.mrl-bar .sv-bar-track { height: 6px; }
+/* A tighter legend than the card's: the rail is a narrow pane. */
+.mrl-bar .sv-legend { gap: 2px var(--space-2); }
+.mrl-bar .sv-chip-in { gap: 4px; }
+.mrl-bar .sv-chip-v { font-weight: 500; color: var(--text-2); }
+.mrl-bar .sv-chip--out .sv-chip-v { color: var(--text-3); }
+/* The rail's own meta line already quiets its total; the bar stays in the row's colour rhythm. */
+.mrl-row.is-selected .mrl-bar .sv-bar-track { background: var(--sf-sunken); }
+
+/* Logos only under the bar: one quiet row, never wraps to a second line. */
+.mrl-bar-logos {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mrl-bar-n { font-size: var(--fs-label); color: var(--text-3); margin-left: var(--space-1); }
+
+/* Stale logo: no ring, the dim alone says it; a little brighter than a left-out one. */
+.mrl-bar-logos .sv-logo--stale { box-shadow: none; opacity: 0.5; filter: grayscale(0.6); }
+.mrl-bar-logos .sv-logo--dim { opacity: 0.4; }
+
+/* The visible window ("7–15 d"): quiet, after the meta figure. */
+.mrl-span { font-size: var(--fs-label); color: var(--text-3); white-space: nowrap; }
+
+/* Gained view: the window sits under the gain figure it qualifies, right-aligned. */
+.mrl-figw {
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+}

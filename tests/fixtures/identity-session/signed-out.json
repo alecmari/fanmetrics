@@ -1,0 +1,13 @@
+{
+  "_comment": "LOGIN-UX-1 fixture. Anchor now = 2026-08-03T12:00:00.000Z. Explicit local sign-out: session is null, binding is intact (plan §4 — sign-out ends the session, never clears the binding) -> signed-out, binding still shown.",
+  "binding": {
+    "installationId": "owner:alec:mini",
+    "role": "owner",
+    "label": "Alec — Mac mini",
+    "validatedAt": "2026-08-01T09:00:00.000Z"
+  },
+  "session": null,
+  "attempt": null,
+  "connection": "connected",
+  "lastError": null
+}

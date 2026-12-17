@@ -1,0 +1,70 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/track-top-line--tracks-tr-134260073-top-line-all-versions-false-fee364da",
+  "platform": "pandora",
+  "family": "track-top-line",
+  "role": "track-top-line",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 248,
+    "recordedAtMs": 1786936102787,
+    "recordedAt": "2026-08-17T03:08:22.787Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/artists/AR:57398084/catalog/tracks/TR:134260073/top-line?all-versions=false",
+    "urlTemplate": "amp.pandora.com/rest/artists/AR:57398084/catalog/tracks/TR:134260073/top-line",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/catalog/TR:134260073/details",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1062,
+    "serializedBytes": 633,
+    "recorderTruncated": false
+  },
+  "variant": "tracks-TR:134260073-top-line--all-versions=false",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "metadata": {
+      "trackTitle": "Paper Lanterns",
+      "albumTitle": "Paper Lanterns",
+      "artUrl": "https://cont-1.p-cdn.us/images/c1/e9/cb/ac/d01c6ef396d9c78109633529/500W_500H.jpg",
+      "releaseType": "Single",
+      "releaseDate": "2025-12-05",
+      "label": "Sample Artist B Music",
+      "rights": "US",
+      "explicit": "NONE",
+      "trackId": "TR:134260073",
+      "artistName": "Sample Artist B",
+      "artistId": "AR:57398084",
+      "favorited": false
+    },
+    "metrics": [
+      {
+        "metric": "lifetimeStreams",
+        "percentChange": null,
+        "total": 353
+      },
+      {
+        "metric": "lifetimeStationAdds",
+        "percentChange": null,
+        "total": 8
+      },
+      {
+        "metric": "thumbs28Day",
+        "percentChange": null,
+        "total": 0
+      },
+      {
+        "metric": "uniqueListeners28Day",
+        "percentChange": -0.5,
+        "total": 3
+      }
+    ]
+  }
+}

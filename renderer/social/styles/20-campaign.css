@@ -1,0 +1,32 @@
+/* 20-campaign.css — Campaign mode (LEAN variant), CAMPAIGN-SPEC.md §2.
+ *
+ * The 40px context strip (rendered on the 7 data screens, D14 — see
+ * renderer/social/layout/shell.js's campaignStripHtml) + the release-detail
+ * Start/End campaign control (D13, the campaign home). Tokens only, zero
+ * hardcoded hex — reuses the existing .reset-banner chrome family so the
+ * strip reads as chrome, not content, exactly like the scope/corrupt banners
+ * it sits beside.
+ */
+
+/* ── Context strip ─────────────────────────────────────────────────────────── */
+
+.campaign-strip {
+  /* Base .reset-banner already gives border/background/radius/gap/padding —
+     this just pins the height + lays out its specific children. */
+  min-height: 40px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.campaign-strip-day {
+  flex: 0 0 auto;
+  padding: 2px var(--space-2);
+  border-radius: var(--r-pill);
+  background: var(--bg-3);
+  color: var(--text-2);
+  font-size: var(--fs-stamp);
+  font-family: var(--font-mono);
+}
+
+/* ── Release-detail Start/End control (campaign home, D13) ───────────────── */
+

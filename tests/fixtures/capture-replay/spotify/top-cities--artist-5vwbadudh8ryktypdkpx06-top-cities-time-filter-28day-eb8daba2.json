@@ -1,0 +1,98 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/top-cities--artist-5vwbadudh8ryktypdkpx06-top-cities-time-filter-28day-eb8daba2",
+  "platform": "spotify",
+  "family": "top-cities",
+  "role": "top-cities",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1179,
+    "recordedAtMs": 1786935019971,
+    "recordedAt": "2026-08-17T02:50:19.971Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/top-cities?time_filter=28day",
+    "urlTemplate": "generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/top-cities",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/location",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 758,
+    "serializedBytes": 3021,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-top-cities--time_filter=28day",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.geography": 50
+  },
+  "body": {
+    "geography": [
+      {
+        "name": "Chicago",
+        "num": "32",
+        "region": "IL",
+        "country": "US"
+      },
+      {
+        "name": "Singapore",
+        "num": "27",
+        "region": "",
+        "country": "SG"
+      },
+      {
+        "name": "New York",
+        "num": "26",
+        "region": "NY",
+        "country": "US"
+      },
+      {
+        "name": "London",
+        "num": "26",
+        "region": "ENG",
+        "country": "GB"
+      },
+      {
+        "name": "Kansas City",
+        "num": "22",
+        "region": "MO",
+        "country": "US"
+      },
+      {
+        "name": "Melbourne",
+        "num": "22",
+        "region": "VIC",
+        "country": "AU"
+      },
+      {
+        "name": "Brisbane",
+        "num": "18",
+        "region": "QLD",
+        "country": "AU"
+      },
+      {
+        "name": "Amsterdam",
+        "num": "18",
+        "region": "NH",
+        "country": "NL"
+      },
+      {
+        "name": "Los Angeles",
+        "num": "15",
+        "region": "CA",
+        "country": "US"
+      },
+      {
+        "name": "Toronto",
+        "num": "15",
+        "region": "ON",
+        "country": "CA"
+      }
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/top-cities--locations-ami-identity-ea49209ca6778c2e02dce36ba9339fec-top-cities-period-ltd-af284dc5",
+  "platform": "apple",
+  "family": "top-cities",
+  "role": "top-cities",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 216,
+    "recordedAtMs": 1786936387715,
+    "recordedAt": "2026-08-17T03:13:07.715Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/locations/ami:identity:ea49209ca6778c2e02dce36ba9339fec/top_cities?period=ltd",
+    "urlTemplate": "artists.apple.com/api/measure/locations/ami:identity:ea49209ca6778c2e02dce36ba9339fec/top_cities",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/trends?period=ltd&sortKey=total&sortOrder=desc",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2458,
+    "serializedBytes": 6996,
+    "recorderTruncated": false
+  },
+  "variant": "locations-ami:identity:ea49209ca6778c2e02dce36ba9339fec-top_cities--period=ltd",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$": 30
+  },
+  "body": [
+    {
+      "id": "1850147",
+      "name": "Tokyo",
+      "geoType": "CITY",
+      "areaName": "Tokyo",
+      "latitude": 35.6895,
+      "longitude": 139.69171,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "JPN",
+      "continentCode": "AS"
+    },
+    {
+      "id": "4393217",
+      "name": "Kansas City",
+      "geoType": "CITY",
+      "areaName": "Missouri",
+      "areaShortName": "MO",
+      "latitude": 39.09973,
+      "longitude": -94.57857,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "USA",
+      "continentCode": "NA"
+    },
+    {
+      "id": "5128581",
+      "name": "New York City",
+      "geoType": "CITY",
+      "areaName": "New York",
+      "areaShortName": "NY",
+      "latitude": 40.71427,
+      "longitude": -74.00597,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "USA",
+      "continentCode": "NA"
+    },
+    {
+      "id": "1853909",
+      "name": "Osaka",
+      "geoType": "CITY",
+      "areaName": "Ōsaka",
+      "latitude": 34.69374,
+      "longitude": 135.50218,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "JPN",
+      "continentCode": "AS"
+    },
+    {
+      "id": "2643743",
+      "name": "London",
+      "geoType": "CITY",
+      "areaName": "England",
+      "latitude": 51.50853,
+      "longitude": -0.12574,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "GBR",
+      "continentCode": "EU"
+    },
+    {
+      "id": "5074472",
+      "name": "Omaha",
+      "geoType": "CITY",
+      "areaName": "Nebraska",
+      "areaShortName": "NE",
+      "latitude": 41.25626,
+      "longitude": -95.94043,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "USA",
+      "continentCode": "NA"
+    },
+    {
+      "id": "4887398",
+      "name": "Chicago",
+      "geoType": "CITY",
+      "areaName": "Illinois",
+      "areaShortName": "IL",
+      "latitude": 41.85003,
+      "longitude": -87.65005,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "USA",
+      "continentCode": "NA"
+    },
+    {
+      "id": "5419384",
+      "name": "Denver",
+      "geoType": "CITY",
+      "areaName": "Colorado",
+      "areaShortName": "CO",
+      "latitude": 39.73915,
+      "longitude": -104.9847,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "USA",
+      "continentCode": "NA"
+    },
+    {
+      "id": "4180439",
+      "name": "Atlanta",
+      "geoType": "CITY",
+      "areaName": "Georgia",
+      "areaShortName": "GA",
+      "latitude": 33.749,
+      "longitude": -84.38798,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "USA",
+      "continentCode": "NA"
+    },
+    {
+      "id": "4560349",
+      "name": "Philadelphia",
+      "geoType": "CITY",
+      "areaName": "Pennsylvania",
+      "areaShortName": "PA",
+      "latitude": 39.95233,
+      "longitude": -75.16379,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "USA",
+      "continentCode": "NA"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+
+
+/* W-INTERACT-FIX-2 (send-back Bug 4): the SCOPE verb's active-scope
+ * indicator (layout/shell.js's globalScopeChipHtml). Renders directly below
+ * the breadcrumb rail inside <main> — same "shell chrome above the routed
+ * body, on every screen" posture as .breadcrumb-rail above, since SCOPE and
+ * DRILL are sibling verbs in the same grammar (INTERACTION-SPEC.md §1).
+ * Distinct namespace from .scope-banner (layout/shell.js's UNRELATED
+ * pre-existing persona-empty warning — a naming collision this fix is
+ * careful not to repeat). Tokens only. */
+.gscope-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.gscope-chip-text { white-space: nowrap; }
+.gscope-chip-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 0 0 0 2px;
+  font-size: 15px;
+  line-height: 1;
+}
+.gscope-chip-clear:hover { opacity: 1; }
+.gscope-chip-clear:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset-tight);
+}

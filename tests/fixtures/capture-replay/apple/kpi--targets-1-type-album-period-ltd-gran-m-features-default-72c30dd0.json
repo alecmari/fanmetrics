@@ -1,0 +1,117 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/kpi--targets-1-type-album-period-ltd-gran-m-features-default-72c30dd0",
+  "platform": "apple",
+  "family": "kpi",
+  "role": "kpi",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 477,
+    "recordedAtMs": 1786936620220,
+    "recordedAt": "2026-08-17T03:17:00.220Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&targets=%5B%7B%22targetId%22%3A%222949482412%22%2C%22targetType%22%3A%22album%22%2C%22feature%22%3A%22album_sales%22%2C%22breakout%22%3A%22territory%22%2C%22limit%22%3A%225%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+    "urlTemplate": "artists.apple.com/api/measure/stats/kpi",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/your-music/album/2949482412?period=ltd&sortKey=album_sales&sortOrder=desc",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1826,
+    "serializedBytes": 1582,
+    "recorderTruncated": false
+  },
+  "variant": "targets-1--type-album--period-ltd--gran-m--features-default",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "kpi": {
+      "startDate": "2015-06-30T00:00:00Z",
+      "endDate": "2026-08-15T23:59:59Z",
+      "results": [
+        {
+          "values": [],
+          "kpiTotal": 7,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "album",
+            "targetId": "2949482412",
+            "feature": "album_sales",
+            "territory": "USA"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 39.26967988320458,
+              "longitude": -90.77746048848283,
+              "id": 6252001,
+              "name": "United States",
+              "geoType": "COUNTRY",
+              "countryCode": "USA",
+              "continentCode": "NA"
+            },
+            "song": {
+              "name": "The Daydreamer - EP",
+              "contentGroupArtwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "The Daydreamer - EP",
+              "album": null,
+              "contentGroupRelease": "2025-02-28T00:00:00Z",
+              "contentSource": "PLAYLIST",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 1,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "album",
+            "targetId": "2949482412",
+            "feature": "album_sales",
+            "territory": "CHE"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 47.16539098299918,
+              "longitude": 8.324700100261563,
+              "id": 2658434,
+              "name": "Switzerland",
+              "geoType": "COUNTRY",
+              "countryCode": "CHE",
+              "continentCode": "EU"
+            },
+            "song": {
+              "name": "The Daydreamer - EP",
+              "contentGroupArtwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "The Daydreamer - EP",
+              "album": null,
+              "contentGroupRelease": "2025-02-28T00:00:00Z",
+              "contentSource": "PLAYLIST",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        }
+      ],
+      "pagingMetadata": {
+        "offset": 0,
+        "limit": 5,
+        "total": 2
+      }
+    }
+  }
+}

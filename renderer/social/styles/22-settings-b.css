@@ -1,0 +1,114 @@
+/* ===========================================================================
+   22-settings-b.css — U-72 · SETTINGS §4–6 (Team & devices · Sync ·
+   Collector node).
+
+   CONTRACT (read-only, owner checkout):
+     /Users/jdoe/Desktop/Fanmetrics Alpha/SETTINGS-REFINED.html
+       .dev / .devglyph / .dn / .dm / .dc   :606-624  (the device ledger)
+       .cnode / .ct1 / .ct2                 :745-753  (the collector block)
+       .nodemap / .nb / .nt / .ns / .nl     :731-743  (the topology diagram)
+       .pa / .pn / .pw                      :768-774  (the portal roster)
+       .sess / .sm / .sst                   :787-796  (the sessions table)
+
+   BAND. `22-` sits ABOVE `20-settings.css` (the screen chassis, U-70) in the
+   generated bundle's lexicographic order, so every rule here cascades after
+   the chassis and none of it needs a specificity fight. It is a SIBLING of
+   `22-settings-a.css` (U-71, §1–3): the two files share the `.sn-` prefix and
+   declare DISJOINT class sets — nothing here redeclares a selector either
+   `20-settings.css` or `22-settings-a.css` already owns.
+
+   NO LITERAL COLOURS. Every colour below is a token. The one place the
+   artifact spends red — a broken platform session — spends it through
+   `--bad-ink`, and it is the only red on these three sections.
+   =========================================================================== */
+
+/* ── §6 · the collector block + topology diagram ─────────────────────────── */
+
+/* ── §6 · the nine-portal roster ─────────────────────────────────────────── */
+
+.sn-pa {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sn-pa:last-child { border-bottom: 0; }
+
+.sn-pglyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+}
+
+.sn-pa .sn-ptext,
+.sn-sess .sn-stext { min-width: 0; }
+
+.sn-pa .sn-pn1 {
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.sn-pa .sn-pn2 {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sn-pa .sn-pw {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* ── §6 · the platform-sessions table ────────────────────────────────────── */
+
+.sn-sess {
+  display: grid;
+  grid-template-columns: 18px 20px minmax(0, 1fr) auto auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sn-sess:last-child { border-bottom: 0; }
+
+.sn-sess .sn-sn1 {
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.sn-sess .sn-sn2 {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sn-sess .sn-sst {
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* THE ONE RED ON THESE THREE SECTIONS. A broken session is the only row that
+   spends it, and it is spent on the status text of the row that earned it —
+   never on the whole row, and never as the only carrier of the fact (the `▲`
+   glyph and the status sentence both say it without colour). */
+.sn-sess:has(.glyphm--bad) .sn-sst {
+  color: var(--bad-ink);
+  font-weight: 600;
+}
+
+.sn-sess .sn-stail { white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .sn-sess { grid-template-columns: 18px 20px minmax(0, 1fr) auto; }
+  .sn-sess .sn-stail { grid-column: 3 / -1; justify-self: start; }
+}

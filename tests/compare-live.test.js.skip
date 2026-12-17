@@ -1,0 +1,268 @@
+'use strict';
+
+// compare-live.test.js.skip — D17 live-DB assertion (COMPARE-SPEC §12.4 / D17).
+//
+// ┌─────────────────────────────────────────────────────────────────────────┐
+// │  MANUAL-ONLY — do NOT rename this file to *.test.js.                   │
+// │  The tests/*.test.js glob excludes *.skip files so this NEVER runs in  │
+// │  CI. To un-skip: copy/rename WITHOUT ".skip" extension, run manually.  │
+// └─────────────────────────────────────────────────────────────────────────┘
+//
+// PURPOSE (Phase 4 — Harden, D17):
+//   Compute the authoritative cross-post ledger from the ACTUAL loadCompare JS
+//   pipeline on the live production DB (read-only). The result verifies the
+//   Phase-1 recount mandate: the true per-account counts supersede the earlier
+//   SQL-LOWER/TRIM approximation (163 events / 90 same-day from the all-artist
+//   probe → the real JS-normalized truth for the primary account is:
+//
+//     totalSocial=1053  crossPostEvents=165  postsInEvents=352
+//     highConf=143      medConf=2            reviewCount=20
+//     noCrossMatch=629  shortEmptyCount=72   catalogExcludedCount=0
+//     noMetricsCount=392
+//
+//   These numbers are from §12.4 of COMPARE-SPEC (run 2026-06-22). They must
+//   be updated if the DB changes (re-run this test, update the expectations).
+//
+// HOW TO RUN (requires the Electron app data to be present):
+//   node --test tests/compare-live.test.js.skip
+//   (or rename to .test.js and include in the normal test run)
+//
+// DB PATH: ~/Library/Application Support/fanmetrics/fanmetrics.sqlite
+// ACCESS: read-only DatabaseSync (node:sqlite) — NEVER write/migrate/bootstrap.
+//
+// PRIMARY ACCOUNT: 'a622d8bb%' prefix (the artist with the most posts, 1,053
+// social posts after streaming-catalog exclusion). The test discovers this
+// account dynamically by finding the account_id with the most non-deleted
+// social posts whose base_platform NOT IN ('spotify', 'youtubemusic') — it
+// does NOT hardcode an ID so it survives DB vacuums/rebuilds.
+//
+// TOLERANCES: partition law (D16) is asserted exactly. Event counts are asserted
+// with ±5 tolerance to absorb minor capture additions between test runs.
+// The partition invariant is hard: postsInEvents + noCrossMatch + shortEmptyCount
+// + catalogExcludedCount === totalSocial. No tolerance there.
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const os = require('os');
+const path = require('path');
+
+// ── Stubs — must come before the read-model require ───────────────────────────
+try {
+  require.cache[require.resolve('electron-log')] = {
+    id: require.resolve('electron-log'),
+    filename: require.resolve('electron-log'),
+    loaded: true,
+    exports: { info: () => {}, warn: () => {}, error: () => {} },
+  };
+} catch (_) {}
+try {
+  require.cache[require.resolve('electron')] = {
+    id: require.resolve('electron'),
+    filename: require.resolve('electron'),
+    loaded: true,
+    exports: { app: { getPath: () => os.tmpdir() } },
+  };
+} catch (_) {}
+
+// ── Live DB path ───────────────────────────────────────────────────────────────
+const DB_PATH = path.join(
+  os.homedir(),
+  'Library', 'Application Support', 'fanmetrics', 'fanmetrics.sqlite',
+);
+
+// ── Read-model ────────────────────────────────────────────────────────────────
+const {
+  loadCompare,
+  _fetchCandidates,
+} = require('../electron/v2/read-models/compare-read-model');
+
+// ── Open the live DB read-only ─────────────────────────────────────────────────
+// node:sqlite (Node 22+) — synchronous driver used by the app.
+let db;
+try {
+  const { DatabaseSync } = require('node:sqlite');
+  db = new DatabaseSync(DB_PATH, { readOnly: true });
+} catch (err) {
+  // Node < 22 does not have node:sqlite built-in. Fall back gracefully.
+  console.error('[compare-live.test] SKIP — node:sqlite unavailable or DB not found:', err.message);
+  process.exit(0);
+}
+
+// ── Discover primary account (most social posts, non-catalog) ─────────────────
+// We do NOT hardcode the account ID so the test survives re-seeds / DB vacuums.
+function findPrimaryAccountId() {
+  const rows = db.prepare(`
+    SELECT account_id, COUNT(*) AS n
+      FROM posts
+     WHERE deleted_at IS NULL
+       AND base_platform NOT IN ('spotify', 'youtubemusic')
+     GROUP BY account_id
+     ORDER BY n DESC
+     LIMIT 1
+  `).all();
+  if (!rows.length) throw new Error('[compare-live.test] No accounts found in live DB');
+  return rows[0].account_id;
+}
+
+// ── D17 expectations from COMPARE-SPEC §12.4 (2026-06-22 baseline) ───────────
+// Update these numbers if the DB changes (re-run, then update here).
+const EXPECTED = {
+  totalSocial:       1053,
+  crossPostEvents:    165,
+  postsInEvents:      352,
+  highConf:           143,
+  medConf:              2,
+  reviewCount:         20,
+  noCrossMatch:       629,
+  shortEmptyCount:     72,
+  catalogExcludedCount: 0,
+  noMetricsCount:     392,
+};
+
+// Count tolerance: ±5 to absorb minor incremental captures between runs.
+// The partition invariant is always asserted EXACTLY (no tolerance).
+const TOLERANCE = 5;
+
+function withinTolerance(label, actual, expected, tol) {
+  const lo = expected - tol, hi = expected + tol;
+  assert.ok(
+    actual >= lo && actual <= hi,
+    `${label}: expected ${expected} ± ${tol} (range ${lo}–${hi}), got ${actual}`,
+  );
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// Tests
+// ══════════════════════════════════════════════════════════════════════════════
+
+test('[D17-live] DB is accessible and has social posts', () => {
+  const row = db.prepare('SELECT COUNT(*) AS n FROM posts WHERE deleted_at IS NULL').get();
+  assert.ok(row.n > 0, 'live DB must have at least one non-deleted post');
+});
+
+test('[D17-live] primary account is discoverable', () => {
+  const accountId = findPrimaryAccountId();
+  assert.ok(typeof accountId === 'string' && accountId.length > 0,
+    'primary account ID must be a non-empty string');
+});
+
+test('[D17-live] loadCompare returns ok:true for the primary account', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  assert.ok(result, 'loadCompare must return a result');
+  assert.equal(result.ok, true, `loadCompare must succeed; got: ${JSON.stringify(result)}`);
+  assert.ok(result.ledger, 'result must have a ledger');
+  assert.ok(Array.isArray(result.groups), 'result must have a groups array');
+});
+
+test('[D17-live] ledger partition law holds EXACTLY (D16 invariant)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  const L = result.ledger;
+  const partition = L.postsInEvents + L.noCrossMatch + L.shortEmptyCount + L.catalogExcludedCount;
+  assert.equal(
+    partition, L.totalSocial,
+    `D16 PARTITION LAW VIOLATED: ${L.postsInEvents}+${L.noCrossMatch}+${L.shortEmptyCount}+${L.catalogExcludedCount}=${partition} != totalSocial=${L.totalSocial}`,
+  );
+});
+
+test('[D17-live] crossPostEvents === highConf + medConf + reviewCount (events, not posts)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  const L = result.ledger;
+  assert.equal(
+    L.crossPostEvents,
+    L.highConf + L.medConf + L.reviewCount,
+    `crossPostEvents=${L.crossPostEvents} must equal highConf+medConf+reviewCount=${L.highConf + L.medConf + L.reviewCount}`,
+  );
+});
+
+test('[D17-live] totalSocial matches §12.4 baseline (≈1053)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  withinTolerance('totalSocial', result.ledger.totalSocial, EXPECTED.totalSocial, TOLERANCE);
+});
+
+test('[D17-live] crossPostEvents matches §12.4 baseline (≈165)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  withinTolerance('crossPostEvents', result.ledger.crossPostEvents, EXPECTED.crossPostEvents, TOLERANCE);
+});
+
+test('[D17-live] postsInEvents matches §12.4 baseline (≈352)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  withinTolerance('postsInEvents', result.ledger.postsInEvents, EXPECTED.postsInEvents, TOLERANCE);
+});
+
+test('[D17-live] highConf matches §12.4 baseline (≈143)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  withinTolerance('highConf', result.ledger.highConf, EXPECTED.highConf, TOLERANCE);
+});
+
+test('[D17-live] medConf is surfaced separately (≈2; separate from reviewCount)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  withinTolerance('medConf', result.ledger.medConf, EXPECTED.medConf, TOLERANCE);
+  // medConf must NOT be folded into reviewCount.
+  assert.ok(result.ledger.medConf >= 0, 'medConf must be surfaced (≥0)');
+});
+
+test('[D17-live] reviewCount matches §12.4 baseline (≈20)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  withinTolerance('reviewCount', result.ledger.reviewCount, EXPECTED.reviewCount, TOLERANCE);
+});
+
+test('[D17-live] noCrossMatch matches §12.4 baseline (≈629)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  withinTolerance('noCrossMatch', result.ledger.noCrossMatch, EXPECTED.noCrossMatch, TOLERANCE * 5);
+  // noCrossMatch is large (629/1053) — use wider tolerance to absorb new posts.
+});
+
+test('[D17-live] shortEmptyCount matches §12.4 baseline (≈72)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  withinTolerance('shortEmptyCount', result.ledger.shortEmptyCount, EXPECTED.shortEmptyCount, TOLERANCE);
+});
+
+test('[D17-live] noMetricsCount is orthogonal annotation (≈392, NOT in partition)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  withinTolerance('noMetricsCount', result.ledger.noMetricsCount, EXPECTED.noMetricsCount, TOLERANCE * 5);
+  // Confirm noMetricsCount is NOT part of the partition (it's orthogonal).
+  const partition = result.ledger.postsInEvents + result.ledger.noCrossMatch
+    + result.ledger.shortEmptyCount + result.ledger.catalogExcludedCount;
+  // The partition must equal totalSocial WITHOUT noMetricsCount.
+  assert.equal(partition, result.ledger.totalSocial,
+    'noMetricsCount is orthogonal — adding it to the partition would break the law');
+});
+
+test('[D17-live] groups array is non-empty and contains shaped feasibility', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  assert.ok(result.groups.length > 0, 'groups must be non-empty for the primary account');
+  // Every group must have a feasibility classification.
+  const feasibilities = new Set(['er', 'er_partial', 'total_only', 'no_metrics']);
+  for (const g of result.groups) {
+    assert.ok(feasibilities.has(g.feasibility),
+      `group groupKey="${g.groupKey}" has unknown feasibility: ${g.feasibility}`);
+  }
+});
+
+test('[D17-live] postsInEvents matches groups rows count (internal consistency)', () => {
+  const accountId = findPrimaryAccountId();
+  const result = loadCompare(db, accountId, { split: 'same-post', metric: 'total_engagement', platforms: [] });
+  const sumRows = result.groups.reduce((acc, g) => acc + (Array.isArray(g.rows) ? g.rows.length : 0), 0);
+  assert.equal(
+    sumRows, result.ledger.postsInEvents,
+    `sum of group rows (${sumRows}) must equal ledger.postsInEvents (${result.ledger.postsInEvents})`,
+  );
+});
+
+// ── Cleanup ───────────────────────────────────────────────────────────────────
+process.on('exit', () => {
+  try { if (db) db.close(); } catch (_) {}
+});

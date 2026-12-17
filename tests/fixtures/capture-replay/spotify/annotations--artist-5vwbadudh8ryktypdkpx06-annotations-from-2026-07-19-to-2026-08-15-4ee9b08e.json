@@ -1,0 +1,35 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/annotations--artist-5vwbadudh8ryktypdkpx06-annotations-from-2026-07-19-to-2026-08-15-4ee9b08e",
+  "platform": "spotify",
+  "family": "annotations",
+  "role": "annotations",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1005,
+    "recordedAtMs": 1786934975784,
+    "recordedAt": "2026-08-17T02:49:35.784Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/audience-engagement-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/annotations?to=2026-08-15&from=2026-07-19",
+    "urlTemplate": "generic.wg.spotify.com/audience-engagement-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/annotations",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/stats",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 57,
+    "serializedBytes": 26,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-annotations--from=2026-07-19&to=2026-08-15",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "timelineAnnotations": []
+  }
+}

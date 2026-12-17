@@ -1,0 +1,88 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/song-geo--streams-country-aggregate-fromdate-2026-07-19-todate-2026-08-15-662d0d4e",
+  "platform": "spotify",
+  "family": "song-geo",
+  "role": "song-geo",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 889,
+    "recordedAtMs": 1786934954486,
+    "recordedAt": "2026-08-17T02:49:14.486Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/song-stats-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/streams/country/aggregate?fromDate=2026-07-19&toDate=2026-08-15",
+    "urlTemplate": "generic.wg.spotify.com/song-stats-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/streams/country/aggregate",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/song/1DCoy2HxC0mH80xBcpkVI9/location",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 879,
+    "serializedBytes": 3786,
+    "recorderTruncated": false
+  },
+  "variant": "streams-country-aggregate--fromDate=2026-07-19&toDate=2026-08-15",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.geography": 68
+  },
+  "body": {
+    "geography": [
+      {
+        "name": "US",
+        "num": "1312",
+        "localized_country": "United States"
+      },
+      {
+        "name": "AU",
+        "num": "167",
+        "localized_country": "Australia"
+      },
+      {
+        "name": "GB",
+        "num": "149",
+        "localized_country": "United Kingdom"
+      },
+      {
+        "name": "CA",
+        "num": "136",
+        "localized_country": "Canada"
+      },
+      {
+        "name": "JP",
+        "num": "104",
+        "localized_country": "Japan"
+      },
+      {
+        "name": "NO",
+        "num": "86",
+        "localized_country": "Norway"
+      },
+      {
+        "name": "PH",
+        "num": "74",
+        "localized_country": "Philippines"
+      },
+      {
+        "name": "DE",
+        "num": "57",
+        "localized_country": "Germany"
+      },
+      {
+        "name": "FR",
+        "num": "53",
+        "localized_country": "France"
+      },
+      {
+        "name": "NZ",
+        "num": "50",
+        "localized_country": "New Zealand"
+      }
+    ]
+  }
+}

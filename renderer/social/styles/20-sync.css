@@ -1,0 +1,83 @@
+/* styles/20-sync.css — the Data screen's Sync section (V5 ledger redesign,
+ * OVERNIGHT-SHELL-REDESIGN TASK 7-SYNC).
+ *
+ * Styles ALL classes emitted by screens/data/sync/view.js. This partial OWNS:
+ *   .sy-body, .sy-sec-desc, .sy-obj-title,
+ *   .sync-scard-row,
+ *   .cap-table-card,
+ *   .cap-head / .cap-row / .cap-group / .cap-band / .cap-band-name /
+ *   .cap-band-count / .cap-platform / .cap-platform-name / .cap-glyph /
+ *   .cap-status / .cap-live-t / .cap-last / .cap-rows / .cap-action /
+ *   .cap-action-col / .cap-scope-wrap / .cap-scope-btn / .cap-scope-knob /
+ *   .cap-scope-label / .cap-scope-hint /
+ *   .cap-spinner / .cap-run / .cap-run-meta / .cap-run-pct / .cap-run-bar /
+ *   .cap-run-fill / .cap-run-instruction / .cap-run-actions / .cap-empty-row /
+ *   .cap-receipt-card / .cap-receipt-head / .cap-receipt-rows / .cap-receipt-row /
+ *   .cap-receipt-platform / .cap-receipt-outcome / .cap-receipt-ts / .cap-queue-badge.
+ * Explicitly NOT redefined here (shared primitives): .scard family (00-base.css)
+ * + .scard-link / .scard-chev / .scard-subline, .btn (.primary / .sm / .ghost),
+ * .sig-pill, .num / .tar, .row-flex / .gap8, .muted / .sm, .warn.
+ * The shared flat-section shell (title + hairline + right note + control slot)
+ * is NOT re-authored here — this screen imports the shared 'sg'-prefixed
+ * section-grammar helpers (components/section-grammar.js), styled once in
+ * styles/07-section-grammar.css.
+ * ZERO hardcoded hex — every color is a theme var or a color-mix on one; px
+ * only for type sizes and grid minmaxes. Radii: only the four canonical
+ * tokens (--radius-region / --radius-round) — the legacy --radius-pill alias
+ * this partial used pre-V5 is migrated to --radius-round throughout, no
+ * remaining legacy-alias consumers.
+ *
+ * TASK 7-SYNC: the two ledger tables (capture / import-history) and the
+ * receipt card convert from `.card` shells (box-shadow: var(--card-shadow))
+ * to BOUNDED REGIONS (one border, --radius-region, --surface background, no
+ * shadow) — no other V5 screen carries the old accent-left-stripe "signature"
+ * treatment (see 20-compare.css's own header comment for that ruling), so it
+ * is removed here too, from both the table hero and the live-row/live-run
+ * tint (which keeps its background wash — a real status signal, not
+ * decoration — but drops the box-shadow stripe). `.cap-card-head` /
+ * `.cap-card-actions` (the tables' internal title+button head) are DELETED —
+ * the section() header now carries the title, and "Collect all"/"Import CSV"
+ * moved into the section's own control slot (view.js).
+ *
+ * LEDGER REGISTER (the Data house rule for tables/provenance — dense but not
+ * cluttered): `.cap-head`/`.cap-row` step from ad-hoc padding to
+ * `min-height: var(--row-compact)` (32px, `min-` not fixed height so the
+ * live-run sub-row / wrapping scope-hint can still grow); row dividers move
+ * from `--border` to the lighter `--hairline` token (the header/body
+ * boundary keeps `--border`, one step stronger); body text sits at the
+ * `--text-table-floor` (12.5px) density floor; the two genuinely-exact data
+ * columns (`.cap-rows` row counts, `.cap-last` collection timestamps) render
+ * in `--font-mono` (Typography law: exact values/timestamps live in mono,
+ * identity/status text stays Hanken).
+ *
+ * NOTE: the screen-local spinner is `.cap-spinner` (a clone of the scrapers
+ * `.scr-spinner`, 16px accent ring) on purpose — cross-partial borrowing of
+ * screen-scoped classes is banned, and 00-base.css's `.spinner` is the large
+ * 32px loading spinner.
+ * The .sync-pair-* pairing-card block was removed 2026-06-11 (extension
+ * surface deprecated — the capture window is the collection path).
+ */
+
+/* ============ 0. BODY RHYTHM ============ */
+
+/* ============ 1. SUMMARY SCARDS (Tier B) ============ */
+
+/* ============ 2. LEDGER TABLES (capture hero + import history) ============ */
+
+/* ============ 2b. PER-ARTIST LOGIN SCOPE CONTROL ============ */
+
+/* ============ 2c. RECEIPT CARD ============ */
+/* Post-queue / post-import outcome summary — its own bounded region (border-
+   top carries the real "this run succeeded" status color, not decoration). */
+
+/* ── PLAN-SYNC-1.7 U9 · Settings › Editions panel ─────────────────────────
+   Per partition: edition seq · size · applied/published · from. Figures in the
+   numeric face; tokens only. */
+.sn-row.sn-row--table { display: block; padding-block: var(--space-2); }
+.sn-ed { width: 100%; border-collapse: collapse; font-size: max(12px, var(--fs-meta)); color: var(--text-2); }
+.sn-ed th, .sn-ed td { text-align: start; padding: 6px 8px; border-top: 1px solid var(--rule); }
+.sn-ed thead th { border-top: 0; font-weight: 500; color: var(--text-3, var(--text-2)); }
+.sn-ed tbody th { color: var(--text); font-weight: 600; }
+.sn-ed .n { font-variant-numeric: tabular-nums; }
+.sn-ed-err { margin-inline-start: var(--space-2); color: var(--warn-ink); }
+.sn-ed-ret { margin-inline-start: var(--space-2); color: var(--text-3); }

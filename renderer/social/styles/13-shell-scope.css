@@ -1,0 +1,370 @@
+/* 13-shell-scope.css — the top bar's scope bar and freshness pill (1.9 Plan B,
+   Task 20, F5; layout/scope-bar.js, layout/freshness-pill.js; rulings R87 to
+   R95; mockups/1.9/design-direction.html .topbar, .scope, .fresh-pill).
+
+   PLACE. Both sit in the top bar's left group after the history capsule and
+   the page title, each in its own glass capsule (#scopecap, #freshcap), so
+   they join the left group's one lens. Nothing here restyles the kit: the
+   segmented control (K2), the Compare button (K1) and the data-through chip
+   (K14) keep their own looks; these rules only seat them. The capsule is
+   --pill-h tall; the bar's controls are --ctl-h-sm and the pill's chip
+   --ctl-h, so each capsule's inline padding is half its own difference and
+   the control's corners sit concentric in the capsule's.
+
+   NARROW (ruling R123). Measured live (light and dark, 1024 / 1280 / 1440 /
+   1728, the longest real pill text and a Compare count of 2). The range
+   labels and the pill stay at every width; as the bar narrows, in order: the
+   pill's quiet half ("· 3 days old") goes, then Compare's label (its icon,
+   its count and its whole spoken name stay), then the pill's "Data through "
+   lead, leaving its short form: the state shape and the date ("Nov 9"), or
+   the shape alone with nothing captured. The pill never shrinks or ends in
+   an ellipsis; the page title (transparent until the page scrolls) gives way
+   instead. The full words are always the pill's name and its tip. While a
+   running job's capsule shows, the pill takes its short form a step sooner.
+   The rungs are in the media queries at the end.
+
+   THE POPOVERS. The Custom range and the freshness list are drawn on the
+   source card's plane (their root carries .kit-source-card: the same opaque
+   surface, radius, type and entrance as K6); these rules lay out only what is
+   inside. Tokens only (tests/r19-b-raw-values.test.js). */
+
+#scopecap > .lg__content,
+#freshcap > .lg__content {
+  gap: var(--space-1);
+}
+
+/* Concentric: the bar's controls are the small size; the pill's chip is the
+   standard control height. */
+#scopecap > .lg__content {
+  padding-inline: calc((var(--pill-h) - var(--ctl-h-sm)) / 2);
+}
+
+#freshcap > .lg__content {
+  padding-inline: calc((var(--pill-h) - var(--ctl-h)) / 2);
+}
+
+.scope-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* The range tabs' own box: nothing at wide widths (display: contents, so the
+   segmented control lays out exactly as before); the narrow rung at the end
+   makes it the box the tabs scroll in (ruling R140). */
+.scope-bar__tabs {
+  display: contents;
+}
+
+.scope-bar__compare {
+  display: inline-flex;
+  flex: none;
+}
+
+/* A custom scope's dates (fix wave S7-F, review I2): while a custom scope is
+   set the Custom tab's label is its dates ("Oct 1 to Nov 9", data-scope-dates
+   from layout/scope-bar.js). Equal columns (R46) would size all five tabs by
+   the dates (measured: the control 291 px becomes 558). Here the four presets
+   keep equal columns and the dated tab takes its own width.
+   SHARED-F4: the pill stays and sits in the dated tab's own column (an
+   absolutely placed grid child takes its grid area as its box; the last
+   column's box runs to the control's padding edge, so the pill keeps the sm
+   padding there), so the kit's
+   carry (components/kit-seg-carry.js) can slide and resize it into and out
+   of that tab. With motion off it is simply there. */
+#scopecap .kit-seg:has([data-scope-dates]) {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+}
+
+#scopecap .kit-seg:has([data-scope-dates]) > .kit-seg-pill {
+  grid-column: 5;
+  left: 0;
+  right: calc(var(--space-1) / 2);
+  width: auto;
+  translate: none;
+}
+
+.scope-bar__clear {
+  display: inline-flex;
+  flex: none;
+}
+
+.scope-bar__count {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The pill never shrinks: its words step down by rung instead. */
+#freshcap {
+  flex-shrink: 0;
+}
+
+
+#freshcap .kit-through {
+  white-space: nowrap;
+}
+
+
+/* ── the popovers ─────────────────────────────────────────────────────── */
+
+.scope-pop,
+.fresh-pop {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.scope-pop__title,
+.fresh-pop__title {
+  margin: 0;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-weight: var(--fw-heading);
+}
+
+.scope-pop__title:focus-visible,
+.fresh-pop__title:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+.scope-pop__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.scope-pop__acts {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fresh-pop__basis,
+.fresh-pop__head,
+.fresh-pop__none {
+  margin: 0;
+}
+
+.fresh-pop__basis { color: var(--text-2); }
+
+.fresh-pop__head,
+.fresh-pop__none { color: var(--text-3); }
+
+.fresh-pop__rows {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fresh-pop__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--ctl-h-sm);
+}
+
+.fresh-pop__src {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fresh-pop__age {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The artist a workspace row is for, and a reader row's exact time: quiet,
+   on their own line under the words they belong to. */
+.fresh-pop__who,
+.fresh-pop__when {
+  display: block;
+  color: var(--text-3);
+  font-size: var(--fs-label);
+}
+
+/* ── narrow ───────────────────────────────────────────────────────────── */
+/* Measured (fix round 1, the longest pill text and a Compare count of 2):
+   with the sidebar open the left group starts at 405 px and the search
+   capsule at the window width less 537 (less 356 once it has shed its words
+   at the top bar's own rung, 1390 in 02-shell-topbar.css). The bar is 403 px
+   with Compare's label and 347 without; the pill is 230 px whole, 158 with
+   its lead, 84 in its short form. Each rung is the first width where the next
+   step would no longer fit. */
+
+@media (max-width: 1640px) {
+  #freshcap .kit-through__age { display: none; }
+}
+
+@media (max-width: 1560px) {
+  #scopecap .scope-bar__compare .kit-btn__label { display: none; }
+}
+
+@media (max-width: 1470px) {
+  #freshcap :is(.kit-through__lead, .kit-through--never .kit-through__text) { display: none; }
+}
+
+/* A running job's capsule (141 px) takes room from the left group: below
+   1770 the bar and the pill step down at once (no Compare label, the short
+   pill); below 1530 the search capsule sheds its words (02-shell-topbar.css);
+   below 1349 the pill steps out while the capsule shows (the capsule is the
+   capture's own news). */
+@media (max-width: 1770px) {
+  #chrome:has(#capslot .kit-capsule) #scopecap .scope-bar__compare .kit-btn__label,
+  #chrome:has(#capslot .kit-capsule) #freshcap :is(.kit-through__age, .kit-through__lead, .kit-through--never .kit-through__text) { display: none; }
+}
+
+@media (max-width: 1348px) {
+  #chrome:has(#capslot .kit-capsule) #freshcap { display: none; }
+}
+
+/* Fix wave S7-F (review I4): while a scope is set the bar carries its Clear,
+   50 px more at most (measured: 397 px with a preset and its Clear, 452
+   with Compare's label; a custom scope's dates at most 366, see the dated
+   tab above). Each rung above moves up by those 50 px. */
+@media (max-width: 1690px) {
+  #chrome:has(#scopecap .scope-bar__clear) #freshcap .kit-through__age { display: none; }
+}
+
+@media (max-width: 1610px) {
+  #chrome:has(#scopecap .scope-bar__clear) #scopecap .scope-bar__compare .kit-btn__label { display: none; }
+}
+
+@media (max-width: 1520px) {
+  #chrome:has(#scopecap .scope-bar__clear) #freshcap :is(.kit-through__lead, .kit-through--never .kit-through__text) { display: none; }
+}
+
+@media (max-width: 1820px) {
+  #chrome:has(#capslot .kit-capsule):has(#scopecap .scope-bar__clear) #scopecap .scope-bar__compare .kit-btn__label,
+  #chrome:has(#capslot .kit-capsule):has(#scopecap .scope-bar__clear) #freshcap :is(.kit-through__age, .kit-through__lead, .kit-through--never .kit-through__text) { display: none; }
+}
+
+@media (max-width: 1398px) {
+  #chrome:has(#capslot .kit-capsule):has(#scopecap .scope-bar__clear) #freshcap { display: none; }
+}
+
+/* SHARED-F (controller's year ruling): a dated Custom tab that says its
+   years makes the bar 65 px wider than the dated form (measured: 431 px,
+   486 with Compare's label; the tab 176 px for "May 31, 2025 to May 31,
+   2026", the widest). While it shows (data-scope-years) the scope twins
+   above move up by those 65 px; the top bar's own twins are in
+   02-shell-topbar.css. The label is never cut. */
+@media (max-width: 1755px) {
+  #chrome:has(#scopecap [data-scope-years]) #freshcap .kit-through__age { display: none; }
+}
+
+@media (max-width: 1675px) {
+  #chrome:has(#scopecap [data-scope-years]) #scopecap .scope-bar__compare .kit-btn__label { display: none; }
+}
+
+@media (max-width: 1585px) {
+  #chrome:has(#scopecap [data-scope-years]) #freshcap :is(.kit-through__lead, .kit-through--never .kit-through__text) { display: none; }
+}
+
+/* Without a capsule the pill is drawn at every width from 1024 (R130): from
+   1100 to 1195, with the sidebar open, Journal and then the search give way
+   in the top bar's own partial (02-shell-topbar.css) so the short pill
+   fits. */
+
+/* SHARED-F4 ruling (concern 1): the ladder's new last step. With the
+   sidebar open from 1100, a scope set and no job capsule, every earlier step
+   is taken (search glyph, Journal icon, the pill's short form, Compare's
+   icon) and the title is at nothing, yet the bar is still short (measured:
+   the capsule has the width less 745 px; it needs 397 with a preset, 366
+   with dates, 431 with years). There the pill draws its state mark alone
+   (46 px less). Its name and its tip keep the whole words and its popover is
+   unchanged. It never steps out without a job (R130). Each band ends 4 px
+   past the last width where a tab would scroll out: preset 1143, dates
+   1113, years 1177 (with years the bar still scrolls up to 1128). */
+@media (min-width: 1100px) and (max-width: 1177px) {
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-years]) #freshcap .kit-through__text { display: none; }
+}
+@media (min-width: 1100px) and (max-width: 1143px) {
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap .scope-bar__clear):not(:has(#scopecap [data-scope-dates])) #freshcap .kit-through__text { display: none; }
+}
+@media (min-width: 1100px) and (max-width: 1113px) {
+  html:not([data-rail="collapsed"]) #chrome:not(:has(#capslot .kit-capsule)):has(#scopecap [data-scope-dates]) #freshcap .kit-through__text { display: none; }
+}
+
+/* SHARED-F4 ruling (concern 2): a pill whose date is from an earlier year
+   ("Dec 31, 2025", data-pill-years from layout/freshness-pill.js) is 117 px
+   in its short form, 31 more than "May 31", which the rungs were measured
+   with. Measured with it: the groups overlapped by up to 10 px with the
+   sidebar open from 1100 to 1258, and tabs scrolled out below 1100. So that
+   pill draws its state mark alone (40 px) from 1262 down with the sidebar
+   open, and below 1100 with it collapsed; its name, tip and popover keep the
+   whole words. Above those widths it fits as it is. */
+@media (max-width: 1262px) {
+  html:not([data-rail="collapsed"]) #freshcap:has([data-pill-years]) .kit-through__text { display: none; }
+}
+@media (max-width: 1099px) {
+  html[data-rail="collapsed"] #freshcap:has([data-pill-years]) .kit-through__text { display: none; }
+}
+
+/* NARROW TOP BAR (ruling R140, final fix wave). Below 1100 px (the rail is
+   on, so the left group starts after it) and at 200% text (zoom 2 on a
+   1280 window is 640 CSS px), the bar and its neighbours used to overprint.
+   Now the scope capsule shrinks inside its own box and its range tabs scroll
+   sideways within it: no visible scrollbar, no second row, no tab hidden.
+   The selected tab is scrolled into view after each render and a tab on
+   focus (app.js, _revealScopeTab). Compare, the pill, the search capsule,
+   Journal and a job's capsule keep their own (collapsed) forms; the top
+   bar's own rung (02-shell-topbar.css) folds the search and Journal to
+   their glyphs where even that leaves too little. Nothing here applies at
+   1100 px and up, except the twin below: while a scope is set and the
+   sidebar is open, the same box is used from 1100 to 1199 (fix wave S7-F:
+   with the Clear the bar no longer fits there once Journal and the search
+   have folded; the tabs scroll and the selected one, dates included, is
+   scrolled into view, its tip and name keep the dates). */
+@media (max-width: 1099px) {
+  #scopecap {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  #scopecap .scope-bar {
+    flex: 0 1 auto;
+  }
+  #scopecap .scope-bar__tabs {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: var(--r-ctl);
+  }
+  #scopecap .scope-bar__tabs::-webkit-scrollbar { display: none; }
+  #scopecap .scope-bar__tabs > .kit-seg {
+    flex: none;
+    max-width: none;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1199px) {
+  html:not([data-rail="collapsed"]) #chrome:has(#scopecap .scope-bar__clear) #scopecap {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  html:not([data-rail="collapsed"]) #chrome:has(#scopecap .scope-bar__clear) #scopecap .scope-bar {
+    flex: 0 1 auto;
+  }
+  html:not([data-rail="collapsed"]) #chrome:has(#scopecap .scope-bar__clear) #scopecap .scope-bar__tabs {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: var(--r-ctl);
+  }
+  html:not([data-rail="collapsed"]) #chrome:has(#scopecap .scope-bar__clear) #scopecap .scope-bar__tabs::-webkit-scrollbar { display: none; }
+  html:not([data-rail="collapsed"]) #chrome:has(#scopecap .scope-bar__clear) #scopecap .scope-bar__tabs > .kit-seg {
+    flex: none;
+    max-width: none;
+  }
+}

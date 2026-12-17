@@ -1,0 +1,38 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/gender--artist-5vwbadudh8ryktypdkpx06-gender-time-filter-28day-15887b97",
+  "platform": "spotify",
+  "family": "gender",
+  "role": "gender",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1153,
+    "recordedAtMs": 1786935015814,
+    "recordedAt": "2026-08-17T02:50:15.814Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/gender?time_filter=28day",
+    "urlTemplate": "generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/gender",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/demographic",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 117,
+    "serializedBytes": 62,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-gender--time_filter=28day",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "female": "789",
+    "male": "1065",
+    "nonbinary": "18",
+    "unknown": "83"
+  }
+}

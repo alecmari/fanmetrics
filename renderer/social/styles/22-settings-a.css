@@ -1,0 +1,162 @@
+/* ===========================================================================
+   22-settings-a.css — U-71 · SETTINGS §1–3 (Organization · Workspace ·
+   Appearance).
+
+   CONTRACT (read-only, owner checkout):
+     /Users/jdoe/Desktop/Fanmetrics Alpha/SETTINGS-REFINED.html
+       .orgstrip / .av / .on1 / .on2   :205-208
+       .swatches / .sw / .sw.on / .sw.none  :209-213
+       .chip.adm                        :200
+
+   BAND. `22-` sits ABOVE `20-settings.css` (the screen chassis, U-70) in the
+   generated bundle's lexicographic order, so every rule here cascades after
+   the chassis and none of it needs a specificity fight. Nothing in this file
+   redeclares a `.sn-` rule the chassis already owns; it only adds the classes
+   §1–3 introduce.
+
+   NO LITERAL COLOURS except the ones that are DATA — the tenant accent
+   swatches and the personal accent seeds paint themselves from an inline
+   `background` computed by the org's stored hex or by the accent engine's own
+   `ok()`. Everything else is a token.
+   =========================================================================== */
+
+/* ── §1 · the tenant-identity strip ──────────────────────────────────────── */
+
+.sn-orgstrip {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 4px 0 16px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 6px;
+}
+.sn-orgstrip .sn-av {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-lg);
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans); /* optimize-16: Settings is zero-Fraunces */
+  font-weight: 700;
+  font-size: 22px;
+  overflow: hidden;
+}
+.sn-orgstrip .sn-avimg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sn-orgstrip .sn-on1 {
+  font-family: var(--font-sans); /* optimize-16: Settings is zero-Fraunces */
+  font-weight: 700;
+  font-size: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sn-orgstrip .sn-on2 {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+/* ── the swatch rail (§1 tenant accent · §3 personal accent seeds) ───────── */
+
+.sn-swatches {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.sn-swatches + .sn-swatches { margin-top: 6px; }
+
+.sn-sw {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--rule);
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  transition: transform var(--dur) var(--ease-standard);
+}
+.sn-sw:hover { transform: scale(1.12); }
+.sn-sw:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: 2px;
+}
+/* The selected mark is a RING, not a tint — the swatch's own fill is the datum
+   and must not be altered to carry a second meaning. */
+.sn-sw.sn-on {
+  box-shadow: 0 0 0 2px var(--sf-raised), 0 0 0 3.5px var(--text);
+}
+.sn-sw:disabled { cursor: not-allowed; opacity: .45; }
+.sn-sw:disabled:hover { transform: none; }
+
+/* "not set" — a hatch, so "no colour" is a visible state rather than an empty
+   square that reads as white. */
+.sn-sw.sn-none {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--sf-raised),
+    var(--sf-raised) 3px,
+    var(--sf-raised-2) 3px,
+    var(--sf-raised-2) 6px
+  );
+}
+
+/* ── §2 · the artists roster ─────────────────────────────────────────────── */
+
+.sn-acount {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.sn-acount.sn-dim { color: var(--text-3); }
+.sn-row .sn-val > .sn-acount + .sn-btn,
+.sn-row .sn-val > .sn-acount { vertical-align: middle; }
+.sn-row .sn-val > .sn-btn { margin-left: 10px; }
+
+.sn-addrow { margin-top: 12px; }
+
+/* ── §3 · the two-phase range controls ───────────────────────────────────── */
+
+.sn-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.sn-slider > b {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  font-weight: 500;
+  color: var(--text-2);
+  min-width: 8ch;
+  text-align: right;
+  white-space: nowrap;
+}
+.sn-range {
+  width: 150px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.sn-range:disabled { cursor: not-allowed; opacity: .45; }
+.sn-range:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .sn-orgstrip { grid-template-columns: 44px minmax(0, 1fr); }
+  .sn-swatches { justify-content: flex-start; }
+  .sn-range { width: 110px; }
+}

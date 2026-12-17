@@ -1,0 +1,10 @@
+{
+  "_comment": "Cancellation-in-flight -- its own transient state between running and terminal (map section 2, owner.monitor.detail).",
+  "run": {
+    "commandId": "cmd-200",
+    "lifecycle": "cancelling",
+    "placedAt": "2026-08-03T09:30:00.000Z",
+    "platform": "bluesky",
+    "accountLabel": "Green Door Artists"
+  }
+}

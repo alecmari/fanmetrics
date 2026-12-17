@@ -1,0 +1,743 @@
+/* Capture Window companion panel — the app's 1.5 type and token set.
+ *
+ * Originally ported from the approved capture mockups (PORT unit
+ * CAP-SUBSTRATE) as a standalone "Signal" dialect: a Fraunces 9pt Soft display
+ * face and a private palette (--ink/--amber/--hairline/--muted/--faint …) of
+ * hex literals, which made this window read as a different product from the
+ * app beside it.
+ *
+ * 2026-09-24 optimize-16 (item 70) — VISUAL ONLY. The panel now speaks the
+ * main app's language:
+ *   · type: Hanken Grotesk for prose and the display lines (display weight,
+ *     no Fraunces), JetBrains Mono for every number, label, kicker, state word
+ *     and machine token — the app's own two faces, nothing else.
+ *   · tokens: the app's names — the `--sf-*` surface ladder, `--text` /
+ *     `--text-2` / `--text-3`, `--rule*`, and the fixed-hue status tokens
+ *     `--good` (captured) / `--info` (happening now) / `--warn` (honest
+ *     trouble) / `--bad` (mismatch), each with its `-sf` fill and `-line`
+ *     edge. Values mirror 00-base.css's ratified light and dark ladders.
+ *   · every colour literal lives in ONE :root token block (the `--l-*` light
+ *     and `--d-*` dark primitives). The theme blocks below only point the
+ *     semantic names at one set or the other; no rule carries a literal.
+ * The panel has no accent: it is never told the user's accent, and a guessed
+ * one would be a claim about a preference it cannot see. Focus rings use
+ * `--info`, as before.
+ *
+ * STANDALONE: the panel is its own WebContentsView document under a stricter
+ * CSP (`style-src 'self'`, no `style-src-attr`). Probe-proven consequences
+ * (audit A358), which this file and panel.js are built around:
+ *   • no inline style attributes inside innerHTML  → widths, `--i` stagger and
+ *     the arc offset are applied through CSSOM / setAttribute after insert;
+ *   • no injected <style> elements                 → everything lives here;
+ *   • no fetch/XHR                                 → nothing is loaded at run
+ *     time; fonts come from `font-src 'self'`.
+ *
+ * THEME (audit A347 — unchanged mechanism): the app's `capture-panel:theme`
+ * push is consumed for ONE thing — deciding light vs dark (panel.js sets
+ * `data-theme`) — and this file supplies every value. Bare :root is light,
+ * system preference applies dark unless the document opted into light, and an
+ * explicit data-theme wins both ways.
+ */
+
+/* ── Faces ─────────────────────────────────────────────────────────────────
+ * The app's own files (renderer/social/fonts), with paths relative to
+ * capture-panel/. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/JetBrainsMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('../fonts/HankenGrotesk%5Bwght%5D.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── THE token block — the only place a colour literal appears ─────────────
+ * `--l-*` = light primitives, `--d-*` = dark primitives, both mirroring
+ * 00-base.css (light substrate hue 91, dark 264, ink hue 260). The semantic
+ * names at the foot of this block are the light defaults. */
+:root {
+  --l-sf-sunken: oklch(94.8% .0081 91);
+  --l-sf-base: oklch(96.4% .0045 91);
+  --l-sf-raised: oklch(98.2% .0025 91);
+  --l-text: oklch(20% .0135 260);
+  --l-text-2: oklch(33% .0117 260);
+  --l-text-3: oklch(41% .0108 260);
+  --l-rule-faint: oklch(92% .0099 91);
+  --l-rule: oklch(87.5% .0117 91);
+  --l-good: oklch(50.5% .13 163);
+  --l-good-sf: oklch(95.5% .028 163);
+  --l-good-line: oklch(50.5% .13 163 / .32);
+  --l-info: oklch(52.5% .13 245);
+  --l-info-sf: oklch(96% .02 245);
+  --l-info-line: oklch(52.5% .13 245 / .35);
+  --l-warn: oklch(52% .13 74);
+  --l-warn-sf: oklch(96% .034 74);
+  --l-warn-line: oklch(52% .13 74 / .34);
+  --l-bad: oklch(54.5% .17 25);
+  --l-bad-sf: oklch(95.5% .030 25);
+  --l-bad-line: oklch(54.5% .17 25 / .32);
+  --l-on-fill: oklch(99% .004 260);
+  --l-skel: oklch(20% .0135 260 / .075);
+  --l-skel2: oklch(20% .0135 260 / .11);
+
+  --d-sf-sunken: oklch(12.5% .011 264);
+  --d-sf-base: oklch(15% .012 264);
+  --d-sf-raised: oklch(20% .014 264);
+  --d-text: oklch(96% .006 260);
+  --d-text-2: oklch(86% .010 260);
+  --d-text-3: oklch(75% .010 260);
+  --d-rule-faint: oklch(26% .012 264);
+  --d-rule: oklch(32% .014 264);
+  --d-good: oklch(74% .15 163);
+  --d-good-sf: oklch(28% .05 163);
+  --d-good-line: oklch(74% .15 163 / .36);
+  --d-info: oklch(72% .14 245);
+  --d-info-sf: oklch(28% .05 245);
+  --d-info-line: oklch(72% .14 245 / .38);
+  --d-warn: oklch(80% .14 74);
+  --d-warn-sf: oklch(30% .05 74);
+  --d-warn-line: oklch(80% .14 74 / .36);
+  --d-bad: oklch(70% .17 25);
+  --d-bad-sf: oklch(29% .06 25);
+  --d-bad-line: oklch(70% .17 25 / .36);
+  --d-on-fill: oklch(15% .012 264);
+  --d-skel: oklch(96% .006 260 / .07);
+  --d-skel2: oklch(96% .006 260 / .11);
+
+  --sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --spring: cubic-bezier(.34, 1.4, .5, 1);
+  --ease: cubic-bezier(.2, .7, .3, 1);
+
+  --sf-sunken: var(--l-sf-sunken);
+  --sf-base: var(--l-sf-base);
+  --sf-raised: var(--l-sf-raised);
+  --text: var(--l-text);
+  --text-2: var(--l-text-2);
+  --text-3: var(--l-text-3);
+  --rule-faint: var(--l-rule-faint);
+  --rule: var(--l-rule);
+  --good: var(--l-good);
+  --good-sf: var(--l-good-sf);
+  --good-line: var(--l-good-line);
+  --info: var(--l-info);
+  --info-sf: var(--l-info-sf);
+  --info-line: var(--l-info-line);
+  --warn: var(--l-warn);
+  --warn-sf: var(--l-warn-sf);
+  --warn-line: var(--l-warn-line);
+  --bad: var(--l-bad);
+  --bad-sf: var(--l-bad-sf);
+  --bad-line: var(--l-bad-line);
+  --on-fill: var(--l-on-fill);
+  --skel: var(--l-skel);
+  --skel2: var(--l-skel2);
+}
+
+/* dark by system preference — unless the document explicitly chose light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sf-sunken: var(--d-sf-sunken);
+    --sf-base: var(--d-sf-base);
+    --sf-raised: var(--d-sf-raised);
+    --text: var(--d-text);
+    --text-2: var(--d-text-2);
+    --text-3: var(--d-text-3);
+    --rule-faint: var(--d-rule-faint);
+    --rule: var(--d-rule);
+    --good: var(--d-good);
+    --good-sf: var(--d-good-sf);
+    --good-line: var(--d-good-line);
+    --info: var(--d-info);
+    --info-sf: var(--d-info-sf);
+    --info-line: var(--d-info-line);
+    --warn: var(--d-warn);
+    --warn-sf: var(--d-warn-sf);
+    --warn-line: var(--d-warn-line);
+    --bad: var(--d-bad);
+    --bad-sf: var(--d-bad-sf);
+    --bad-line: var(--d-bad-line);
+    --on-fill: var(--d-on-fill);
+    --skel: var(--d-skel);
+    --skel2: var(--d-skel2);
+  }
+}
+/* dark by explicit choice — wins in both directions */
+:root[data-theme="dark"] {
+  --sf-sunken: var(--d-sf-sunken);
+  --sf-base: var(--d-sf-base);
+  --sf-raised: var(--d-sf-raised);
+  --text: var(--d-text);
+  --text-2: var(--d-text-2);
+  --text-3: var(--d-text-3);
+  --rule-faint: var(--d-rule-faint);
+  --rule: var(--d-rule);
+  --good: var(--d-good);
+  --good-sf: var(--d-good-sf);
+  --good-line: var(--d-good-line);
+  --info: var(--d-info);
+  --info-sf: var(--d-info-sf);
+  --info-line: var(--d-info-line);
+  --warn: var(--d-warn);
+  --warn-sf: var(--d-warn-sf);
+  --warn-line: var(--d-warn-line);
+  --bad: var(--d-bad);
+  --bad-sf: var(--d-bad-sf);
+  --bad-line: var(--d-bad-line);
+  --on-fill: var(--d-on-fill);
+  --skel: var(--d-skel);
+  --skel2: var(--d-skel2);
+}
+
+/* ── Frame ────────────────────────────────────────────────────────────────
+ * A342: the rail is a fixed-height column — head / arc / claims are pinned at
+ * the top, the checklist is the ONLY scroller, and the import CTA is pinned to
+ * the bottom so it is never below the fold at the window's minimum height. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--sf-raised);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+svg { display: block; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.kicker {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal; color: var(--text-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%;
+}
+button:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--info); outline-offset: 2px; border-radius: 4px;
+}
+
+#root.panel { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+#gscroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+/* ── Header (audit A350) ─────────────────────────────────────────────────── */
+#ghead {
+  flex: none; padding: 15px 18px 13px;
+  border-bottom: 1px solid var(--rule); background: var(--sf-base);
+}
+#ghead .gh1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#ghead .gtitle {
+  font-family: var(--sans); font-weight: 700; font-size: 17px; line-height: 1.2; letter-spacing: -.01em;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#ghead .gcrumb {
+  margin-top: 6px; display: flex; align-items: center; gap: 7px;
+  font-size: 13px; color: var(--text-2); min-height: 18px; flex-wrap: wrap;
+}
+#ghead .gcrumb .cpre { color: var(--text-3); }
+#ghead .gcrumb .cdot { width: 5px; height: 5px; border-radius: 50%; background: var(--info); flex: none; }
+#ghead .gcrumb b { color: var(--text); font-weight: 600; word-break: break-word; }
+#ghead .gcrumb .cseg { color: var(--text-3); margin: 0 3px; }
+#ghead .gcrumb.absent .cdot { background: var(--text-3); }
+#ghead .gcrumb.absent b { color: var(--text-3); font-weight: 400; }
+.crumbswap { animation: crumbin .18s var(--ease) both; }
+@keyframes crumbin { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ── Completeness arc (audit A351) ────────────────────────────────────────
+ * Reads completeness.percent — REQUIRED-only, partial counting as its own
+ * fraction. Never status.percent: that is the legacy dual-emit field, shown
+ * below as a labelled legacy value and never as the headline. */
+#gprog {
+  flex: none; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 15px;
+  align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--rule);
+}
+#gprog .arcwrap { position: relative; width: 76px; height: 76px; }
+#gprog .arcwrap .ctr {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+#gprog .arcwrap .cn { font-family: var(--mono); font-size: 17px; line-height: 1; }
+#gprog .arcwrap .cd {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal;
+  color: var(--text-3); margin-top: 3px;
+}
+.arc-bg { stroke: var(--rule); }
+.arc-fg { stroke: var(--good); stroke-linecap: round; transition: stroke-dashoffset .55s var(--ease), stroke .3s; }
+.arc-fg.part { stroke: var(--warn); }
+.arc-fg.absent { stroke: var(--rule); }
+#gprog.complete .arc-fg { filter: drop-shadow(0 0 5px var(--good-line)); animation: arcglow 1.1s var(--ease) 1; }
+@keyframes arcglow {
+  0% { filter: none; }
+  45% { filter: drop-shadow(0 0 9px var(--good)); }
+  100% { filter: drop-shadow(0 0 5px var(--good-line)); }
+}
+#gprog .pl { font-size: 13px; color: var(--text-2); }
+#gprog .pv { font-family: var(--sans); font-weight: 700; font-size: 16px; letter-spacing: -.01em; margin-top: 1px; }
+#gprog .ps {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal;
+  color: var(--text-3); margin-top: 4px; line-height: 1.55;
+}
+#gprog .ps .amb { color: var(--warn); }
+
+/* ── The two claims, never conflated (audit A334) ─────────────────────────
+ * canImport is a PERMISSION, complete is a CLAIM. */
+.claims {
+  flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  padding: 12px 18px; border-bottom: 1px solid var(--rule);
+}
+.claim { border: 1px solid var(--rule); border-radius: 9px; padding: 8px 10px; background: var(--sf-base); }
+.claim .ck2 {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal; color: var(--text-3);
+}
+.claim .cv { font-family: var(--mono); font-size: 12px; margin-top: 3px; color: var(--text-2); }
+.claim .cw { font-size: 12px; color: var(--text-3); margin-top: 3px; line-height: 1.4; }
+.claim.yes { border-color: var(--good-line); background: var(--good-sf); }
+.claim.yes .cv { color: var(--good); }
+.claim.no .cv { color: var(--warn); }
+
+/* ── Section headers ─────────────────────────────────────────────────────── */
+.gsect { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 20px 18px 8px; }
+.gsect .s1 { font-size: 13px; font-weight: 700; color: var(--text); }
+.gsect .s2 { font-size: 12px; color: var(--text-3); text-align: right; }
+/* a section header that is also its section's disclosure toggle */
+.gtoggle {
+  width: 100%; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+  text-align: left; align-items: center;
+}
+.gtoggle .s2 { margin-left: auto; }
+.gtoggle .chev { width: 12px; height: 12px; flex: none; color: var(--text-3); transition: transform .2s var(--ease); }
+.gtoggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.gtoggle:hover .s1 { text-decoration: underline; text-underline-offset: 3px; }
+.gnone { padding: 12px 18px 14px; font-size: 12.5px; color: var(--text-2); }
+
+/* ── One role row: the five states (audit A353) ──────────────────────────── */
+.grow {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 11px;
+  align-items: start; padding: 10px 18px; border-top: 1px solid var(--rule-faint);
+}
+.grow .glab { font-size: 13px; font-weight: 640; line-height: 1.32; }
+.grow .gcount { font-family: var(--mono); font-size: 12px; color: var(--text); margin-top: 4px; letter-spacing: .02em; }
+.grow .gcount .of { color: var(--text-3); }
+.grow .gdir { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--text-2); margin-top: 4px; line-height: 1.5; }
+.grow .gnote { font-size: 12px; color: var(--text-2); margin-top: 4px; line-height: 1.45; }
+.grow .gwhy { font-size: 12px; color: var(--warn); margin-top: 4px; line-height: 1.45; }
+.grow .gquiet { font-size: 12px; color: var(--good); margin-top: 4px; line-height: 1.45; }
+.grow.s-blocked { opacity: .62; }
+.grow.s-blocked .glab { font-weight: 600; color: var(--text-2); }
+.grow.s-satisfied .glab { color: var(--text-2); font-weight: 600; }
+
+/* tags flow INLINE after the label text (audit A344) — never a second column */
+.tag {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal; border-radius: 4px;
+  padding: 1px 5px; margin-left: 6px; vertical-align: 1.5px; white-space: nowrap;
+}
+.tag.req { color: var(--text); border: 1px solid var(--text-3); }
+.tag.opt { color: var(--text-3); border: 1px solid var(--rule-faint); }
+.tag.prop { color: var(--info); border: 1px dashed var(--info-line); background: var(--info-sf); }
+.tag.blk { color: var(--text-3); border: 1px dashed var(--rule); }
+
+/* provenance badge — which lane satisfied the role */
+.src {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal; border-radius: 4px;
+  padding: 1px 5px; margin-left: 6px; vertical-align: 1.5px; white-space: nowrap;
+  border: 1px solid var(--rule); color: var(--text-2); background: var(--sf-base);
+}
+.src.api { color: var(--good); border-color: var(--good-line); background: var(--good-sf); }
+.src.ws { color: var(--info); border-color: var(--info-line); background: var(--info-sf); }
+.src.dom { color: var(--text-2); }
+.src.both { color: var(--info); border-color: var(--info-line); background: var(--info-sf); }
+.src.declared { color: var(--text-3); border-style: dashed; }
+
+/* the right-hand column is the single-word state readout, nothing else */
+.gstate {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal; color: var(--text-3);
+  white-space: nowrap; margin-top: 3px; text-align: right;
+}
+.grow.s-satisfied .gstate { color: var(--good); }
+.grow.s-capturing .gstate { color: var(--info); }
+.grow.s-partial .gstate { color: var(--warn); }
+
+/* badges — five distinct marks */
+.gb {
+  width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--rule);
+  display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px;
+  transition: background .3s var(--ease), border-color .3s var(--ease);
+}
+.gb svg { width: 12px; height: 12px; }
+.gb .tick {
+  stroke: var(--on-fill); stroke-width: 2.6; fill: none; stroke-linecap: round;
+  stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22;
+}
+.grow.s-satisfied .gb { background: var(--good); border-color: var(--good); }
+.grow.s-satisfied .gb .tick { stroke-dashoffset: 0; }
+.grow.s-satisfied.fresh .gb { animation: badgePop .42s var(--spring) both; }
+.grow.s-satisfied.fresh .gb .tick { stroke-dashoffset: 22; animation: tick .34s var(--ease) forwards .12s; }
+@keyframes badgePop { 0% { transform: scale(.55); } 60% { transform: scale(1.14); } 100% { transform: scale(1); } }
+@keyframes tick { to { stroke-dashoffset: 0; } }
+.grow.s-capturing .gb { border-color: var(--info); background: var(--info-sf); }
+.grow.s-capturing .gb i {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--info); display: block;
+  animation: breathe 1.2s ease-in-out infinite;
+}
+@keyframes breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.72); } }
+/* PARTIAL is its own mark: a half-filled ring — never a tick, never a cross. */
+.grow.s-partial .gb { border-color: var(--warn); background: var(--warn-sf); position: relative; overflow: hidden; }
+.grow.s-partial .gb::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 50%;
+  background: var(--warn); opacity: .85;
+}
+.grow.s-missing .gb { border-style: solid; border-color: var(--rule); }
+.grow.s-blocked .gb { border-style: dashed; border-color: var(--rule); }
+.grow.s-blocked .gb::after { content: ''; width: 9px; height: 1.5px; background: var(--text-3); border-radius: 1px; }
+
+/* part chips — the named window / all-of vocabulary the role declares */
+.parts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.part {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal; border: 1px solid var(--rule);
+  border-radius: 4px; padding: 1px 6px; color: var(--text-3); background: var(--sf-raised);
+}
+.part.got { border-color: var(--good-line); background: var(--good-sf); color: var(--good); }
+
+/* coverage meter under a role that declares a denominator */
+.meter { height: 3px; border-radius: 2px; background: var(--rule-faint); margin-top: 6px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--warn); border-radius: 2px; transition: width .5s var(--ease); }
+.meter.full i { background: var(--good); }
+.meter.unknown { background: repeating-linear-gradient(90deg, var(--rule-faint) 0 4px, transparent 4px 8px); }
+
+/* ── Blocked shelf (audit A333) ──────────────────────────────────────────── */
+#gblock { border-top: 1px solid var(--rule); }
+#gblock .bnote { padding: 0 18px 4px; font-size: 12.5px; color: var(--text-3); line-height: 1.5; }
+#gblock .wkinds { padding: 0 18px 14px; }
+.wk.s-blocked .wkm { border-style: dashed; }
+.wk.s-blocked .wkl, .wk.s-blocked .wks { color: var(--text-3); }
+
+/* ── Pause / mismatch gate (audit A346) ──────────────────────────────────
+ * Stroked icons, and the action keeps the alert's own hue family. */
+.galert { margin: 12px 18px 0; border-radius: 11px; padding: 11px 13px; border: 1px solid var(--warn-line); background: var(--warn-sf); }
+.galert.mismatch { border-color: var(--bad-line); background: var(--bad-sf); }
+.galert .a1 {
+  display: flex; align-items: center; gap: 8px; font-family: var(--sans); font-weight: 600; font-size: 12px;
+  letter-spacing: normal; color: var(--warn);
+}
+.galert.mismatch .a1 { color: var(--bad); }
+.galert .amark {
+  width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid var(--warn-line);
+  display: flex; align-items: center; justify-content: center; flex: none; color: var(--warn);
+}
+.galert.mismatch .amark { border-color: var(--bad-line); color: var(--bad); }
+.galert .amark svg { width: 10px; height: 10px; }
+.galert .a2 { font-size: 12.5px; color: var(--text); margin-top: 6px; line-height: 1.45; }
+.galert .a2 b { font-weight: 650; }
+.galert .a3 { font-family: var(--sans); font-size: 12px; color: var(--text-2); margin-top: 6px; line-height: 1.55; }
+.galert .abtn {
+  display: block; width: 100%; margin-top: 10px; font-family: var(--sans); font-weight: 600; font-size: 12px;
+  letter-spacing: normal; border-radius: 9px; padding: 9px 0; cursor: pointer; text-align: center;
+  border: 1px solid var(--warn); background: var(--sf-raised); color: var(--warn);
+  transition: background .16s, color .16s;
+}
+.galert .abtn:hover { background: var(--warn); color: var(--on-fill); }
+.galert.mismatch .abtn { border-color: var(--bad); color: var(--bad); }
+.galert.mismatch .abtn:hover { background: var(--bad); color: var(--on-fill); }
+
+/* ── Credential assist card ──────────────────────────────────────────────── */
+.gcreds { margin: 12px 18px 0; border: 1px solid var(--rule); border-radius: 11px; background: var(--sf-base); padding: 11px 13px; }
+.gcreds .c1 { font-family: var(--mono); font-size: 12px; letter-spacing: normal; color: var(--text-2); }
+.gcreds .c2 { font-size: 12.5px; color: var(--text); margin-top: 6px; line-height: 1.45; word-break: break-word; }
+.gcreds .c3 { font-size: 12px; color: var(--text-3); margin-top: 5px; line-height: 1.45; }
+.gcreds .crow { display: flex; gap: 8px; margin-top: 10px; }
+.gcreds .crow .cbtn { flex: 1; }
+.gcreds.quiet { background: transparent; border-style: dashed; padding: 9px 13px; }
+.gcreds.quiet .c3 { margin-top: 0; }
+.cbtn {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal; border-radius: 8px;
+  padding: 7px 10px; cursor: pointer; text-align: center; border: 1px solid var(--rule);
+  background: var(--sf-raised); color: var(--text); transition: background .16s, color .16s, border-color .16s;
+}
+.cbtn:hover { border-color: var(--text-3); background: var(--sf-sunken); }
+.cbtn.primary { border-color: var(--text); }
+.cbtn.primary:hover { background: var(--text); color: var(--sf-raised); }
+.cbtn[disabled] { opacity: .4; cursor: default; }
+.cbtn[disabled]:hover { background: var(--sf-raised); color: var(--text); border-color: var(--rule); }
+
+/* ══ GUIDANCE LAYER (PORT unit CAP-GUIDANCE) ═══════════════════════════════
+ * Ported from the approved mockup's capture.css: the DEGRADED banner
+ * (capture.css:250-267), the Tier-3 disclosure card (capture.css:349-361), the
+ * page accordions (capture.css:363-376) and the next-cue / ceremony cards
+ * (capture.css:395-416). The status tokens above (good / info / warn / bad)
+ * carry every hue these rules ask for. */
+
+/* ── DEGRADED banner (audit A331 / A352) ─────────────────────────────────── */
+#gdeg {
+  margin: 12px 18px 0; border: 1px solid var(--warn-line); background: var(--warn-sf);
+  border-radius: 11px; padding: 11px 13px; animation: degin .3s var(--ease) both;
+}
+@keyframes degin { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+#gdeg .d1 {
+  display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px;
+  letter-spacing: normal; color: var(--warn);
+}
+#gdeg .d1 .dmark {
+  width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid var(--warn-line);
+  background: var(--warn-sf); color: var(--warn); flex: none;
+  display: flex; align-items: center; justify-content: center;
+}
+#gdeg .d1 .dmark svg { width: 12px; height: 12px; }
+#gdeg .d2 { font-size: 12.5px; color: var(--text); margin-top: 6px; line-height: 1.45; }
+#gdeg .reasons { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+#gdeg .rz {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal; border: 1px solid var(--warn-line);
+  border-radius: 4px; padding: 1px 6px; color: var(--warn); background: var(--sf-raised);
+}
+#gdeg .dline {
+  font-family: var(--mono); font-size: 12px; color: var(--text-2); margin-top: 7px;
+  line-height: 1.55; word-break: break-word;
+}
+#gdeg .dline b { color: var(--text); font-weight: 500; }
+
+/* ── Tier 3 · per-row disclosure (audit A354 / A337) ─────────────────────── */
+.grow { cursor: pointer; }
+.grow:hover { background: var(--sf-base); }
+.gdet { padding: 0 18px 13px 51px; animation: detin .22s var(--ease) both; }
+@keyframes detin { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+.gdet .dcard {
+  border: 1px solid var(--rule); border-left: 3px solid var(--info); border-radius: 9px;
+  background: var(--sf-base); padding: 11px 13px;
+}
+.gdet .dcard.amber { border-left-color: var(--warn); }
+.gdet .dcard.grey { border-left-color: var(--text-3); }
+.gdet .dk {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal;
+  color: var(--text-2); margin-bottom: 3px;
+}
+.gdet .dv { font-size: 12.5px; line-height: 1.5; color: var(--text); }
+.gdet .dv.q { color: var(--text-2); }
+.gdet .drow { margin-top: 9px; }
+.gdet .drow:first-child { margin-top: 0; }
+.gdet .role { font-family: var(--mono); font-size: 12px; color: var(--text-3); letter-spacing: normal; word-break: break-all; }
+
+/* ══ THE WALKTHROUGH (optimize-16 U13b) ═══════════════════════════════════
+ * One clear "what to do next": numbered steps, the current one open, big and
+ * outlined in --info ("happening now"); done steps collapse to a ticked line.
+ * Ticks come only from live role states (panel.js buildWalkthrough). */
+.wsteps { list-style: none; padding: 0 12px; display: grid; gap: 6px; }
+.ws { border: 1px solid var(--rule-faint); border-radius: 12px; background: var(--sf-raised); }
+.ws.now {
+  border: 1.5px solid var(--info-line); background: var(--info-sf);
+  animation: stepin .28s var(--ease) both;
+}
+@keyframes stepin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.wsh {
+  width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; gap: 11px;
+  align-items: center; padding: 11px 12px; border: 0; background: none; color: inherit;
+  font: inherit; text-align: left; border-radius: 12px;
+}
+button.wsh { cursor: pointer; }
+button.wsh:hover { background: var(--sf-base); }
+.ws.now .wsh { grid-template-columns: 28px minmax(0, 1fr) auto; align-items: start; padding-top: 13px; }
+.wsh .chev { width: 12px; height: 12px; color: var(--text-3); transition: transform .2s var(--ease); }
+.ws.open .wsh .chev { transform: rotate(90deg); }
+.wsn {
+  width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 12px; color: var(--text-2);
+}
+.wsn svg { width: 14px; height: 14px; }
+.wsn .tick, .wkm .tick {
+  stroke: var(--on-fill); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+.ws.st-done .wsn { background: var(--good); border-color: var(--good); }
+.ws.st-partial .wsn { border-color: var(--warn); color: var(--warn); }
+.ws.now .wsn { background: var(--info); border-color: var(--info); color: var(--on-fill); }
+.wst { display: grid; gap: 2px; min-width: 0; }
+.wsk { font-size: 12px; color: var(--text-3); }
+.ws.now .wsk { color: var(--info); font-weight: 650; }
+/* Recommended tier (Walk S, optimize-16 2026-09-24): a step that is not the
+   backend-required gate but still sits in the main numbered sequence, so its
+   kicker reads distinctly from a plain "Step N" without a new colour token. */
+.ws.tier-recommended:not(.now) .wsk { color: var(--text-2); font-weight: 650; }
+.wstt { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--text); }
+.ws.st-done .wstt { color: var(--text-2); font-weight: 500; }
+.ws.now .wstt { font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+.wsc { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+.ws.st-done .wsc { color: var(--good); }
+.wsb { padding: 0 14px 14px 51px; }
+.wsp {
+  display: inline-block; margin-bottom: 8px; font-size: 12px; font-weight: 650; color: var(--good);
+  border: 1px solid var(--good-line); background: var(--good-sf); border-radius: 99px; padding: 2px 9px;
+}
+.wsd { font-size: 14px; line-height: 1.55; color: var(--text); }
+.wsnote { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--text-3); }
+/* 2026-09-25 optimize-16 w2a1 (DESIGN-1.6 §5.8): what the step unlocks, or
+   that no screen reads it; the "Last time you skipped" line; the Next capture
+   card after import. */
+.wsu { margin-top: 6px; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+.wsu b { font-weight: 600; color: var(--text); }
+.wsu.skip { color: var(--text-3); }
+.ws.tier-needed .wsk { color: var(--warn); }
+.glast { margin: 0 18px 10px; padding: 8px 10px; border-radius: 8px; background: var(--sf-base); border: 1px solid var(--rule-faint); font-size: 12px; line-height: 1.4; font-weight: 400; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#gnext { flex: none; margin: 12px 18px 0; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--rule); background: var(--sf-base); }
+#gnext .n1 { font-size: 12px; color: var(--text-3); }
+#gnext .n2 { margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--text); }
+#gnext .n3 { margin-top: 2px; font-size: 12.5px; color: var(--text-2); }
+.wscaution {
+  margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--text);
+  border-left: 3px solid var(--warn); padding: 2px 0 2px 9px;
+}
+/* a done step whose signal cannot prove completeness: amber, not green */
+.ws.st-done.caution .wsn { background: var(--warn); border-color: var(--warn); }
+.ws.st-done.caution .wsc, .wk.s-satisfied.caution .wks { color: var(--warn); }
+.wkinds { list-style: none; margin-top: 10px; display: grid; gap: 7px; }
+.wk {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 9px; align-items: start;
+  font-size: 13px; line-height: 1.4;
+}
+.wkm {
+  width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--rule); margin-top: 1px;
+  display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+.wkm svg { width: 10px; height: 10px; }
+.wk.s-satisfied .wkm { background: var(--good); border-color: var(--good); }
+.wk.s-partial .wkm { border-color: var(--warn); background: var(--warn-sf); }
+.wk.s-partial .wkm::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: var(--warn);
+}
+.wk.s-capturing .wkm { border-color: var(--info); }
+.wk.s-capturing .wkm i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--info); display: block;
+  animation: breathe 1.2s ease-in-out infinite;
+}
+.wkl { color: var(--text); }
+.wk.s-satisfied .wkl { color: var(--text-2); }
+.wks { font-size: 12px; color: var(--text-3); white-space: nowrap; text-align: right; }
+.wk.s-satisfied .wks { color: var(--good); }
+.wk.s-partial .wks { color: var(--warn); font-family: var(--mono); font-size: 12px; }
+.wk.s-capturing .wks { color: var(--info); }
+.wkh { grid-column: 2 / -1; font-size: 12px; color: var(--text-2); line-height: 1.5; }
+
+#gextras-body .gnote2 { padding: 0 18px 8px; font-size: 12.5px; color: var(--text-3); }
+#gextras-body .wsteps { padding-bottom: 4px; }
+
+/* ── Finish state: what the run still needs (optimize-16 U13b) ─────────── */
+#gfinish {
+  margin: 16px 18px 0; border-radius: 12px; padding: 12px 14px;
+  border: 1px solid var(--rule); background: var(--sf-base);
+}
+#gfinish .f1 { font-size: 14px; font-weight: 700; color: var(--text); }
+#gfinish.f-missing .f1 { color: var(--warn); }
+#gfinish .f2 { font-size: 12.5px; color: var(--text-2); margin-top: 6px; line-height: 1.5; }
+#gfinish .fmiss { list-style: none; margin-top: 8px; display: grid; gap: 7px; }
+#gfinish .fmiss li { display: grid; gap: 1px; }
+#gfinish .fml { font-size: 13px; font-weight: 600; color: var(--text); }
+#gfinish .fmw { font-size: 12.5px; color: var(--text-2); }
+
+/* ── Run details (collapsed diagnostics) ─────────────────────────────────── */
+#gdetails { margin-top: 12px; border-top: 1px solid var(--rule); }
+#gdetails .gsub { padding: 14px 18px 6px; font-size: 12px; color: var(--text-3); }
+#gdetails .counts { padding: 12px 18px 16px; display: flex; flex-wrap: wrap; gap: 5px; }
+#gdetails-body #gprog { border-top: 1px solid var(--rule-faint); }
+
+#gcere {
+  flex: none; margin: 14px 18px 0; border: 1px solid var(--good-line); background: var(--good-sf);
+  border-radius: 11px; padding: 13px 14px; display: grid; grid-template-columns: 34px minmax(0, 1fr);
+  gap: 11px; align-items: center; animation: cerein .4s var(--spring) both;
+}
+@keyframes cerein { from { opacity: 0; transform: scale(.96) translateY(6px); } to { opacity: 1; transform: none; } }
+#gcere .seal {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--good);
+  display: flex; align-items: center; justify-content: center;
+}
+#gcere .seal svg { width: 17px; height: 17px; }
+#gcere .seal .tick {
+  stroke: var(--on-fill); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 24; stroke-dashoffset: 24; animation: tick .45s var(--ease) forwards .18s;
+}
+#gcere .c1 { font-family: var(--sans); font-weight: 700; font-size: 16px; letter-spacing: -.01em; color: var(--good); }
+#gcere .c2 { font-size: 13px; color: var(--text); margin-top: 4px; line-height: 1.5; }
+
+/* A degraded run still imports — the CTA says which kind of run it is writing. */
+#gfoot .fbtn.degraded { border-color: var(--warn); color: var(--warn); }
+#gfoot .fbtn.degraded:hover { background: var(--warn); color: var(--on-fill); }
+
+/* ── Import result ───────────────────────────────────────────────────────── */
+.gresult {
+  margin: 0 0 10px; border-radius: 9px; padding: 9px 11px; font-size: 12.5px; line-height: 1.45;
+  border: 1px solid var(--rule); background: var(--sf-base); color: var(--text-2);
+}
+.gresult.done { border-color: var(--good-line); background: var(--good-sf); color: var(--good); }
+.gresult.error { border-color: var(--bad-line); background: var(--bad-sf); color: var(--bad); }
+
+/* ── Rail foot (pinned — audit A342) ─────────────────────────────────────── */
+#gfoot { flex: none; padding: 14px 18px 16px; border-top: 1px solid var(--rule); background: var(--sf-base); }
+#gfoot .fbtn {
+  display: block; width: 100%; font-family: var(--sans); font-size: 14px; font-weight: 650;
+  border: 1px solid var(--text); background: var(--sf-raised); border-radius: 10px; padding: 11px 0;
+  cursor: pointer; color: var(--text); text-align: center; transition: background .16s, color .16s;
+}
+#gfoot .fbtn:hover { background: var(--text); color: var(--sf-raised); }
+#gfoot .fbtn + .fbtn { margin-top: 8px; }
+#gfoot .fbtn.quiet { border-color: var(--rule); color: var(--text-2); }
+#gfoot .fbtn.quiet:hover { background: var(--sf-sunken); color: var(--text); }
+#gfoot .fbtn[disabled] { opacity: .4; cursor: default; }
+#gfoot .fbtn[disabled]:hover { background: var(--sf-raised); color: var(--text); }
+.ftally { margin-bottom: 11px; }
+.ftally .ft1 { font: 400 12px/1.4 var(--sans); color: var(--text-2); text-wrap: balance; }
+.ftally .ft1 .mono { white-space: nowrap; color: var(--text); font-family: var(--sans); font-size: 12px; font-weight: 600; }
+.wbar { height: 4px; border-radius: 2px; background: var(--rule-faint); margin-top: 7px; overflow: hidden; }
+.wbar i { display: block; height: 100%; width: 0; background: var(--warn); border-radius: 2px; transition: width .5s var(--ease); }
+.wbar.full i { background: var(--good); }
+.cchip {
+  font-family: var(--mono); font-size: 12px; letter-spacing: normal; color: var(--text-2);
+  border: 1px solid var(--rule); border-radius: 99px; padding: 2px 8px;
+}
+.cchip.warn { color: var(--warn); border-color: var(--warn-line); }
+#gfoot .fnote {
+  margin-top: 9px; font-size: 12px; line-height: 1.5; color: var(--text-3); text-align: center;
+}
+
+/* diagnostic affordance: quiet, never the panel's most prominent control */
+.gdiag { padding: 12px 18px 16px; border-top: 1px solid var(--rule-faint); }
+.gdiag .dnote { font-family: var(--mono); font-size: 12px; color: var(--text-3); margin-top: 6px; line-height: 1.55; word-break: break-word; }
+
+/* ── Boot / typed-absent state (audit A341) ──────────────────────────────
+ * The designed first paint: the rail is fully structured before any role
+ * lands. Rendered statically in panel.html AND by panel.js render(null), so
+ * the two can never drift apart. */
+.gskel { padding: 14px 18px; }
+.gskel .sk { background: linear-gradient(90deg, var(--skel), var(--skel2)); border-radius: 5px; height: 9px; }
+.gskel .sk.tall { height: 14px; }
+.gskel .skrow { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 11px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule-faint); }
+.gskel .skring { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--rule); }
+.gskel .skcol { display: grid; gap: 6px; }
+.gwait { padding: 16px 18px 4px; font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
+
+/* ── Reduced motion: fade only, no transforms, no loops ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .crumbswap, .gdet, .ws.now, #gcere, #gdeg {
+    animation: rmfade .16s linear both !important;
+  }
+  @keyframes rmfade { from { opacity: 0; } to { opacity: 1; } }
+  .grow.s-capturing .gb i, .wk.s-capturing .wkm i { animation: none !important; opacity: 1; }
+  .grow.s-satisfied .gb .tick, .grow.s-satisfied.fresh .gb .tick,
+  #gcere .seal .tick { stroke-dashoffset: 0 !important; animation: none !important; }
+  #gprog.complete .arc-fg { animation: none !important; filter: none !important; }
+}
+
+/* 1.7 anatomy — the Steps header, last-skipped note and rows live in one card. */
+#gsteps { margin: 12px 18px 0; padding-bottom: 8px; border: 1px solid var(--rule); border-radius: 11px; background: var(--sf-raised); }
+#gsteps .gsect { padding-top: 12px; }

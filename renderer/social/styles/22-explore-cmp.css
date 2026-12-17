@@ -1,0 +1,1012 @@
+/* styles/22-explore-cmp.css — S9 · U5, the Compare segment.
+ *
+ * docs/v5-redesign/S9-EXPLORE-REDESIGN.md §2.6. Numbered 22- so it lands beside
+ * the other two Explore body partials (22-explore-aud.css, 22-explore-fam.css)
+ * and after 20-explore.css's chassis, whose `.xpage` / `.xcanvas` / `.xrail`
+ * grid this segment REUSES rather than redeclaring — Compare's canvas and
+ * evidence rail are the same two columns Investigations draws.
+ *
+ * WHAT IS DELIBERATELY NOT HERE:
+ *   · the chip primitives — `.cmp-chip` / `.cmp-toggle` / `.cmp-card` already
+ *     exist in 21-compare-primitives.css (the U1 survivors) and the segment
+ *     emits those class names verbatim rather than a second dialect of them;
+ *   · the evidence rail's row vocabulary — `.xe-sect` / `.xe-fact` / `.xe-excl`
+ *     / `.xe-disc` are 22-explore-aud.css's and are reached by name;
+ *   · the answer register — `.xf-headline` / `.xf-figure` / `.xf-subline` /
+ *     `.xf-note` / `.xf-excl` are 22-explore-fam.css's, and the ONE Fraunces
+ *     anchor on this screen stays `.xf-headline` there. This file defines no
+ *     display-face step at all.
+ *
+ * Every length below is a token. There is no raw-px font-size, padding, margin,
+ * gap or border-radius in this file — the design gate's two ratchets (check 14b
+ * type, check 16 spacing) count declarations across the scoped population and
+ * may only fall, so a new partial that adds even one would raise them. */
+
+/* ── The segment shell ─────────────────────────────────────────────────────── */
+
+.expl-chassis .xcmp { display: block; }
+
+.expl-chassis .xc-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ── THE COMPARE SENTENCE (owner ruling 10.6a item 1) ──────────────────────
+ *
+ * ROW 3 IS GONE. `.xc-modes` — a centred three-seat glass pill-stack, the
+ * third navigation row on a screen that already had a segment rail and a setup
+ * band — is DELETED, not hidden: its geometry rules (the re-stated `.xseg-pill`
+ * width and its two translateX stops) went with it, because nothing emits
+ * `.xc-modes` any more.
+ *
+ * What replaces it is prose. The subject kind is a WORD IN THE QUESTION (E-1),
+ * so this row is typeset as a sentence sharing the SETUP BAND's own left edge
+ * (`--space-5`, the rule directly below it) — the sentence and the chips it
+ * governs read as one block rather than two inset differently.
+ *
+ * `position: relative` is load-bearing: the word's option popover is
+ * `.xq-chippop`, which is absolutely positioned against its nearest positioned
+ * ancestor. Reusing that class (rather than a second popover dialect) is what
+ * keeps this menu and the question bar's chip menus the same object. */
+.expl-chassis .xc-sentence {
+  position: relative;
+  padding: var(--space-3) var(--space-5) var(--space-2);
+}
+
+.expl-chassis .xc-say {
+  margin: 0;
+  font-size: var(--fs-heading);
+  line-height: var(--lh-body);
+  color: var(--text);
+}
+
+.expl-chassis .xc-say-budget { color: var(--text-3); font-size: var(--fs-body); }
+
+/* ── The setup band: the tray, then the chips ──────────────────────────────── */
+
+.expl-chassis .xc-setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-5) var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.expl-chassis .xc-tray {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.expl-chassis .xc-tray-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.expl-chassis .xc-tray-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.expl-chassis .xc-tray-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 15rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  background: var(--sf-raised-2);
+  font-size: var(--fs-label);
+  color: var(--text-2);
+}
+
+.expl-chassis .xc-tray-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.expl-chassis .xc-tray-x {
+  display: inline-flex;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 0;
+}
+.expl-chassis .xc-tray-x:hover { color: var(--text); }
+
+.expl-chassis .xc-chiprow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.expl-chassis .xc-chiplab {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: var(--tr-kicker);
+  color: var(--text-3);
+  min-width: 4.5rem;
+}
+
+.expl-chassis .xc-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.expl-chassis .xc-chipnote {
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+
+/* ── The canvas: parallel small multiples, one panel per subject ───────────── */
+
+/* OWNER RULING 10.6c.3 — PACK TO CONTENT; KILL THE DEAD SPACE.
+ *
+ * `auto-fill` with a `1fr` max was two mistakes at once on a wide canvas:
+ * `auto-fill` KEEPS the empty tracks a `1fr` max then stretches, so two
+ * selected posts drew two 700px-wide cards each holding a 168px chart, and
+ * three drew the owner's screenshot — near-empty panels with an ocean of
+ * padding. `auto-fit` collapses the empty tracks, and the 26rem cap stops the
+ * surviving ones inflating to fill what collapsed: a panel is sized by what it
+ * has to say. `justify-content: start` then packs them against the canvas's own
+ * left edge (B254's one shared edge) instead of centring a short row.
+ *
+ * `align-items: start` matters for the same reason vertically: a refused panel
+ * is three lines of reason and must not be stretched to the height of a
+ * neighbouring chart just because they share a row. */
+.expl-chassis .xc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 26rem));
+  justify-content: start;
+  align-items: start;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* A SINGLE panel is the one case where the cap reads as a stranded card rather
+ * than as packing: there is no second column for the eye to travel to, so it
+ * takes the full measure of the prose column above it. */
+.expl-chassis .xc-grid[data-panels="1"] {
+  grid-template-columns: minmax(19rem, 40rem);
+}
+
+.expl-chassis .xc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  min-width: 0;
+}
+
+/* A refused panel is not a dimmed one: it carries a REASON and the reason is
+ * the content. The muted plate distinguishes it from a panel that drew, while
+ * keeping the sentence at full ink — the reader is meant to read it. */
+.expl-chassis .xc-panel--refused { background: var(--sf-raised-2); }
+
+.expl-chassis .xc-panel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.expl-chassis .xc-panel-ttl {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* 10.6c.2 — THE ENRICHED PANEL HEADER. Art plate, then a two-line identity
+ * column: the title, and beneath it the platform mark, the handle and the
+ * date. The column is the flex item that gives way (`min-width: 0`), never the
+ * plate — a panel that loses its thumbnail loses the fastest way to tell five
+ * cards apart. */
+.expl-chassis .xc-panel-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.expl-chassis .xc-panel-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.expl-chassis .xc-panel-handle,
+.expl-chassis .xc-panel-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* The delta line: what changed between this panel's own first and last
+ * captures. One entry per lane, so a release states each service separately —
+ * never one blended figure (H-10). */
+.expl-chassis .xc-panel-delta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+}
+
+.expl-chassis .xc-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.expl-chassis .xc-delta-span,
+.expl-chassis .xc-delta-pct {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text-3);
+}
+
+.expl-chassis .xc-delta-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.expl-chassis .xc-panel-chart { line-height: 0; }
+.expl-chassis .xc-panel-chart > svg { max-width: 100%; height: auto; }
+
+.expl-chassis .xc-panel-unit {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp);
+}
+
+/* The measured-point card: what a panel renders when the read carries the
+ * metric as a value and not as a series. */
+.expl-chassis .xc-point {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.expl-chassis .xc-point-n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.expl-chassis .xc-point-u {
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+
+/* ── THE RANKED-VALUE FORM (owner ruling 10.6c.1) ──────────────────────────
+ *
+ * What the canvas draws when every selected subject carries fewer than four
+ * aligned captures. It is a LIST, not a grid: one row per subject per scale,
+ * packed to a reading measure rather than spread across the canvas, which is
+ * the same "kill the dead space" instruction the panel grid answers with its
+ * track cap.
+ *
+ * One shared scale per group, and the group's own head says what the scale IS
+ * ("ranked against 12,480 streams, the largest measured figure on this
+ * scale"). A reader can therefore convert any bar back into a number without
+ * trusting the drawing — which is what makes a shared scale legitimate here
+ * while a shared CONTINUOUS axis (I-4) is not. */
+.expl-chassis .xc-ranked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: min(100%, 52rem);
+  margin-top: var(--space-4);
+}
+
+.expl-chassis .xc-rank {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.expl-chassis .xc-rank-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--rule);
+}
+
+.expl-chassis .xc-rank-ttl {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: var(--tr-kicker);
+  color: var(--text-2);
+}
+
+.expl-chassis .xc-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* The row: art · identity · bar · figure. The BAR is the flexible column and
+ * the figure never shrinks — a measured value is not the thing that gives way
+ * (the same rule `.xc-row-fig` states for the picker row). */
+.expl-chassis .xc-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.expl-chassis .xc-bar-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 14rem;
+  flex: 0 1 auto;
+}
+
+.expl-chassis .xc-bar-ttl {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-label);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.expl-chassis .xc-bar-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.expl-chassis .xc-bar-track {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-3);
+  overflow: hidden;
+}
+
+.expl-chassis .xc-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--chart-1);
+}
+
+.expl-chassis .xc-bar-fig {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.expl-chassis .xc-bar-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-num);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.expl-chassis .xc-bar-when { white-space: nowrap; }
+
+/* A subject that carries no figure at all is NOT a zero-length bar — a bar of
+ * zero states a measured zero. It leaves the ranking and states its reason. */
+.expl-chassis .xc-rank--refused { gap: var(--space-2); }
+.expl-chassis .xc-bar--refused { align-items: flex-start; }
+.expl-chassis .xc-bar--refused .xc-bar-id { width: auto; flex: 1 1 auto; }
+
+/* Hashtag cohorts: per-platform medians, each with its own n, never pooled. */
+.expl-chassis .xc-cohort-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.expl-chassis .xc-cohort-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.expl-chassis .xc-cohort-row:last-child { border-bottom: 0; }
+
+.expl-chassis .xc-cohort-name {
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expl-chassis .xc-cohort-n { margin-left: auto; }
+
+.expl-chassis .xc-cohort-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-num);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── The picker slide-over (no route change — I-7) ─────────────────────────── */
+
+/* THE STACK, AND WHY IT IS NOT A NUMBER ANY MORE (S9 final-QA P1-2).
+   The first attempt at this raised the scrim/picker pair from 60/nothing to
+   230/240, reasoning from the house rungs (Activity 190/200, Journal 210/220).
+   IT DID NOT WORK, and could not have: the picker was concatenated onto the
+   Compare segment BODY, so it rendered inside `.route-workbench__content` —
+   `position:relative; z-index:1` (96-glass.css), a STACKING CONTEXT. Every
+   descendant of that element is capped at rung 1 in the root context whatever
+   it declares, so `elementFromPoint` at the picker's ✕ still returned the
+   account-menu button and clicking ✕ still opened the account menu.
+   The picker now registers through `registerSegmentOverlay` (compare/view.js)
+   and app.js mounts it at `#app` root inside `.route-overlays`, THE layer that
+   owns the 230 rung for every route-owned overlay (00-base.css). Neither rule
+   below declares a z-index: the layer is already above `header.tb`, and a
+   surface that re-declared one would only re-open the whack-a-mole this
+   removes. Scoped `.route-overlays` for the same reason the rest of this file
+   is scoped `.expl-chassis` — the population has moved, not lost its home. */
+/* VISUAL SMELL (live-qa send-back, owner audit 2026-08-27): `inset: 0` ran
+ * the scrim — and, being a flex parent sized to it, the picker panel — the
+ * FULL viewport height, so the drawer painted straight over the topbar's own
+ * right-side controls (account menu, search) instead of sitting below them.
+ * The z-index story was already correct (see the `.route-overlays` comment
+ * above and 00-base.css's rung 230): this was a footprint bug, not a
+ * stacking one. `top: var(--topbar-h)` is the SAME shared term the Journal
+ * dock already uses for an identical full-height sheet (30-journal.css's
+ * `.jr-backdrop::after` / `.jr-panel`) — one contained-below-the-topbar
+ * recipe, not a second one invented here. */
+.route-overlays .xc-scrim {
+  position: fixed;
+  top: var(--topbar-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  /* The same mix the compare tray's own scrim uses (10-compare-tray.css) —
+   * one backdrop treatment app-wide, not a second reading of "dimmed". */
+  background: color-mix(in oklch, var(--scrim) 64%, transparent);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.route-overlays .xc-picker {
+  /* Positioned so it is a paint-order peer of its own scrim rather than an
+     unpositioned child painting beneath the scrim's background. No z-index:
+     the layer above supplies the rung. */
+  position: relative;
+  width: min(30rem, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.route-overlays .xc-picker > .lg__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.route-overlays .xc-picker-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.route-overlays .xc-picker-ttl {
+  font-size: var(--fs-heading);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.route-overlays .xc-picker-x {
+  margin-left: auto;
+  display: inline-flex;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: var(--space-1);
+}
+.route-overlays .xc-picker-x:hover { color: var(--text); }
+
+.route-overlays .xc-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  color: var(--text-3);
+}
+
+.route-overlays .xc-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+}
+.route-overlays .xc-search-input:focus { outline: none; }
+/* release-18 focus audit: the input draws no ring, so its field does. */
+.route-overlays .xc-search:has(.xc-search-input:focus-visible) { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+
+.route-overlays .xc-picker-note { margin: 0; }
+/* optimize-16 item 51: the stated row cap sits at the list's tail, centred. */
+.route-overlays .xc-picker-cap { padding: var(--space-2) var(--space-3); text-align: center; flex: 0 0 auto; }
+
+.route-overlays .xc-rows {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* G-5: 40px rows. The height is a raw length by design — it is a HIT TARGET,
+ * not spacing, and the gate's spacing ratchet covers padding/margin/gap. */
+.route-overlays .xc-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-2);
+  transition: background var(--dur-fast) var(--ease-standard),
+              border-color var(--dur-fast) var(--ease-standard);
+}
+.route-overlays .xc-row:hover { background: var(--bg-3); }
+.route-overlays .xc-row.is-on {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-tint-ink);
+}
+
+/* At the budget: the row still renders, still reads, and is inert. It carries
+ * its reason in an `.sr-only` node the row's `aria-describedby` points at, and
+ * it has NO `data-action` — a click resolves to no handler rather than to a
+ * guard that could rot. */
+.route-overlays .xc-row.is-capped {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* S9 final-QA P3-6 — THE ELLIPSIS GUTTER.
+ *
+ * A truncated caption ends in "…" and the metric column starts immediately
+ * after it, so at the common case — a caption long enough to truncate, which
+ * is most of them — the ellipsis and the figure crowded into one another and
+ * the row read as a single run-on string. The row's `gap` is not that gutter:
+ * flex distributes it BETWEEN items, and the ellipsis renders at the very edge
+ * of `.xc-row-main`'s content box, so the visible separation was the gap alone.
+ *
+ * The gutter belongs on the text column rather than on the figure because it
+ * must be part of what the ellipsis is computed AGAINST: reserving it here
+ * makes the caption truncate one glyph sooner and end short of the boundary,
+ * which is the whole point. Padding, not margin, so `min-width: 0` still lets
+ * the column shrink. */
+.route-overlays .xc-row-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding-inline-end: var(--space-3);
+}
+
+.route-overlays .xc-row-ttl {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-label);
+  color: var(--text);
+  min-width: 0;
+}
+
+/* VISUAL SMELL (live-qa send-back, owner audit 2026-08-27): overflow/ellipsis
+ * used to sit on `.xc-row-ttl` itself — the flex CONTAINER holding the
+ * platform glyph and the caption as two side-by-side flex items — rather
+ * than on the caption text alone. A flex row does not ellipsis a bare text
+ * child that way: the caption just clipped mid-word with no "…". The
+ * truncation now lives on the text's own box, the icon-plus-label shape
+ * `.xf-surge-title` (22-explore-fam2.css) already uses beside its own glyph. */
+.route-overlays .xc-row-ttl-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.route-overlays .xc-row-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.route-overlays .xc-row-fig {
+  /* The counterpart to the gutter above: the figure states a measured value
+     and is never the thing that gives way — the caption is. Without this the
+     flex default (`shrink: 1`) let a long caption squeeze the number instead. */
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-overlays .xc-row-figu { color: var(--text-3); }
+
+/* The thumbnail is drawn in BOTH layers now: the picker rows (mounted in
+   `.route-overlays`) and — since 10.6c.2 — the panel headers and ranked-value
+   rows in the segment body. One recipe, two mounts, so a post cannot have two
+   different plates on one screen. */
+.route-overlays .xc-thumb,
+.expl-chassis .xc-thumb {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  background: var(--bg-3);
+}
+
+/* OWNER RULING 10.6c.4 — THE PLACEHOLDER ITSELF WAS THE BLACK TILE.
+ *
+ * `.xc-thumb--none` was a bare `--bg-3` plate with a border: on a dark theme,
+ * an empty black box — indistinguishable from a broken image, and exactly what
+ * the owner's screenshot showed. An empty element is not an absence state
+ * (B266). The three states below are the same recipe `.xf-art--*` uses in
+ * 22-explore-fam.css, reached by writing the same declarations rather than by
+ * borrowing that file's class, so this segment's plate and the growth family's
+ * cannot drift apart:
+ *   · --none    a marked plate + its reason on `title`/`aria-label`
+ *   · --failed  TERMINAL, and never borrows the loading wording
+ *   · --loading claims nothing at all: no glyph, no word, one flat tile */
+.route-overlays .xc-thumb--none,
+.route-overlays .xc-thumb--failed,
+.route-overlays .xc-thumb--loading,
+.expl-chassis .xc-thumb--none,
+.expl-chassis .xc-thumb--failed,
+.expl-chassis .xc-thumb--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule-strong);
+  cursor: help;
+}
+
+.route-overlays .xc-thumb--loading,
+.expl-chassis .xc-thumb--loading {
+  background: var(--sf-raised-2);
+  cursor: default;
+}
+
+/* ── THE GROUP DISCLOSURE IN THE RELEASE PICKER (10.6c.6(b)) ─────────────── */
+
+.route-overlays .xc-grp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* The row and its disclosure are SIBLINGS, never nested: a button inside a
+   button is invalid markup and the second control would be unreachable. */
+.route-overlays .xc-grp-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.route-overlays .xc-grp-head > .xc-row { flex: 1 1 auto; min-width: 0; }
+
+.route-overlays .xc-grp-x {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 40px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+}
+.route-overlays .xc-grp-x:hover { color: var(--text); border-color: var(--rule-strong); }
+
+.route-overlays .xc-grp-n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The member list is INSET and ruled, so a song always reads as belonging to
+   the album above it rather than as another top-level release. */
+.route-overlays .xc-members {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-inline-start: var(--space-4);
+  padding-inline-start: var(--space-2);
+  border-inline-start: 1px solid var(--rule);
+}
+
+.route-overlays .xc-members-note { margin: 0; }
+
+.route-overlays .xc-picker-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule);
+}
+
+/* ── Two rail rows this segment adds to the shared vocabulary ─────────────── */
+
+.expl-chassis .xe-calc-note {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-body);
+  color: var(--text-2);
+}
+
+.expl-chassis .xe-foot {
+  margin: var(--space-2) 0 0;
+  line-height: var(--lh-body);
+}
+
+/* ── THE BOUNDED-PANE CHASSIS, EXTENDED TO THIS SEGMENT (10.6g) ────────────
+ *
+ * CARRIED FINDING from the Report scroll fix (commit 92521b39, which named
+ * this file's segment as the next instance and deliberately did not reach into
+ * it): Compare draws the IDENTICAL `.xpage`/`.xcanvas`/`.xrail` markup, and
+ * 20-explore.css scopes the chassis that gives those panes a HEIGHT to
+ * `[data-explore-seg="investigations"]`.
+ *
+ * The failure mode is not "the panes are tall" — it is A DEAD SCROLL PORT THAT
+ * STILL EATS THE WHEEL. `.xcanvas`/`.xrail` carry `overflow-y: auto` +
+ * `overscroll-behavior: contain`. With no bounded ancestor both panes are as
+ * tall as their own content (clientHeight === scrollHeight), so neither can
+ * scroll — and `contain` on a scroller with nothing to scroll REFUSES TO CHAIN
+ * to the shell scroller rather than falling through. The two panes cover the
+ * whole segment, so every wheel event inside Compare was swallowed. Five
+ * selected posts, five panels and a full comparability rail is exactly the
+ * content length that reaches it.
+ *
+ * THE FIX IS THE CHASSIS, NOT THE OVERSCROLL — the same four-deep chain
+ * 20-explore.css documents, where EVERY link needs both a resolved height and
+ * `min-height: 0` or the leaf's overflow is inert, completed with the two links
+ * this segment adds of its own:
+ *
+ *     main.content (flex:1, overflow-y:auto)     ← bounded by the shell
+ *       └ .view-wrap                              ← height:100% (20-explore.css,
+ *                                                   unscoped by segment)
+ *         └ .page.expl-chassis                     ← height:100% (below)
+ *           └ .expl-main                            ← height:100%, min-height:0
+ *             └ .xcmp                                ← min-height:0
+ *               └ .xc-wrap                            ← rows: sentence, setup, 1fr
+ *                 └ .xpage                             ← min-height:0, overflow:hidden
+ *                   └ .xcanvas / .xrail                 ← their overflow finally bites
+ *
+ * `.xc-wrap`'s three rows are the sentence, the setup band and the page — the
+ * first two are `auto` (they are as tall as their own prose) and only the page
+ * takes the remainder, which is what keeps the question and its chips in view
+ * while the panels scroll beneath them.
+ *
+ * Scoped by the segment attribute for the same reason the Investigations rule
+ * is: Audience is a single-scroll page and must keep the shared scroller. */
+.expl-chassis[data-explore-seg="compare"] {
+  /* optimize-16 (U5 item 52): two rows — the compact seat row, then the body.
+   * A grid row (not a flex remainder) so `.expl-main`'s `height: 100%` below
+   * resolves against its own grid area, never the whole chassis. */
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.expl-chassis[data-explore-seg="compare"] .expl-main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.expl-chassis[data-explore-seg="compare"] .xcmp {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.expl-chassis[data-explore-seg="compare"] .xc-wrap {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.expl-chassis[data-explore-seg="compare"] .xpage {
+  min-height: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+/* Below the chassis breakpoint the panes hand back to the document scroller,
+ * matching the Investigations and Report stand-downs. `overflow-y: visible` is
+ * the load-bearing half: it stops each pane being a scroll CONTAINER at all,
+ * so `overscroll-behavior: contain` can no longer swallow a wheel event on a
+ * pane with nothing left to scroll — the very defect above, in the narrow
+ * layout. The mask stand-down is already unscoped in 20-explore.css. */
+@media (max-width: 1100px) {
+  .expl-chassis[data-explore-seg="compare"] {
+    height: auto;
+  }
+  .expl-chassis[data-explore-seg="compare"] .expl-main,
+  .expl-chassis[data-explore-seg="compare"] .xcmp,
+  .expl-chassis[data-explore-seg="compare"] .xc-wrap {
+    display: block;
+    height: auto;
+  }
+  .expl-chassis[data-explore-seg="compare"] .xpage {
+    overflow: visible;
+  }
+  .expl-chassis[data-explore-seg="compare"] .xcanvas,
+  .expl-chassis[data-explore-seg="compare"] .xrail {
+    overflow-y: visible;
+  }
+  .expl-chassis[data-explore-seg="compare"] .xcanvas,
+  .expl-chassis[data-explore-seg="compare"] .xc-starters-panel { align-self: stretch; }
+}
+
+
+/* ── U17 (optimize-16 2026-09-24) · START FROM A SUGGESTION ─────────────────
+ * Compare's empty canvas offers ready-made comparisons (compare/starters.js)
+ * instead of an empty box. Plain cards, tokens only. */
+.expl-chassis .xc-start-sub {
+  margin: var(--space-1) 0 var(--space-3);
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  max-width: 72ch;
+}
+.expl-chassis .xc-starters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+.expl-chassis .xc-starter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.expl-chassis .xc-starter:hover { border-color: var(--accent-border); box-shadow: var(--elev-1); }
+.expl-chassis .xc-starter-k { font-size: var(--fs-meta); color: var(--text-3); }
+.expl-chassis .xc-starter-t { font-size: var(--fs-heading); font-weight: 600; line-height: 1.3; }
+.expl-chassis .xc-starter-d {
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Setup rows flow across the panel width: at 2560 the Metric / Aligned /
+ * Shown as rows sit side by side instead of leaving a slab of empty panel. */
+.expl-chassis .xc-controls .xc-setup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  column-gap: var(--space-6);
+  row-gap: var(--space-3);
+}
+.expl-chassis .xc-controls .xc-setup > .xc-tray { grid-column: 1 / -1; }
+
+/* The evidence rail is a stack of titled panels (same anatomy as Reports). */
+.expl-chassis[data-explore-seg="compare"] .xrail {
+  align-self: start;
+  max-height: 100%;
+  margin: 0;
+  padding: 2px 2px var(--space-6) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  background: none;
+  border-left: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.expl-chassis[data-explore-seg="compare"] .xrail .xc-railpanel + .xc-railpanel { margin-top: 0; }
+.expl-chassis[data-explore-seg="compare"] .xrail .xc-railpanel { flex: 0 0 auto; }
+.xc-railpanel .xe-calc-note { margin: 0; }
+.xc-fold { margin: var(--space-3) 0 0; }
+.xc-fold:first-child { margin-top: 0; }
+.xc-fold-sum {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  list-style: none;
+}
+.xc-fold-sum::-webkit-details-marker { display: none; }
+.xc-fold-sum::after {
+  content: '⌄';
+  margin-left: auto;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.xc-fold[open] > .xc-fold-sum::after { transform: rotate(180deg); }
+.xc-fold-sum:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.xc-fold-n { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text-3); }

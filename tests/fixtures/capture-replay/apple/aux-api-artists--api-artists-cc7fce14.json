@@ -1,0 +1,98 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/aux-api-artists--api-artists-cc7fce14",
+  "platform": "apple",
+  "family": "aux-api-artists",
+  "role": null,
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 66,
+    "recordedAtMs": 1786936333927,
+    "recordedAt": "2026-08-17T03:12:13.927Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/artists",
+    "urlTemplate": "artists.apple.com/api/artists",
+    "pageUrl": "https://artists.apple.com/ui/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2556,
+    "serializedBytes": 1278,
+    "recorderTruncated": false
+  },
+  "variant": "api-artists",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.managedArtists[0].permissions": 12,
+    "$.managedArtists[1].permissions": 12
+  },
+  "body": {
+    "managedArtists": [
+      {
+        "id": "563e2092-9c3d-4515-b165-e93a433b13b9",
+        "artistId": "ami:identity:1c0023ce2336fcad3489f99c9af115f9",
+        "name": "Sample Artist A",
+        "image": null,
+        "roles": [
+          "analytics",
+          "admin",
+          "profile_editor"
+        ],
+        "isBand": false,
+        "permissions": [
+          "view_analytics",
+          "promote",
+          "download_report",
+          "view_catalog",
+          "view_profile",
+          "view_artist_page",
+          "manage_users",
+          "manage_lyrics",
+          "edit_metadata",
+          "view_financials"
+        ],
+        "preferences": {
+          "acceptingNewRequests": true
+        }
+      },
+      {
+        "id": "a9c5cd0f-0df5-40c4-8a0f-7aab24020061",
+        "artistId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "name": "Sample Artist B",
+        "image": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/e5/a9/ff/e5a9ffcd-e1ee-db7e-88ed-25b5049b8ad9/Spdbire7THioh6mpAI6aF9injZkx48fhSpdbire7THioh6mpAI6aF9injZkx48fhS.259Z_cropped.png/{w}x{h}bb.{f}",
+        "roles": [
+          "analytics",
+          "admin",
+          "profile_editor"
+        ],
+        "isBand": false,
+        "permissions": [
+          "view_analytics",
+          "promote",
+          "download_report",
+          "view_catalog",
+          "view_profile",
+          "view_artist_page",
+          "manage_users",
+          "manage_lyrics",
+          "edit_metadata",
+          "view_financials"
+        ],
+        "preferences": {
+          "acceptingNewRequests": false
+        }
+      }
+    ],
+    "pending": [],
+    "recentArtists": [
+      "ami:identity:1c0023ce2336fcad3489f99c9af115f9",
+      "ami:identity:ea49209ca6778c2e02dce36ba9339fec"
+    ]
+  }
+}

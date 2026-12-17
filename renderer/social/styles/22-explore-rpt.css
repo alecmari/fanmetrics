@@ -1,0 +1,1616 @@
+/* styles/22-explore-rpt.css — S9 · U10, the Report segment and its document.
+ *
+ * docs/v5-redesign/S9-EXPLORE-REDESIGN.md §2.5 / §2.5b. Numbered 22- so it
+ * lands beside the other Explore body partials (22-explore-aud.css,
+ * 22-explore-cmp.css, 22-explore-fam.css) and after 20-explore.css's chassis,
+ * whose `.xpage` / `.xcanvas` / `.xrail` grid this segment REUSES rather than
+ * redeclaring — the Report document pane and its actions rail are the same two
+ * columns Investigations and Compare draw.
+ *
+ * TWO POPULATIONS LIVE IN THIS FILE, AND THEY ARE NOT THE SAME THING:
+ *
+ *   `.xrpt-*`  THE COMPOSER — preset row, Edit-sections catalog, actions rail,
+ *              saved-report list. This is INTERFACE: it is themed, it takes the
+ *              app's surfaces, and its two navigation surfaces carry Liquid
+ *              Glass (`.lg[data-glass]`, supplied by the shared glass partial —
+ *              this file adds only layout to those wrappers, never a second
+ *              dialect of the material).
+ *
+ *   `.rpt-*`   THE DOCUMENT — pages, section openers, blocks, tables, charts,
+ *              cover, colophon. This is CONTENT. It carries NO glass, ever: a
+ *              page is the thing being navigated to, and glass on it would be
+ *              the interface leaking into the artifact. It is drawn on an
+ *              explicit paper plane rather than inheriting the app surface, so
+ *              a reader in dark mode sees the page they are about to print.
+ *
+ * THE PRINT PALETTE IS DERIVED, NOT INVERTED (§2.5b). `--rpt-paper` /
+ * `--rpt-ink` / the six series steps are defined once below FROM THE SIGNAL
+ * TOKENS and are the same in both themes, because paper is the same in both
+ * themes. The exported artifact carries its own inlined copy of this
+ * vocabulary (document.js's EXPORT_CSS) under the SAME class names — the two
+ * can differ only in colour and page furniture, never in structure, because the
+ * markup has exactly one renderer.
+ *
+ * Every length below is a token or a page unit (mm). There is no raw-px
+ * font-size, padding, margin, gap or border-radius in this file — the design
+ * gate's ratchets (check 14b type, check 16 spacing) count declarations across
+ * the scoped population and may only fall, so a new partial that added even one
+ * would raise them. Page geometry is stated in mm because a printed page is
+ * measured in millimetres and no --space-* step can express a 16mm margin. */
+
+/* ── The composer shell ─────────────────────────────────────────────────────*/
+
+.expl-chassis .xrpt { display: block; }
+
+.xrpt-wrap { display: block; }
+
+/* ── THE BOUNDED-PANE CHASSIS, EXTENDED TO THIS SEGMENT ─────────────────────
+ *
+ * OWNER DEFECT (live-QA, "the report is currently not scrollable"). Reproduced
+ * on the current tree at 1440x900 against the owner's own captures: a 13-sheet
+ * document, `main.content` genuinely overflowing (scrollHeight 15966 against a
+ * 900px client box) — and a real wheel event over a sheet, over the canvas
+ * edge, over the rail, with the Edit-sections panel open AND closed, moved
+ * nothing. Every probe returned scrollTop 0 before and after.
+ *
+ * ROOT CAUSE — A DEAD SCROLL PORT THAT STILL EATS THE WHEEL. 20-explore.css
+ * gives `.xcanvas` and `.xrail` `overflow-y: auto` + `overscroll-behavior:
+ * contain`, but scopes the bounded-pane chassis that gives them a HEIGHT to
+ * `[data-explore-seg="investigations"]`. On Report the same two panes are
+ * therefore as tall as their own content (measured 15776px each, clientHeight
+ * === scrollHeight), so neither can scroll — and `overscroll-behavior: contain`
+ * on a scroll container that has nothing to scroll does not fall through: it
+ * REFUSES TO CHAIN to the shell scroller. The two panes cover the whole
+ * segment, so every wheel event in the segment was swallowed. It was not the
+ * overlay layer (probed: 0 children and `pointer-events: none` when closed) and
+ * not the sheet restructure.
+ *
+ * THE FIX IS THE CHASSIS, NOT THE OVERSCROLL. Report is a two-pane composer:
+ * the export/saved rail must stay in view while a reader walks thirteen sheets,
+ * which is exactly the shape Investigations already has and exactly what the
+ * `data-scroll-preserve="explore-report-canvas"` / `…-rail` ids in
+ * report/view.js were written for — those ids only mean something if those two
+ * elements are real, independent scrollers. So the same four-deep chain
+ * 20-explore.css documents is completed for this segment, with the two links
+ * this segment adds of its own (`.xrpt`, `.xrpt-wrap`) carrying the bound down:
+ *
+ *     .expl-chassis[data-explore-seg="report"]   ← height:100%, auto + 1fr rows
+ *       └ .xrpt                                   ← min-height:0
+ *           └ .xrpt-wrap                          ← auto (preset row) + 1fr rows
+ *               └ .xpage                          ← min-height:0, overflow:hidden
+ *                   └ .xcanvas / .xrail           ← their overflow finally bites
+ *
+ * Scoped by the segment attribute for the same reason the Investigations rule
+ * is: Audience is a single-scroll page and must keep the shared scroller.
+ * (Compare draws the same `.xpage`/`.xcanvas`/`.xrail` markup and is unbounded
+ * in exactly this way too — reported, not silently fixed from here: that pane
+ * belongs to 22-explore-cmp.css.) */
+/* 2026-09-24 optimize-16 Scroll K — ONE SCROLL PLANE (owner 1.6 plan).
+ * SUPERSEDES the four-deep bounded chain above. Report is a document: the
+ * sheets flow into `main.content`, the one plane, so the trackpad moves the
+ * page and there is one scrollbar. The export/saved rail — "must stay in view
+ * while a reader walks thirteen sheets" — is the ONE allowed secondary:
+ * `position: sticky` within the plane at a bounded height, its own list
+ * scrolling only when it is taller than the window. It is deliberately NOT
+ * `overscroll-behavior: contain` — this block's own ROOT CAUSE above: a
+ * contained port with nothing to scroll swallows the wheel. `.xpage` must not
+ * clip, or it would become the sticky rail's scroll container. The canvas
+ * loses the bottom fade: it is no longer a scroll port. */
+.expl-chassis[data-explore-seg="report"] .xpage {
+  min-height: 0;
+  overflow: visible;
+  align-items: start;
+}
+.expl-chassis[data-explore-seg="report"] .xcanvas {
+  overflow-y: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.expl-chassis[data-explore-seg="report"] .xrail {
+  position: sticky;
+  top: 0;
+  /* Rail Q (2026-09-24 optimize-16): the column is the full chrome height
+     (not its content's), so when it docks its bottom edge meets the
+     sidebar's — widths may differ, edges may not. */
+  height: var(--chrome-col-h);
+  max-height: var(--chrome-col-h);
+  overflow-y: auto;
+  overscroll-behavior: auto;
+}
+
+/* Below the workbench breakpoint the rail stacks under the canvas and simply
+ * flows (no sticky, no inner scroll). */
+@media (max-width: 1100px) {
+  .expl-chassis[data-explore-seg="report"] .xrail {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+/* ── 1 · The preset row (navigation → glass) ────────────────────────────────*/
+
+/* 2026-09-25 optimize-16 w2b2 (u28, DESIGN-1.6 §5.7): THE TEMPLATE PICKER.
+ * A 44px segmented control (Weekly · Last 30 days · Last 90 days · Release
+ * recap · Pitching recap); the selected segment is the neutral --accent-sf
+ * fill with --text ink. The bar sits on the content plane: no glass (§2.1).
+ * Segments get fill changes only, no press bounce (§3.2).
+ *
+ * r18 qf-reports: the labels never shrink. At 13px body the five segments need
+ * ~365px; the old `min-width: 0` + `overflow: hidden` let flex squeeze each
+ * button below its label, so the labels ran into each other and the last one
+ * was clipped. Now every segment keeps its natural width, the bar wraps
+ * (presets on one line, Period + the trailing slot follow when the row is too
+ * narrow), and only when the content column itself is narrower than the group
+ * does the group scroll sideways — it never clips or overlaps a label. */
+.xrpt-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.xrpt-seg {
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  display: inline-flex;
+  align-items: stretch;
+  height: 44px;
+  padding: 3px;
+  gap: 2px;
+  background: var(--sf-sunken, var(--bg-2));
+  border: 1px solid var(--rule);
+  border-radius: var(--r-row);
+  --r-outer: var(--r-row); --pad: 3px;
+}
+.xrpt-seg::-webkit-scrollbar { display: none; }
+.xrpt-seg-btn {
+  white-space: nowrap;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text-2);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-inner);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.xrpt-seg-btn:hover { color: var(--text); background: color-mix(in oklch, var(--text) 6%, transparent); }
+.xrpt-seg-btn.on {
+  color: var(--text);
+  background: var(--accent-sf);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 28%, transparent);
+}
+.xrpt-seg-btn:focus-visible { outline: var(--focus-w, 2px) solid var(--interact); outline-offset: -2px; }
+.xrpt-seg-pages {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The Period menu: a native select in a quiet capsule. */
+.xrpt-period {
+  flex: 0 0 auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  font-size: var(--fs-body);
+}
+.xrpt-period-k { color: var(--text-2); }
+.xrpt-period-select {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  padding-right: var(--space-4);
+  cursor: pointer;
+}
+.xrpt-period svg { position: absolute; right: var(--space-2); pointer-events: none; }
+.xrpt-period:focus-within { outline: var(--focus-w, 2px) solid var(--interact); outline-offset: 2px; }
+.xrpt-toggle {
+  height: 32px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.xrpt-toggle[aria-pressed="true"] { color: var(--text); background: var(--accent-sf); border-color: color-mix(in oklch, var(--accent) 35%, var(--rule)); }
+
+/* THE PERIOD CHIPS (S9 follow-up). Same row, same rung, same material as the
+ * presets — the period is part of what the document says, not a filter beside
+ * it, so it is not demoted to a smaller or quieter treatment. It reuses
+ * `.xrpt-preset`'s own geometry rather than declaring a second chip dialect;
+ * only the row wrapper is new. */
+.xrpt-win-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.xrpt-win {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.xrpt-win:hover { background: var(--bg-3); color: var(--text); }
+
+.xrpt-win.on {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+  border-color: var(--accent);
+}
+
+/* "Edited" — the composition has stopped matching any preset, and the row says
+ * so rather than leaving a preset chip lit over a document it no longer
+ * describes. */
+.xrpt-slot {
+  flex: 0 0 auto;
+  min-width: 11rem;
+  margin-inline-start: auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.xrpt-edited { white-space: nowrap; }
+.xrpt-toggle { white-space: nowrap; }
+
+/* 1.7 U12 · THE REPORT STAGE: preset bar + canvas in the main column, the
+ * action panels in the rail beside it, both starting at the same top edge. */
+.xrpt-main { min-width: 0; }
+.xrpt-main > .xrpt-bar { margin-top: 0; }
+.xrpt-controls { margin-bottom: var(--space-4); }
+.xrpt-controls > .xrpt-bar { margin: 0; }
+.xrpt-presets-k {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+/* ── 2 · The Edit-sections catalog (navigation → glass) ─────────────────────*/
+
+/* THE SCRIM — the catalog's first exit, and the reason it now has three.
+ *
+ * S9 final-QA P1-1: this panel shipped with NO WAY OUT. Its ✕ was unreachable
+ * (see the stacking note below), Escape was a dead key on it, and there was no
+ * backdrop to click. The house contract for a covering surface is three exits
+ * that all land on the same flag, and all three are wired now: this scrim
+ * (`x-rpt-edit-close`), the ✕ (same verb), and Escape (report/actions.js's
+ * `closeReportCatalog`, consumed in screens/explore/handlers.js).
+ *
+ * Same shape and the same `--scrim` mix the Compare picker's `.xc-scrim` uses
+ * (22-explore-cmp.css) — one backdrop treatment app-wide, not a second reading
+ * of "dimmed". No z-index: the `.route-overlays` layer owns the rung. */
+.route-overlays .xrpt-cat-scrim {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in oklch, var(--scrim) 64%, transparent);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* `.xrpt-catalog.lg`, COMPOUND, and it must stay compound.
+ *
+ * Live-QA send-back (U10): written as a bare `.xrpt-catalog { position: fixed }`
+ * this panel rendered `position: relative` in the running app and laid out
+ * inline at the FOOT of the report document — roughly 22,000px below the fold,
+ * so clicking "Edit sections" visibly did nothing.
+ *
+ * Cause: the panel also carries `.lg` (the glass material), and
+ * `96-glass.css:189` declares `.lg { position: relative }`. Both selectors have
+ * specificity (0,1,0), and the bundle is a plain filename-ordered concatenation
+ * — `96-` lands AFTER `22-`, so the glass rule won the tie and silently
+ * overrode the docking.
+ *
+ * The compound selector is the house fix, not a workaround:
+ * 10-compare-tray.css:28 (`.cpt-tray.lg`) and :148 (`.cpt-expanded.lg`) solve
+ * the identical collision the identical way, and their comment states the
+ * reason — a viewport-docked surface needs its fixed containing block back
+ * while still giving the lens and rim one host. Any glass surface in this file
+ * that needs `position` must be written the same way.
+ *
+ * S9 final-QA P1-1 — WHAT CHANGED, AND WHY `z-index: 60` IS GONE.
+ * That rung read as "tied with the topbar", but it never resolved that way: the
+ * panel was emitted from the Report segment BODY, so it lived inside
+ * `.route-workbench__content` (`position:relative; z-index:1`, 96-glass.css) —
+ * a STACKING CONTEXT. Every descendant of that element is capped at rung 1 in
+ * the ROOT context whatever it declares, so the chrome painted over the panel
+ * and the ✕ was not hit-testable. No number here could have fixed it.
+ * The panel now registers through `registerSegmentOverlay` (report/view.js) and
+ * app.js mounts it at `#app` root inside `.route-overlays` — 00-base.css's one
+ * layer for route-owned overlays, at z 230, ABOVE `header.tb`'s 60. It declares
+ * no rung of its own, and neither should the next overlay to land here. */
+.route-overlays .xrpt-catalog.lg {
+  position: fixed;
+  inset-block: var(--topbar-h, 0px) 0;
+  inset-inline-end: 0;
+  width: min(28rem, 92vw);
+}
+
+.route-overlays .xrpt-catalog .lg__content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+
+.xrpt-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.xrpt-cat-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-heading);
+  color: var(--text);
+}
+
+.xrpt-cat-close {
+  background: transparent;
+  border: 0;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: var(--space-1);
+  border-radius: var(--r-sm);
+}
+
+.xrpt-cat-close:hover { color: var(--text); background: var(--bg-3); }
+
+.xrpt-cat-body { overflow-y: auto; flex: 1 1 auto; }
+
+.xrpt-group { margin-bottom: var(--space-4); }
+
+.xrpt-group-k {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.xrpt-cat-list { list-style: none; margin: 0; padding: 0; }
+
+.xrpt-cat-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1) 0;
+}
+
+.xrpt-cat-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: var(--space-1);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+}
+
+.xrpt-cat-toggle:hover { background: var(--bg-3); }
+
+.xrpt-cat-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.xrpt-cat-toggle[aria-pressed='true'] .xrpt-cat-mark { border-color: var(--accent); }
+
+.xrpt-cat-label { color: inherit; }
+
+/* A row the compose engine reported as empty or unavailable. It is PRESENT,
+ * dimmed, and carries the engine's own reason — and it emits no `data-action`
+ * at all, which is the house idiom for a seat that must not be clickable
+ * (question-bar.js's disabled segment): a dead click is made structurally
+ * impossible rather than merely styled inert. */
+.xrpt-cat-row.is-off .xrpt-cat-label { color: var(--text-3); }
+.xrpt-cat-row.is-fixed .xrpt-cat-mark { color: var(--accent); border-color: var(--accent); }
+
+.xrpt-cat-why {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  padding-left: var(--space-6);
+  line-height: var(--lh-body);
+}
+
+/* Report R3, item 5 — the params panel a picked row reveals beneath itself
+ * (release picker, audience toggles, post filters, investigation selector,
+ * comparisons.recipe's mode/subjects/metric/align/norm). Indented to the
+ * SAME rung `.xrpt-cat-why` already uses for a row's own sub-detail line —
+ * a control belonging to a checked row reads as nested under it, not as its
+ * own top-level row. `.xrpt-cat-row`'s single-column grid already stacks it
+ * correctly with no other layout change needed. */
+.xrpt-params {
+  margin: var(--space-1) 0 var(--space-2) var(--space-6);
+  padding: var(--space-3);
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.xrpt-params .xrpt-win-row { margin: 0; }
+.xrpt-params .xrpt-cat-list { margin: 0 0 var(--space-1); }
+
+/* ── 3 · The actions rail ───────────────────────────────────────────────────*/
+
+.xrpt-rail-sect { margin-bottom: var(--space-5); }
+
+.xrpt-rail-k {
+  /* w2b2 (u28, §4.8): a block head, sentence case — no mono kicker. */
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.xrpt-act {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  color: var(--text);
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+}
+
+.xrpt-act:hover:not([disabled]) { background: var(--bg-3); }
+.xrpt-act[disabled] { color: var(--text-3); cursor: default; }
+.xrpt-act.ghost { background: transparent; }
+
+.xrpt-act-note,
+.xrpt-saved-none,
+.xrpt-empty-note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+  line-height: var(--lh-body);
+}
+
+.xrpt-err { margin: var(--space-2) 0 0; font-size: var(--fs-stamp); color: var(--text-2); }
+
+.xrpt-save-open,
+.xrpt-mini {
+  font-family: var(--font-sans);
+  font-size: var(--fs-stamp);
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: var(--space-1) var(--space-2);
+  cursor: pointer;
+}
+
+.xrpt-save-open { display: inline-flex; align-items: center; gap: var(--space-1); }
+.xrpt-mini[disabled] { color: var(--text-3); cursor: default; }
+
+.xrpt-save { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.xrpt-save-label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.xrpt-save-input {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--text);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: var(--space-2);
+  width: 100%;
+}
+
+.xrpt-save-row { display: flex; gap: var(--space-2); }
+
+.xrpt-saved { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+
+.xrpt-saved-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.xrpt-saved-open {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  text-align: start;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.xrpt-saved-name { font-size: var(--fs-body); color: var(--text); }
+
+.xrpt-saved-meta,
+.xrpt-saved-scope {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+
+.xrpt-saved-row.on .xrpt-saved-name { color: var(--accent-tint-ink); }
+
+/* Recent exports — the retired workbench's ledger list, relocated. */
+.xrpt-recent { list-style: none; margin: 0; padding: 0; }
+
+.xrpt-recent-row { border-bottom: 1px solid var(--rule); }
+
+.xrpt-recent-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: var(--space-2) 0;
+}
+
+.xrpt-recent-what { font-size: var(--fs-stamp); color: var(--text-2); }
+
+.xrpt-recent-when {
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.xrpt-recent-open:hover .xrpt-recent-what { color: var(--text); }
+
+/* ═══ THE DOCUMENT — content, never chrome ═══════════════════════════════════
+ *
+ * From here down, nothing is themed to the app: the page is paper in both
+ * light and dark, because a preview whose colours change with the app's theme
+ * is not a preview of anything that will be printed. */
+
+.rpt-doc {
+  --rpt-paper: #ffffff;
+  --rpt-ink: #16181d;
+  --rpt-ink-2: #4b5563;
+  --rpt-ink-3: #6b7280;
+  --rpt-hair: #c9ccd2;
+  --rpt-hair-2: #e3e5e9;
+  --rpt-accent: #2f6df6;
+  --rpt-track: #eceef2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* S9 final-QA P3-5 — THE GUTTER IS THE PAGE BREAK.
+   * The document is a stack of separate sheets, and the space between two
+   * sheets is the only thing on screen that says "this is where the page
+   * ends". At --space-5 it read as ordinary section spacing inside one long
+   * document; at --space-7 it reads as air between two pieces of paper. */
+  gap: var(--space-7);
+  padding: var(--space-4) 0;
+}
+
+/* A page. Its geometry is A4-proportioned and stated in mm — a printed page is
+ * measured in millimetres, and no --space-* step can express a 16mm margin. */
+.rpt-page {
+  position: relative;
+  width: min(210mm, 100%);
+  min-height: 297mm;
+  padding: 18mm 16mm;
+  background: var(--rpt-paper);
+  color: var(--rpt-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  /* S9 final-QA P3-5 — a SHEET shadow, not a card shadow. Two terms: a tight
+   * contact shadow that draws the paper's own edge, and a wide soft one that
+   * lifts it off the app's field. A single 1px/18% term left the sheet edge
+   * indistinguishable from the surrounding surface in light mode, which is
+   * what made nine pages read as one scroll. Raw px lengths are correct here
+   * for the same reason the mm geometry above is: a shadow is an optical
+   * distance, not a --space-* step, and the gate's ratchets cover
+   * padding/margin/gap/radius/font-size, not box-shadow. */
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 22%),
+    0 12px 32px rgb(0 0 0 / 12%);
+  border-radius: var(--r-sm);
+}
+
+.rpt-folio {
+  position: absolute;
+  bottom: 10mm;
+  inset-inline-end: 16mm;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink-3);
+}
+
+/* ── The ONE section opener, shared by every section in every state ──────────
+ *
+ * mono eyebrow → Fraunces pull-headline → hairline. This is the whole mechanism
+ * by which any combination of the thirteen sections reads as one authored
+ * document: they cannot differ, because there is only one dress. */
+
+/* 2026-09-25 optimize-16 w2b2 (u28 fix round): the opener's eyebrow is a
+ * plain sentence-case label (Hanken), not a mono uppercase kicker — the owner's
+ * voice asks for fewer kickers, and a printed page reads it as a caption. */
+.rpt-eyebrow {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--rpt-ink-3);
+}
+
+/* THE ONE FRAUNCES ANCHOR IN THIS FILE. The section headline and the cover's
+ * artist line are one display voice at two sizes, declared in one rule so this
+ * partial has a single `--font-display` declaration — the same one-anchor
+ * discipline check 6 enforces on `styles/20-<screen>.css`, held here by hand
+ * because a 22- partial is outside that check's naming derivation. */
+/* 1.6 W3 (B8): one serif per screen — the cover name keeps Fraunces
+ * (DESIGN-1.6 §1.1 "report cover name"); the headline moves to sans. */
+.rpt-headline { font-family: var(--font-sans); }
+.rpt-cover-artist { font-family: var(--font-display); }
+.rpt-headline,
+.rpt-cover-artist {
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  color: var(--rpt-ink);
+}
+
+.rpt-headline {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-title);
+}
+
+.rpt-headline-figure {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 600;
+  font-size: var(--fs-num);
+  color: var(--rpt-ink);
+}
+.rpt-headline-unit { font-size: var(--fs-label); font-weight: 500; color: var(--rpt-ink-2); }
+
+.rpt-rule {
+  border: 0;
+  border-top: 1px solid var(--rpt-hair);
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.rpt-scope,
+.rpt-block-prov,
+.rpt-chart-scale,
+.rpt-chart-gap {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--rpt-ink-3);
+}
+
+/* S9 follow-up — the continuation idiom (§2.5b is silent; this is the decision
+ * recorded): a section too tall for one sheet gets a mono eyebrow and this
+ * line instead of a second headline. Same rung as the eyebrow it sits under,
+ * not the Fraunces display voice — a continuation sheet is not a new answer. */
+/* 2026-09-27 optimize-16 (u28 integration): sentence case in the UI face, not
+ * a mono uppercase kicker (owner: fewer uppercase mono kickers). */
+.rpt-continued {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink-3);
+  font-style: italic;
+}
+
+/* ── Sections and their in-margin affordances ───────────────────────────────*/
+
+.rpt-section { position: relative; margin-bottom: var(--space-5); }
+.rpt-section:last-child { margin-bottom: 0; }
+
+/* The in-margin remove ×. It sits in the page margin, faint until the section
+ * is hovered or the control is focused — light enough that the document reads
+ * as a document, present enough that editing never needs a mode. */
+.rpt-margin {
+  position: absolute;
+  inset-inline-start: calc(var(--space-6) * -1);
+  top: 0;
+}
+
+.rpt-remove {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--rpt-hair);
+  font-size: var(--fs-num);
+  line-height: 1;
+  padding: var(--space-1);
+  border-radius: var(--r-sm);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.rpt-section:hover .rpt-remove,
+.rpt-remove:focus-visible { opacity: 1; color: var(--rpt-ink-2); }
+
+/* The "+ Add section" seam. A hairline the reader can click, between sections
+ * and after the last — the affordance that makes the document editable in
+ * place instead of through a settings form. */
+.rpt-seam {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-3) 0;
+}
+
+.rpt-seam-btn {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--rpt-hair);
+  background: transparent;
+  border: 1px dashed var(--rpt-hair-2);
+  border-radius: var(--r-sm);
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.rpt-seam-btn:hover { color: var(--rpt-accent); border-color: var(--rpt-accent); }
+
+/* A bridge line: derived from shared entity ids by the engine, printed verbatim
+ * here, and ABSENT when two neighbours share no subject. Silence over filler. */
+.rpt-bridge {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--rpt-ink-2);
+}
+
+/* An empty or unavailable section keeps the opener, the rule and the spacing;
+ * only its body changes, to its reason in owner language (E-7). */
+.rpt-reason,
+.rpt-note {
+  margin: 0;
+  font-size: var(--fs-meta);
+  color: var(--rpt-ink-2);
+  line-height: var(--lh-body);
+}
+
+/* ── Blocks — atomic, never split ───────────────────────────────────────────*/
+
+.rpt-block {
+  margin-bottom: var(--space-4);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rpt-block:last-child { margin-bottom: 0; }
+
+.rpt-block-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--rpt-ink);
+}
+
+.rpt-block-caption {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink-2);
+  line-height: var(--lh-body);
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────────*/
+
+.rpt-tablewrap { overflow-x: auto; }
+
+.rpt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-stamp);
+}
+
+.rpt-th {
+  text-align: start;
+  border-bottom: 1px solid var(--rpt-ink);
+  padding: var(--space-1) var(--space-2);
+  /* w2b2 (u28, §4.8): column heads in sentence case, 12px/500. */
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--rpt-ink-2);
+}
+
+.rpt-td {
+  border-bottom: 1px solid var(--rpt-hair-2);
+  padding: var(--space-1) var(--space-2);
+  color: var(--rpt-ink);
+}
+
+.rpt-end { text-align: end; }
+
+/* A dash is a MISSING CAPTURE, never a zero. It is deliberately quieter than a
+ * number so a column of them reads as absence rather than as data. */
+/* 2026-09-25 optimize-16 a11y: hairline grey was 1.6:1 on paper; the absent mark is read, so it takes ink-3 (~4.8:1). */
+.rpt-dash { color: var(--rpt-ink-3); }
+
+/* ── Bars ───────────────────────────────────────────────────────────────────*/
+
+.rpt-bars { list-style: none; margin: 0; padding: 0; }
+
+.rpt-bar {
+  display: grid;
+  grid-template-columns: 38% 1fr 14%;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink);
+}
+
+.rpt-bar-track { background: var(--rpt-track); height: 0.5rem; }
+.rpt-bar-fill { display: block; height: 100%; background: var(--rpt-accent); }
+.rpt-bar-value { text-align: end; }
+.rpt-bar-label { color: var(--rpt-ink); }
+
+/* ── Charts — one treatment, re-derived for paper, never inverted ───────────*/
+
+.rpt-charts { display: flex; flex-direction: column; gap: var(--space-3); }
+/* 2026-09-27 (u28 integration): more than three panels sit two to a row so a
+ * six-service block fits one Letter sheet (derive.js chartPanelRows). */
+.rpt-charts--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-5); }
+.rpt-charts--grid > .rpt-chart-gap { grid-column: 1 / -1; }
+.rpt-chart { margin: 0; }
+.rpt-chart-svg { width: 100%; height: 34mm; display: block; }
+
+.rpt-chart-label {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink);
+}
+
+/* 2026-09-27 (u28 integration): `.rpt-sN` (below, same specificity, later)
+ * set `fill` and turned every line into a closed filled polygon with a false
+ * diagonal back to its first point. The doubled class wins without !important. */
+.rpt-line.rpt-line { fill: none; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.rpt-dot { stroke: none; }
+
+.rpt-swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.15rem;
+  margin-right: var(--space-1);
+  vertical-align: middle;
+}
+
+/* The print series ramp: the accent as the SINGLE emphasis hue, greys for
+ * context series. Carried by class, never by a presentation attribute — a
+ * presentation attribute loses to a class rule and the palette would silently
+ * fall back to the browser default. */
+.rpt-s0 { stroke: var(--rpt-accent); fill: var(--rpt-accent); background: var(--rpt-accent); }
+.rpt-s1 { stroke: var(--rpt-ink-2); fill: var(--rpt-ink-2); background: var(--rpt-ink-2); }
+.rpt-s2 { stroke: var(--rpt-ink-3); fill: var(--rpt-ink-3); background: var(--rpt-ink-3); }
+.rpt-s3 { stroke: #9aa0a8; fill: #9aa0a8; background: #9aa0a8; }
+.rpt-s4 { stroke: #b6bac1; fill: #b6bac1; background: #b6bac1; }
+.rpt-s5 { stroke: var(--rpt-hair); fill: var(--rpt-hair); background: var(--rpt-hair); }
+
+/* ── Pairs, marks, quotes, params ───────────────────────────────────────────*/
+
+.rpt-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.rpt-pair { margin: 0; }
+
+/* 2026-09-27 (u28 integration): a sentence-case label, not a mono kicker. */
+.rpt-pair-k {
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink-3);
+}
+
+.rpt-pair-v {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-num);
+  color: var(--rpt-ink);
+}
+
+/* The E-8 marks that travel with the section: orientation labels, stale flags,
+ * counted-out-of limits. They print WITH the section, not only in the colophon
+ * — a reader who reads one page must see the caveats that page depends on. */
+.rpt-marks {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) 0 0;
+  border-top: 1px solid var(--rpt-hair-2);
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink-2);
+  line-height: var(--lh-body);
+}
+
+.rpt-mark { margin-bottom: var(--space-1); }
+.rpt-mark-k { font-weight: 600; color: var(--rpt-ink); }
+
+.rpt-quotes { list-style: none; margin: 0; padding: 0; }
+
+.rpt-quote {
+  border-left: 2px solid var(--rpt-hair);
+  padding-left: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.rpt-quote-text { margin: 0; font-size: var(--fs-meta); color: var(--rpt-ink); }
+
+.rpt-quote-meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink-3);
+}
+
+.rpt-params {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.rpt-param {
+  border: 1px solid var(--rpt-hair);
+  border-radius: var(--r-sm);
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink);
+}
+
+.rpt-param-k { color: var(--rpt-ink-3); margin-right: var(--space-1); }
+
+.rpt-answer-q { margin: 0 0 var(--space-1); font-size: var(--fs-meta); color: var(--rpt-ink); }
+.rpt-answer-line { margin: 0 0 var(--space-1); font-size: var(--fs-meta); color: var(--rpt-ink); }
+
+.rpt-answer-figure {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-num);
+  color: var(--rpt-ink);
+}
+
+/* ── The cover ──────────────────────────────────────────────────────────────*/
+
+.rpt-cover { padding-top: 52mm; }
+
+.rpt-cover-org,
+.rpt-cover-clock {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-kicker);
+  color: var(--rpt-ink-3);
+}
+
+/* The tenant mark sits small and far above the artist name — org identity is a
+ * TENANT inside Fanmetrics, never the product brand (CLAUDE.md). */
+.rpt-cover-org { margin-bottom: 30mm; }
+.rpt-cover-clock { margin-top: 26mm; text-transform: none; }
+
+.rpt-cover-artist {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-display);
+  line-height: var(--lh-title);
+}
+
+.rpt-cover-period { margin: 0 0 var(--space-1); font-size: var(--fs-title); color: var(--rpt-ink-2); }
+
+.rpt-cover-scope,
+.rpt-cover-name {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-meta);
+  color: var(--rpt-ink-2);
+}
+
+/* optimize-16 item 54: the cover carries up to three headline figures read
+ * from the composed sections (never fabricated; absent sections are skipped). */
+.rpt-cover-figs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--rpt-hair-2);
+}
+.rpt-cover-fig { margin: 0; min-width: 0; }
+.rpt-cover-fig-label {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-meta);
+  color: var(--rpt-ink-3);
+}
+.rpt-cover-fig-num {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-num);
+  color: var(--rpt-ink);
+}
+.rpt-cover-fig-line {
+  margin: 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--rpt-ink-2);
+}
+
+/* ── At a glance ────────────────────────────────────────────────────────────*/
+
+.rpt-glance-list { list-style: none; margin: 0; padding: 0; }
+
+.rpt-glance-row {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rpt-hair-2);
+  font-size: var(--fs-meta);
+  color: var(--rpt-ink);
+}
+
+.rpt-glance-label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--rpt-ink-2);
+}
+
+.rpt-glance-figure { font-family: var(--font-sans); font-variant-numeric: tabular-nums lining-nums; font-weight: 600; color: var(--rpt-ink); }
+
+/* ── The colophon ───────────────────────────────────────────────────────────*/
+
+.rpt-colo-list {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-4);
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink-2);
+  line-height: var(--lh-body);
+}
+
+.rpt-colo-k { font-weight: 600; color: var(--rpt-ink); }
+
+.rpt-scopes {
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink-3);
+}
+
+/* ── The refusal and the layout fault ───────────────────────────────────────
+ *
+ * Both are DOCUMENT-REGISTER states, not app toasts: the composed-never-ragged
+ * law refuses in the same voice an unanswerable answer uses, and they are drawn
+ * on paper because they stand where the document would have stood. */
+
+.rpt-refusal,
+.rpt-fault {
+  --rpt-paper: #ffffff;
+  --rpt-ink: #16181d;
+  --rpt-ink-2: #4b5563;
+  --rpt-ink-3: #6b7280;
+  --rpt-hair: #c9ccd2;
+  --rpt-hair-2: #e3e5e9;
+
+  width: min(210mm, 100%);
+  margin: var(--space-4) auto;
+  padding: 18mm 16mm;
+  background: var(--rpt-paper);
+  color: var(--rpt-ink);
+  border-radius: var(--r-sm);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+}
+
+.rpt-refusal-list { list-style: none; margin: 0; padding: 0; }
+
+.rpt-refusal-row {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rpt-hair-2);
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink-2);
+  line-height: var(--lh-body);
+}
+
+/* ═══ optimize-16 U12 · PRESENT + THE ONE-PAGE SUMMARY ════════════════════════
+ *
+ * `.xrpt-present` is the composer's door into Meeting mode (screens/meeting/**)
+ * — the one filled accent control in the rail, because presenting is the
+ * rail's lead action. It carries no glass: it sits on the rail's own plane.
+ *
+ * `.rsum-*` is the ONE-PAGE SUMMARY sheet (report/summary.js). Content, never
+ * chrome: it takes the same paper palette every `.rpt-page` takes (declared on
+ * `.rpt-doc`, which the summary sheet is wrapped in), Hanken Grotesk only (no
+ * Fraunces, no mono kickers — this page is for teammates, not analysts), and
+ * tabular figures. The exported PDF carries an inlined copy of this vocabulary
+ * under the SAME class names (summary.js SUMMARY_EXPORT_CSS); the two can
+ * differ in unit (mm/pt on paper) but never in structure. */
+
+.xrpt-present {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-heading);
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: filter var(--dur-fast) var(--ease-standard);
+}
+.xrpt-present:hover { filter: brightness(1.06); }
+.xrpt-present:focus-visible { outline: 2px solid var(--interact); outline-offset: 2px; }
+
+.rsum-doc { --rpt-good: #15803d; --rpt-bad: #b42318; --rpt-mark: #8a5a00; --rpt-tile: #f4f6fa; }
+
+.rpt-page--summary { min-height: 279mm; padding: 16mm 15mm; }
+
+.rsum {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--rpt-ink);
+  line-height: var(--lh-body);
+}
+
+.rsum-head { margin: 0; }
+.rsum-org {
+  margin: 0 0 3mm;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-heading);
+  letter-spacing: normal;
+  color: var(--rpt-accent);
+}
+.rsum-artist {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: calc(var(--fs-display) * 0.95);
+  font-weight: var(--fw-display);
+  letter-spacing: var(--tr-display);
+  line-height: var(--lh-display);
+  color: var(--rpt-ink);
+}
+.rsum-period { margin: 2mm 0 0; font-size: var(--fs-heading); color: var(--rpt-ink-2); }
+.rsum-persona { margin: 1mm 0 0; font-size: var(--fs-meta); color: var(--rpt-ink-3); }
+
+.rsum-figs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4mm;
+  margin: 9mm 0 0;
+  padding: 0;
+}
+.rsum-fig {
+  margin: 0;
+  padding: 4mm;
+  border-radius: var(--r-md);
+  background: var(--rpt-tile);
+}
+.rsum-fig-k { margin: 0; font-size: var(--fs-meta); font-weight: var(--fw-heading); color: var(--rpt-ink-2); }
+.rsum-fig-v {
+  margin: 1.5mm 0 0;
+  font-size: var(--fs-title);
+  font-weight: var(--fw-display);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
+  color: var(--rpt-ink);
+}
+.rsum-fig-s { margin: 1.2mm 0 0; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--rpt-ink-3); }
+.rsum-dash { color: var(--rpt-hair); }
+
+.rsum-streams { margin: 8mm 0 0; }
+.rsum-chart { margin: 8mm 0 0; }
+.rsum-h { margin: 0 0 2mm; font-size: var(--fs-body); font-weight: var(--fw-heading); color: var(--rpt-ink); }
+.rsum-h-sub { margin-inline-start: 1.5mm; font-weight: var(--fw-body); font-size: var(--fs-meta); color: var(--rpt-ink-3); }
+.rsum-h--gap { margin-top: 6mm; }
+.rsum-svg { display: block; width: 100%; height: 42mm; overflow: visible; }
+.rsum-base { stroke: var(--rpt-hair-2); stroke-width: 1; }
+.rsum-line {
+  fill: none;
+  stroke: var(--rpt-accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.rsum-area { fill: var(--rpt-accent); fill-opacity: 0.08; stroke: none; }
+.rsum-dot { fill: var(--rpt-accent); stroke: none; }
+.rsum-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.5mm 0 0;
+  font-size: var(--fs-meta);
+  color: var(--rpt-ink-3);
+}
+.rsum-note { margin: 1.5mm 0 0; font-size: var(--fs-meta); color: var(--rpt-ink-3); }
+.rsum-note--lead { margin: 0 0 2mm; }
+
+.rsum-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 9mm;
+  margin: 8mm 0 0;
+}
+.rsum-rows { list-style: none; margin: 0; padding: 0; }
+.rsum-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 26mm;
+  gap: 3mm;
+  align-items: baseline;
+  padding: 1.6mm 0;
+  border-bottom: 1px solid var(--rpt-hair-2);
+  font-size: var(--fs-label);
+}
+.rsum-row-name { min-width: 0; }
+/* The service's date / rate / tracks line sits UNDER its name (the export's
+ * `.rsum-sub` rule, on screen too) — inline it ran into the name. */
+.rsum-sub { display: block; font-size: var(--fs-meta); font-weight: var(--fw-body); color: var(--rpt-ink-3); }
+.rsum-mark { display: block; font-size: var(--fs-meta); color: var(--rpt-mark); }
+.rsum-row-now { text-align: end; font-weight: var(--fw-heading); }
+.rsum-row-chg { text-align: end; }
+.rsum-delta { font-weight: var(--fw-heading); color: var(--rpt-ink-2); }
+.rsum-delta.is-up { color: var(--rpt-good); }
+.rsum-delta.is-down { color: var(--rpt-bad); }
+.rsum-pct { font-weight: var(--fw-body); color: var(--rpt-ink-3); }
+.rsum-muted { color: var(--rpt-ink-3); }
+
+.rsum-moves { list-style: none; margin: 0; padding: 0; counter-reset: rsum-move; }
+.rsum-move {
+  counter-increment: rsum-move;
+  display: grid;
+  grid-template-columns: 5mm minmax(0, 1fr);
+  row-gap: 0.5mm;
+  padding: 1.6mm 0;
+  border-bottom: 1px solid var(--rpt-hair-2);
+  font-size: var(--fs-label);
+}
+.rsum-move::before {
+  content: counter(rsum-move);
+  grid-row: span 2;
+  font-weight: var(--fw-display);
+  color: var(--rpt-accent);
+}
+.rsum-move-what { font-weight: var(--fw-heading); }
+.rsum-move-v { color: var(--rpt-ink-2); }
+.rsum-text { margin: 0; font-size: var(--fs-label); color: var(--rpt-ink-2); line-height: var(--lh-body); }
+
+.rsum-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+  margin: 9mm 0 0;
+  padding: 3mm 0 0;
+  border-top: 1px solid var(--rpt-hair);
+  font-size: var(--fs-meta);
+  color: var(--rpt-ink-3);
+}
+.rsum-fresh,
+.rsum-made { margin: 0; }
+.rsum-made { white-space: nowrap; }
+
+/* ═══ 2026-09-25 optimize-16 w2b2 (u28) · THE RAIL, THE COVER, THE SPREAD ═══ */
+
+.xrpt-present-row { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.xrpt-present-row .xrpt-present { width: auto; flex: 1 1 auto; margin: 0; }
+.xrpt-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text, var(--accent));
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.xrpt-share { position: relative; margin-top: var(--space-3); }
+.xrpt-share-btn { width: 100%; justify-content: center; }
+/* The Share menu: an opaque popover (overlay rung), anchored to its button. */
+.xrpt-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--sf-overlay, var(--sf-raised));
+  border: 1px solid var(--rule);
+  border-radius: var(--r-row);
+  box-shadow: var(--elev-3);
+}
+.xrpt-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  text-align: left;
+  cursor: pointer;
+}
+.xrpt-menu-item:hover,
+.xrpt-menu-item:focus-visible { background: var(--accent-sf); outline: none; }
+
+.xrpt-pins { list-style: none; margin: 0; padding: 0; }
+.xrpt-pin { display: flex; flex-direction: column; gap: 2px; padding: var(--space-2) 0; border-bottom: 1px solid var(--rule); }
+.xrpt-pin-q { font-size: var(--fs-body); color: var(--text); }
+.xrpt-pin-s { font-size: var(--fs-label); color: var(--text-2); }
+
+.xrpt-recent-flag { display: block; font-size: var(--fs-label); color: var(--text-2); }
+.xrpt-recent-row.is-missing .xrpt-recent-what { color: var(--text-2); text-decoration: line-through; }
+.xrpt-recent-open.is-missing { cursor: default; }
+
+/* The cover (preview), DESIGN-1.6 §5.7. US Letter sheet, fixed print palette. */
+.rpt-page { width: min(215.9mm, 100%); min-height: 279.4mm; }
+.rpt-cover { padding-top: 0; }
+/* The cover is ONE Letter sheet, exactly (u28 fix round: it grew to ~23%
+ * over when the provenance table listed every source on its own row). The
+ * sheet is a fixed 279.4mm, the provenance rows are grouped by identical
+ * dates and method (document.js _coverProvenance, at most four rows), and
+ * the vertical rhythm below is budgeted so the page count the picker prints
+ * is the page count the PDF gets. */
+.rpt-page--cover { height: 279.4mm; overflow: hidden; }
+
+/* ── MEASURED SHEETS (2026-10-12, owner: "look good every time and maximize
+ * space") ─────────────────────────────────────────────────────────────────────
+ * sheet-pack.js lays the printed export out once, measures every page and
+ * packs them in order onto Letter sheets; the preview draws THOSE sheets, so
+ * what is grouped here is what the PDF prints. A sheet is the paper; the pages
+ * on it lose their own paper and are ruled apart by one hairline. The 12.7mm
+ * margin is the printer's 0.5in margin. */
+.rpt-sheet {
+  position: relative;
+  box-sizing: border-box;
+  width: min(215.9mm, 100%);
+  min-height: 279.4mm;
+  padding: 12.7mm;
+  background: var(--rpt-paper);
+  color: var(--rpt-ink);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 22%),
+    0 12px 32px rgb(0 0 0 / 12%);
+  border-radius: var(--r-sm);
+}
+.rpt-sheet > .rpt-page {
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  display: flow-root;
+}
+.rpt-sheet > .rpt-page--cover { height: auto; overflow: visible; }
+.rpt-sheet > .rpt-page + .rpt-page {
+  margin-top: 5mm;
+  padding-top: 4.5mm;
+  border-top: 1px solid var(--rpt-hair-2);
+}
+.rpt-sheet > .rpt-page--cover + .rpt-page { border-top: 0; }
+.rpt-sheet .rpt-folio { display: none; }
+.rpt-sheet-folio {
+  position: absolute;
+  bottom: 5mm;
+  inset-inline-end: 12.7mm;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--rpt-ink-3);
+}
+.rpt-cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin: 0 0 24mm;
+}
+.rpt-cover .rpt-cover-org {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rpt-ink-2);
+}
+.rpt-cover-kind { margin: 0; font-size: var(--fs-label); color: var(--rpt-ink-3); font-variant-numeric: tabular-nums; }
+.rpt-cover .rpt-cover-artist { font-size: calc(var(--fs-display) + 14px); /* 54px, §5.7 */ line-height: 1.04; }
+.rpt-cover-brief {
+  margin: 8mm 0 0;
+  max-width: 150mm;
+  font-size: var(--fs-heading);
+  line-height: 1.5;
+  color: var(--rpt-ink);
+}
+.rpt-cover .rpt-cover-figs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+  margin-top: 8mm;
+}
+.rpt-cover .rpt-cover-fig-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: calc(var(--fs-title) + 8px);
+  font-weight: 600;
+}
+.rpt-cover .rpt-cover-note { font-style: italic; }
+.rpt-cover .rpt-cover-figs + .rpt-cover-note { margin-top: var(--space-4); }
+.rpt-cover-fold { margin: var(--space-4) 0 0; }
+.rpt-cover-fold-sum {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 500;
+  color: var(--rpt-muted, var(--text-2)); cursor: pointer; list-style: none;
+}
+.rpt-cover-fold-sum::-webkit-details-marker { display: none; }
+.rpt-cover-fold-sum::after { content: '⌄'; }
+.rpt-cover-fold[open] > .rpt-cover-fold-sum::after { content: '⌃'; }
+.rpt-cover-fold-n { font-variant-numeric: tabular-nums; }
+.rpt-cover-prov { margin: 9mm 0 0; }
+.rpt-cover-prov-table .rpt-cover-prov-names { font-weight: 500; color: var(--rpt-ink); }
+.rpt-cover-prov-title { margin: 0 0 var(--space-2); font-size: calc(var(--fs-body) + 1px); font-weight: 600; color: var(--rpt-ink); }
+.rpt-cover-prov-table { font-size: var(--fs-label); }
+.rpt-cover-prov-table th[scope="row"] { font-weight: 500; text-align: left; }
+/* r18 QA: the capture clock is in normal flow, never absolutely placed — an
+ * absolute clock sat on top of a four-row provenance table. On the fixed
+ * Letter cover the cover is a flex column and margin-top:auto drops the clock
+ * to the foot of whatever space is left; on a measured sheet (height:auto) it
+ * simply follows the table, so sheet-pack measures the height it really takes.
+ * The padding is the minimum air between the last block and the clock. */
+.rpt-page--cover { display: flex; flex-direction: column; }
+.rpt-page--cover > .rpt-cover { flex: 1 0 auto; display: flex; flex-direction: column; }
+.rpt-sheet > .rpt-page--cover > .rpt-cover { display: block; }
+.rpt-cover .rpt-cover-clock {
+  margin: auto 0 0;
+  padding-top: var(--space-4);
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  font-size: var(--fs-label);
+}
+
+/* ≥2000: the preview shows a two-page spread (§6 "width adds content"). */
+.xrpt-canvas { container-type: inline-size; container-name: rpt-canvas; }
+@container rpt-canvas (min-width: 1500px) {
+  /* The canvas's reading measure would clip the spread (two Letter sheets
+   * are ~1656px): lift it here so the pair centres in the canvas. */
+  .expl-chassis .xrpt-canvas > .xcanvas-inner { width: 100%; max-width: none; }
+  .rpt-doc {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    /* The spread centres in the canvas (it hugged the left edge at 2560). */
+    width: 100%;
+    align-self: stretch;
+    box-sizing: border-box;
+    align-items: start;
+    column-gap: var(--space-6);
+  }
+  /* Between 1500 and 1720px the sheets are shown at 90% so two fit; the
+   * sheet's own mm geometry (and so the print) is unchanged. */
+  .rpt-doc > .rpt-page,
+  .rpt-doc > .rpt-sheet { width: 215.9mm; zoom: 0.9; }
+}
+@container rpt-canvas (min-width: 1720px) {
+  .rpt-doc > .rpt-page,
+  .rpt-doc > .rpt-sheet { zoom: 1; }
+}
+/* A 32" display or wider: three sheets side by side (width adds content). */
+@container rpt-canvas (min-width: 2600px) {
+  .rpt-doc { grid-template-columns: repeat(3, max-content); }
+}
+
+
+/* ── 1.7 U12 · THE RAIL IS A PANEL STACK (SCREEN-ANATOMY-17 §3) ─────────────
+ * Each rail group is a page-anatomy panel (components/page-anatomy.js). The rail
+ * itself carries no fill, rule or fade: panels are the only surfaces on the
+ * background. */
+.expl-chassis[data-explore-seg="report"] .xrail.xrpt-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  background: none;
+  border-left: 0;
+  padding: 2px 2px var(--space-6) 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.xrpt-rail .xrpt-panel { flex: 0 0 auto; }
+.xrpt-rail .xrpt-share { margin-top: 0; align-self: stretch; }
+.xrpt-rail .xrpt-panel h2 { font-family: var(--font-sans); }
+.xrpt-rail .xrpt-panel > div:nth-child(2) { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+.xrpt-rail .xrpt-panel > div:nth-child(2) > * { max-width: 100%; }
+.xrpt-rail .xrpt-act-note,
+.xrpt-rail .xrpt-saved-none { margin: 0; }
+.xrpt-rail .xrpt-saved,
+.xrpt-rail .xrpt-recent,
+.xrpt-rail .xrpt-pins { align-self: stretch; margin: 0; }
+.xrpt-rail .xrpt-save { align-self: stretch; }
+.xrpt-recent-row.is-missing .xrpt-recent-what { color: var(--text-3); text-decoration: none; }
+.xrpt-rail .xrpt-panel + .xrpt-panel { margin-top: 0; }

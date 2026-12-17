@@ -1,0 +1,156 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/territories--measure-locations-territories-filters-plays-86379fc3",
+  "platform": "apple",
+  "family": "territories",
+  "role": "territories",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 220,
+    "recordedAtMs": 1786936389016,
+    "recordedAt": "2026-08-17T03:13:09.016Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/locations/territories?filters=PLAYS",
+    "urlTemplate": "artists.apple.com/api/measure/locations/territories",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/trends?period=ltd&sortKey=total&sortOrder=desc&measure=plays&zoom=m&annotationsVisible=true",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 8476,
+    "serializedBytes": 36191,
+    "recorderTruncated": false
+  },
+  "variant": "measure-locations-territories--filters=PLAYS",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$": 167
+  },
+  "body": [
+    {
+      "id": "2589581",
+      "name": "Algeria",
+      "geoType": "COUNTRY",
+      "latitude": 35.26932722397476,
+      "longitude": 3.3575060252365927,
+      "hasPlayData": true,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "countryCode": "DZA",
+      "continentCode": "AF"
+    },
+    {
+      "id": "3351879",
+      "name": "Angola",
+      "geoType": "COUNTRY",
+      "latitude": -11.749432608695646,
+      "longitude": 15.731432753623185,
+      "hasPlayData": true,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "countryCode": "AGO",
+      "continentCode": "AF"
+    },
+    {
+      "id": "3573511",
+      "name": "Anguilla",
+      "geoType": "COUNTRY",
+      "latitude": 18.210943999999998,
+      "longitude": -63.059065333333336,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "AIA",
+      "continentCode": "NA"
+    },
+    {
+      "id": "3576396",
+      "name": "Antigua and Barbuda",
+      "geoType": "COUNTRY",
+      "latitude": 17.120540833333333,
+      "longitude": -61.79812624999999,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "ATG",
+      "continentCode": "NA"
+    },
+    {
+      "id": "3865483",
+      "name": "Argentina",
+      "geoType": "COUNTRY",
+      "latitude": -32.27522538131964,
+      "longitude": -62.48750606683807,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "ARG",
+      "continentCode": "SA"
+    },
+    {
+      "id": "174982",
+      "name": "Armenia",
+      "geoType": "COUNTRY",
+      "latitude": 40.306247275449124,
+      "longitude": 44.658026227544944,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "ARM",
+      "continentCode": "AS"
+    },
+    {
+      "id": "2077456",
+      "name": "Australia",
+      "geoType": "COUNTRY",
+      "latitude": -33.11580964402927,
+      "longitude": 142.01184358747795,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "AUS",
+      "continentCode": "OC"
+    },
+    {
+      "id": "2782113",
+      "name": "Austria",
+      "geoType": "COUNTRY",
+      "latitude": 47.6496433484456,
+      "longitude": 14.359077542098433,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "AUT",
+      "continentCode": "EU"
+    },
+    {
+      "id": "587116",
+      "name": "Azerbaijan",
+      "geoType": "COUNTRY",
+      "latitude": 40.27068206225682,
+      "longitude": 47.6874825291829,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "AZE",
+      "continentCode": "AS"
+    },
+    {
+      "id": "3572887",
+      "name": "Bahamas",
+      "geoType": "COUNTRY",
+      "latitude": 24.635784545454545,
+      "longitude": -76.44394795454545,
+      "hasPlayData": true,
+      "hasSpinsData": false,
+      "hasSalesData": true,
+      "countryCode": "BHS",
+      "continentCode": "NA"
+    }
+  ]
+}

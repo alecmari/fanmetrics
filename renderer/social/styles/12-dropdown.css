@@ -1,0 +1,485 @@
+/* ===== CUSTOM DROPDOWN (sa-dropdown) ===================================== *
+ * Replaces the native <select class="sa-select"> with a custom button+menu.  *
+ * A visually-hidden real <select> is kept as the value/event carrier so all  *
+ * existing data-action delegated handlers require zero changes.               *
+ *                                                                             *
+ * Markup produced by controls.js select():                                   *
+ *   .sa-select-wrap                         (outer wrapper, position:relative)*
+ *     <select.sa-select-hidden …>           (hidden state carrier)            *
+ *     .sa-dd-btn                            (visible trigger button)          *
+ *       .sa-dd-label                        (current value text)              *
+ *       .sa-dd-chev                         (chevron SVG)                     *
+ *     .sa-dd-menu                           (drop panel, absolute)            *
+ *       .sa-dd-item[data-value][data-idx]   (option row)                      *
+ * =========================================================================== */
+
+/* Wrapper — position:relative anchors the CLOSED (in-place) menu.            *
+ * While OPEN the engine portals .sa-dd-menu to <body> as position:fixed      *
+ * (.is-portaled below), because z-index can NOT escape an overflow:hidden    *
+ * ancestor — and the shared .card primitive bakes overflow:hidden in.        *
+ * display:inline-flex keeps the wrapper inline with its label siblings.      */
+.sa-select-wrap {
+  position: relative;
+  display: inline-flex;
+  z-index: 1;
+}
+
+/* Open trigger stays above its card siblings (the menu itself is on <body>). */
+.sa-select-wrap.sa-dd-open {
+  z-index: 200;
+}
+
+/* Hidden real <select> — present for value/options/events, invisible to UI.  */
+.sa-select-hidden {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  /* Keep it in the tab order only for the accessible combobox button below.  */
+  tabindex: -1;
+}
+
+/* Trigger button — a toolbar control: --ctl-h (28px, release-18 controls;
+ * was the old .sa-select's 32px) so it lines up with .btn in a toolbar row. */
+.sa-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: calc(var(--ctl-h) + var(--hit-x));
+  padding: 0 10px 0 12px;
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+  min-width: 0;
+  max-width: 260px;
+}
+
+/* .sm modifier mirrors the old .sa-select.sm sizing */
+.sa-select-wrap.sm .sa-dd-btn {
+  height: 28px;
+  padding: 0 8px 0 10px;
+  font-size: var(--fs-label);
+  border-radius: var(--r-sm);
+}
+
+.sa-dd-btn:hover:not(:disabled) {
+  border-color: var(--rule-strong);
+  background: var(--bg-2);
+}
+
+.sa-dd-btn:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Open-state trigger styling */
+.sa-select-wrap.sa-dd-open .sa-dd-btn {
+  border-color: var(--accent);
+  background: var(--bg-2);
+}
+
+/* Disabled state */
+.sa-dd-btn:disabled,
+.sa-select-wrap.sa-dd-disabled .sa-dd-btn {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Current label — takes all available space, truncates */
+.sa-dd-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+/* Chevron icon */
+.sa-dd-chev {
+  flex-shrink: 0;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  transition: transform var(--dur);
+}
+
+.sa-select-wrap.sa-dd-open .sa-dd-chev {
+  transform: rotate(180deg);
+}
+
+/* Drop panel. Closed: parked absolutely inside the wrapper (display:none).   *
+ * Open: the engine moves it to <body> and adds .is-portaled (position:fixed, *
+ * inline top/left/min-width/max-height from the trigger rect) so no          *
+ * overflow:hidden ancestor can clip it.                                      */
+.sa-dd-menu {
+  position: absolute;
+  /* U-11 / O17 — the anchor offset and the width floor are the contract's
+     #wsmenu treatment (ELEVATED-APP.html:2372, `top:calc(100% + 10px)` and
+     `min-width:248px`). The register makes that the default for this component
+     because its exact geometry is unruled, and forbids inventing another
+     visual language for it. The engine's inline position while portaled uses
+     the same two constants (MENU_GAP / MENU_MIN_W in components/dropdown.js). */
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: max(100%, 248px);
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-2, 8px);
+  z-index: 300;
+  /* Hidden by default; shown when .sa-dd-open */
+  display: none;
+  /* Clip rounded corners on scrollable content */
+  -webkit-overflow-scrolling: touch;
+}
+
+.sa-select-wrap.sa-dd-open .sa-dd-menu {
+  display: block;
+  animation: ddin var(--dur-fast) var(--ease-enter) both;
+}
+
+/* Portaled (open) state — the menu lives directly on <body>.                 *
+ * top/left/min-width/max-height are set inline by the engine from the        *
+ * trigger's getBoundingClientRect(). z-index sits above the modal overlay    *
+ * (900, 00-base.css) so selects inside modals/drawers still pop, and above   *
+ * the chart tooltip (4500).                                                  */
+.sa-dd-menu.is-portaled {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 0; /* the % fallback would resolve against <body>; inline px wins */
+  z-index: 5000;
+  animation: ddin var(--dur-fast) var(--ease-enter) both;
+}
+
+/* §6.2 ddin — dropdown enter: scale(.97) translateY(-5px) → none, origin top.
+ * PLAYFULNESS PASS (2026-07-26): retimed off --dur-slow onto --dur-menu-open,
+ * the profile-resolved `menu.open` recipe (MOTION-SPEC §4.2: 160ms Calm /
+ * 200ms Lively / appear in Instant). On --dur-slow, picking "Lively" made
+ * every select take 380ms to open — slower than Calm, the exact
+ * "Calm, but slower" failure §4 forbids. The Anchored-unfold origin
+ * (transform-origin: top center, i.e. from the trigger edge) is unchanged. */
+@keyframes ddin {
+  from { opacity: 0; transform: scale(0.97) translateY(-5px); transform-origin: top center; }
+  to   { opacity: 1; transform: scale(1) translateY(0); transform-origin: top center; }
+}
+
+/* Individual option row */
+.sa-dd-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 9px var(--space-3, 12px);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  width: 100%;
+  text-align: left;
+  transition: background var(--dur-fast), color var(--dur-fast);
+  /* Prevent text selection during keyboard navigation */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sa-dd-item:hover,
+.sa-dd-item.sa-dd-focused {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+}
+
+/* §10.8 / §10.13 — focus-visible ring for custom widget items */
+.sa-dd-item:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--r-sm);
+}
+
+/* Selected item — shows check mark */
+.sa-dd-item[aria-selected="true"] {
+  color: var(--accent-tint-ink);
+  background: var(--accent-tint);
+}
+
+/* ── THE RESERVED CHECKMARK GUTTER (U-11 / W8 clause 2) ───────────────────── *
+ * "the checkmark occupies a RESERVED gutter so labels align whether or not     *
+ * anything is selected."                                                       *
+ *                                                                              *
+ * Before U-11 the ::before existed only on the selected row, so a menu with    *
+ * nothing selected drew its labels 21px to the left of the same menu with      *
+ * something selected — every row jumped sideways the moment you picked one.    *
+ * The gutter now belongs to EVERY row and is always the same 13px box; only    *
+ * the tick GLYPH is conditional. It is deliberately CSS and not markup: the    *
+ * row string stays exactly the option label, so there is no decorative span    *
+ * for a screen reader to read out and none to escape.                          */
+.sa-dd-item::before {
+  content: '';
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* The glyph. `aria-checked` is the multi-select (role="menuitemcheckbox")
+   twin of `aria-selected`; both mean "this row is on".
+   tint to accent colour via filter is not reliable in all themes;
+   instead rely on the row's color:var(--accent-tint-ink) for the SVG stroke */
+.sa-dd-item[aria-selected="true"]::before,
+.sa-dd-item[aria-checked="true"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+/* Multi-select rows carry the same on-state treatment as a selected option. */
+.sa-dd-item[aria-checked="true"] {
+  color: var(--accent-tint-ink);
+  background: var(--accent-tint);
+}
+
+/* ── DISABLED ROWS CARRY THEIR REASON (U-11 / W8 clause 5) ────────────────── *
+ * "an empty control that says why is a fact and a missing control is a guess." *
+ * The row is rendered, muted, inert, and states the reason inline; it is       *
+ * `aria-disabled`, never natively `disabled`, so it stays hoverable and its    *
+ * `title` is reachable.                                                       */
+.sa-dd-item-disabled {
+  cursor: not-allowed;
+  color: var(--text-3);
+}
+.sa-dd-item-disabled:hover,
+.sa-dd-item-disabled.sa-dd-focused {
+  background: transparent;
+  color: var(--text-3);
+}
+.sa-dd-reason {
+  margin-left: auto;
+  padding-left: 10px;
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* Scrollbar inside the menu */
+.sa-dd-menu::-webkit-scrollbar { width: 6px; }
+.sa-dd-menu::-webkit-scrollbar-track { background: transparent; }
+.sa-dd-menu::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  /* UNIT 10 (U10-09): was a raw `3px`, the last raw radius in this partial.
+     On a 6px-wide thumb the browser clamps any radius above 3px to 3px, so
+     `--radius-control` (6px) renders identically — the file is now clean
+     against design-gate check 5 and is in SCOPE_MANIFEST. */
+  border-radius: var(--r-sm);
+}
+
+/* ── Searchable dropdowns — type-to-filter input pinned at the menu top ────── */
+.sa-dd-search {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--sf-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  /* Stick to the top of the scrollable menu so it stays visible while the list
+     scrolls; the solid surface bg covers items passing underneath. */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.sa-dd-search::placeholder { color: var(--text-3); }
+.sa-dd-search:focus { outline: none; }
+/* release-18 focus audit: the search row is full-bleed inside the menu, so an
+   outside ring would be clipped — keyboard focus draws an inset accent rule on
+   the row's bottom edge instead. */
+.sa-dd-search:focus-visible { box-shadow: inset 0 calc(var(--focus-w) * -1) 0 var(--interact); outline: var(--focus-w) solid transparent; outline-offset: calc(var(--focus-w) * -1); }
+/* (the transparent outline is the forced-colors cue: box-shadow is dropped
+   there, a transparent outline is painted in the system colour) */
+/* Items filtered out by the active search query. */
+.sa-dd-item-hidden { display: none !important; }
+/* No-matches affordance. */
+.sa-dd-empty {
+  padding: 9px var(--space-3, 12px);
+  font-size: var(--fs-body);
+  color: var(--text-3);
+}
+
+/* ── Nav modifier (.sa-dd-nav) — sidebar artist switcher ──────────────────── *
+ * Strips the standard card-style border/background from the trigger button    *
+ * so the outer .artist-switch border serves as the visual container.          *
+ * The wrapper expands to fill remaining space in the sidebar flex row.        *
+ * The open menu uses the same body portal as every other dropdown, so the     *
+ * .sa-dd-nav .sa-dd-menu rules below only style the parked (closed) panel;    *
+ * live positioning comes from the engine's inline styles.                     */
+.sa-dd-nav {
+  /* Fill the remaining space inside .artist-switch flex row */
+  flex: 1;
+  min-width: 0;
+}
+
+.sa-dd-nav .sa-dd-btn {
+  /* Remove the standard card appearance — let .artist-switch be the shell */
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  height: auto;
+  padding: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  width: 100%;
+  /* Truncate long artist names gracefully */
+  min-width: 0;
+}
+
+.sa-dd-nav .sa-dd-btn:hover:not(:disabled) {
+  background: transparent;
+  border-color: transparent;
+}
+
+.sa-select-wrap.sa-dd-nav.sa-dd-open .sa-dd-btn {
+  background: transparent;
+  border-color: transparent;
+}
+
+.sa-dd-nav .sa-dd-label {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+/* Open trigger sits above the sidebar chrome (menu itself is portaled).      */
+.sa-select-wrap.sa-dd-nav.sa-dd-open {
+  z-index: 400;
+}
+
+/* Parked (closed) panel styling only — while open the menu is on <body> with *
+ * engine-computed inline position/width.                                      */
+.sa-dd-nav .sa-dd-menu {
+  left: 0;
+  min-width: 180px;
+}
+
+/* The pseudo-element chevron only applies when the real select is visible
+   (not the hidden carrier). We keep the rule for .sa-select-wrap that
+   contains a real sa-select (artist-switch-wrap doesn't use .sa-select-wrap
+   so this only fires for the legacy/artist pattern if ever needed). */
+.sa-select-wrap:not(.sa-dd-wrap)::after {
+  content: "";
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.6px solid var(--text-3);
+  border-bottom: 1.6px solid var(--text-3);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE ANCHORED GLASS MENU — Z3 GEOMETRY (U-11, approval register W8)
+   Contract: ELEVATED-APP.html:1190-1218 (the `.pop` block and `.menurow`),
+   :2372 (`#wsmenu`, `class="pop lg lg--overlay"`, the O17 default treatment).
+
+   OWNERSHIP BOUNDARY, as 96-glass.css states it from the other side: that file
+   binds `.pop` to the Z3 MATERIAL (the five --g-* params and the lifted plate)
+   and sets no geometry. Everything here is geometry — position, stacking,
+   width, the content layer's padding, the hidden state, and the `.menurow`
+   row vocabulary. `96-` sorts after `12-`, so the material always wins where
+   the two describe the same surface, and neither file has to fight the other
+   for a property.
+
+   HOW THE CLASSES ARRIVE. components/dropdown.js adds `pop lg lg--overlay` to
+   the OPEN, body-portaled menu and removes them on close. That is not a
+   convenience: the register's hard constraint on this component is that the
+   menu is a SIBLING of its anchor group and NEVER a child of a `.lg`, because
+   a glass ancestor makes it a Backdrop Root and its lens renders nothing. A
+   menu parented to <body> satisfies that mechanically and permanently. A
+   CLOSED menu is parked back inside its wrap — where a W1 screen's glass card
+   could easily become its ancestor — so it is un-skinned there.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.pop {
+  position: absolute;
+  z-index: 80;
+  min-width: 248px;
+  pointer-events: auto;
+}
+.pop[hidden] { display: none; }
+/* 10px, not 8px, and the extra 2 are structural rather than taste: `--g-bezel`
+   is 9 on this tier, so `.lg__plate` starts 9px inside the box and an 8px
+   content pad put the first and last row's outer 1px OFF the opaque plate,
+   compositing that sliver of row directly over the lens. Part of the
+   2026-08-20 "text must never read through a menu" ruling (96-glass.css). */
+.pop > .lg__content { padding: 10px; }
+
+/* The dropdown's own opaque panel surface is the FALLBACK, kept for the case
+   where the material cannot mount at all. When the glass classes are on, the
+   panel's border and padding would double the material's own bezel and the
+   content layer's padding, so both are cleared. Background, radius and shadow
+   are NOT cleared here — `.lg` in 96-glass.css declares all three at the same
+   specificity in a later file and already wins. */
+.sa-dd-menu.pop {
+  border: 0;
+  padding: 0;
+  /* The scroll lives on the CONTENT LAYER, never on the `.lg` box: scrolling
+     the box would carry the absolutely-positioned lens along with the content
+     and leave the material painted on only the first screenful. The engine
+     puts its inline max-height on `.lg__content` for exactly this reason. */
+  overflow: visible;
+}
+.sa-dd-menu.pop > .lg__content {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── `.menurow` — the contract's own row vocabulary ─────────────────────────
+   ELEVATED-APP.html:1212-1218. This is the row shape the shell's artist
+   switcher (`#wsmenu`) is drawn with: an avatar, a two-line label, a checked
+   state. It is DECLARED HERE AND HAS NO CONSUMER TONIGHT — ruling FR-2 moved
+   the shell unit (U-03) to W4, so `#wsmenu` does not exist yet. Declared so
+   the name is claimed and W4 inherits it rather than reinventing it; the
+   dropdown engine's own rows are `.sa-dd-item` and are unaffected. */
+.menurow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 9px;
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease);
+}
+.menurow:hover { background: color-mix(in oklab, var(--text) 7%, transparent); }
+.menurow[aria-checked="true"] { background: var(--accent-sf); color: var(--accent-text); }
+.menurow .sub {
+  font: 400 12px/1.3 var(--font-body);
+  color: var(--text-3);
+  display: block;
+}
+.menurow strong { font-weight: 550; font-size: var(--fs-label); display: block; }

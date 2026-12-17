@@ -1,0 +1,216 @@
+/* 13-kit-stat.css — K13, the stat and the rolling number (1.9 Plan B,
+   Task 14; components/kit/stat.js, components/kit/roll.js;
+   mockups/1.9/design-direction.src.html ".stat", ".delta" and ".odo").
+
+   THE STAT: a label (12px, --text-3), the number, then a foot with the
+   change chip and the age meter, on the sunken plane at --r-ctl with the
+   mockup's 10px padding. The number is Hanken, tabular, never the serif: md
+   is the title rung (22px, the mockup's 20), lg the hero figure
+   (--fs-figure). The inverse stat sits on --inv with the inverse inks.
+
+   THE CHANGE CHIP (the mockup's .delta): 20px tall, --r-sm. A rise is the
+   good tint (--good-sf, --good-ink); a fall and "no change" are neutral ink
+   (--text-2) on the sunken plane one step down (--sf-sunken-2, since the stat
+   itself is already on --sf-sunken). Never red. The glyph tells direction
+   with the tone.
+
+   STALE DIMS: [data-age="late"] dims the number, the chip and the sparkline
+   one step (law T-6). The meter itself stays crisp: it is the signal.
+
+   THE ROLL: one clipped cell per digit (--roll-h tall) holding a column of
+   0 to 9 placed by translateY(--roll-d tenths). At first paint nothing is
+   armed; `.is-armed` (set by rollTo on the first real change) gives the
+   column a transform transition over --dur-chart. A new leading cell fades
+   in over --dur-fast. Under Fades only, Instant and Reduce Motion the value
+   swaps (25-shell-motion.css). Nothing loops.
+
+   Tokens only (tests/r19-kit-stat.test.js). */
+
+/* ── the stat ──────────────────────────────────────────────────────────── */
+
+.kit-stat {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+  padding: calc(var(--space-2) + var(--space-1) / 2);
+  border-radius: var(--r-ctl);
+  background: var(--sf-sunken);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.kit-stat__label {
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+}
+
+.kit-stat__value {
+  display: block;
+  margin-block: var(--space-1) calc(var(--space-1) * 1.5);
+  font-family: var(--font-sans);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.kit-stat--lg .kit-stat__value {
+  margin-block: var(--space-2) calc(var(--space-2) + var(--space-1) / 2);
+  font-size: var(--fs-figure);
+  letter-spacing: var(--tr-display);
+  line-height: var(--lh-display);
+}
+
+.kit-stat__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.kit-stat__spark {
+  display: block;
+  align-self: stretch;
+  margin-block-start: var(--space-2);
+  color: var(--text-3);
+}
+
+/* The change chip. */
+.kit-stat__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-1) - var(--space-1) / 4);
+  block-size: calc(var(--space-5));
+  padding-inline: calc(var(--space-1) * 1.5);
+  border-radius: var(--r-sm);
+  background: var(--sf-sunken-2);
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kit-stat__delta--up {
+  background: var(--good-sf);
+  color: var(--good-ink);
+}
+
+.kit-stat__glyph {
+  font-size: var(--fs-label);
+  line-height: 1;
+}
+
+/* Stale data dims one step; only late. */
+.kit-stat[data-age="late"] :is(.kit-stat__value, .kit-stat__delta, .kit-stat__spark) {
+  opacity: .62;
+}
+
+/* The inverse plane. */
+.kit-stat--inv {
+  background: var(--inv);
+  color: var(--inv-text);
+}
+
+.kit-stat--inv .kit-stat__label {
+  color: var(--inv-text-2);
+}
+
+.kit-stat--inv .kit-stat__delta {
+  background: color-mix(in oklab, var(--inv-text) 10%, transparent);
+  color: var(--inv-text-2);
+}
+
+.kit-stat--inv .kit-stat__delta--up {
+  background: color-mix(in oklch, var(--inv-good) 18%, transparent);
+  color: var(--inv-good);
+}
+
+.kit-stat--inv .kit-age__label,
+.kit-stat--inv .kit-age__basis {
+  color: var(--inv-text-2);
+}
+
+.kit-stat--inv .kit-age__seg {
+  background: var(--inv-rule);
+}
+
+/* The number inside its source trigger keeps the stat's type. */
+.kit-stat .kit-source-trigger {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* ── the rolling number ────────────────────────────────────────────────── */
+
+.kit-roll {
+  /* One digit's line box: each column step is exactly this tall, so the
+     translateY tenths land on a digit (the mockup's .odo line-height). */
+  --roll-h: 1.1em;
+  display: inline-flex;
+  align-items: flex-start;
+  vertical-align: bottom;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--roll-h);
+}
+
+.kit-roll__cells {
+  display: inline-flex;
+  align-items: flex-start;
+  block-size: var(--roll-h);
+  overflow: hidden;
+}
+
+.kit-roll__d {
+  display: block;
+  block-size: var(--roll-h);
+  overflow: hidden;
+}
+
+.kit-roll__col {
+  display: block;
+  transform: translateY(calc(var(--roll-d, 0) * -10%));
+}
+
+.kit-roll__col > span {
+  display: block;
+  block-size: var(--roll-h);
+  text-align: center;
+}
+
+.kit-roll__c {
+  display: block;
+  white-space: pre;
+}
+
+/* Armed only after a value has changed while you watch. */
+.kit-roll.is-armed .kit-roll__col {
+  transition: transform var(--dur-chart) var(--ease-standard);
+}
+
+/* A new leading cell fades in; it never rolls in from zero. */
+.kit-roll :is(.kit-roll__d, .kit-roll__c).is-new {
+  animation: kit-roll-in var(--dur-fast) var(--ease-fade) both;
+}
+
+@keyframes kit-roll-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The gap mark: the dash in the number's own type, muted. */
+.kit-gap {
+  color: var(--text-3);
+}
+
+.kit-stat--inv .kit-gap {
+  color: var(--inv-text-2);
+}

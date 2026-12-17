@@ -1,0 +1,11 @@
+{
+  "_comment": "Finding 4 repro: the silent-publisher 'partial' gate previously returned before the top-level future-timestamp (clock-skew) check ran, so a future-skewed lastSyncAt paired with a silent publisher classified 'partial' and hid the invalid clock. The top-level clock-skew classification must take precedence over publisher gates — expected state is 'unavailable' with the clock-skew headline, never 'partial'.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00100",
+  "lastSyncAt": "2026-08-03T13:00:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [
+    { "installationId": "owner:alec:mini", "label": "Mac mini", "lastPublishedAt": null }
+  ],
+  "lastError": null
+}

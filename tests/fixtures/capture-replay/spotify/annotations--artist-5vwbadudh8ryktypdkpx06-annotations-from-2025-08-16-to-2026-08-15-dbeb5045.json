@@ -1,0 +1,116 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/annotations--artist-5vwbadudh8ryktypdkpx06-annotations-from-2025-08-16-to-2026-08-15-dbeb5045",
+  "platform": "spotify",
+  "family": "annotations",
+  "role": "annotations",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1040,
+    "recordedAtMs": 1786934981108,
+    "recordedAt": "2026-08-17T02:49:41.108Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/audience-engagement-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/annotations?to=2026-08-15&from=2025-08-16",
+    "urlTemplate": "generic.wg.spotify.com/audience-engagement-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/annotations",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/stats?fromDate=2025-08-16&toDate=2026-08-15&metric=listeners",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 502,
+    "serializedBytes": 1235,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-annotations--from=2025-08-16&to=2026-08-15",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "timelineAnnotations": [
+      {
+        "date": "2026-05-08",
+        "annotations": {
+          "releasedNewMusicAnnotations": {
+            "releases": [
+              {
+                "id": "BwB8FUzQ9UY02pKIvAtjbS",
+                "type": "SINGLE",
+                "name": "September",
+                "imageUri": "https://i.scdn.co/image/ab67616d00001e0270e88de4e3870a4e5749cac1"
+              }
+            ],
+            "total": 1
+          }
+        }
+      },
+      {
+        "date": "2026-02-27",
+        "annotations": {
+          "releasedNewMusicAnnotations": {
+            "releases": [
+              {
+                "id": "z3ybwcy5BfwWAuX8gq1TBQ",
+                "type": "SINGLE",
+                "name": "Come Around Again",
+                "imageUri": "https://i.scdn.co/image/ab67616d00001e02ca4f5294685f53bc19b218f9"
+              }
+            ],
+            "total": 1
+          }
+        }
+      },
+      {
+        "date": "2026-01-16",
+        "annotations": {
+          "releasedNewMusicAnnotations": {
+            "releases": [
+              {
+                "id": "f76jVnuvw32BpfePDz29PU",
+                "type": "SINGLE",
+                "name": "Middle of Nowhere",
+                "imageUri": "https://i.scdn.co/image/ab67616d00001e02777d79a538e85be2533b3019"
+              }
+            ],
+            "total": 1
+          }
+        }
+      },
+      {
+        "date": "2025-12-05",
+        "annotations": {
+          "releasedNewMusicAnnotations": {
+            "releases": [
+              {
+                "id": "hxNbNidoVJP3Ub2XEQxz4z",
+                "type": "SINGLE",
+                "name": "Paper Lanterns",
+                "imageUri": "https://i.scdn.co/image/ab67616d00001e02aec1827037ab8e2a9c604ca3"
+              }
+            ],
+            "total": 1
+          }
+        }
+      },
+      {
+        "date": "2025-09-19",
+        "annotations": {
+          "releasedNewMusicAnnotations": {
+            "releases": [
+              {
+                "id": "bIES4vEYGEPWsEoQ5IoCNt",
+                "type": "SINGLE",
+                "name": "Amber Signal",
+                "imageUri": "https://i.scdn.co/image/ab67616d00001e028362f49daeb3c358ad4027dc"
+              }
+            ],
+            "total": 1
+          }
+        }
+      }
+    ]
+  }
+}

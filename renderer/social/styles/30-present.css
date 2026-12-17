@@ -1,0 +1,1085 @@
+/* styles/30-present.css — Present, the TV/projector stage (`.pr-*`).
+ *
+ * 2026-09-25 optimize-16 w2b2 (u28, DESIGN-1.6 §5.7). Replaces Meeting Mode
+ * (30-meeting-mode.css, deleted with screens/meeting/**).
+ *
+ * THE STAGE. 16:9, letterboxed. Every size is in stage-height units:
+ *   --pr-sh = min(1vh, 0.5625vw)   (1% of the stage's height)
+ * so the slide is the same picture on a laptop, a 32" display and a TV. The
+ * Rehearse thumbnails use the SAME maths through a container unit
+ * (--pr-sh: 0.5625cqw on each thumbnail).
+ * Safe area 5.6% top/bottom, 4.2% of the width at the sides (7.47% of height).
+ *
+ * TYPE (% of stage height): hero 14 · display (name) 13 · tile 9 · roster
+ * change 6.4 · panel 4.6 · headline 5.3 (two lines, balanced) · delta 3.5 /
+ * end labels 4.1 · the floor 2.7 for everything that defines a mark · 2.1
+ * only for provenance and the slide count. Hanken 600; Fraunces for the name
+ * only. Stage-alone heroes use proportional lining figures; aligned figures
+ * (tiles, rows, roster) use tabular.
+ *
+ * THEMES (per output display, screens/present/theme.js; not app themes):
+ *   Stage Dark  bg .155 · bg-2 .205 · ink .975 · ink-2 .80 · rule .52 · hatch .40
+ *   Stage Light bg .962 · bg-2 .925 · ink .19  · ink-2 .38 · rule .56 · hatch .76
+ * NO glass and NO backdrop blur anywhere on the stage (the old .mm-backdrop
+ * blur does not survive), no fills under 30%, no gradients, no legends.
+ * Platform marks come from 06-platform-hues.css (selector additions).
+ *
+ * MOTION (five speeds, 1.9 F3): dissolve out --dur, in --dur-slow after a
+ * --dur-micro offset; ONE build per slide (Streaming trend, Followers): this
+ * week's segment draws in over --dur-chart once the dissolve settles, the end
+ * dot and label arrive as it ends. Reduce Motion: a --dur-fast crossfade, no
+ * builds.
+ */
+
+/* ── tokens ─────────────────────────────────────────────────────────────── */
+
+.pr-stage,
+.pr-rehearse {
+  --pr-sh: min(1vh, 0.5625vw);
+  --pr-font: var(--font-sans);
+  --pr-display: var(--font-display);
+  --pr-side: calc(7.4667 * var(--pr-sh));
+  --pr-edge: calc(5.6 * var(--pr-sh));
+  --pr-ease: var(--ease-standard);
+  /* Present moves on the five speeds (1.9 F3); only these two times are
+     not speeds: how long the stage waits before it says "loading" (a dwell)
+     and the auto-advance bar's period (a timer). */
+  --pr-dur-late: 400ms;
+  --pr-dur-loop: 13s;
+}
+:root[data-motion="instant"] .pr-stage {
+  --pr-dur-late: 0s;
+}
+
+.pr-stage[data-pr-theme="dark"],
+.pr-rehearse[data-pr-theme="dark"] {
+  /* --pr-bg … --pr-hatch: 01-tokens.css */
+  --pr-mark-l: .76;
+  --pr-accent-l: .72;
+  color-scheme: dark;
+}
+
+.pr-stage[data-pr-theme="light"],
+.pr-rehearse[data-pr-theme="light"] {
+  /* --pr-bg … --pr-hatch: 01-tokens.css */
+  --pr-mark-l: .50;
+  --pr-accent-l: .52;
+  color-scheme: light;
+}
+
+/* Artist/org accent: identity only, clamped in lightness and chroma so it
+ * never reads as a data hue. */
+.pr-stage,
+.pr-rehearse {
+  --pr-accent: oklch(from var(--accent) var(--pr-accent-l) min(c, .13) h);
+  --pr-mark: var(--pr-ink);
+  /* A loss on the weekly bars (2026-09-27 w2c): the app's --bad hue at the
+   * stage's mark lightness — a loss, never a warning (no amber). */
+  --pr-loss: oklch(from var(--bad) var(--pr-mark-l) min(c, .16) h);
+}
+
+/* ── the stage and its frame ────────────────────────────────────────────── */
+
+.pr-stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--pr-bg);
+  color: var(--pr-ink);
+  font-family: var(--pr-font);
+  font-weight: 600;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-align: start;
+  line-height: 1.25;
+  overflow: hidden;
+}
+
+.pr-frame {
+  position: relative;
+  width: calc(177.7778 * var(--pr-sh));
+  height: calc(100 * var(--pr-sh));
+  overflow: hidden;
+  background: var(--pr-bg);
+  cursor: default;
+}
+
+.pr-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pr-edge) var(--pr-side);
+  box-sizing: border-box;
+}
+
+.pr-safe {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Text never shrinks away inside a flex column; only charts and grids that
+ * say `flex: 1 1 auto` give up height. */
+.pr-safe > *,
+.pr-acct > *,
+.pr-svc > *,
+.pr-post-main > * { flex-shrink: 0; }
+
+/* Zero-specificity reset, so every component's own margins win. */
+:where(.pr-slide) :where(p, h1, h2, ol, ul, figure, blockquote) { margin: 0; padding: 0; }
+:where(.pr-slide) :where(ol, ul) { list-style: none; }
+
+.pr-slide .n {
+  font-family: var(--pr-font);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* ── type ───────────────────────────────────────────────────────────────── */
+
+.pr-headline {
+  font-size: calc(5.3 * var(--pr-sh));
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  max-width: calc(150 * var(--pr-sh));
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pr-sub,
+.pr-line-floor,
+.pr-kicker {
+  font-size: calc(2.7 * var(--pr-sh));
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--pr-ink-2);
+}
+.pr-sub { margin-top: calc(1.2 * var(--pr-sh)); max-width: calc(150 * var(--pr-sh)); text-wrap: pretty; }
+
+.pr-display {
+  font-family: var(--pr-display);
+  font-size: calc(13 * var(--pr-sh));
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144;
+  text-wrap: balance;
+}
+
+.pr-period {
+  font-size: calc(4.6 * var(--pr-sh));
+  line-height: 1.2;
+  font-weight: 500;
+  margin-top: calc(2.4 * var(--pr-sh));
+}
+
+.pr-foot {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(3 * var(--pr-sh));
+  margin-top: calc(2 * var(--pr-sh));
+  font-size: calc(2.1 * var(--pr-sh));
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--pr-ink-2);
+}
+.pr-prov { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-count { flex: none; font-variant-numeric: tabular-nums; }
+
+/* ── cover and divider ──────────────────────────────────────────────────── */
+
+.pr-cover,
+.pr-divider { justify-content: center; }
+.pr-cover .pr-kicker,
+.pr-divider .pr-kicker { margin-bottom: calc(3 * var(--pr-sh)); }
+.pr-accent-rule {
+  display: block;
+  width: calc(12 * var(--pr-sh));
+  height: calc(0.6 * var(--pr-sh));
+  background: var(--pr-accent);
+  margin-bottom: calc(3.4 * var(--pr-sh));
+}
+.pr-cover .pr-line-floor,
+.pr-divider .pr-line-floor { margin-top: calc(4.2 * var(--pr-sh)); }
+.pr-line-floor.is-stale { color: var(--pr-ink); }
+
+/* The chapter band may bleed full width; it carries no information. */
+.pr-accent-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(16 * var(--pr-sh));
+  height: calc(1.2 * var(--pr-sh));
+  background: var(--pr-accent);
+  pointer-events: none;
+}
+
+/* ── the week ───────────────────────────────────────────────────────────── */
+
+.pr-coverage {
+  display: flex;
+  align-items: center;
+  gap: calc(1 * var(--pr-sh));
+}
+.pr-glyph {
+  flex: none;
+  width: calc(2.7 * var(--pr-sh));
+  height: calc(2.7 * var(--pr-sh));
+  color: var(--pr-ink-2);
+}
+
+.pr-week .pr-coverage { margin-top: calc(1 * var(--pr-sh)); }
+/* Three fixed readings as rows anchored to the bottom safe edge (u28 fix
+ * round): the value column is fixed so the three values align, and the delta
+ * sits on ONE 2.9%/500 line beside it with the passport beneath. The rows
+ * take the height the coverage line leaves, so no empty band opens above. */
+.pr-tiles {
+  margin-block: auto;
+  padding-block: calc(3 * var(--pr-sh) ) calc(2 * var(--pr-sh));
+  display: grid;
+  grid-auto-rows: auto;
+  row-gap: calc(2.4 * var(--pr-sh));
+}
+.pr-tile {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: calc(62 * var(--pr-sh)) minmax(0, 1fr);
+  column-gap: calc(5 * var(--pr-sh));
+  align-items: end;
+  border-top: calc(0.25 * var(--pr-sh)) solid var(--pr-rule);
+  padding-top: calc(1.6 * var(--pr-sh));
+}
+.pr-tile-main,
+.pr-tile-side { min-width: 0; }
+.pr-tile-side { padding-bottom: calc(1.1 * var(--pr-sh)); }
+.pr-tile-label {
+  font-size: calc(2.7 * var(--pr-sh));
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-tile-value {
+  font-size: calc(9 * var(--pr-sh));
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: calc(1 * var(--pr-sh));
+}
+.pr-passport {
+  font-size: calc(2.1 * var(--pr-sh));   /* provenance: the 2.1% rung */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  margin-top: calc(1 * var(--pr-sh));
+}
+.pr-missing { margin-top: calc(1.6 * var(--pr-sh)); }
+
+/* Deltas: the triangle is 0.55 cap height in --pr-ink-2; the word says the
+ * direction, so colour is never the only signal (no tint on stage). */
+.pr-delta {
+  display: block;
+  font-weight: 500;
+  color: var(--pr-ink);
+}
+.pr-delta-basis {
+  font-size: calc(2.7 * var(--pr-sh));
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  margin-top: calc(0.3 * var(--pr-sh));
+}
+.pr-delta--tile { font-size: calc(2.9 * var(--pr-sh)); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-delta--lead { font-size: calc(3.5 * var(--pr-sh)); margin-top: calc(1.4 * var(--pr-sh)); }
+.pr-delta--small { font-size: calc(2.7 * var(--pr-sh)); margin-top: calc(0.5 * var(--pr-sh)); }
+.pr-tri {
+  display: inline-block;
+  /* 0.55 of the cap height (≈ 0.72em in Hanken) */
+  width: 0.4em;
+  height: 0.4em;
+  margin-right: 0.3em;
+  vertical-align: 0.06em;
+  fill: var(--pr-ink-2);
+}
+
+/* ── charts (components/stage-chart.js) ─────────────────────────────────── */
+
+.pr-chart { position: relative; min-height: 0; }
+.pr-trend .pr-chart {
+  flex: 1 1 auto;
+  margin-top: calc(3 * var(--pr-sh));
+  min-height: calc(30 * var(--pr-sh));
+}
+.pr-plot {
+  position: absolute;
+  inset: calc(3 * var(--pr-sh)) calc(31 * var(--pr-sh)) calc(5 * var(--pr-sh)) 0;
+}
+.pr-chart--small .pr-plot { inset: calc(1 * var(--pr-sh)) calc(2 * var(--pr-sh)) calc(1 * var(--pr-sh)) 0; }
+.pr-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pr-line {
+  fill: none;
+  stroke: var(--pr-mark);
+  stroke-width: calc(0.5 * var(--pr-sh));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.pr-chart--small .pr-line { stroke-width: calc(0.35 * var(--pr-sh)); }
+/* Before a source switch: muted, never joined to what follows (§4.9). */
+.pr-line--pre { stroke: var(--pr-ink-2); }
+.pr-break {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: calc(0.25 * var(--pr-sh)) solid var(--pr-ink);
+}
+.pr-break-label {
+  position: absolute;
+  top: calc(-3.6 * var(--pr-sh));
+  right: calc(0.8 * var(--pr-sh));
+  font-size: calc(2.7 * var(--pr-sh));
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  white-space: nowrap;
+}
+
+.pr-dot {
+  position: absolute;
+  width: calc(1.1 * var(--pr-sh));
+  height: calc(1.1 * var(--pr-sh));
+  border-radius: 50%;
+  background: var(--pr-mark);
+  transform: translate(-50%, -50%);
+}
+.pr-dot--end {
+  width: calc(1.8 * var(--pr-sh));
+  height: calc(1.8 * var(--pr-sh));
+  box-shadow: 0 0 0 calc(0.5 * var(--pr-sh)) var(--pr-bg), 0 0 0 calc(0.8 * var(--pr-sh)) var(--pr-mark);
+}
+.pr-end {
+  position: absolute;
+  transform: translate(calc(2.2 * var(--pr-sh)), -50%);
+  font-size: calc(4.1 * var(--pr-sh));
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pr-axis {
+  position: absolute;
+  font-size: calc(2.7 * var(--pr-sh));
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pr-axis--start { transform: translate(0, calc(-100% - 3 * var(--pr-sh))); }
+.pr-axis--start.is-below { transform: translate(0, calc(3 * var(--pr-sh))); }
+.pr-axis:empty { display: none; }
+
+/* A gap longer than the join rule: hatched, both edges ≥3:1, no line through
+ * it, and labelled with its dates at the 2.7% floor. */
+.pr-gap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--pr-rule);
+  border-right: 1px solid var(--pr-rule);
+  background: repeating-linear-gradient(135deg, var(--pr-hatch) 0 0.12vh, transparent 0.12vh 1vh);
+}
+.pr-gap-label {
+  position: absolute;
+  top: calc(100% + 1.2 * var(--pr-sh));
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: calc(2.7 * var(--pr-sh));
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  white-space: nowrap;
+}
+.pr-chart--small .pr-gap-label,
+.pr-chart--small .pr-break-label { display: none; }
+
+/* A pinned journal note (opt-in per note, one per chart): the initial and
+ * its first line in --pr-ink-2 at the 2.7% floor above the plot, a hairline
+ * leader down to the line on its day. Never on the value axis. */
+.pr-mark-note {
+  position: absolute;
+  top: calc(-5 * var(--pr-sh));
+  height: calc(5 * var(--pr-sh) + var(--pr-mk-y, 50%));
+  width: 0;
+  pointer-events: none;
+}
+.pr-mark-leader {
+  position: absolute;
+  left: 0;
+  top: calc(4 * var(--pr-sh));
+  bottom: calc(1.4 * var(--pr-sh));
+  border-left: 1px solid var(--pr-ink-2);
+}
+.pr-mark-text {
+  position: absolute;
+  top: 0;
+  left: calc(-1.2 * var(--pr-sh));
+  display: flex;
+  align-items: center;
+  gap: calc(0.8 * var(--pr-sh));
+  font-size: calc(2.7 * var(--pr-sh));
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  white-space: nowrap;
+}
+.pr-mark-note.is-left .pr-mark-text { left: auto; right: calc(-1.2 * var(--pr-sh)); flex-direction: row-reverse; }
+.pr-mark-initial {
+  display: inline-grid;
+  place-items: center;
+  width: calc(3.8 * var(--pr-sh));
+  height: calc(3.8 * var(--pr-sh));
+  border: 1px solid var(--pr-ink-2);
+  border-radius: 50%;
+  font-size: calc(2.7 * var(--pr-sh));
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* ── bars (release) ─────────────────────────────────────────────────────── */
+
+.pr-svcs {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: calc(3 * var(--pr-sh));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: calc(3.6 * var(--pr-sh)) calc(4 * var(--pr-sh));
+}
+.pr-svcs[data-count="1"],
+.pr-svcs[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pr-svc { display: flex; flex-direction: column; min-height: 0; }
+.pr-svc-name { font-size: calc(2.7 * var(--pr-sh)); font-weight: 600; }
+.pr-svc-last { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); margin-top: calc(0.8 * var(--pr-sh)); }
+.pr-bars { flex: 1 1 auto; min-height: calc(12 * var(--pr-sh)); margin-top: calc(4.4 * var(--pr-sh)); display: flex; }
+.pr-bars-plot {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: calc(0.8 * var(--pr-sh));
+  border-bottom: calc(0.2 * var(--pr-sh)) solid var(--pr-rule);
+}
+.pr-bar {
+  position: relative;
+  flex: 1 1 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.pr-bar-fill { display: block; width: 100%; background: var(--pr-mark); opacity: .55; }
+.pr-bar.is-last .pr-bar-fill { opacity: 1; }
+.pr-bar-stub {
+  display: block;
+  width: 100%;
+  height: calc(2.4 * var(--pr-sh));
+  border: 1px solid var(--pr-rule);
+  border-bottom: 0;
+  background: repeating-linear-gradient(135deg, var(--pr-hatch) 0 0.12vh, transparent 0.12vh 1vh);
+}
+.pr-bar-value {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.8 * var(--pr-sh));
+  font-size: calc(2.7 * var(--pr-sh));
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── weekly change (components/stage-chart.js stageWeekly; 2026-09-27 w2c) ─
+ * Bars on a zero line, the usual week a faint band with a dashed rule, this
+ * week at full strength and the rest at 60%. Labels sit in the hero plot's
+ * right gutter (the .pr-plot inset), never on a bar. */
+.pr-wk-zero {
+  position: absolute; left: 0; right: 0; height: 0;
+  border-top: calc(0.2 * var(--pr-sh)) solid var(--pr-rule);
+}
+.pr-wk-band {
+  position: absolute; left: 0; right: 0;
+  background: color-mix(in oklch, var(--pr-ink-2) 16%, transparent);
+}
+.pr-wk-usual {
+  position: absolute; left: 0; right: 0; height: 0;
+  border-top: calc(0.15 * var(--pr-sh)) dashed var(--pr-ink-2);
+}
+.pr-wk-bar {
+  position: absolute;
+  background: var(--pr-mark);
+  opacity: .6;
+  border-radius: calc(0.25 * var(--pr-sh));
+}
+.pr-wk-bar.is-loss { background: var(--pr-loss); }
+/* YouTube's own hue sits next to the loss hue: its gains are ink, so a gain
+ * never reads as a loss by colour (chart-kernel WEEKLY_NEUTRAL_GAIN). */
+.pr-chart--weekly[data-pf="youtube"] .pr-wk-bar:not(.is-loss),
+.pr-chart--weekly[data-pf="youtubemusic"] .pr-wk-bar:not(.is-loss) { background: var(--pr-ink); }
+.pr-chart--weekly[data-pf="youtube"] .pr-wk-bar.is-flat,
+.pr-chart--weekly[data-pf="youtubemusic"] .pr-wk-bar.is-flat,
+.pr-chart--weekly[data-pf="youtube"] .pr-wk-bar.is-normalised:not(.is-loss),
+.pr-chart--weekly[data-pf="youtubemusic"] .pr-wk-bar.is-normalised:not(.is-loss) { background: none; border-color: var(--pr-ink); }
+.pr-wk-bar.is-current { opacity: 1; }
+.pr-wk-bar.is-muted { opacity: .32; }
+.pr-wk-bar.is-flat { background: none; border: calc(0.15 * var(--pr-sh)) solid var(--pr-mark); }
+.pr-wk-bar.is-normalised { background: none; border: calc(0.2 * var(--pr-sh)) dashed var(--pr-mark); }
+.pr-wk-bar.is-normalised.is-loss { border-color: var(--pr-loss); }
+.pr-wk-lab {
+  position: absolute;
+  left: 100%;
+  transform: translate(calc(2.2 * var(--pr-sh)), -50%);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.pr-wk-lab--cur { font-size: calc(4.1 * var(--pr-sh)); font-weight: 600; }
+.pr-wk-lab--usual { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); }
+.pr-chart--small .pr-wk-lab { display: none; }
+.pr-acct--hero .pr-chart--weekly .pr-plot { inset-inline-end: calc(22 * var(--pr-sh)); }
+
+/* ── ranked lists (top songs, geography) ────────────────────────────────── */
+
+.pr-rank {
+  margin-top: calc(3 * var(--pr-sh));
+  display: grid;
+  flex: 1 1 auto;
+  align-content: space-evenly;
+  row-gap: calc(1.8 * var(--pr-sh));
+}
+.pr-rank-row {
+  display: grid;
+  grid-template-columns: calc(5 * var(--pr-sh)) minmax(0, 1fr) calc(46 * var(--pr-sh)) calc(18 * var(--pr-sh));
+  align-items: center;
+  column-gap: calc(3 * var(--pr-sh));
+}
+.pr-rank-n { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); }
+.pr-rank-name {
+  font-size: calc(4.6 * var(--pr-sh));
+  line-height: 1.12;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-rank-basis {
+  display: block;
+  font-size: calc(2.7 * var(--pr-sh));
+  font-weight: 500;
+  color: var(--pr-ink-2);
+}
+.pr-rank-bar { display: block; height: calc(1.2 * var(--pr-sh)); }
+.pr-rank-bar i { display: block; height: 100%; background: var(--pr-mark); }
+.pr-rank-v { font-size: calc(4.6 * var(--pr-sh)); font-weight: 600; text-align: right; }
+.pr-list .pr-sub:last-child { margin-top: calc(3 * var(--pr-sh)); }
+.pr-fine {
+  margin-top: calc(1 * var(--pr-sh));
+  font-size: calc(2.7 * var(--pr-sh));
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  max-width: calc(150 * var(--pr-sh));
+}
+.pr-lanes { display: flex; flex-wrap: wrap; column-gap: calc(2.4 * var(--pr-sh)); row-gap: calc(0.4 * var(--pr-sh)); }
+.pr-lanes-label, .pr-lane { white-space: nowrap; }
+.pr-lanes-label { color: var(--pr-ink); }
+
+/* ── coming up ──────────────────────────────────────────────────────────── */
+
+.pr-dates { margin-top: calc(5.4 * var(--pr-sh)); display: grid; row-gap: calc(3 * var(--pr-sh)); }
+/* One or two dated items read as the slide's hero, not as a short list. */
+.pr-dates[data-count="1"] .pr-date,
+.pr-dates[data-count="1"] .pr-date-title,
+.pr-dates[data-count="2"] .pr-date,
+.pr-dates[data-count="2"] .pr-date-title { font-size: calc(9 * var(--pr-sh)); letter-spacing: -0.02em; }
+.pr-dates[data-count="1"] .pr-date-row,
+.pr-dates[data-count="2"] .pr-date-row { grid-template-columns: calc(44 * var(--pr-sh)) minmax(0, 1fr); align-items: start; padding-top: calc(3 * var(--pr-sh)); }
+.pr-dates[data-count="1"] .pr-date-what,
+.pr-dates[data-count="2"] .pr-date-what { flex-direction: column-reverse; }
+.pr-dates[data-count="1"] .pr-date,
+.pr-dates[data-count="2"] .pr-date { line-height: 1.05; }
+.pr-date-row {
+  display: grid;
+  grid-template-columns: calc(30 * var(--pr-sh)) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: calc(4 * var(--pr-sh));
+  border-top: calc(0.2 * var(--pr-sh)) solid var(--pr-rule);
+  padding-top: calc(2 * var(--pr-sh));
+}
+.pr-date { font-size: calc(4.6 * var(--pr-sh)); font-weight: 600; }
+.pr-date-what { display: flex; flex-direction: column; gap: calc(0.6 * var(--pr-sh)); min-width: 0; }
+.pr-date-kind { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); }
+.pr-date-title { font-size: calc(4.6 * var(--pr-sh)); font-weight: 600; line-height: 1.12; }
+.pr-coming .pr-sub:last-child { margin-top: calc(3 * var(--pr-sh)); }
+
+/* ── best post ──────────────────────────────────────────────────────────── */
+
+.pr-post-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: calc(3 * var(--pr-sh));
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: calc(6 * var(--pr-sh));
+}
+.pr-post-main { display: flex; flex-direction: column; min-width: 0; }
+.pr-hero {
+  font-size: calc(14 * var(--pr-sh));
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.pr-slide .pr-hero.n { font-variant-numeric: proportional-nums lining-nums; font-feature-settings: "pnum" 1, "lnum" 1; }
+.pr-unit { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); margin-top: calc(1.2 * var(--pr-sh)); }
+.pr-ratio { font-size: calc(5.3 * var(--pr-sh)); font-weight: 600; margin-top: calc(3 * var(--pr-sh)); line-height: 1.1; }
+.pr-ratio-base { display: block; font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); margin-top: calc(0.8 * var(--pr-sh)); }
+
+.pr-evidence { margin-top: calc(5 * var(--pr-sh)); }
+.pr-ev-row { display: grid; grid-template-columns: calc(30 * var(--pr-sh)) minmax(0, 1fr); align-items: center; column-gap: calc(2 * var(--pr-sh)); margin-top: calc(1.6 * var(--pr-sh)); }
+.pr-ev-label { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pr-ev-label--post { color: var(--pr-ink); font-weight: 600; }
+.pr-ev-track { display: flex; align-items: center; height: calc(2.6 * var(--pr-sh)); }
+.pr-ev-bar { display: block; background: var(--pr-ink); }
+.pr-ev-bar--usual { height: calc(0.4 * var(--pr-sh)); background: var(--pr-ink-2); }
+.pr-ev-bar--post { height: 100%; }
+.pr-ev-range { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); margin-top: calc(1.6 * var(--pr-sh)); }
+.pr-ev-scale { position: relative; height: calc(12 * var(--pr-sh)); }
+.pr-ev-band { position: absolute; top: 50%; height: calc(0.4 * var(--pr-sh)); background: var(--pr-ink-2); }
+.pr-ev-tick { position: absolute; top: 34%; height: 32%; width: calc(0.3 * var(--pr-sh)); background: var(--pr-ink-2); transform: translateX(-50%); }
+.pr-ev-dot { position: absolute; top: 50%; width: calc(2 * var(--pr-sh)); height: calc(2 * var(--pr-sh)); border-radius: 50%; background: var(--pr-ink); transform: translate(-50%, -40%); }
+.pr-ev-tick-label,
+.pr-ev-dot-label { position: absolute; font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; white-space: nowrap; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.pr-ev-tick-label { bottom: 70%; color: var(--pr-ink-2); }
+.pr-ev-dot-label { top: 72%; font-weight: 600; }
+.pr-ev-end { position: absolute; left: 0; top: 72%; font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); }
+.pr-ev-end--max { left: auto; right: 0; font-variant-numeric: tabular-nums; }
+.pr-ev-end:empty { display: none; }
+/* The dot-stack (§5.7): one dot per earlier post, stacked upward in its
+ * column from the baseline, no track line; this post is the larger dot. */
+.pr-evidence--dots .pr-ev-scale { height: calc(16 * var(--pr-sh)); }
+.pr-ev-peer {
+  position: absolute;
+  bottom: calc(38% + var(--pr-stack, 0) * 1.5 * var(--pr-sh));
+  width: calc(1.2 * var(--pr-sh));
+  height: calc(1.2 * var(--pr-sh));
+  border-radius: 50%;
+  background: var(--pr-ink-2);
+  transform: translateX(-50%);
+}
+.pr-evidence--dots .pr-ev-dot { top: auto; bottom: 38%; transform: translate(-50%, 50%); }
+
+.pr-caption-card {
+  align-self: start;
+  background: var(--pr-bg-2);
+  border: calc(0.15 * var(--pr-sh)) solid var(--pr-rule);
+  border-radius: calc(1.4 * var(--pr-sh));
+  padding: calc(3.2 * var(--pr-sh));
+}
+.pr-caption-ref { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); }
+.pr-caption {
+  font-size: calc(3.5 * var(--pr-sh));
+  line-height: 1.3;
+  font-weight: 500;
+  margin-top: calc(1.6 * var(--pr-sh));
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── followers (one slide per name) ─────────────────────────────────────── */
+
+.pr-acct-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: calc(2.4 * var(--pr-sh));
+  display: grid;
+  grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: calc(2.2 * var(--pr-sh));
+}
+.pr-acct-grid[data-others="0"] { grid-template-rows: minmax(0, 1fr); }
+.pr-acct {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: calc(0.2 * var(--pr-sh)) solid var(--pr-rule);
+  padding-top: calc(1.4 * var(--pr-sh));
+}
+.pr-acct--hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: calc(4 * var(--pr-sh));
+}
+.pr-acct-text { min-width: 0; }
+.pr-acct--hero .pr-chart { min-height: calc(24 * var(--pr-sh)); }
+.pr-acct-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(3 * var(--pr-sh));
+  min-height: 0;
+}
+.pr-acct-name {
+  font-size: calc(2.7 * var(--pr-sh));
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pr-acct-pf { color: var(--pr-ink); font-weight: 600; }
+.pr-acct-value { font-size: calc(4.6 * var(--pr-sh)); font-weight: 600; line-height: 1.1; margin-top: calc(0.6 * var(--pr-sh)); }
+.pr-acct--hero .pr-acct-value { font-size: calc(9 * var(--pr-sh)); letter-spacing: -0.02em; }
+.pr-acct-noun { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); letter-spacing: 0; }
+.pr-acct:not(.pr-acct--hero) .pr-chart { flex: 1 1 auto; min-height: calc(12 * var(--pr-sh)); margin-top: calc(0.8 * var(--pr-sh)); }
+/* The hidden-span note and a small panel's gap dates both qualify a mark, so
+ * both sit at the 2.7% floor (u28 fix round; they were 2.1%). */
+.pr-acct-note,
+.pr-acct-gaps { font-size: calc(2.7 * var(--pr-sh)); line-height: 1.25; font-weight: 500; color: var(--pr-ink-2); }
+.pr-acct-gaps { margin-top: calc(0.5 * var(--pr-sh)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── sources and limits ─────────────────────────────────────────────────── */
+
+.pr-src-cols {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: calc(3 * var(--pr-sh));
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.9fr);
+  gap: calc(6 * var(--pr-sh));
+}
+.pr-src-col { min-width: 0; min-height: 0; overflow: hidden; }
+.pr-src-list { margin-top: calc(2 * var(--pr-sh)); display: grid; row-gap: calc(0.9 * var(--pr-sh)); }
+.pr-src-list li {
+  display: grid;
+  row-gap: calc(0.4 * var(--pr-sh));
+  font-size: calc(2.7 * var(--pr-sh));
+  line-height: 1.3;
+  font-weight: 500;
+  border-top: 1px solid var(--pr-rule);
+  padding-top: calc(1 * var(--pr-sh));
+}
+.pr-src-date { font-weight: 600; }
+.pr-src-name { color: var(--pr-ink-2); }
+.pr-notes { display: grid; row-gap: calc(1.2 * var(--pr-sh)); }
+.pr-notes li {
+  display: grid;
+  grid-template-columns: calc(3 * var(--pr-sh)) minmax(0, 1fr);
+  column-gap: calc(1.2 * var(--pr-sh));
+  font-size: calc(2.7 * var(--pr-sh));
+  line-height: 1.3;
+  font-weight: 500;
+}
+.pr-note-glyph { color: var(--pr-ink-2); text-align: center; font-weight: 600; }
+
+/* ── roster overview ────────────────────────────────────────────────────── */
+
+.pr-roster-rows { flex: 1 1 auto; margin-top: calc(3 * var(--pr-sh)); display: grid; align-content: start; row-gap: calc(4 * var(--pr-sh)); }
+.pr-roster-row { border-top: calc(0.2 * var(--pr-sh)) solid var(--pr-rule); padding-top: calc(1.6 * var(--pr-sh)); }
+.pr-roster-name { font-size: calc(4.6 * var(--pr-sh)); font-weight: 600; display: flex; align-items: baseline; gap: calc(2 * var(--pr-sh)); }
+.pr-roster-week { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); }
+.pr-rt-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(4 * var(--pr-sh)); margin-top: calc(1.4 * var(--pr-sh)); }
+.pr-rt { min-width: 0; }
+.pr-rt-label { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Every tile keeps ONE height: the change line is always 7% tall whether it
+ * prints at 6.4% or, for "under 0.1%" and "Not comparable", at 4.6% (§5.7),
+ * and the sub-lines are single lines — so a long reason can never push the
+ * closing sentence out of the safe area. */
+.pr-rt-pct { font-size: calc(6.4 * var(--pr-sh)); font-weight: 600; line-height: 1.1; height: calc(7.4 * var(--pr-sh)); display: flex; align-items: center; gap: 0.2em; white-space: nowrap; overflow: hidden; }
+.pr-rt.is-under .pr-rt-pct { font-size: calc(4.6 * var(--pr-sh)); }
+/* 2026-09-27 (u28 integration): "Measure changed Sep 21" states a fact, not a
+ * figure — it sits at the 4.1% end-label rung so it fits the tile unclipped. */
+.pr-rt[data-state="not-comparable"] .pr-rt-pct { font-size: calc(4.1 * var(--pr-sh)); }
+.pr-rt-pct .pr-tri { margin-right: 0; }
+.pr-rt-pct > span { overflow: hidden; text-overflow: ellipsis; }
+.pr-rt-sub { font-size: calc(2.7 * var(--pr-sh)); line-height: 1.3; font-weight: 500; color: var(--pr-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-rt-note { color: var(--pr-ink); }
+.pr-rt.is-quiet .pr-rt-sub { margin-top: calc(1 * var(--pr-sh)); }
+.pr-roster-spans { margin-top: calc(1.4 * var(--pr-sh)); }
+.pr-roster-close { margin-top: calc(1 * var(--pr-sh)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: none; }
+
+/* ── states ─────────────────────────────────────────────────────────────── */
+
+.pr-state { justify-content: center; }
+.pr-loading {
+  font-size: calc(4.6 * var(--pr-sh));
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  opacity: 0;
+  animation: pr-in var(--dur-fast) linear var(--pr-dur-late) both;   /* after 400 ms, no skeleton marks */
+}
+
+/* ── controls pill (opaque; no glass on the stage) ──────────────────────── */
+
+.pr-pill {
+  position: absolute;
+  left: 50%;
+  bottom: calc(2 * var(--pr-sh));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(0.4 * var(--pr-sh));
+  padding: calc(0.5 * var(--pr-sh));
+  background: var(--pr-bg-2);
+  border: 1px solid var(--pr-rule);
+  border-radius: var(--r-pill);
+  color: var(--pr-ink);
+  font-size: calc(2.2 * var(--pr-sh));
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity var(--dur) var(--pr-ease);
+  z-index: 3;
+}
+.pr-stage[data-chrome="on"] .pr-pill,
+.pr-pill:focus-within { opacity: 1; }
+.pr-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(4.4 * var(--pr-sh));
+  min-height: calc(4.4 * var(--pr-sh));
+  padding: 0 calc(1.2 * var(--pr-sh));
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.pr-pill-btn:hover { background: color-mix(in oklch, var(--pr-ink) 10%, transparent); }
+.pr-pill-btn:disabled { opacity: .45; cursor: default; }
+.pr-pill-btn:focus-visible { outline: var(--focus-w, 2px) solid var(--pr-ink); outline-offset: -2px; }
+.pr-pill-pos { padding: 0 calc(0.8 * var(--pr-sh)); color: var(--pr-ink-2); white-space: nowrap; }
+.pr-pill-sep { width: 1px; align-self: stretch; margin: calc(0.8 * var(--pr-sh)) calc(0.4 * var(--pr-sh)); background: var(--pr-rule); }
+
+/* ── blank, help, navigator, loop ───────────────────────────────────────── */
+
+.pr-blank { position: absolute; inset: 0; z-index: 4; }
+.pr-stage[data-blank="black"] .pr-blank { background: oklch(0 0 0); }
+.pr-stage[data-blank="white"] .pr-blank { background: oklch(1 0 0); }
+
+.pr-help,
+.pr-navigator {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: var(--pr-bg-2);
+  border: 1px solid var(--pr-rule);
+  border-radius: calc(1.4 * var(--pr-sh));
+  color: var(--pr-ink);
+}
+.pr-help { top: 12%; padding: calc(3 * var(--pr-sh)) calc(4 * var(--pr-sh)); max-width: calc(110 * var(--pr-sh)); }
+.pr-help-title { font-size: calc(3.5 * var(--pr-sh)); margin: 0 0 calc(2 * var(--pr-sh)); }
+.pr-help-list { display: grid; grid-template-columns: auto 1fr; gap: calc(1 * var(--pr-sh)) calc(3 * var(--pr-sh)); margin: 0; font-size: calc(2.7 * var(--pr-sh)); }
+.pr-help-list dt { color: var(--pr-ink); font-weight: 600; }
+.pr-help-list dd { margin: 0; color: var(--pr-ink-2); font-weight: 500; }
+.pr-help-foot { font-size: calc(2.1 * var(--pr-sh)); color: var(--pr-ink-2); margin: calc(2 * var(--pr-sh)) 0 0; }
+.pr-navigator {
+  top: calc(5 * var(--pr-sh));
+  display: flex;
+  align-items: baseline;
+  gap: calc(2 * var(--pr-sh));
+  padding: calc(1.4 * var(--pr-sh)) calc(3 * var(--pr-sh));
+  font-size: calc(2.7 * var(--pr-sh));
+  font-weight: 500;
+}
+.pr-nav-n { font-size: calc(4.6 * var(--pr-sh)); font-weight: 600; }
+.pr-nav-k { color: var(--pr-ink-2); }
+
+.pr-loop {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.3vh;
+  background: var(--pr-ink-2);
+  transform-origin: left center;
+  animation: pr-loop var(--pr-dur-loop) linear both;
+  z-index: 3;
+}
+.pr-loop[data-paused="1"] { animation-play-state: paused; }
+
+/* ── motion ─────────────────────────────────────────────────────────────── */
+
+.pr-slide.is-in { animation: pr-in var(--dur-slow) var(--pr-ease) var(--dur-micro) both; }
+.pr-slide.is-out { animation: pr-out var(--dur) var(--ease-exit) both; }
+.pr-line--build.is-building {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pr-draw var(--dur-chart) var(--pr-ease) calc(var(--dur-slow) + var(--dur-micro)) both;
+}
+.pr-dot--end.is-building,
+.pr-end.is-building,
+.pr-wk-lab.is-building { animation: pr-in var(--dur-fast) linear calc(var(--dur-slow) + var(--dur-micro) + var(--dur-chart)) both; }
+/* The one build on a weekly-change slide: this week's bar grows from the
+ * zero line (transform only), after the dissolve settles. */
+.pr-wk-bar.is-building {
+  transform-origin: 50% 100%;
+  animation: pr-grow var(--dur-chart) var(--pr-ease) calc(var(--dur-slow) + var(--dur-micro)) both;
+}
+.pr-wk-bar.is-loss.is-building { transform-origin: 50% 0; }
+
+.pr-stage[data-reduced="1"] .pr-slide.is-in { animation: pr-in var(--dur-fast) linear both; }
+.pr-stage[data-reduced="1"] .pr-slide.is-out { animation: pr-out var(--dur-fast) linear both; }
+@media (prefers-reduced-motion: reduce) {
+  .pr-slide.is-in { animation: pr-in var(--dur-fast) linear both; }
+  .pr-slide.is-out { animation: pr-out var(--dur-fast) linear both; }
+  .pr-line--build.is-building,
+  .pr-dot--end.is-building,
+  .pr-end.is-building,
+  .pr-wk-bar.is-building,
+  .pr-wk-lab.is-building { animation: none; stroke-dashoffset: 0; opacity: 1; transform: none; }
+  .pr-pill { transition: none; }
+}
+:root[data-motion="instant"] .pr-slide.is-in,
+:root[data-motion="instant"] .pr-slide.is-out { animation: none; }
+:root[data-motion="instant"] .pr-slide.is-out { display: none; }
+
+@keyframes pr-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pr-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pr-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pr-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes pr-loop { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ── Rehearse: the Present layer opened in a window ─────────────────────── */
+
+.pr-rehearse {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--sf-base);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+.pr-rh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px var(--gutter, 32px);
+  border-bottom: 1px solid var(--rule);
+}
+.pr-rh-title { font-size: 20px; font-weight: 600; margin: 0; }
+.pr-rh-sub { font-size: 14px; font-weight: 500; color: var(--text-2); margin-left: 8px; }
+.pr-rh-actions { display: flex; gap: 8px; }
+.pr-rh-body {
+  container-type: inline-size;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+}
+.pr-thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 24px var(--gutter, 32px);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 18px;
+  align-content: start;
+}
+@container (min-width: 1900px) { .pr-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (min-width: 2500px) { .pr-thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.pr-thumb-item { min-width: 0; }
+.pr-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-row);
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+.pr-thumb.is-on { outline: var(--focus-w, 2px) solid var(--interact); outline-offset: 2px; }
+.pr-thumb:focus-visible { outline: var(--focus-w, 2px) solid var(--interact); outline-offset: 2px; }
+.pr-stage.pr-thumb-stage {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  --pr-sh: 0.5625cqw;
+  pointer-events: none;
+}
+.pr-thumb-stage .pr-frame { display: block; width: 100%; height: 100%; }
+.pr-thumb-cap { display: block; margin-top: 6px; font-size: var(--fs-body); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-rh-notes {
+  border-left: 1px solid var(--rule);
+  padding: 24px 28px;
+  overflow: auto;
+  background: var(--sf-raised);
+}
+.pr-rh-notes-title { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+.pr-rh-note-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; max-width: 70ch; }
+.pr-rh-note-list li { margin-bottom: 8px; }
+.pr-rh-hint,
+.pr-rh-none { font-size: var(--fs-body); color: var(--text-2); }
+.pr-rh-sub-title { font-size: var(--fs-body); font-weight: 600; color: var(--text-2); margin: 16px 0 8px; }
+.pr-rh-sub-title:first-of-type { margin-top: 4px; }
+.pr-rh-journal { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; max-width: 70ch; }
+.pr-rh-jn {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.pr-rh-jn-date { color: var(--text-2); font-size: var(--fs-body); }
+.pr-rh-pin[aria-pressed="true"] { background: var(--accent-sf, var(--sf-raised)); }
+.pr-rh-loading { padding: 32px; font-size: 15px; color: var(--text-2); }
+
+/* ── the "not running" body (a launch never boots into a presentation) ─── */
+
+.pr-idle {
+  max-width: var(--measure-reading, 760px);
+  margin: 64px auto;
+  padding: 0 var(--gutter, 32px);
+}
+.pr-idle-title { font-size: 26px; font-weight: 650; margin: 0 0 8px; }
+.pr-idle-body { font-size: 14px; color: var(--text-2); margin: 0 0 20px; }
+.pr-idle-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Direction remains visible as words/arrows alongside the restored colors. */
+.pr-stage, .pr-rehearse { --pr-good: var(--good-ink); --pr-bad: var(--bad-ink); }
+.pr-stage[data-pr-theme="dark"], .pr-rehearse[data-pr-theme="dark"] { --pr-good: oklch(from var(--good-ink) .78 c h); --pr-bad: oklch(from var(--bad-ink) .78 c h); }
+.pr-delta[data-dir="up"], .pr-stream-platform[data-dir="up"] .pr-stream-value { color: var(--pr-good); }
+.pr-delta[data-dir="down"], .pr-stream-platform[data-dir="down"] .pr-stream-value { color: var(--pr-bad); }
+.pr-stream-platforms { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(3 * var(--pr-sh)); margin: calc(3 * var(--pr-sh)) 0; }
+.pr-stream-platform { min-width: 0; border-top: 1px solid var(--pr-rule); padding-top: calc(1.5 * var(--pr-sh)); }
+.pr-stream-platform h3 { font-size: calc(3 * var(--pr-sh)); font-weight: 600; margin: 0; }
+.pr-stream-value { font-size: calc(6.2 * var(--pr-sh)); font-weight: 600; margin: calc(1 * var(--pr-sh)) 0; }
+.pr-stream-basis { font-size: calc(2.7 * var(--pr-sh)); margin: 0; }
+.pr-stream-status { font-size: calc(2.7 * var(--pr-sh)); color: var(--pr-ink-2); margin: calc(.6 * var(--pr-sh)) 0 0; }

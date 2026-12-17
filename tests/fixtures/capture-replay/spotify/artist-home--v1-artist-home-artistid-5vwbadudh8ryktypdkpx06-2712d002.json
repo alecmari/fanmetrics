@@ -1,0 +1,44 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/artist-home--v1-artist-home-artistid-5vwbadudh8ryktypdkpx06-2712d002",
+  "platform": "spotify",
+  "family": "artist-home",
+  "role": "artist-home",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 438,
+    "recordedAtMs": 1786934852244,
+    "recordedAt": "2026-08-17T02:47:32.244Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://s4x-home-service.spotify.com/v1/artist-home?artistId=dlcBTt8hKFL2r8D17YJlBf",
+    "urlTemplate": "s4x-home-service.spotify.com/v1/artist-home",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/home",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 225,
+    "serializedBytes": 230,
+    "recorderTruncated": false
+  },
+  "variant": "v1-artist-home--artistId=dlcBTt8hKFL2r8D17YJlBf",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "artistHomeBanner": {
+      "isArtistStarred": false,
+      "artistName": "Sample Artist B",
+      "artistHeaderUri": "https://i.scdn.co/image/ab6761860000101678a86dce2dff48df0518f5e8"
+    },
+    "freshFindsForward": {
+      "portalUrl": "",
+      "badgeUrl": "",
+      "hasAccess": false
+    }
+  }
+}

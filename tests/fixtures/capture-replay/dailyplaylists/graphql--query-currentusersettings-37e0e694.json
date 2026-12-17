@@ -1,0 +1,62 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "dailyplaylists/graphql--query-currentusersettings-37e0e694",
+  "platform": "dailyplaylists",
+  "family": "graphql",
+  "role": null,
+  "source": {
+    "session": "dp-walkthrough-1",
+    "eventIndex": 120,
+    "recordedAtMs": 1786938047481,
+    "recordedAt": "2026-08-17T03:40:47.481Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.dailyplaylists.com/graphql",
+    "urlTemplate": "api.dailyplaylists.com/graphql",
+    "pageUrl": "https://dailyplaylists.com/dashboard?reconnectSpotify=1",
+    "postDataSummary": {
+      "bytes": 479,
+      "form": "json",
+      "shape": {
+        "query": "\n    query {\n      CurrentUserSettings {\n        emailNotifications\n        userType\n        customAcceptanceMessage\n        facebook\n        instagram\n        tiktok\n        website\n        twitter\n …"
+      }
+    },
+    "postDataReconstructed": "{\"query\":\"\\n    query {\\n      CurrentUserSettings {\\n        emailNotifications\\n        userType\\n        customAcceptanceMessage\\n        facebook\\n        instagram\\n        tiktok\\n        website\\n        twitter\\n …\"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 704,
+    "serializedBytes": 403,
+    "recorderTruncated": false
+  },
+  "variant": "query-CurrentUserSettings",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "CurrentUserSettings": {
+        "emailNotifications": true,
+        "userType": null,
+        "customAcceptanceMessage": null,
+        "facebook": null,
+        "instagram": null,
+        "tiktok": null,
+        "website": null,
+        "twitter": null,
+        "soundcloud": null,
+        "applemusic": null,
+        "spotify": null,
+        "mailchimpUserLogin": null,
+        "mailchimpListId": null,
+        "vacationMode": null,
+        "submissionRequirements": null,
+        "termsOptIn": true,
+        "marketingOptIn": true,
+        "proSubscriptionPeriod": null
+      }
+    }
+  }
+}

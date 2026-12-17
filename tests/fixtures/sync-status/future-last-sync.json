@@ -1,0 +1,9 @@
+{
+  "_comment": "Finding 4 repro: lastSyncAt is in the future of NOW_MS (2026-08-03T12:00:00.000Z). Must never assert 'stale', must never pair 'Freshness unknown' with isStale:true — state is 'unavailable' with an honest clock-skew headline.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00042",
+  "lastSyncAt": "2026-08-03T13:00:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [],
+  "lastError": null
+}

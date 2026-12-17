@@ -1,0 +1,64 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/top-tracks--ar-57398084-insights-top-tracks-a37dda6b",
+  "platform": "pandora",
+  "family": "top-tracks",
+  "role": "top-tracks",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 180,
+    "recordedAtMs": 1786936068604,
+    "recordedAt": "2026-08-17T03:07:48.604Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/artist/AR:57398084/insights/top-tracks",
+    "urlTemplate": "amp.pandora.com/rest/artist/AR:57398084/insights/top-tracks",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/insights",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1067,
+    "serializedBytes": 810,
+    "recorderTruncated": false
+  },
+  "variant": "AR:57398084-insights-top-tracks",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": [
+    {
+      "imageUrl": "https://cont-1.p-cdn.us/images/c1/e9/cb/ac/d01c6ef396d9c78109633529/500W_500H.jpg",
+      "title": "Paper Lanterns",
+      "streams": 353,
+      "trackId": "TR:134260073"
+    },
+    {
+      "imageUrl": "https://cont-1.p-cdn.us/images/e9/2b/9e/24/3651c9316f059077044f565e/500W_500H.jpg",
+      "title": "Middle of Nowhere",
+      "streams": 230,
+      "trackId": "TR:219762542"
+    },
+    {
+      "imageUrl": "https://cont-1.p-cdn.us/images/77/f6/1c/65/f0c6f39d7a96a44463c23bb6/500W_500H.jpg",
+      "title": "Amber Signal",
+      "streams": 41,
+      "trackId": "TR:638833221"
+    },
+    {
+      "imageUrl": "https://cont-1.p-cdn.us/images/9e/5d/e0/20/4978da6bf6ab97b65490b60a/500W_500H.jpg",
+      "title": "Marlow",
+      "streams": 26,
+      "trackId": "TR:642239666"
+    },
+    {
+      "imageUrl": "https://cont-1.p-cdn.us/images/8f/23/ea/77/ed84a23dd51e597ca2ce6e04/500W_500H.jpg",
+      "title": "September (feat. Ava Lindqvist)",
+      "streams": 25,
+      "trackId": "TR:189703573"
+    }
+  ]
+}

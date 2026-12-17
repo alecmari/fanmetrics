@@ -1,0 +1,106 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/rating-criteria--12-core-answer-rating-criteria-answer-id-1213067-6265ce58",
+  "platform": "groover",
+  "family": "rating-criteria",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-2",
+    "eventIndex": 256,
+    "recordedAtMs": 1786937867713,
+    "recordedAt": "2026-08-17T03:37:47.713Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/answer/rating-criteria/?answer_id=1213067",
+    "urlTemplate": "groover.co/core/answer/rating-criteria/",
+    "pageUrl": "https://groover.co/en/band/dashboard/?page=2&submission=2303806",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 647,
+    "serializedBytes": 711,
+    "recorderTruncated": false
+  },
+  "variant": "core-answer-rating-criteria--answer_id=1213067",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$": 12
+  },
+  "body": [
+    {
+      "id": 1,
+      "name": "kind",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 2,
+      "name": "honest",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 3,
+      "name": "attentive_listening",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 4,
+      "name": "detailed_feedback",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 5,
+      "name": "useful",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 6,
+      "name": "advised_other_pros",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 7,
+      "name": "non_constructive",
+      "rules": {
+        "score__lte": 4
+      }
+    },
+    {
+      "id": 8,
+      "name": "generic_response",
+      "rules": {
+        "score__lte": 4
+      }
+    },
+    {
+      "id": 9,
+      "name": "enthusiastic_without_opportunity",
+      "rules": {
+        "score__lte": 4
+      }
+    },
+    {
+      "id": 10,
+      "name": "contradicted_profile",
+      "rules": {
+        "score__lte": 4
+      }
+    }
+  ]
+}

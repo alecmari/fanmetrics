@@ -1,0 +1,98 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/song-geo--streams-city-aggregate-fromdate-2026-07-19-todate-2026-08-15-53ba5349",
+  "platform": "spotify",
+  "family": "song-geo",
+  "role": "song-geo",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 891,
+    "recordedAtMs": 1786934954549,
+    "recordedAt": "2026-08-17T02:49:14.549Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/song-stats-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/streams/city/aggregate?fromDate=2026-07-19&toDate=2026-08-15",
+    "urlTemplate": "generic.wg.spotify.com/song-stats-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/streams/city/aggregate",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/song/1DCoy2HxC0mH80xBcpkVI9/location",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 772,
+    "serializedBytes": 3041,
+    "recorderTruncated": false
+  },
+  "variant": "streams-city-aggregate--fromDate=2026-07-19&toDate=2026-08-15",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.geography": 50
+  },
+  "body": {
+    "geography": [
+      {
+        "name": "Chicago",
+        "num": "103",
+        "region": "IL",
+        "country": "US"
+      },
+      {
+        "name": "Melbourne",
+        "num": "63",
+        "region": "VIC",
+        "country": "AU"
+      },
+      {
+        "name": "Perth",
+        "num": "54",
+        "region": "WA",
+        "country": "AU"
+      },
+      {
+        "name": "Oslo",
+        "num": "51",
+        "region": "03",
+        "country": "NO"
+      },
+      {
+        "name": "Brisbane",
+        "num": "38",
+        "region": "QLD",
+        "country": "AU"
+      },
+      {
+        "name": "Spring Hill",
+        "num": "38",
+        "region": "FL",
+        "country": "US"
+      },
+      {
+        "name": "Tokushima",
+        "num": "32",
+        "region": "36",
+        "country": "JP"
+      },
+      {
+        "name": "Auckland",
+        "num": "29",
+        "region": "AUK",
+        "country": "NZ"
+      },
+      {
+        "name": "Miami",
+        "num": "26",
+        "region": "FL",
+        "country": "US"
+      },
+      {
+        "name": "Nakamori",
+        "num": "26",
+        "region": "20",
+        "country": "JP"
+      }
+    ]
+  }
+}

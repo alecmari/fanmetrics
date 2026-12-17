@@ -1,0 +1,95 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-v2-artist-videos--artist-5vwbadudh8ryktypdkpx06-videos-limit-1-product-clips-16240533",
+  "platform": "spotify",
+  "family": "aux-v2-artist-videos",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1427,
+    "recordedAtMs": 1786935051443,
+    "recordedAt": "2026-08-17T02:50:51.443Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/artist-videos-dashboard/v2/artist/dlcBTt8hKFL2r8D17YJlBf/videos?limit=1&product=CLIPS",
+    "urlTemplate": "generic.wg.spotify.com/artist-videos-dashboard/v2/artist/dlcBTt8hKFL2r8D17YJlBf/videos",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/video/canvas",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 322,
+    "serializedBytes": 664,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-videos--limit=1&product=CLIPS",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "focus": "CLIPS",
+    "permissions": [
+      {
+        "product": "CLIPS",
+        "videoFormats": [
+          {
+            "videoFormat": "EXPRESSION",
+            "permissions": []
+          }
+        ]
+      },
+      {
+        "product": "CANVAS",
+        "videoFormats": [
+          {
+            "videoFormat": "CANVAS",
+            "permissions": [
+              "EDIT",
+              "VIEW"
+            ]
+          }
+        ]
+      },
+      {
+        "product": "MUSIC_VIDEOS",
+        "videoFormats": [
+          {
+            "videoFormat": "MUSIC_VIDEO",
+            "permissions": []
+          },
+          {
+            "videoFormat": "AGC_UPLOADED_VIDEO",
+            "permissions": []
+          },
+          {
+            "videoFormat": "UNMAPPED_VIDEO",
+            "permissions": []
+          }
+        ]
+      },
+      {
+        "product": "YOUR_ARTIST_MESSAGES",
+        "videoFormats": [
+          {
+            "videoFormat": "YOUR_ARTIST_MESSAGES",
+            "permissions": []
+          }
+        ]
+      }
+    ],
+    "cursor": "0",
+    "videos": [],
+    "entities": {},
+    "campaigns": {},
+    "artist": {
+      "name": "",
+      "portraitCdnUrl": ""
+    },
+    "entityFilters": [],
+    "selectedEntityFilter": "",
+    "drafts": []
+  }
+}

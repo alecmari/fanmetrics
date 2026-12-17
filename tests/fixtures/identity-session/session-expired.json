@@ -1,0 +1,17 @@
+{
+  "_comment": "LOGIN-UX-1 fixture. Anchor now = 2026-08-03T12:00:00.000Z. Validated binding, session's expiresAt is BEFORE now -> session-expired, never signed-in, no capabilities.",
+  "binding": {
+    "installationId": "owner:alec:mbp",
+    "role": "owner",
+    "label": "Alec — MacBook Pro",
+    "validatedAt": "2026-07-01T09:00:00.000Z"
+  },
+  "session": {
+    "state": "active",
+    "signedInAt": "2026-07-27T09:00:00.000Z",
+    "expiresAt": "2026-08-03T09:00:00.000Z"
+  },
+  "attempt": null,
+  "connection": "connected",
+  "lastError": null
+}

@@ -1,0 +1,56 @@
+{
+  "snapshots": [
+    {
+      "platformKey": "spotify",
+      "basePlatform": "spotify",
+      "snapshotDate": "2025-01-01",
+      "scrapedAt": "2026-01-10T12:00:00.000Z",
+      "snapshot": {
+        "followers": 7400,
+        "monthly_listeners": 18000,
+        "listeners": 1200,
+        "streams": 2800,
+        "saves": 95,
+        "playlist_adds": 310,
+        "monthly_active_listeners": 14000,
+        "super_listeners": 42,
+        "source": "imported"
+      }
+    },
+    {
+      "platformKey": "spotify",
+      "basePlatform": "spotify",
+      "snapshotDate": "2025-01-02",
+      "scrapedAt": "2026-01-10T12:00:00.000Z",
+      "snapshot": {
+        "followers": 7410,
+        "monthly_listeners": 18200,
+        "listeners": 1350,
+        "streams": 3100,
+        "saves": 102,
+        "playlist_adds": 320,
+        "monthly_active_listeners": 14100,
+        "super_listeners": 45,
+        "source": "imported"
+      }
+    },
+    {
+      "platformKey": "spotify",
+      "basePlatform": "spotify",
+      "snapshotDate": "2025-01-03",
+      "scrapedAt": "2026-01-10T12:00:00.000Z",
+      "snapshot": {
+        "followers": 7415,
+        "monthly_listeners": 18100,
+        "listeners": 980,
+        "streams": 2200,
+        "saves": 78,
+        "playlist_adds": 290,
+        "monthly_active_listeners": 13900,
+        "super_listeners": 38,
+        "source": "imported"
+      }
+    }
+  ],
+  "errors": []
+}

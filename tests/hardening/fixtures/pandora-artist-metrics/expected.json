@@ -1,0 +1,44 @@
+{
+  "snapshots": [
+    {
+      "platformKey": "pandora",
+      "basePlatform": "pandora",
+      "snapshotDate": "2025-01-02",
+      "scrapedAt": "2026-01-10T12:00:00.000Z",
+      "snapshot": {
+        "listeners": 310,
+        "streams": 450,
+        "thumbs": 12,
+        "station_adds": 8,
+        "source": "imported"
+      }
+    },
+    {
+      "platformKey": "pandora",
+      "basePlatform": "pandora",
+      "snapshotDate": "2025-01-03",
+      "scrapedAt": "2026-01-10T12:00:00.000Z",
+      "snapshot": {
+        "listeners": 420,
+        "streams": 620,
+        "thumbs": 18,
+        "station_adds": 11,
+        "source": "imported"
+      }
+    },
+    {
+      "platformKey": "pandora",
+      "basePlatform": "pandora",
+      "snapshotDate": "2025-01-04",
+      "scrapedAt": "2026-01-10T12:00:00.000Z",
+      "snapshot": {
+        "listeners": 260,
+        "streams": 380,
+        "thumbs": 9,
+        "station_adds": 6,
+        "source": "imported"
+      }
+    }
+  ],
+  "errors": []
+}

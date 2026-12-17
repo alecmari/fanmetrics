@@ -1,0 +1,141 @@
+/* =========================================================================
+ * 22-music-playlists.css — Music › Playlists, "Where your songs live"
+ * (`.mpl2*`, screens/music/playlists/view.js; DESIGN-1.6 §5.4; optimize-16
+ * w2b1, unit u25, 2026-09-25). Replaces the U11 card grid.
+ *
+ * Content is opaque (§2.1): raised cards, hairlines, no glass. Tokens only.
+ * Hanken throughout, tabular lining figures for numbers. Type floor 12px,
+ * table numbers 14px (§6 TV floor). Layout by container queries on the pane.
+ * Matrix marks are distinct SHAPES (filled / ring / dashed ring / dash), each
+ * ≥ 3:1 against the card in every theme (§7); colour is never the only signal.
+ * ========================================================================= */
+
+.mus-chassis .mus-page:has(> .mus-detail .mpl2[data-rail="collapsed"]) { grid-template-columns: minmax(0, 1fr); }
+.mus-chassis .mus-page:has(> .mus-detail .mpl2[data-rail="collapsed"]) > .mus-rail,
+.mus-chassis .mus-page:has(> .mus-detail .mpl2[data-rail="collapsed"]) > .mus-right { display: none; }
+
+.mpl2 {
+  --mpl2-good: var(--good);
+  --mpl2-wait: var(--warn);
+  --mpl2-decl: var(--text-2);
+  min-width: 0;
+  max-inline-size: 2400px;
+  margin-inline: auto;
+  padding-bottom: var(--space-8, 48px);
+  color: var(--text);
+}
+.mpl2 .n, .mpl2-lad__v, .mpl2-tbl td { font-variant-numeric: tabular-nums lining-nums; }
+.mpl2-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.mpl2-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-5); }
+.mpl2-head__main { flex: 0 1 auto; min-width: 0; }
+.mpl2-sub { margin: 6px 0 0; font-size: var(--fs-body); color: var(--text-2); }
+.mpl2-switch { min-width: 280px; }
+
+.mpl2-card {
+  min-width: 0;
+  padding: 18px 20px 16px;
+  background: var(--sf-raised);
+  border: 1px solid var(--plane-content-rule, var(--rule));
+  border-radius: var(--r-md);
+  box-shadow: var(--elev-1);
+}
+.mpl2-card__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 12px; }
+.mpl2-card__t { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; letter-spacing: -0.008em; }
+.mpl2-card__s { margin: 0; font-size: var(--fs-body); color: var(--text-2); }
+.mpl2-h3 { margin: var(--space-4) 0 var(--space-2); font-size: var(--fs-body); font-weight: 600; }
+.mpl2-card__head + .mpl2-h3 { margin-top: 0; }
+.mpl2-h3__s { margin-inline-start: 6px; font-weight: 400; font-size: var(--fs-meta); color: var(--text-2); }
+.mpl2-quiet { margin: 0 0 var(--space-2); font-size: var(--fs-body); line-height: 1.45; color: var(--text-2); }
+.mpl2-how { margin: 0; padding: 10px 12px; border: 1px dashed var(--rule-strong); border-radius: var(--r-sm); font-size: var(--fs-body); line-height: 1.45; color: var(--text-2); }
+.mpl2-note { margin: var(--space-3) 0 0; font-size: var(--fs-meta); line-height: 1.45; color: var(--text-3); max-width: 80ch; }
+.mpl2-note--tight { margin-top: 6px; }
+.mpl2-absent { font-size: var(--fs-meta); color: var(--text-3); }
+.mpl2-skel { height: 180px; border-radius: var(--r-sm); background: color-mix(in oklch, var(--text) 5%, var(--sf-raised)); }
+
+/* ---- lanes: side by side from 1150 ------------------------------------------ */
+.mpl2-lanes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; margin-bottom: var(--space-4); }
+@container mus-detail (min-width: 1150px) { .mpl2-lanes { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
+
+/* ---- small tables (stations, playlists) --------------------------------- */
+.mpl2-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+.mpl2-tbl th, .mpl2-tbl td { padding: 7px 0; text-align: start; vertical-align: middle; border-bottom: 1px solid var(--rule-faint); }
+.mpl2-tbl thead th { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }
+.mpl2-tbl .r { text-align: end; }
+.mpl2-tbl tbody th { font-weight: 400; }
+.mpl2-tbl td .pp-num { font-size: 14px; }
+.mpl2-st__n { display: block; color: var(--text); font-weight: 500; }
+.mpl2-st__k { display: block; font-size: var(--fs-meta); color: var(--text-2); }
+.mpl2-list { margin: 0; padding: 0; list-style: none; }
+.mpl2-list li { padding: 7px 0; border-bottom: 1px solid var(--rule-faint); }
+
+/* ---- pitched chips ------------------------------------------------------- */
+.mpl2-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.mpl2-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 26px; padding: 2px 10px 2px 8px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-body); color: var(--text);
+  background: color-mix(in oklch, var(--text) 6%, transparent);
+}
+.mpl2-chip .n { font-weight: 600; }
+.mpl2-chip .mpl2-m { color: var(--mpl2-decl); }
+.mpl2-chip--ok .mpl2-m { color: var(--mpl2-good); }
+.mpl2-chip--wait .mpl2-m { color: var(--mpl2-wait); }
+
+/* ---- the ladder: one bar per playlist, one linear scale ------------------ */
+.mpl2-lad { list-style: none; margin: 0; padding: 0; }
+.mpl2-lad__r, .mpl2-lad__axis {
+  display: grid;
+  grid-template-columns: minmax(200px, 44%) minmax(0, 1fr) minmax(64px, auto);
+  align-items: center;
+  gap: var(--space-3);
+}
+.mpl2-lad__r { padding: 7px 0; border-bottom: 1px solid var(--rule-faint); }
+.mpl2-lad__l { min-width: 0; }
+.mpl2-lad__n { display: block; font-size: var(--fs-body); font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mpl2-lad__m { display: block; font-size: var(--fs-meta); color: var(--text-2); }
+.mpl2-lad__bar { position: relative; height: 8px; border-radius: var(--r-pill); background: color-mix(in oklch, var(--text) 6%, transparent); }
+.mpl2-lad__bar > span { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: inherit; background: var(--text-3); }
+.mpl2-lad__v { text-align: end; font-size: 14px; }
+.mpl2-lad__axis { margin-top: 4px; }
+.mpl2-lad__ticks { position: relative; height: 16px; border-top: 1px solid var(--rule); }
+.mpl2-lad__ticks > span { position: absolute; top: 3px; transform: translateX(-50%); font-size: var(--fs-meta); color: var(--text-3); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.mpl2-lad__ticks > span:first-child { transform: none; }
+.mpl2-lad__ticks > span:last-child { transform: translateX(-100%); }
+
+/* ---- the matrix ---------------------------------------------------------- */
+.mpl2-mx__scroll { position: relative; overflow-x: auto; } /* positioned: the visually hidden words stay inside the plate */
+.mpl2-mx { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+.mpl2-mx th, .mpl2-mx td { padding: 8px 10px; border-bottom: 1px solid var(--rule-faint); }
+.mpl2-mx thead th { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); vertical-align: bottom; }
+.mpl2-mx__rh { text-align: start; min-width: 220px; font-weight: 400; }
+.mpl2-mx__c, .mpl2-mx__v { text-align: center; min-width: 88px; }
+.mpl2-mx__cb {
+  padding: 2px 4px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
+  border-radius: var(--r-cell, var(--r-sm)); line-height: 1.25;
+}
+.mpl2-mx__cb:hover { color: var(--text); }
+.mpl2-mx__cb:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+.mpl2-mx__al { display: block; font-size: var(--fs-meta); color: var(--text-3); }
+.mpl2-mx .is-cur { background: var(--accent-tint); }
+.mpl2-mx thead .is-cur { color: var(--text); font-weight: 600; }
+.mpl2-mx tbody tr:hover > * { background: color-mix(in oklch, var(--text) 3.5%, var(--sf-raised)); }
+.mpl2-mx tbody tr:hover > .is-cur { background: color-mix(in oklch, var(--accent) 20%, var(--sf-raised)); }
+.mpl2-m { display: inline-block; vertical-align: middle; }
+.mpl2-m--approved { color: var(--mpl2-good); }
+.mpl2-m--declined { color: var(--mpl2-decl); }
+.mpl2-m--awaiting { color: var(--mpl2-wait); }
+.mpl2-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--space-3); font-size: var(--fs-meta); color: var(--text-2); }
+.mpl2-key { display: inline-flex; align-items: center; gap: 6px; }
+@media (prefers-contrast: more) {
+  .mpl2-card { border-color: var(--rule-strong); }
+  .mpl2-mx .is-cur { background: none; box-shadow: inset 2px 0 0 var(--accent); }
+}
+/* Width adds content, never bigger boxes (§6): the ladder keeps a reading width. */
+.mpl2-lad, .mpl2-lad__axis { max-inline-size: 1100px; }
+
+/* 2026-09-25 w2b1 fix round: the reader's one line, shown by the role layer
+   when the caller passed no ctx (html[data-collect-role] is stamped by app.js). */
+.mpl2-reader-only { display: none; }
+html[data-collect-role="reader"] .mpl2-reader-only { display: block; }

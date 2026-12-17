@@ -1,0 +1,374 @@
+/* ============================================================================
+ * 22-today-w3.css — U-23: TODAY ▸ the CATALOG batch widget interiors.
+ *
+ * CONTRACT: TODAY-REFINED.html's own stylesheet — the KPI anatomy at :539-559,
+ * the pinned-release grid at :679-685 and :1253-1263, the head-to-head
+ * extensions at :688-694 and :1266-1270, the top-movers rows at :696-709 and
+ * :1274-1282, the streaming-snapshot compaction classes at :1150-1161, and the
+ * PENDING tag at :958 / :1237-1239. Five templates: streaming-snapshot ·
+ * pinned-release · top-movers · head-to-head · geography.
+ *
+ * SCOPE. Every rule is nested under `.wcard`, which is the ONE element both a
+ * placed board card and a dock tray preview are built from (board.js
+ * `widgetHTML`, dock.js `previewHTML`). That is what keeps this partial's very
+ * short artifact class names — `.kv`, `.kd`, `.mv`, `.prow` — from reaching any
+ * other screen through the single concatenated bundle. `.kpi`, `.kv`, `.kd` and
+ * `.spark` all exist unscoped in `00-base.css` and in several `20-<screen>.css`
+ * partials; scoping here is what makes those two families independent.
+ *
+ * OWNERSHIP, and what this file deliberately does NOT declare.
+ *   · `.wcard` chrome, `.whead`, `.wrule`, `.wbody`, the grid and the edit
+ *     affordances belong to U-20's `20-today.css`.
+ *   · `.wmore` is U-12's (`11-chips.css`), `.whyq` U-10's (`11-popover.css`),
+ *     `.nodata` / `.ndc` / `.absence*` U-09's (`11-absence.css`).
+ *   · `.mu`, `.mu .ml` and `.mu .mb` are declared by the SIBLING batch partial
+ *     `22-today-w5.css`, whose header records that head-to-head shares the same
+ *     bar primitive. head-to-head emits exactly that primitive and this file
+ *     adds ONLY its `.h2c` compaction and the `.mnone` no-capture block, so no
+ *     rule is declared twice and no cascade race exists between the two files.
+ *
+ * COLOUR. The artifact's raw hexes and rgba() literals are translated to this
+ * tree's tokens (Direction C "Signal", Apple bar #2/#3 — zero raw colours, zero
+ * raw font stacks): --good/--good-ink for a gain, --bad/--bad-ink for a loss,
+ * --warn/--warn-static-ink for the awaiting-collector tag, --rule/--rule-faint
+ * for hairlines, --text-2/--text-3 for secondary and faint ink, --sf-sunken for
+ * recessed wells. Radii use the canonical --radius-* tokens, never raw px and
+ * never the --r-* family.
+ *
+ * NO ENTRANCE MOTION. The artifact draws `.mv .mvb` and `.mu .mb` in with
+ * `animation: barx` from `scaleX(0)`. A data bar that animates its own length on
+ * mount is a claim about the value made in motion, and an index-scaled delay
+ * ladder is a mount stagger — banned by the motion anti-slop gate,
+ * `UNIFORM-DESIGN-GATE.md` §13 ("no ... stagger", "no motion because a component
+ * entered the viewport", "data truth appears settled"), which the executable
+ * gate enforces as check 11, "no mount stagger in scoped files"
+ * (`tests/v5-design-gate.test.js:1330`). The bars render at their measured
+ * width. (Recorded deviation D-U23-CSS-1, identical in kind to w1's D-U21-1 and
+ * w5's D-U25-3. This note previously said only "check 11", which reads as doc
+ * §11 "Layout across views"; both pointers are now named.)
+ * ========================================================================== */
+
+/* ── KPI anatomy · streaming-snapshot ──────────────────────────────────────
+   Tremor's shape: label → mono tabular value → inline tinted delta. The delta
+   chip and the under-number caption are shared atoms — `pinned-release` uses
+   `.kd` and `.kdn` with no `.kpi` around them, which is why they are declared
+   as their own selectors rather than nested inside `.kpi`. */
+.wcard .kpi .kl {
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+  font-weight: 500;
+}
+.wcard .kpi .kv {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.675rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-top: 3px;
+  letter-spacing: -0.02em;
+}
+.wcard .kpi.kc .kv { font-size: 1.5rem; }
+
+.wcard .kd {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  border-radius: var(--r-pill);
+  padding: 2px 9px;
+  margin-top: 7px;
+}
+.wcard .kd.up {
+  background: color-mix(in oklab, var(--good) 12%, transparent);
+  color: var(--good-ink);
+}
+.wcard .kd.dn {
+  background: color-mix(in oklab, var(--bad) 12%, transparent);
+  color: var(--bad-ink);
+}
+.wcard .kd.flat { background: var(--sf-sunken); color: var(--text-2); }
+/* The "not measurable" chip is deliberately UNFILLED and dashed: it is not a
+   value, and a tinted pill would read as one. */
+.wcard .kd.none {
+  background: none;
+  border: 1px dashed var(--rule);
+  color: var(--text-3);
+}
+.wcard .kdn {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  margin-top: 7px;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+/* One line, and it may not wrap: a value and its delta on the same baseline is
+   the whole point of the 2x1 compaction. */
+.wcard .kline {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+.wcard .kline .kv { margin-top: 2px; }
+.wcard .kline .kd { margin-top: 0; flex: none; }
+
+/* ── the top gainer's own series ───────────────────────────────────────── */
+.wcard .sparkwrap {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--rule-faint);
+}
+.wcard .sparkwrap .sl {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.wcard .sparkwrap .sn {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wcard .sparkwrap .sv {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--good-ink);
+  white-space: nowrap;
+}
+.wcard .sparkwrap svg { display: block; width: 100%; height: 38px; margin-top: 6px; }
+.wcard .prspark { margin-top: 8px; }
+.wcard .prspark svg { display: block; width: 100%; height: 34px; }
+
+/* ── per-platform rows · streaming-snapshot 2x2 and pinned-release 1x2 ─────
+   B3: the mark holds the column and the human platform NAME holds the word.
+   These figures are never added to each other — the row is a list, not a
+   split — which is why there is no total row and no percentage column. */
+.wcard .prows {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule-faint);
+}
+.wcard .prows.prc { margin-top: 8px; padding-top: 7px; }
+.wcard .prow {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule-faint);
+  font-size: var(--fs-meta);
+}
+.wcard .prow:last-of-type { border-bottom: none; }
+.wcard .prow .prg { display: flex; align-items: center; }
+.wcard .prow .prg svg { display: block; }
+.wcard .prow .prn {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wcard .prow .prvv {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-stamp);
+  white-space: nowrap;
+}
+
+/* ── pinned release ────────────────────────────────────────────────────── */
+.wcard .prel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1px 14px;
+  align-items: start;
+}
+.wcard .prel .pra {
+  grid-column: 1;
+  grid-row: 1 / 5;
+  position: relative;
+  display: block;
+  width: 62px;
+  height: 62px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--sf-sunken);
+}
+.wcard .prel .pra img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* D-U23-FR13-1 · TODAY-REFINED.html:682. Dropped from the first port: with no
+   rule at all the release title fell back to the card's inherited Hanken body
+   face at browser-default size/weight, silently losing the one Fraunces
+   moment this template has. */
+.wcard .prel .prt {
+  grid-column: 2;
+  font-family: var(--font-sans); /* U14: Hanken, was Fraunces */
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+}
+/* THE TINTED FALLBACK. It carries no picture and no letters: an initial or a
+   stand-in cover would be a claim about this release's artwork. */
+.wcard .prel .pra.praf {
+  background:
+    linear-gradient(140deg,
+      color-mix(in oklab, var(--accent) 14%, var(--sf-sunken)),
+      var(--sf-sunken) 72%);
+  border-style: dashed;
+}
+.wcard .prel .prm {
+  grid-column: 2;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+.wcard .prel .prv {
+  grid-column: 2;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-top: 5px;
+}
+.wcard .prel .prc { grid-column: 2; }
+
+.wcard .prel.prc1 { grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-items: center; }
+.wcard .prel.prc1 .pra { grid-row: 1 / 3; width: 54px; height: 54px; }
+.wcard .prel.prc1 .prv { font-size: 1.4rem; margin-top: 0; }
+.wcard .prel.prc1 .prc { margin-top: 1px; }
+
+.wcard .prel.prline { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 13px; }
+.wcard .prel.prline .pra { grid-row: 1 / 4; width: 56px; height: 56px; }
+.wcard .prel.prline .prv { margin-top: 1px; }
+
+.wcard .prel.prtall { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 12px; }
+.wcard .prel.prtall .pra { grid-row: 1 / 4; width: 70px; height: 70px; }
+.wcard .prel.prtall .prv { font-size: 1.35rem; margin-top: 1px; }
+
+/* ── head to head — extends the `.mu` idiom (w5), adds no new one ──────────
+   `.mnone` is the state this template exists to state: a side with no capture
+   inside the window. It is a dashed well and never a bar, because a missing
+   measurement may not be rendered as a small one. */
+/* 2026-09-24 optimize-16 Layout F: with BOTH sides uncaptured, two two-line
+   wells measured 130px against an 87px 2x1 body — Side B's reason was cut
+   mid-sentence. One line each, ellipsis, full sentence in the title. The
+   "not captured" figure in the row head is never the thing that is cut. */
+
+/* ── top movers ────────────────────────────────────────────────────────────
+   Length is the absolute movement; the tint only separates a loss from a gain,
+   which is a DIRECTION and not a status — so the negative bar is the muted bad
+   tint rather than the status ink. */
+.wcard .mv {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 0 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule-faint);
+  align-items: center;
+}
+.wcard .mv:first-of-type { padding-top: 0; }
+.wcard .mv:last-of-type { border-bottom: none; padding-bottom: 0; }
+.wcard .mv .mvr {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+}
+.wcard .mv .mvn {
+  grid-column: 2;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wcard .mv .mvn svg { vertical-align: -2px; }
+.wcard .mv .mvv {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.wcard .mv .mvv.up { color: var(--good-ink); }
+.wcard .mv .mvv.dn { color: var(--bad-ink); }
+.wcard .mv .mvv.flat { color: var(--text-2); }
+.wcard .mv .mvb {
+  grid-column: 2;
+  height: 6px;
+  border-radius: var(--r-pill);
+  margin-top: 6px;
+  background: var(--rule-strong);
+}
+.wcard .mv .mvb.neg { background: color-mix(in oklab, var(--bad) 40%, var(--rule-faint)); }
+
+/* At 1x1 the name gets a LINE OF ITS OWN: the three-column row ellipsised long
+   release titles, and a ranking whose entries cannot be read is not a ranking. */
+.wcard .mv.mvc { grid-template-columns: 15px minmax(0, 1fr) auto; padding: 0 0 6px; border-bottom: none; }
+.wcard .mv.mvc:last-of-type { padding-bottom: 0; }
+.wcard .mv.mvc .mvn { font-size: var(--fs-meta); }
+.wcard .mv.mvc .mvb { margin-top: 4px; height: 5px; }
+.wcard .mv.mv1 { grid-template-columns: 15px minmax(0, 1fr); padding: 0; border-bottom: none; }
+.wcard .mv.mv1 .mvn {
+  grid-column: 2;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.25;
+}
+.wcard .mv.mv1 .mvv { grid-column: 2; grid-row: auto; margin-top: 2px; }
+.wcard .mv.mv1 .mvb { grid-column: 2; margin-top: 3px; height: 5px; }
+
+/* optimize-16 — "source changed". A row whose follower source switched inside
+   the window is differenced like-for-like only (source-span.js); the tag says
+   so under the bar. Accounts with no like-for-like pair left are counted in
+   `.mvsrcnote` rather than dropped silently. Plain body ink, not a status hue:
+   a source switch is a provenance fact, not an alarm. */
+.wcard .mv .mvsrc {
+  grid-column: 2;
+  grid-row: 3;
+  margin-top: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+}
+.wcard .mv.mv1 .mvsrc { grid-row: auto; }
+.wcard .mvsrcnote {
+  margin-top: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+}
+
+/* ── geography · the awaiting-collector tag ────────────────────────────────
+   The tag rides inside U-09's absence envelope rather than beside a second
+   empty-state form of its own (B10: one uniform empty-state treatment across
+   every template). `.wcard .pth .ptag` in the sibling w5 partial is the post
+   tile's stand-in-art badge and is a different, more specific selector — the
+   two never meet. */
+.wcard .absence-body > .ptag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  /* F-06 · was 8.5px, below the ladder's 9.5px floor. This IS the ladder's
+     one permitted sub-11 step's exact case — an uppercase mono label — and it
+     flows inline inside the absence envelope with no container constraint at
+     all, so taking the rung needed nothing but the token. Its own tracking is
+     kept: 0.12em is wider than --tr-kicker's 0.09em and was chosen against
+     this tag's short all-caps string. */
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--warn-static-ink);
+  border: 1px solid color-mix(in oklab, var(--warn) 35%, transparent);
+  border-radius: var(--r-pill);
+  padding: 1px 8px;
+  margin-bottom: 4px;
+}

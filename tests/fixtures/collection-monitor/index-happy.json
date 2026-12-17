@@ -1,0 +1,28 @@
+{
+  "_comment": "Three runs: one succeeded (errorClass explicit null), one failed with a known error class, one still running (no error).",
+  "runs": [
+    {
+      "commandId": "cmd-001",
+      "lifecycle": "success",
+      "placedAt": "2026-08-03T10:00:00.000Z",
+      "platform": "instagram",
+      "accountLabel": "Green Door Artists",
+      "error": { "errorClass": null }
+    },
+    {
+      "commandId": "cmd-002",
+      "lifecycle": "failed",
+      "placedAt": "2026-08-03T10:05:00.000Z",
+      "platform": "tiktok",
+      "accountLabel": "Green Door Artists",
+      "error": { "errorClass": "RATE_LIMITED" }
+    },
+    {
+      "commandId": "cmd-003",
+      "lifecycle": "running",
+      "placedAt": "2026-08-03T11:00:00.000Z",
+      "platform": "youtube",
+      "accountLabel": "Green Door Artists"
+    }
+  ]
+}

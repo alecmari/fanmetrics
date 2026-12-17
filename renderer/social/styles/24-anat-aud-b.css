@@ -1,0 +1,98 @@
+/* 24-anat-aud-b.css — U6 (design-17): Audience Who / Where / Arrive / Say.
+   SCREEN-ANATOMY-17 §3/§7: every group is a panel; notes, caveats and empty
+   states live inside the panel they describe. Tokens only. */
+
+/* panel foot: one hairline-topped line pinned to the card's bottom edge */
+.aud-pfoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule-faint, var(--rule));
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.aud-card > .aud-pfoot, .aud-who-chart > .aud-pfoot, .aud-geo-col > .aud-pfoot { margin-top: var(--space-4); }
+.aud-hero > .aud-pfoot { grid-column: 1 / -1; margin-top: 0; }
+.aud-foot-t { margin: 0; }
+
+/* cards that hold a foot stretch their body so feet align across siblings */
+.aud-who-chart, .aud-geo-col, .aud-say .aud-card, .aud-where__map { display: flex; flex-direction: column; }
+.aud-who-chart > .aud-pfoot, .aud-geo-col > .aud-pfoot, .aud-say .aud-card > .aud-pfoot { margin-top: auto; }
+.aud-who-chart > .aud-pfoot::before, .aud-geo-col > .aud-pfoot::before { content: none; }
+.aud-who-charts, .aud-geo-lists, .aud-say { align-items: stretch; }
+.aud-who-chart > .aud-pfoot, .aud-geo-col > .aud-pfoot, .aud-say .aud-card > .aud-pfoot { padding-top: var(--space-3); }
+.aud-who-chart > :last-child:not(.aud-pfoot) { margin-bottom: 0; }
+
+/* the ⓘ stays with the last word of its label */
+.aud-nw { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+
+/* Who: warnings inside the hero card, groups as a row inside a card */
+.aud-warn--in { margin: 0; }
+.aud-groups { margin-top: var(--aud-card-gap); }
+.aud-groups .aud-kv { margin: 0; }
+.aud-gkey__i { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
+
+/* Where: one map panel; the scrubber, map and key stack inside it */
+.aud-where { grid-template-areas: "map" "lists"; }
+.aud-where__map {
+  grid-area: map;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  min-width: 0;
+  border-radius: var(--r-card);
+  background: var(--aud-card-bg);
+  box-shadow: 0 0 0 1px var(--rule-faint, var(--rule)), var(--shadow-sm);
+}
+.aud-where__map > .aud-card__hd { margin-bottom: 0; }
+.aud-where__map .wscrub, .aud-where__map .wmap, .aud-where__map .wlegend { grid-area: auto; min-width: 0; }
+/* the capture date is printed once, in the caption under the scrubber */
+.aud-where__map .wscrub-knob { display: none; }
+@container aud (min-width: 1100px) {
+  .aud-where {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-areas: "map lists";
+    grid-template-rows: auto;
+    align-items: stretch;
+  }
+}
+.aud-geo-col .aud-card__hd { margin-bottom: var(--space-3); }
+.aud-empty { margin-top: 0; }
+.aud-nogeos-card { margin-top: var(--aud-card-gap); }
+.aud-nogeos-card .aud-nogeos { margin-top: 0; }
+.aud-nogeos > summary { display: flex; align-items: center; gap: var(--space-2); cursor: pointer; }
+.aud-nogeos[open] > summary .aud-chev { transform: rotate(180deg); }
+.aud-pfoot .aud-info { display: inline-flex; }
+
+/* Say: coverage panel with the pills in its head; equal-height cards */
+.aud-cov { margin-top: 0; display: flex; flex-direction: column; }
+.aud-cov__hd { margin-bottom: 0; align-items: center; }
+.aud-cov__hd .aud-kv { margin: 0 0 0 var(--space-3); }
+.aud-cov > .aud-pfoot { margin-top: var(--space-3); }
+.aud-say .aud-card__hd { align-items: baseline; }
+.aud-more-n { margin: var(--space-2) 0 0; font-size: var(--fs-label); color: var(--text-3); }
+
+/* round 2: the hero label is a block (a details cannot live in a p) */
+.aud-hero__fig .aud-hero__k { margin: 0; }
+.aud-groups .aud-card__hd { align-items: center; }
+
+/* the scrub's end dates repeat the caption and the section chip */
+.aud-where__map .wscrub-ends { display: none; }
+
+/* Country and City side by side whenever the lists have the full width */
+@container aud (min-width: 900px) and (max-width: 1099px) {
+  .aud-where .aud-geo-lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Regulars: a fixed table that fits the card; long "On" text is cut, full text in the title */
+.aud-say__r { min-width: 0; overflow: hidden; }
+.aud-say__r .aud-reg { max-width: none; table-layout: fixed; }
+.aud-say__r .aud-reg th, .aud-say__r .aud-reg td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aud-say__r .aud-reg th:nth-child(1) { width: 26%; }
+.aud-say__r .aud-reg th:nth-child(2) { width: 22%; }
+.aud-say__r .aud-reg th:nth-child(4) { width: 22%; }

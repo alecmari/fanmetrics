@@ -1,0 +1,584 @@
+/* 13-kit-field.css — K8, the text field, the toggle, the slider and the tick
+   row (1.9 Plan B, Task 9; components/kit/field.js;
+   mockups/1.9/design-direction.src.html `.field`, `.range`, `.tick`).
+
+   Sizes: the field box and the slider row are --ctl-h tall; the toggle track
+   and the tick row sit on --ctl-h-sm.
+
+   FIELD (mockup `.field`): the raised-2 plane, a 1px inset --rule edge, the
+   control radius, body ink. Hover steps the edge to --rule-strong. Focus is
+   the mockup's: a 2px inset edge in --interact (R65, R138) and a 3px
+   --accent-tint halo (the field's own ring, in place of the outline). The
+   mockup's edge is 1.5px; the kit draws --focus-w (2px), because widths come
+   from tokens only and no 1.5px token exists (R63). Error is a 1px --bad edge
+   and the words with a glyph in --bad-ink below; the edge never carries it
+   alone. Off is the sunken plane with muted ink and no hover. Offsets and the
+   halo are --space-1 fractions (3px = .75, 2px = .5), as 13-kit-segmented.css
+   writes them; only 1px hairlines are written as px.
+
+   TOGGLE: a pill track on --sf-sunken-2 with a --rule edge; on is the
+   accent. The thumb is the mockup's knob (--sf-overlay, --elev-1, a
+   --rule-strong inset edge). The thumb's travel is the one spring in this
+   partial (--spring-press over --dur-slow); the track colour crossfades over
+   --dur-fast. Hover is a tone step on the track; pressed widens the thumb
+   (it keeps its far edge when on); focus is a 2px ring (reads --interact) at a 2px offset
+   on the track. Fades only, Instant and Reduce Motion move the thumb with no
+   travel.
+
+   SLIDER (mockup `.range`): a native range. A 4px track on --sf-sunken-2 with
+   the accent fill up to the thumb's centre (--val, 0..1, written inline);
+   the knob (--space-4, 16px). Hover steps the knob's edge; held (pressed) gives it an
+   accent edge and --elev-2; focus is the ring on the knob. With stops, one
+   short tick and its words under each stop; the current one is in --text.
+
+   TICK ROW (mockup `.tick`, R62): a round box (--r-pill) on --space-4 (16px,
+   the nearest size token to the mockup's 18px) with a --focus-w inset ring in
+   --rule-strong (no 1.5px token). Ticked is the mockup's done: a solid --good
+   fill, no ring, and the check in --inv-text (the K1 receipt's pairing,
+   4.5:1 or better in both themes); fill and ring change over --dur on
+   --ease-standard, and the check draws in. Fades only, Instant and Reduce
+   Motion show the check drawn, with no draw-in. Hover steps the ring;
+   pressed is a tone step (no scale); focus is the ring around the circle.
+   The label is never struck through (the mockup turns that off in its own
+   rows).
+
+   Every state is styled for its pseudo-class and the kit page's forcing class
+   (.is-hover, .is-pressed, .is-focus). Tokens only
+   (tests/r19-kit-field.test.js). */
+
+/* ══ FIELD ═══════════════════════════════════════════════════════════════ */
+.kit-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.kit-field__label {
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+}
+
+.kit-field__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--ctl-h);
+  margin: 0;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--sf-raised-2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  outline: none;
+  transition: box-shadow var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+.kit-field__input::placeholder {
+  color: var(--text-3);
+}
+
+.kit-field__input:not(:disabled):hover,
+.kit-field__input.is-hover {
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+
+.kit-field__input:focus-visible,
+.kit-field__input:focus,
+.kit-field__input.is-focus {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--focus-w) var(--interact), 0 0 0 calc(var(--space-1) * .75) var(--accent-tint);
+  transition: box-shadow var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+.kit-field--error .kit-field__input,
+.kit-field--error .kit-field__input:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+
+.kit-field--error .kit-field__input:is(:focus, :focus-visible, .is-focus) {
+  box-shadow: inset 0 0 0 var(--focus-w) var(--bad), 0 0 0 calc(var(--space-1) * .75) var(--bad-sf);
+}
+
+.kit-field__input:disabled {
+  background: var(--sf-sunken);
+  box-shadow: inset 0 0 0 1px var(--rule-faint);
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+
+.kit-field--off .kit-field__label {
+  color: var(--text-3);
+}
+
+.kit-field__hint,
+.kit-field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+
+.kit-field__hint {
+  color: var(--text-3);
+}
+
+.kit-field__error {
+  color: var(--bad-ink);
+  font-weight: var(--fw-label);
+}
+
+.kit-field__glyph {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+/* ══ TOGGLE ══════════════════════════════════════════════════════════════ */
+.kit-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--ctl-h-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.kit-toggle__track {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--ctl-h-sm) * 1.7);
+  height: var(--ctl-h-sm);
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken-2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.kit-toggle__thumb {
+  position: absolute;
+  top: calc(var(--space-1) * .75);
+  left: calc(var(--space-1) * .75);
+  width: calc(var(--ctl-h-sm) - var(--space-1) * 1.5);
+  height: calc(var(--ctl-h-sm) - var(--space-1) * 1.5);
+  border-radius: var(--r-pill);
+  background: var(--sf-overlay);
+  box-shadow: var(--elev-1), inset 0 0 0 1px var(--rule-strong);
+  translate: 0 0;
+  transition: translate var(--dur-slow) var(--spring-press),
+    width var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.kit-toggle[aria-checked="true"] .kit-toggle__track {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.kit-toggle[aria-checked="true"] .kit-toggle__thumb {
+  box-shadow: var(--elev-1);
+  translate: calc(var(--ctl-h-sm) * .7) 0;
+}
+
+/* hover: a tone step on the track */
+.kit-toggle:not(:disabled):hover .kit-toggle__track,
+.kit-toggle.is-hover .kit-toggle__track {
+  background: color-mix(in oklab, var(--text) 8%, var(--sf-sunken-2));
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+
+.kit-toggle[aria-checked="true"]:not(:disabled):hover .kit-toggle__track,
+.kit-toggle[aria-checked="true"].is-hover .kit-toggle__track {
+  background: var(--accent-hover);
+  box-shadow: inset 0 0 0 1px var(--accent-hover);
+}
+
+/* pressed: the thumb widens; on, it keeps its far edge */
+.kit-toggle:not(:disabled):is(:active, [data-pressing="1"], .is-pressed) .kit-toggle__thumb {
+  width: calc(var(--ctl-h-sm) - var(--space-1) * .5);
+}
+
+.kit-toggle[aria-checked="true"]:not(:disabled):is(:active, [data-pressing="1"], .is-pressed) .kit-toggle__thumb {
+  translate: calc(var(--ctl-h-sm) * .7 - var(--space-1)) 0;
+}
+
+/* Structure never bounces: no press scale and no press brightness filter
+   (25-shell-motion.css gives every [data-pressing="1"] both). */
+.kit-toggle:is(:active, [data-pressing="1"], .is-pressed) {
+  transform: none;
+  filter: none;
+}
+
+/* focus: the ring on the track */
+.kit-toggle:focus-visible .kit-toggle__track,
+.kit-toggle.is-focus .kit-toggle__track {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+.kit-toggle:focus-visible {
+  outline: none;
+  transition: none;
+}
+
+/* disabled */
+.kit-toggle:disabled {
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+
+.kit-toggle:disabled .kit-toggle__track {
+  opacity: .45;
+}
+
+/* no travel on Fades only, Instant or Reduce Motion: the thumb is in place */
+html[data-motion="reduced"] .kit-toggle__thumb,
+html[data-motion="instant"] .kit-toggle__thumb {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-toggle__thumb {
+    transition: none;
+  }
+}
+
+/* ══ SLIDER ══════════════════════════════════════════════════════════════ */
+.kit-slider {
+  /* an alias of an existing token for the thumb and tick arithmetic (B5) */
+  --kit-knob: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Named stops sit in absolute boxes, so they give the row no width of their
+   own. The slider takes its container's width (a host gives it a full-width
+   place: Settings spans the row under the label) and is a size container:
+   when its track is too short for every name (under 340px, what five
+   meta-size names need), only the first, middle and last are drawn. Every
+   tick mark stays, and every name stays in aria-valuetext and the readout
+   (B3, fix round 1). */
+.kit-slider--stops {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.kit-slider__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.kit-slider__label {
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+}
+
+.kit-slider__out {
+  margin-left: auto;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  font-variant-numeric: tabular-nums;
+}
+
+.kit-slider__input {
+  display: block;
+  width: 100%;
+  height: var(--ctl-h);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.kit-slider__input::-webkit-slider-runnable-track {
+  height: var(--space-1);
+  border-radius: var(--r-pill);
+  background: linear-gradient(to right,
+    var(--accent) 0 calc(var(--kit-knob) / 2 + var(--val, 0) * (100% - var(--kit-knob))),
+    var(--sf-sunken-2) 0);
+}
+
+.kit-slider__input::-webkit-slider-thumb {
+  width: var(--kit-knob);
+  height: var(--kit-knob);
+  margin-top: calc((var(--space-1) - var(--kit-knob)) / 2);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--sf-overlay);
+  box-shadow: var(--elev-1), inset 0 0 0 1px var(--rule-strong);
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.kit-slider__input:not(:disabled):hover::-webkit-slider-thumb,
+.kit-slider__input.is-hover::-webkit-slider-thumb {
+  box-shadow: var(--elev-1), inset 0 0 0 1px var(--text-3);
+}
+
+.kit-slider__input:not(:disabled):active::-webkit-slider-thumb,
+.kit-slider__input.is-pressed::-webkit-slider-thumb {
+  box-shadow: var(--elev-2), inset 0 0 0 1.5px var(--accent);
+}
+
+.kit-slider__input:focus-visible::-webkit-slider-thumb,
+.kit-slider__input.is-focus::-webkit-slider-thumb {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* the ring is the thumb's alone: the global input/[data-action] ring
+   (00-base.css) would draw a second box around the whole track */
+.kit-slider__input:focus-visible {
+  outline: none;
+}
+
+.kit-slider__input:disabled {
+  cursor: not-allowed;
+}
+
+.kit-slider--off {
+  opacity: .45;
+}
+
+/* the stops: a short tick and the words under each, placed where the knob's
+   centre sits at that stop. The first and last align to their end. */
+.kit-slider__ticks {
+  position: relative;
+  height: calc(var(--fs-meta) * var(--lh-meta) + var(--space-2));
+  margin: calc(var(--space-1) * -1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-slider__tick {
+  position: absolute;
+  top: 0;
+  left: calc(var(--kit-knob) / 2 + var(--at) * (100% - var(--kit-knob)));
+  padding-top: var(--space-2);
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  white-space: nowrap;
+  translate: -50% 0;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.kit-slider__tick::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: var(--space-1);
+  background: var(--rule-strong);
+  content: "";
+}
+
+.kit-slider__tick:first-child {
+  left: 0;
+  translate: none;
+}
+
+.kit-slider__tick:first-child::before {
+  left: calc(var(--kit-knob) / 2);
+}
+
+.kit-slider__tick:last-child {
+  right: 0;
+  left: auto;
+  translate: none;
+}
+
+.kit-slider__tick:last-child::before {
+  right: calc(var(--kit-knob) / 2);
+  left: auto;
+}
+
+.kit-slider__tick.is-at {
+  color: var(--text);
+  font-weight: var(--fw-label);
+}
+
+@container (max-width: 340px) {
+  .kit-slider__tick:not(:first-child, :last-child, .is-mid) {
+    color: transparent;
+  }
+}
+
+/* ══ TICK ROW ════════════════════════════════════════════════════════════ */
+.kit-tick {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: var(--ctl-h-sm);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* the real checkbox, kept in the accessibility tree and focusable, drawn
+   by the box beside it */
+.kit-tick__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kit-tick__box {
+  display: grid;
+  place-items: center;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--r-pill);
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--focus-w) var(--rule-strong);
+  color: var(--inv-text);
+  transition: background-color var(--dur) var(--ease-standard),
+    box-shadow var(--dur) var(--ease-standard);
+}
+
+.kit-tick__glyph {
+  /* sized from the box (--space-4): 10px at the default density, and it
+     shrinks with the box under compact, so it never touches the edge */
+  width: calc(var(--space-4) * .625);
+  height: calc(var(--space-4) * .625);
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset var(--dur) var(--ease-enter);
+}
+
+.kit-tick__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kit-tick__hint {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  font-weight: var(--fw-body);
+  white-space: nowrap;
+}
+
+/* hover and pressed */
+.kit-tick:not(.kit-tick--off):hover .kit-tick__box,
+.kit-tick__input.is-hover + .kit-tick__box {
+  box-shadow: inset 0 0 0 var(--focus-w) var(--text-3);
+}
+
+.kit-tick:not(.kit-tick--off):active .kit-tick__box,
+.kit-tick__input.is-pressed + .kit-tick__box {
+  background: color-mix(in oklab, var(--text) 10%, transparent);
+  box-shadow: inset 0 0 0 var(--focus-w) var(--text-3);
+}
+
+/* ticked: the solid --good circle and the check, drawn in */
+.kit-tick__input:checked + .kit-tick__box {
+  background: var(--good);
+  box-shadow: none;
+}
+
+.kit-tick__input:checked + .kit-tick__box .kit-tick__glyph {
+  stroke-dashoffset: 0;
+}
+
+.kit-tick:not(.kit-tick--off):hover .kit-tick__input:checked + .kit-tick__box,
+.kit-tick__input:checked.is-hover + .kit-tick__box {
+  background: color-mix(in oklab, var(--good) 88%, var(--text));
+}
+
+.kit-tick:not(.kit-tick--off):active .kit-tick__input:checked + .kit-tick__box,
+.kit-tick__input:checked.is-pressed + .kit-tick__box {
+  background: color-mix(in oklab, var(--good) 76%, var(--text));
+}
+
+/* focus: the ring on the box */
+.kit-tick__input:focus-visible + .kit-tick__box,
+.kit-tick__input.is-focus + .kit-tick__box {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* disabled */
+.kit-tick--off {
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+
+.kit-tick--off .kit-tick__box {
+  opacity: .45;
+}
+
+/* A line drawing in is motion, not a fade: on Fades only, Instant and under
+   Reduce Motion the check is simply there (its checked offset is 0). */
+html[data-motion="reduced"] .kit-tick__glyph,
+html[data-motion="instant"] .kit-tick__glyph {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-tick__glyph {
+    transition: none;
+  }
+}
+
+/* ── the kit page's specimen stack ─────────────────────────────────────── */
+.kit-field-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.kit-field-stack > .kit-tick {
+  align-self: stretch;
+}

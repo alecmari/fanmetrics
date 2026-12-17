@@ -1,0 +1,13 @@
+/* 24-anat-u2.css — design-17 U2: Releases header stays put across modes.
+ * B08: the header actions are ONE group fixed top-right in Releases and Streams
+ * modes alike (the "Show release list" toggle is the group's first member, so
+ * every other control keeps its position when it appears). The group only drops
+ * below the title when the pane is genuinely too narrow, in both modes at once. */
+.catr > .pa-head { align-items: flex-start; }
+.catr > .pa-head .pa-head__actions { align-self: flex-start; }
+.catr > .pa-head .catr-actions { flex-wrap: nowrap; white-space: nowrap; }
+@container mus-detail (max-width: 1099px) {
+  .catr > .pa-head { flex-wrap: wrap; }
+  .catr > .pa-head .pa-head__actions { margin-left: 0; flex: 1 1 100%; }
+  .catr > .pa-head .catr-actions { flex-wrap: wrap; justify-content: flex-start; }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "clip-abc123",
+    "title": "Insane 1v5 Clutch",
+    "url": "https://www.twitch.tv/clip-abc123",
+    "viewCount": 9800,
+    "createdAt": "2026-06-10T01:30:00Z",
+    "thumbnailUrl": "https://static-cdn.jtvnw.net/clips/clip-abc123/thumb.jpg"
+  },
+  {
+    "id": "clip-def456",
+    "title": "Chat Reacts to Fail",
+    "url": "https://www.twitch.tv/clip-def456",
+    "viewCount": 4500,
+    "createdAt": "2026-06-09T23:00:00Z",
+    "thumbnailUrl": "https://static-cdn.jtvnw.net/clips/clip-def456/thumb.jpg"
+  }
+]

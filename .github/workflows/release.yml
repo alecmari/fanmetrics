@@ -1,0 +1,50 @@
+name: Release
+
+# Manual only in the public repo: signing and notarizing need your own Apple
+# and GitHub secrets (see the env block below).
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    name: Build, Sign, Notarize & Publish
+    runs-on: macos-14  # Apple Silicon runner
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          # node:sqlite (DatabaseSync) is available flagless on Node >= 24, and
+          # the suite below loads it. On Node 20 the `npm test` step could not
+          # even require the store layer, so the release gate was vacuous —
+          # matches ci.yml (N-05).
+          node-version: '24.18.1'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test + lint
+        run: |
+          npm run lint --if-present
+          npm test --if-present
+
+      - name: Build, sign, notarize & publish
+        run: npm run publish:signed
+        env:
+          # GitHub release publishing
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          # Apple Developer ID code signing (base64-encoded .p12)
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          # Apple notarization
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}

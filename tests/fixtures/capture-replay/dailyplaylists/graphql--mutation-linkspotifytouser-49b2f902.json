@@ -1,0 +1,43 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "dailyplaylists/graphql--mutation-linkspotifytouser-49b2f902",
+  "platform": "dailyplaylists",
+  "family": "graphql",
+  "role": null,
+  "source": {
+    "session": "dp-walkthrough-mel",
+    "eventIndex": 353,
+    "recordedAtMs": 1786938125198,
+    "recordedAt": "2026-08-17T03:42:05.198Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.dailyplaylists.com/graphql",
+    "urlTemplate": "api.dailyplaylists.com/graphql",
+    "pageUrl": "https://dailyplaylists.com/link/callback/?code=AQB2CM8pJ4kiB4Q0nW-cPmsn2Lyegl3Ir7yqBoXRnBwUfEFBjzBoFx6iVRED2k1xZ5GE2lBFMpokuNjAaf6cbOrZAWcdLLA9ZRdsqsQ21GGQl7-ybUOUZlIfW11Orb0-OAV0f3zW7TI79xJMz9GLzErKlsGiGTHyavpn2LgKNIYs0txWaDjr-844GIsCmBvbLhhrRL6iBoNiuoLhlOT4EyODc-Xhn3RKDNyS5M0uab2OzMXMpjAU3mCPzRVmqJAXY3e1EUh9O8JOHSp61OqwmkSoBKO8Efnp7F_RvjXZlgyYOqeCS4ff4zOQsmsCAeQqiKXFPp4fFv4l9stUg1bFRDjfqwg0hKaK1i8s001WyghJ10NmqtvadF915OmFYB3z4maUx8hAwV6KBLiTv1IPaAiz6BhBzrNHs4rZdem4Mv7zuCjAQz4Ep4iZTpM&state=34fFs29kd09&ubi=CAIQisT27oA0GiQxN2Y0ZjlhOC0yZDRkLTQ2MzEtODViMy01OWNmOGQ2NDRmYTMiJGYyMzVjZmUxLTdhNGYtNGY4OC04NDRkLTQwZjhiZjc2MzU2ODokZjIzNWNmZTEtN2E0Zi00Zjg4LTg0NGQtNDBmOGJmNzYzNTY4QhB1c2VyX2ludGVyYWN0aW9uSiRjMzc1NmIwZS0xYWUxLTQ4YWQtYTQ3Zi1mODQ5Zjc0YTI1ZWNQAA%3D%3D",
+    "postDataSummary": {
+      "bytes": 589,
+      "form": "json",
+      "shape": {
+        "query": "\n    mutation {\n      linkSpotifyToUser(spotifyAuthCode: \"AQB2CM8pJ4kiB4Q0nW-cPmsn2Lyegl3Ir7yqBoXRnBwUfEFBjzBoFx6iVRED2k1xZ5GE2lBFMpokuNjAaf6cbOrZAWcdLLA9ZRdsqsQ21GGQl7-ybUOUZlIfW11Orb0-OAV0f3zW7TI79x…"
+      }
+    },
+    "postDataReconstructed": "{\"query\":\"\\n    mutation {\\n      linkSpotifyToUser(spotifyAuthCode: \\\"AQB2CM8pJ4kiB4Q0nW-cPmsn2Lyegl3Ir7yqBoXRnBwUfEFBjzBoFx6iVRED2k1xZ5GE2lBFMpokuNjAaf6cbOrZAWcdLLA9ZRdsqsQ21GGQl7-ybUOUZlIfW11Orb0-OAV0f3zW7TI79x…\"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 334,
+    "serializedBytes": 35,
+    "recorderTruncated": false
+  },
+  "variant": "mutation-linkSpotifyToUser",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "linkSpotifyToUser": true
+    }
+  }
+}

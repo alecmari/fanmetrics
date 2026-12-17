@@ -1,0 +1,214 @@
+/*
+ * 05-provenance.css — provenance & capability primitives (v5 chart kit, Phase 3
+ * kit additions — PHASE2-PLAN section 2.3 / DESIGN-SPEC section 2 + section 4.3).
+ *
+ * Owns:
+ *   .prov-badge / .prov-glyph — the inline "source of truth" pill used next to
+ *     KPI chips and chart capture-points (provenance-badge.js).
+ *   .cap-cell — capability-matrix cells (chart-cells.js capabilityCell()); a
+ *     platform that cannot provide a metric renders as a hatch, never a zero.
+ *   .lane-row — eventLanes() swimlane row basics (chart-lanes.js).
+ *
+ * Renderer law: glyphs are SHAPE-only and color-neutral (D-2.2-4) — they use
+ * currentColor so they inherit whatever ink the caller sets, never a hardcoded
+ * hex/rgb. Sits after 00-base.css (tokens) and 05-signal.css is a sibling, not
+ * a dependency — no shared selectors.
+ *
+ * No hardcoded hex or rgb() values. No literal asterisk-slash inside comment
+ * prose (terminates the comment early and can poison the entire CSS bundle —
+ * there is a guard test for this).
+ */
+
+/* ── .prov-badge — inline pill: glyph + optional label ───────────────────── */
+.prov-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-3);
+  line-height: 1;
+}
+.prov-badge .prov-label {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+/* PD-16 — the badge is inline-flex with an INTERNAL gap and had no outside
+ * margin, so wherever it follows text in the same cell the two ran together as
+ * one token: every row of the Pitch Desk log read "2026-07-04From capture" /
+ * "2025-12-20Manual", and `.playlist-date { white-space: nowrap }` removed any
+ * chance of a wrap saving it. The separation belongs on the badge, not on each
+ * caller's template — a source mark is by definition appended to something.
+ * `:not(:first-child)` scopes it to exactly that case, so the callers where the
+ * badge LEADS its container (today/briefing.js, which supplies its own "·"
+ * separator; music/catalog-cards.js, where it is the only child of
+ * `.mc-prov-target`) are untouched. */
+.prov-badge:not(:first-child) { margin-left: var(--space-2); }
+/* One documented exception: `.rd-row` (chart-cells.js rankedDelta) is a flex
+ * container with `gap: 10px`, which already separates the badge from the delta
+ * beside it. Left alone it would read 18px — wider than any other gap in that
+ * row — so the row's own gap stays the single source of that spacing. */
+.rd-row > .prov-badge:not(:first-child) { margin-left: 0; }
+
+/* ── THE PROVENANCE FOOTER BASELINE (U4.1a ledger) ────────────────────────
+ *
+ * Every pane that states where its numbers came from ends on the same row: a
+ * glyph, an origin, and a capture stamp (components/absence.js:147-151, class
+ * `.absence-foot`). It is the one line the eye scans ACROSS panes — "is this
+ * one as fresh as that one?" — which only works if the rows share a baseline.
+ *
+ * They did not. The footer had no height of its own: it was exactly as tall as
+ * whatever it happened to contain, so a pane whose stamp wrapped, or whose
+ * glyph was the 8px `.sm` variant, or that carried no note where its neighbour
+ * did, sat a few pixels off its neighbour and the row read as ragged.
+ *
+ * The wrong fix — and the one this rule exists to prevent — is each pane
+ * padding its own footer until that pane looks right. That is a per-pane
+ * constant tuned against one screenshot; the next pane re-tunes it, and the
+ * rows drift apart again the first time a stamp gets longer.
+ *
+ * So the baseline is a TOKEN, declared once, here, beside the glyphs the row is
+ * made of. Any pane that wants a different footer rhythm changes THIS number
+ * and moves every footer together, which is the only way a shared baseline can
+ * be maintained.
+ *
+ * The number is a BORDER-BOX height, because 00-base.css:22 sets
+ * `* { box-sizing: border-box }` globally and a min-height that quietly means
+ * something different from what it says is the next bug in this same family:
+ *   1px  the rule above the footer (.absence-foot border-top)
+ * + 8px  --space-2, the footer's own padding-top
+ * + 22px the content line — the row's tallest single-line ingredient (an 11px
+ *        stamp at --lh-stamp 1.28 ≈ 14px) with room for the medium glyph to
+ *        sit centred against it
+ * = 31px
+ * A footer that legitimately needs two lines (`.absence-foot-note` wraps on its
+ * own `flex-basis: 100%`) simply grows past the minimum; this pins the FLOOR so
+ * the common single-line case is identical everywhere, it does not cap anything.
+ *
+ * This file loads before 11-absence.css, so the footer's own font/spacing rules
+ * there still win; nothing here re-declares them, only the height they sit in. */
+:root {
+  --prov-foot-min-h: 31px;
+}
+
+.absence-foot  {
+  min-height: var(--prov-foot-min-h);
+}
+
+/* ── .prov-glyph — shape-only provenance marks, pure CSS + currentColor ──── */
+.prov-glyph {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--prov-glyph-md);
+  height: var(--prov-glyph-md);
+  position: relative;
+}
+.prov-glyph.sm { width: var(--prov-glyph-sm); height: var(--prov-glyph-sm); }
+
+/* exact / api / graph → filled circle */
+.prov-glyph.exact {
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* rounded / og_likes → ring (hollow circle) */
+.prov-glyph.rounded {
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* manual entry → filled square */
+.prov-glyph.manual {
+  border-radius: 1.5px;
+  background: currentColor;
+}
+
+/* imported (CSV) → diamond, via a rotated square */
+.prov-glyph.imported {
+  background: transparent;
+}
+.prov-glyph.imported::before {
+  content: '';
+  position: absolute;
+  inset: 12.5%;
+  background: currentColor;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+/* passive capture → half-filled circle */
+.prov-glyph.passive {
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  box-sizing: border-box;
+}
+
+/* unknown → faint dashed ring, distinct from every real glyph above */
+.prov-glyph.unknown {
+  border-radius: 50%;
+  border: 1.5px dashed currentColor;
+  background: transparent;
+  box-sizing: border-box;
+  opacity: 0.6;
+}
+
+/* ── .cap-cell — capability-matrix states (chart-cells.js capabilityCell) ── */
+.cap-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-meta);
+}
+/* OE-U3: text routed through the AA-clamped -ink aliases (was: raw
+   --cap-provided/--cap-partial, i.e. --good/--warn, directly as text on
+   their own tint — fails AA in light mode). NOTE: capabilityCell() has no
+   current call site (components/chart-cells.js) — verified safe against its
+   most plausible substrate (a plain --surface card, 4.79-4.81:1); re-verify
+   against the real substrate once a caller lands. */
+.cap-cell.is-provided {
+  color: var(--cap-provided-ink);
+  background: color-mix(in oklch, var(--cap-provided) 14%, transparent);
+}
+.cap-cell.is-partial {
+  color: var(--cap-partial-ink);
+  background: color-mix(in oklch, var(--cap-partial) 14%, transparent);
+}
+/* not-provided: the established diagonal-hatch precedent (00-base.css
+   .drawer-thumb::after / .cal-cell.future) — visibly distinct from a zero,
+   never reads as "no activity". */
+.cap-cell.is-not-provided {
+  color: var(--cap-not-provided);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    color-mix(in oklch, var(--cap-not-provided) 16%, transparent) 6px 7px
+  );
+}
+
+.cap-cell-label { font-size: var(--fs-meta); }
+
+/* ── .lane-row — eventLanes() swimlane row basics ────────────────────────── */
+.lane-row {
+  display: flex;
+  align-items: center;
+}
+.lane-row-label {
+  fill: var(--text-2);
+  font-size: var(--fs-label);
+  font-weight: 500;
+}
+.lane-row-empty {
+  fill: var(--text-3);
+  font-size: var(--fs-meta);
+  font-style: italic;
+}
+.chart-lanes { display: block; }
+.lane-event { cursor: pointer; }
+.lane-event[role="button"]:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+}

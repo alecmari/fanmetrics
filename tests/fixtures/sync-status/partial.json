@@ -1,0 +1,12 @@
+{
+  "_comment": "Two publishers configured but one is silent (no lastPublishedAt) — 'partial', per-installation attribution kept distinct.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00200",
+  "lastSyncAt": "2026-08-03T11:30:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [
+    { "installationId": "owner:alec:mini", "label": "Mac mini", "lastPublishedAt": "2026-08-03T11:30:00.000Z" },
+    { "installationId": "owner:alec:mbp", "label": "MacBook Pro", "lastPublishedAt": null }
+  ],
+  "lastError": null
+}

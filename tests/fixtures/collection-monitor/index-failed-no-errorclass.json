@@ -1,0 +1,12 @@
+{
+  "_comment": "Fix round 1 finding 3: a failed run with no error object at all must resolve errorClass to the literal UNKNOWN.",
+  "runs": [
+    {
+      "commandId": "cmd-501",
+      "lifecycle": "failed",
+      "placedAt": "2026-08-03T10:15:00.000Z",
+      "platform": "tiktok",
+      "accountLabel": "Green Door Artists"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+/* styles/10-filterbar.css — shared filter toolbar layout.
+ *
+ * .fbar is the shared container class for every screen's filter toolbar.
+ * It provides a flex row for segments and a consistent gap. Per-screen CSS
+ * (20-trends.css, 20-posts.css, 20-calendar.css, 20-compare.css) overrides
+ * direction, alignment, and spacing as needed — those rules live in partials
+ * that sort AFTER this file in the bundle, so they always win the cascade.
+ *
+ * Segment wrappers (.fbar-seg) are transparent layout primitives — they carry
+ * no background, border, or shadow. Visual differentiation between segments
+ * comes from the segment CONTENT (pills, chips, selects).
+ *
+ * GUARD: never write the two-character sequence star-slash inside a comment
+ * body (CSS comment-poisoning — kills every rule after the comment).
+ */
+
+.fbar {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+

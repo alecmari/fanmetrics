@@ -1,0 +1,23 @@
+{
+  "_comment": "P2/P7 happy path — well-formed accounts+platforms, one platform pre-selected via envelope.selection.",
+  "supported": true,
+  "accounts": [
+    {
+      "id": "acct-1",
+      "name": "Sample Artist One",
+      "platforms": [
+        { "key": "acct-1:instagram", "platform": "instagram", "label": "Instagram", "enabled": true },
+        { "key": "acct-1:tiktok", "platform": "tiktok", "label": "TikTok", "enabled": false }
+      ]
+    },
+    {
+      "id": "acct-2",
+      "name": "Sample Artist Two",
+      "platforms": [
+        { "key": "acct-2:youtube", "platform": "youtube", "label": "YouTube", "enabled": true }
+      ]
+    }
+  ],
+  "selection": ["acct-1:instagram"],
+  "lastReadAt": "2026-08-03T12:00:00.000Z"
+}

@@ -1,0 +1,109 @@
+{
+  "submissions": [
+    {
+      "platformKey": "submithub",
+      "trackTitle": "Ambersignal",
+      "curatorName": "Indie Shuffle",
+      "curatorEmail": null,
+      "pitchType": "blog",
+      "status": "accepted",
+      "feedback": "Great vibe and strong hook.",
+      "dateResolved": "2025-10-03",
+      "datePitched": "",
+      "playlistName": "",
+      "playlistUrl": null,
+      "playlistSaves": null,
+      "credits": null,
+      "commentLink": null,
+      "source": "csv",
+      "payload": {
+        "country": "US",
+        "listen_time": "0:45"
+      }
+    },
+    {
+      "platformKey": "submithub",
+      "trackTitle": "Ambersignal",
+      "curatorName": "SubmitHub Radio",
+      "curatorEmail": null,
+      "pitchType": "radio",
+      "status": "rejected",
+      "feedback": "Not our format right now.",
+      "dateResolved": "2025-10-05",
+      "datePitched": "",
+      "playlistName": "",
+      "playlistUrl": null,
+      "playlistSaves": null,
+      "credits": null,
+      "commentLink": null,
+      "source": "csv",
+      "payload": {
+        "country": "CA",
+        "listen_time": "0:22"
+      }
+    },
+    {
+      "platformKey": "submithub",
+      "trackTitle": "Midnight Drive",
+      "curatorName": "The Playlist Plug",
+      "curatorEmail": null,
+      "pitchType": "playlist",
+      "status": "accepted",
+      "feedback": "Love the production.",
+      "dateResolved": "2025-11-15",
+      "datePitched": "",
+      "playlistName": "",
+      "playlistUrl": null,
+      "playlistSaves": null,
+      "credits": null,
+      "commentLink": null,
+      "source": "csv",
+      "payload": {
+        "country": "GB",
+        "listen_time": "1:30"
+      }
+    },
+    {
+      "platformKey": "submithub",
+      "trackTitle": "Midnight Drive",
+      "curatorName": "SoundCloud Blogs",
+      "curatorEmail": null,
+      "pitchType": "blog",
+      "status": "rejected",
+      "feedback": null,
+      "dateResolved": "2025-11-20",
+      "datePitched": "",
+      "playlistName": "",
+      "playlistUrl": null,
+      "playlistSaves": null,
+      "credits": null,
+      "commentLink": null,
+      "source": "csv",
+      "payload": {
+        "country": "AU",
+        "listen_time": "0:10"
+      }
+    },
+    {
+      "platformKey": "submithub",
+      "trackTitle": "No Name Track",
+      "curatorName": null,
+      "curatorEmail": null,
+      "pitchType": "other",
+      "status": "rejected",
+      "feedback": null,
+      "dateResolved": "2025-12-01",
+      "datePitched": "",
+      "playlistName": "",
+      "playlistUrl": null,
+      "playlistSaves": null,
+      "credits": null,
+      "commentLink": null,
+      "source": "csv",
+      "payload": {
+        "country": "AU"
+      }
+    }
+  ],
+  "errors": []
+}

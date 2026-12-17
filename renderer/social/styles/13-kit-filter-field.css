@@ -1,0 +1,199 @@
+/* 13-kit-filter-field.css — K4, the filter field (1.9 Plan B, Task 19;
+   components/kit/filter-field.js; mockups/1.9/design-direction.src.html
+   `.field`, `.field .count`).
+
+   THE FIELD is the mockup's .field: a row that wraps, at least --ctl-h plus
+   --space-2 tall (40px), 6px by 8px of padding, --r-ctl corners, the
+   --sf-raised-2 plane with a 1px inset --rule edge. It holds the K3 tokens
+   (not restyled here), the text input (it takes the room that is left) and
+   the count at the far end, then Clear.
+
+   States, each for the pseudo-class and the kit page's forcing class:
+   · hover (.is-hover): the edge steps to --rule-strong (the K1 plain button's
+     answer: an inset ring is an edge, not a shadow);
+   · focus (:has(.kit-filter__input:focus), .is-focus): the kit focus ring, a --focus-w
+     --interact outline at --focus-off, on the FIELD, once. The input inside
+     draws no ring of its own (the 00-base input:focus-visible ring is turned
+     off on it); the field's ring is its focus look. The caret is the real one.
+
+   THE SUGGESTIONS are the K5 list (.kit-menu, .kit-menu__item, 13-kit-menu.css):
+   the opaque overlay plane, the row height and the highlighted-row look.
+   The arrow keys' row (.is-active, the key engine's class) takes the same
+   accent tint as a hovered row, as in every K5 list. The hint is quiet
+   (--text-3, the meta size) and follows the row's ink when highlighted.
+   The list floats under the field; .kit-filter--inline (the kit page) keeps
+   it in flow. Its entrance and its fade-only twins come with .kit-menu
+   (13-kit-menu.css and 25-shell-motion.css); this partial adds no motion of
+   its own beyond the edge's tone step.
+
+   THE COUNT is the mockup's .count: the label size at the label weight,
+   --text-3, tabular figures from the roll. Tokens only
+   (tests/r19-kit-filter-field.test.js). */
+
+.kit-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.kit-filter__box {
+  position: relative;
+  min-width: 0;
+}
+
+.kit-filter__field {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space-1) * 1.5);
+  min-height: calc(var(--ctl-h) + var(--space-2));
+  padding: calc(var(--space-1) * 1.5) var(--space-2);
+  border-radius: var(--r-ctl);
+  background: var(--sf-raised-2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  cursor: text;
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.kit-filter__field:hover,
+.kit-filter__field.is-hover {
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+
+/* The ring is the INPUT's focus, drawn on the field: a focused remove button
+   or Clear inside the field draws only its own ring (one ring at a time). */
+.kit-filter__field:has(.kit-filter__input:focus),
+.kit-filter__field.is-focus {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+.kit-filter__input {
+  box-sizing: border-box;
+  flex: 1 1 calc(var(--space-8) * 2);
+  min-width: calc(var(--space-8) * 2);
+  height: var(--ctl-h-sm);
+  margin: 0;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  outline: none;
+}
+
+.kit-filter__input::placeholder {
+  color: var(--text-3);
+}
+
+/* 00-base.css rings every focused input; here the field carries the ring. */
+.kit-filter__input:focus-visible,
+.kit-filter__input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* The count and Clear wrap together, at the far end. */
+.kit-filter__end {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+}
+
+.kit-filter__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding-inline: var(--space-1);
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kit-filter__noun {
+  white-space: pre;
+}
+
+/* ── the suggestions: the K5 list, under the field ─────────────────────── */
+.kit-filter__list.kit-menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-start: 0;
+  z-index: 20;
+  min-inline-size: calc(var(--space-8) * 6);
+  max-inline-size: 100%;
+}
+
+.kit-filter--inline .kit-filter__list.kit-menu {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  margin-block-start: var(--space-1);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* A list that was already open on the last render (listHeld): no second
+   entrance. The fade twins in 25-shell-motion.css read --sa-rm-anim. */
+.kit-menu.kit-filter__list--held {
+  animation: none;
+  --sa-rm-anim: none;
+}
+
+.kit-filter__list[hidden] {
+  display: none;
+}
+
+.kit-menu .kit-filter__opt {
+  justify-content: space-between;
+}
+
+/* The arrow keys' row. Stated above 13-kit-menu.css's chosen-row rule
+   (.kit-menu .kit-menu__item[aria-selected="true"], 0,3,0, which sorts after
+   this partial): the active row carries aria-selected="true" too. */
+.kit-menu .kit-menu__item.kit-filter__opt.is-active {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+}
+
+.kit-filter__hint {
+  flex: none;
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-meta);
+  line-height: var(--lh-meta);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.kit-menu .kit-filter__opt:is(:hover, .is-hover, .is-active) .kit-filter__hint {
+  color: var(--accent-tint-ink);
+}
+
+/* ── saved views ───────────────────────────────────────────────────────── */
+/* --space-3 between tokens, so two focus rings never touch. */
+.kit-filter__views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.kit-filter__views-label {
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+}

@@ -1,0 +1,106 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/report--toptracks-artist-windowed-none-utc-43a7f5c1",
+  "platform": "amazon",
+  "family": "report",
+  "role": "report",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 206,
+    "recordedAtMs": 1786935880572,
+    "recordedAt": "2026-08-17T03:04:40.572Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://reporting.artists.amazon.com/V1/web/report/-",
+    "urlTemplate": "reporting.artists.amazon.com/V1/web/report/-",
+    "pageUrl": "https://artists.amazon.com/reports/songs",
+    "postDataSummary": {
+      "bytes": 158,
+      "form": "json",
+      "shape": {
+        "artistAsin": "B0N4SQTC4G",
+        "topTracksQueryV2": {
+          "endTime": "2026-08-17T03:04:40.307Z",
+          "resultSize": 300,
+          "startTime": "2026-08-11T00:00:00.000Z",
+          "timeZone": "UTC"
+        }
+      }
+    },
+    "postDataReconstructed": "{\"artistAsin\":\"B0N4SQTC4G\",\"topTracksQueryV2\":{\"endTime\":\"2026-08-17T03:04:40.307Z\",\"resultSize\":300,\"startTime\":\"2026-08-11T00:00:00.000Z\",\"timeZone\":\"UTC\"}}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1256,
+    "serializedBytes": 711,
+    "recorderTruncated": false
+  },
+  "variant": "topTracks--artist--windowed--none--UTC",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "topTracksInfo": {
+      "trackInfoList": [
+        {
+          "asin": "B091TKQPQS",
+          "delta": 0,
+          "globalAsin": "B091TKQPQS",
+          "listeners": 0,
+          "streams": 11
+        },
+        {
+          "asin": "B0T5LVI3M6",
+          "delta": 0,
+          "globalAsin": "B0T5LVI3M6",
+          "listeners": 0,
+          "streams": 10
+        },
+        {
+          "asin": "B0KP1DA34X",
+          "delta": 0,
+          "globalAsin": "B0KP1DA34X",
+          "listeners": 0,
+          "streams": 5
+        },
+        {
+          "asin": "B0EARRT2C6",
+          "delta": 0,
+          "globalAsin": "B0EARRT2C6",
+          "listeners": 0,
+          "streams": 4
+        },
+        {
+          "asin": "B0BHCAX0KE",
+          "delta": 0,
+          "globalAsin": "B0BHCAX0KE",
+          "listeners": 0,
+          "streams": 2
+        },
+        {
+          "asin": "T3LKM3N6RD",
+          "delta": 0,
+          "globalAsin": "B0FZH9Q210",
+          "listeners": 0,
+          "streams": 2
+        },
+        {
+          "asin": "B0DNKLRFQG",
+          "delta": 0,
+          "globalAsin": "B0DNKLRFQG",
+          "listeners": 0,
+          "streams": 1
+        },
+        {
+          "asin": "B0DNKNRCPB",
+          "delta": 0,
+          "globalAsin": "B0DNKNRCPB",
+          "listeners": 0,
+          "streams": 1
+        }
+      ]
+    }
+  }
+}

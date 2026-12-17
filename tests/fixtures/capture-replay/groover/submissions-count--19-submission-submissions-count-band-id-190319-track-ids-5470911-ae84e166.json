@@ -1,0 +1,56 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/submissions-count--19-submission-submissions-count-band-id-190319-track-ids-5470911-ae84e166",
+  "platform": "groover",
+  "family": "submissions-count",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 1135,
+    "recordedAtMs": 1786937758393,
+    "recordedAt": "2026-08-17T03:35:58.393Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/submission/submissions/count/?band_id=190319&track_ids=5470911",
+    "urlTemplate": "groover.co/core/submission/submissions/count/",
+    "pageUrl": "https://groover.co/en/band/dashboard/?page=0&track=5470911",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 542,
+    "serializedBytes": 213,
+    "recorderTruncated": false
+  },
+  "variant": "submission-submissions-count--band_id=190319&track_ids=5470911",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "opportunities": {
+      "shared": 0,
+      "share_promise": 0,
+      "contacted": 0,
+      "feedbacks": 3,
+      "pending": 0,
+      "expired": 0
+    },
+    "campaigns": [
+      {
+        "campaign_id": 389406,
+        "count": 1
+      },
+      {
+        "campaign_id": 617228,
+        "count": 1
+      },
+      {
+        "campaign_id": 127050,
+        "count": 1
+      }
+    ]
+  }
+}

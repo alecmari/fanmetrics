@@ -1,0 +1,41 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-v1-artist-permissions--artist-5vwbadudh8ryktypdkpx06-permissions-df041122",
+  "platform": "spotify",
+  "family": "aux-v1-artist-permissions",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 564,
+    "recordedAtMs": 1786934856174,
+    "recordedAt": "2026-08-17T02:47:36.174Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/s4x-insights-api/v1/artist/dlcBTt8hKFL2r8D17YJlBf/permissions",
+    "urlTemplate": "generic.wg.spotify.com/s4x-insights-api/v1/artist/dlcBTt8hKFL2r8D17YJlBf/permissions",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/music/releases",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 160,
+    "serializedBytes": 132,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-permissions",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "uri": "spotify:artist:dlcBTt8hKFL2r8D17YJlBf",
+    "permissions": [
+      "STATS_AUDIENCE",
+      "STATS_RELEASES",
+      "STATS_UPCOMING",
+      "STATS_PLAYLISTS"
+    ]
+  }
+}

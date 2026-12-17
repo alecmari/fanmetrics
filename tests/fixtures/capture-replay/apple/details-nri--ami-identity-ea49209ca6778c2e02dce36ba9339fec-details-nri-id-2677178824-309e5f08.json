@@ -1,0 +1,435 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/details-nri--ami-identity-ea49209ca6778c2e02dce36ba9339fec-details-nri-id-2677178824-309e5f08",
+  "platform": "apple",
+  "family": "details-nri",
+  "role": "details-nri",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 370,
+    "recordedAtMs": 1786936501556,
+    "recordedAt": "2026-08-17T03:15:01.556Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/catalog/ami:identity:ea49209ca6778c2e02dce36ba9339fec/details/nri?id=2677178824",
+    "urlTemplate": "artists.apple.com/api/measure/catalog/ami:identity:ea49209ca6778c2e02dce36ba9339fec/details/nri",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/your-music/song/2677178824?period=ltd&sortKey=plays&sortOrder=desc&sortKey=plays&sortOrder=desc",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2753,
+    "serializedBytes": 8782,
+    "recorderTruncated": false
+  },
+  "variant": "ami:identity:ea49209ca6778c2e02dce36ba9339fec-details-nri--id=2677178824",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "total": 6,
+      "offset": 0,
+      "limit": null,
+      "results": [
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "September (feat. Ava Lindqvist) - Single",
+          "release": "2026-05-08T00:00:00Z",
+          "playlistName": "September (feat. Ava Lindqvist) - Single",
+          "artwork": "https://is3-ssl.mzstatic.com/image/thumb/Music211/v4/93/d1/d7/93d1d761-aa57-9bf2-eb51-3eb799841a34/787615054356.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#E1D8D8",
+          "traits": [
+            "STANDARD"
+          ],
+          "trackCount": 1,
+          "trackNumber": 0,
+          "isSingle": true,
+          "adamId": "2077261776",
+          "songs": [
+            {
+              "contentType": "AUDIO",
+              "contentSource": "CATALOG",
+              "storefronts": [],
+              "name": "September (feat. Ava Lindqvist)",
+              "release": "2026-05-08T00:00:00Z",
+              "playlistName": "September (feat. Ava Lindqvist) - Single",
+              "artwork": "https://is3-ssl.mzstatic.com/image/thumb/Music211/v4/93/d1/d7/93d1d761-aa57-9bf2-eb51-3eb799841a34/787615054356.jpg/{w}x{h}{c}.jpg",
+              "bgColor": "#E1D8D8",
+              "traits": [
+                "STANDARD"
+              ],
+              "trackCount": 0,
+              "trackNumber": 1001,
+              "isSingle": true,
+              "adamId": "6446360802",
+              "contentIds": [
+                6446360802
+              ],
+              "amiId": "a7bba169c89bd2497b7dc3e70884d5d6",
+              "position": 1,
+              "disc": 1,
+              "release_week_plays": 0
+            }
+          ],
+          "contentIds": [
+            2077261776
+          ],
+          "amiId": "2e42c392a6ad1ba38194cb44b91affbe",
+          "release_week_plays": 0
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "Come Around Again - Single",
+          "release": "2026-02-27T00:00:00Z",
+          "playlistName": "Come Around Again - Single",
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/09/d5/d7/09d5d78d-c1f9-cd38-5fdc-da6261cb2657/849458406652.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#E1D9D8",
+          "traits": [
+            "STANDARD"
+          ],
+          "trackCount": 1,
+          "trackNumber": 0,
+          "isSingle": true,
+          "adamId": "2685235143",
+          "songs": [
+            {
+              "contentType": "AUDIO",
+              "contentSource": "CATALOG",
+              "storefronts": [],
+              "name": "Come Around Again",
+              "release": "2026-02-27T00:00:00Z",
+              "playlistName": "Come Around Again - Single",
+              "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/09/d5/d7/09d5d78d-c1f9-cd38-5fdc-da6261cb2657/849458406652.jpg/{w}x{h}{c}.jpg",
+              "bgColor": "#E1D9D8",
+              "traits": [
+                "STANDARD"
+              ],
+              "trackCount": 0,
+              "trackNumber": 1001,
+              "isSingle": true,
+              "adamId": "7843216849",
+              "contentIds": [
+                7843216849
+              ],
+              "amiId": "07862130522937f5198123e3db0dc2d5",
+              "position": 1,
+              "disc": 1,
+              "release_week_plays": 0
+            }
+          ],
+          "contentIds": [
+            2685235143
+          ],
+          "amiId": "83397bed62885160a9bcbb33df50cc33",
+          "release_week_plays": 0
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "Middle of Nowhere - Single",
+          "release": "2026-01-16T00:00:00Z",
+          "playlistName": "Middle of Nowhere - Single",
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/44/d1/ea/44d1ea9c-f922-4752-846e-649eda35179d/753898844015.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#181C22",
+          "traits": [
+            "STANDARD"
+          ],
+          "trackCount": 1,
+          "trackNumber": 0,
+          "isSingle": true,
+          "adamId": "8721797631",
+          "songs": [
+            {
+              "contentType": "AUDIO",
+              "contentSource": "CATALOG",
+              "storefronts": [],
+              "name": "Middle of Nowhere",
+              "release": "2026-01-16T00:00:00Z",
+              "playlistName": "Middle of Nowhere - Single",
+              "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/44/d1/ea/44d1ea9c-f922-4752-846e-649eda35179d/753898844015.jpg/{w}x{h}{c}.jpg",
+              "bgColor": "#181C22",
+              "traits": [
+                "STANDARD"
+              ],
+              "trackCount": 0,
+              "trackNumber": 1001,
+              "isSingle": true,
+              "adamId": "1512888057",
+              "contentIds": [
+                1512888057
+              ],
+              "amiId": "861c6b117af1564f6f82940a04ca6119",
+              "position": 1,
+              "disc": 1,
+              "release_week_plays": 0
+            }
+          ],
+          "contentIds": [
+            8721797631
+          ],
+          "amiId": "dc3a1704299e5ecc3cc97f59954e777e",
+          "release_week_plays": 0
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "Paper Lanterns - Single",
+          "release": "2025-12-05T00:00:00Z",
+          "playlistName": "Paper Lanterns - Single",
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#3882CA",
+          "traits": [
+            "STANDARD"
+          ],
+          "trackCount": 1,
+          "trackNumber": 0,
+          "isSingle": true,
+          "adamId": "2342742008",
+          "songs": [
+            {
+              "contentType": "AUDIO",
+              "contentSource": "CATALOG",
+              "storefronts": [],
+              "name": "Paper Lanterns",
+              "release": "2025-12-05T00:00:00Z",
+              "playlistName": "Paper Lanterns - Single",
+              "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "bgColor": "#3882CA",
+              "traits": [
+                "STANDARD"
+              ],
+              "trackCount": 0,
+              "trackNumber": 1001,
+              "isSingle": true,
+              "adamId": "2677178824",
+              "contentIds": [
+                2677178824
+              ],
+              "amiId": "2403763dccc3a7e1a6b92a9a8a5f20c7",
+              "position": 1,
+              "disc": 1,
+              "selected": true,
+              "release_week_plays": 952
+            }
+          ],
+          "contentIds": [
+            2342742008
+          ],
+          "amiId": "5e3fb09af50cb965fe9a30b8426131b7",
+          "compareToAlbums": [
+            4166992990
+          ],
+          "selectedAlbum": true,
+          "compareToSongs": [
+            2677178824
+          ],
+          "selected": true,
+          "release_week_plays": 952
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "Amber Signal - Single",
+          "release": "2025-09-19T00:00:00Z",
+          "playlistName": "Amber Signal - Single",
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music211/v4/91/49/47/914947ee-f5f2-98de-6d75-d54037f461aa/779181158648.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#000000",
+          "traits": [
+            "STANDARD"
+          ],
+          "trackCount": 1,
+          "trackNumber": 0,
+          "isSingle": true,
+          "adamId": "4166992990",
+          "songs": [
+            {
+              "contentType": "AUDIO",
+              "contentSource": "CATALOG",
+              "storefronts": [],
+              "name": "Amber Signal",
+              "release": "2025-09-19T00:00:00Z",
+              "playlistName": "Amber Signal - Single",
+              "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music211/v4/91/49/47/914947ee-f5f2-98de-6d75-d54037f461aa/779181158648.jpg/{w}x{h}{c}.jpg",
+              "bgColor": "#000000",
+              "traits": [
+                "STANDARD"
+              ],
+              "trackCount": 0,
+              "trackNumber": 1001,
+              "isSingle": true,
+              "adamId": "4405538623",
+              "contentIds": [
+                4405538623
+              ],
+              "amiId": "904887a91ae884af81d9ab066e7cd68e",
+              "position": 1,
+              "disc": 1,
+              "release_week_plays": 0
+            }
+          ],
+          "contentIds": [
+            4166992990
+          ],
+          "amiId": "0719c4b7d2a9602f5be65823fe36a31a",
+          "release_week_plays": 0
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "The Daydreamer - EP",
+          "release": "2025-02-28T00:00:00Z",
+          "playlistName": "The Daydreamer - EP",
+          "artwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#171921",
+          "traits": [
+            "STANDARD"
+          ],
+          "trackCount": 5,
+          "trackNumber": 0,
+          "isSingle": false,
+          "adamId": "2949482412",
+          "songs": [
+            {
+              "contentType": "AUDIO",
+              "contentSource": "CATALOG",
+              "storefronts": [],
+              "name": "The Daydreamer",
+              "release": "2025-02-28T00:00:00Z",
+              "playlistName": "The Daydreamer - EP",
+              "artwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+              "bgColor": "#171921",
+              "traits": [
+                "STANDARD"
+              ],
+              "trackCount": 0,
+              "trackNumber": 1001,
+              "isSingle": false,
+              "adamId": "7537586343",
+              "contentIds": [
+                7537586343
+              ],
+              "amiId": "a4e9b0434ec2baf03c46835c2bf11369",
+              "position": 1,
+              "disc": 1,
+              "release_week_plays": 0
+            },
+            {
+              "contentType": "AUDIO",
+              "contentSource": "CATALOG",
+              "storefronts": [],
+              "name": "Marlow",
+              "release": "2025-02-28T00:00:00Z",
+              "playlistName": "The Daydreamer - EP",
+              "artwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+              "bgColor": "#171921",
+              "traits": [
+                "STANDARD"
+              ],
+              "trackCount": 0,
+              "trackNumber": 1002,
+              "isSingle": false,
+              "adamId": "8982229535",
+              "contentIds": [
+                8982229535
+              ],
+              "amiId": "367786a25fa91e3afef6f5e4a9d2c398",
+              "position": 2,
+              "disc": 1,
+              "release_week_plays": 0
+            },
+            {
+              "contentType": "AUDIO",
+              "contentSource": "CATALOG",
+              "storefronts": [],
+              "name": "Rooms I Outgrew",
+              "release": "2025-02-28T00:00:00Z",
+              "playlistName": "The Daydreamer - EP",
+              "artwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+              "bgColor": "#171921",
+              "traits": [
+                "STANDARD"
+              ],
+              "trackCount": 0,
+              "trackNumber": 1003,
+              "isSingle": false,
+              "adamId": "7847842740",
+              "contentIds": [
+                7847842740
+              ],
+              "amiId": "8a9cc91dc03404e2aa18d06c3498dc1a",
+              "position": 3,
+              "disc": 1,
+              "release_week_plays": 0
+            },
+            {
+              "contentType": "AUDIO",
+              "contentSource": "CATALOG",
+              "storefronts": [],
+              "name": "Watch the Clock",
+              "release": "2025-02-28T00:00:00Z",
+              "playlistName": "The Daydreamer - EP",
+              "artwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+              "bgColor": "#171921",
+              "traits": [
+                "STANDARD"
+              ],
+              "trackCount": 0,
+              "trackNumber": 1004,
+              "isSingle": false,
+              "adamId": "5064773936",
+              "contentIds": [
+                5064773936
+              ],
+              "amiId": "8dba63e8f7a1bddec50d7629ce130cee",
+              "position": 4,
+              "disc": 1,
+              "release_week_plays": 0
+            },
+            {
+              "contentType": "AUDIO",
+              "contentSource": "CATALOG",
+              "storefronts": [],
+              "name": "Pantomime",
+              "release": "2025-02-28T00:00:00Z",
+              "playlistName": "The Daydreamer - EP",
+              "artwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+              "bgColor": "#171921",
+              "traits": [
+                "STANDARD"
+              ],
+              "trackCount": 0,
+              "trackNumber": 1005,
+              "isSingle": false,
+              "adamId": "1740246045",
+              "contentIds": [
+                1740246045
+              ],
+              "amiId": "6591175fd8b56b30f36af9e09fffdac2",
+              "position": 5,
+              "disc": 1,
+              "release_week_plays": 0
+            }
+          ],
+          "contentIds": [
+            2949482412
+          ],
+          "amiId": "9531e61bd35d5ee5f2838b7ea1825d6a",
+          "release_week_plays": 0
+        }
+      ]
+    },
+    "messages": []
+  }
+}

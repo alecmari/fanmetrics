@@ -1,0 +1,38 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/band-stats--03-band-190319-stats-9f2a9c60",
+  "platform": "groover",
+  "family": "band-stats",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 735,
+    "recordedAtMs": 1786937706899,
+    "recordedAt": "2026-08-17T03:35:06.899Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/band/band/190319/stats/",
+    "urlTemplate": "groover.co/core/band/band/{n}/stats/",
+    "pageUrl": "https://groover.co/en/band/dashboard/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 426,
+    "serializedBytes": 60,
+    "recorderTruncated": false
+  },
+  "variant": "band-190319-stats",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "feedbacks": 38,
+    "share_promise": 1,
+    "shared": 10,
+    "contacted": 0
+  }
+}

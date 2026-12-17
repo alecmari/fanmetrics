@@ -1,0 +1,107 @@
+/*
+ * 05-service-viz.css — VISUAL-FIRST-17 service vocabulary
+ * (components/service-viz.js, docs/v5-redesign/VISUAL-FIRST-17.md).
+ * Tokens only. Segment colour is the theme-tuned --pf-* paint token, passed in
+ * as --sv-c; width as --sv-w. 12px floor.
+ */
+
+/* ── brand colours: the --svc-* declarations live in 01-tokens.css (moved
+   there by the raw-value gate, same selectors and values). ── */
+
+/* ── logo ─────────────────────────────────────────────────────────────── */
+.sv-logo {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+  border-radius: var(--r-pill);
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.sv-logo--dim { opacity: 0.32; filter: grayscale(0.6); }
+.sv-logo--behind { box-shadow: 0 0 0 1.5px var(--sf-raised), 0 0 0 3px var(--warn); }
+.sv-logo--stale { box-shadow: 0 0 0 1.5px var(--sf-raised), 0 0 0 3px var(--text-3); }
+
+/* ── standalone freshness mark ────────────────────────────────────────── */
+.sv-fresh {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  vertical-align: middle;
+}
+.sv-fresh--behind { background: var(--warn); }
+.sv-fresh--stale { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-3); }
+
+/* ── chip: logo + number ──────────────────────────────────────────────── */
+.sv-chip { display: inline-flex; min-width: 0; }
+.sv-chip-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: var(--fs-label);
+  color: var(--text);
+}
+/* legend tick: the segment's colour, a short bar before the logo */
+.sv-chip-t {
+  flex: none;
+  width: 3px;
+  height: 12px;
+  border-radius: var(--r-pill);
+  background: var(--sv-c, var(--text-3));
+}
+.sv-chip-k { color: var(--text-2); }
+.sv-chip-v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; }
+.sv-chip-s { color: var(--text-3); font-size: var(--fs-label); }
+.sv-chip--out .sv-chip-v { color: var(--text-3); font-weight: 400; }
+
+/* ── stacked service bar ──────────────────────────────────────────────── */
+.sv-bar { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.sv-bar-row { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.sv-bar-track {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+  gap: 1px;
+}
+.sv-bar-track--empty { opacity: 0.6; }
+.sv-bar-seg {
+  flex: 0 0 var(--sv-w, 0%);
+  min-width: 3px;
+  background: var(--sv-c, var(--text-3));
+  transition: flex-basis var(--dur-fast) var(--ease);
+}
+.sv-bar-seg:first-child { border-radius: var(--r-pill) 0 0 var(--r-pill); }
+.sv-bar-seg:last-child { border-radius: 0 var(--r-pill) var(--r-pill) 0; }
+.sv-bar-seg:only-child { border-radius: var(--r-pill); }
+/* Two reds side by side: a wider gap so the edge stays clear. */
+.sv-bar-seg:is([data-svc="applemusic"], [data-svc="youtubemusic"], [data-svc="youtube"], [data-svc="soundcloud"])
+  + .sv-bar-seg:is([data-svc="applemusic"], [data-svc="youtubemusic"], [data-svc="youtube"], [data-svc="soundcloud"]) { margin-left: 1px; }
+.sv-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+}
+.sv-more { color: var(--text-3); font-size: var(--fs-label); cursor: help; }
+
+/* ── coverage logo row ────────────────────────────────────────────────── */
+.sv-cov { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.sv-cov-logos { display: inline-flex; align-items: center; gap: 4px; }
+.sv-cov-n {
+  color: var(--text-2);
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-label);
+}
+.sv-cov-n--part { color: var(--text); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-logo, .sv-bar-seg { transition: none; }
+}

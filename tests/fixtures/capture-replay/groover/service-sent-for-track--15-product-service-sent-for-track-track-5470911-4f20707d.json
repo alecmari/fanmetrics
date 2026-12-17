@@ -1,0 +1,33 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/service-sent-for-track--15-product-service-sent-for-track-track-5470911-4f20707d",
+  "platform": "groover",
+  "family": "service-sent-for-track",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-2",
+    "eventIndex": 255,
+    "recordedAtMs": 1786937867703,
+    "recordedAt": "2026-08-17T03:37:47.703Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/product/service/sent_for_track/?track=5470911",
+    "urlTemplate": "groover.co/core/product/service/sent_for_track/",
+    "pageUrl": "https://groover.co/en/band/dashboard/?page=2&submission=2303806",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 366,
+    "serializedBytes": 2,
+    "recorderTruncated": false
+  },
+  "variant": "product-service-sent_for_track--track=5470911",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": []
+}

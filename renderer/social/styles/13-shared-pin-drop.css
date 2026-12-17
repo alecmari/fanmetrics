@@ -1,0 +1,9 @@
+/* 13-shared-pin-drop.css — the Reports row while a pinned number is dragged
+   over it (1.9 Plan D, Group 0, Task 5; core/pin-report.js marks the row
+   .is-pin-target). The ring is the focus ring's: the same width, colour and
+   offset, so the row reads as "this takes it". No motion of its own. */
+
+[data-nav-id="reports"].is-pin-target {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}

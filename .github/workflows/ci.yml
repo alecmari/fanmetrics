@@ -1,0 +1,66 @@
+name: CI
+
+# Gate every push and PR on the test suite + a CSS-staleness check. Until now
+# the only workflow (release.yml) ran tests on `v*` tags only, so nothing gated
+# merges (TEST-STRATEGY §3).
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests + CSS staleness
+    runs-on: ubuntu-latest
+    env:
+      # The renderer tests stub electron via require.cache, so the real binary
+      # isn't needed — skip the heavy/flaky downloads.
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          # node:sqlite (DatabaseSync) is available flagless on Node >= 24.
+          node-version: '24.18.1'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install a system word list
+        # The app reads /usr/share/dict/words to tell city names from ordinary
+        # words in comments. macOS ships it; this runner image does not.
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq wamerican
+
+      - name: Dependency audit (advisory)
+        # Advisory only — surfaces new high-severity production-dependency
+        # advisories without blocking the merge. --omit=dev excludes build-time
+        # tooling (electron-builder etc.); reachable transitive vulns are pinned
+        # via the `overrides` block in package.json.
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+
+      - name: Lint (informational)
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Test
+        run: npm test
+
+      - name: CSS staleness guard
+        # styles.css is GENERATED from renderer/social/styles/**. Rebuild and fail
+        # if it changed — i.e. a partial was edited without `npm run build:css`.
+        run: |
+          npm run build:css
+          if ! git diff --exit-code -- renderer/social/styles.css; then
+            echo "::error::styles.css is stale. Run 'npm run build:css' and commit the result."
+            exit 1
+          fi

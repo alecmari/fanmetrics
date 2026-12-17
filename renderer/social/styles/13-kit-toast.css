@@ -1,0 +1,155 @@
+/* 13-kit-toast.css — K10, the toast with a countdown line (1.9 Plan B,
+   Task 13; components/kit/toast.js; mockups/1.9/design-direction.src.html
+   ".toast").
+
+   THE FACE: the inverse plane (--inv, ink --inv-text), 40px tall
+   (--ctl-h + --space-2), radius --r-lg (the mockup's 12px), the glyph, the
+   words, then the action. It sizes to its words up to the space it is given.
+   core/toast.js draws this face as the content layer of the glass host it
+   always had (.sa-toast.lg in 95-toast.css), which keeps the placement, the
+   arrival and the leaving.
+
+   KINDS: the glyph tells the kind and its tone repeats it. Info is the muted
+   inverse ink; success is --inv-good, its tick drawn once over --dur; warn is
+   amber; error is the only red. On the inverse plane amber and red are mixed
+   a third of the way to the inverse ink so they read in both themes.
+
+   THE ACTION is the kit button (sm, plain). It is not restyled: the face
+   restates the plane tokens a plain button reads (--sf-raised-2, --rule,
+   --rule-strong, --sf-overlay, --sf-sunken, --text), as the inverse card
+   does, so the button draws on the inverse plane. Its focus ring is the kit
+   ring (--interact).
+
+   THE COUNTDOWN LINE: one element along the foot, a transform (scaleX from
+   --toast-left, normally 1, to 0) from the start edge, linear, over
+   --toast-ms, set inline per toast to the toast's duration. It reports the
+   time left, so it is the one duration that is not one of the five speeds
+   (recorded in tests/r19-b-motion.test.js). It runs once, never loops. The
+   line is accent ink mixed towards the inverse ink, the mockup's
+   --inv-accent without a new token. Under Fades only, Instant and macOS
+   Reduce Motion the line is not drawn and the seconds left show as mono
+   text instead. On the kit page .is-held holds a counting line part spent
+   and .is-reduced shows the Reduce Motion face.
+
+   Tokens only (tests/r19-kit-toast.test.js). */
+
+.kit-toast {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-2) + var(--space-1) / 2);
+  min-height: calc(var(--ctl-h) + var(--space-2));
+  max-width: 100%;
+  padding: 0 calc(var(--space-1) * 1.5) 0 var(--space-3);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--inv);
+  color: var(--inv-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+  /* The plane a plain kit button reads, restated for the inverse plane. */
+  --text: var(--inv-text);
+  --text-2: var(--inv-text-2);
+  --sf-raised-2: var(--inv-2);
+  --sf-overlay: color-mix(in oklab, var(--inv-text) 12%, var(--inv-2));
+  --sf-sunken: var(--inv);
+  --rule: transparent;
+  --rule-strong: var(--inv-rule);
+}
+
+/* No action: the words get the same room at both ends. */
+.kit-toast:not(:has(button)) {
+  padding-inline-end: var(--space-3);
+}
+
+.kit-toast__glyph {
+  display: inline-flex;
+  flex: none;
+  color: var(--inv-text-2);
+}
+
+.kit-toast__glyph > svg {
+  display: block;
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.kit-toast--success .kit-toast__glyph { color: var(--inv-good); }
+.kit-toast--warn .kit-toast__glyph { color: color-mix(in oklab, var(--warn) 70%, var(--inv-text)); }
+.kit-toast--error .kit-toast__glyph { color: color-mix(in oklab, var(--bad) 70%, var(--inv-text)); }
+
+/* The success tick draws once (the receipt); where motion is off it is there. */
+.kit-toast__tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: kit-toast-tick var(--dur) var(--ease-standard) both;
+}
+
+@keyframes kit-toast-tick {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.kit-toast__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-block: var(--space-2);
+}
+
+/* The seconds left: drawn only where the line is not. The toast's own face
+ * with tabular figures, not the mono face: a mono space is a full figure wide
+ * and "8 s" read as "8  s". */
+.kit-toast__secs {
+  display: none;
+  flex: none;
+  font-size: var(--fs-stamp);
+  font-variant-numeric: tabular-nums;
+  color: var(--inv-text-2);
+}
+
+.kit-toast__line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: calc(var(--space-1) / 2);
+  background: color-mix(in oklab, var(--accent) 72%, var(--inv-text));
+  transform-origin: left center;
+  transform: scaleX(var(--toast-left, 1));
+  pointer-events: none;
+}
+
+.kit-toast--count .kit-toast__line {
+  animation: kit-toast-drain var(--toast-ms) linear forwards;
+}
+
+@keyframes kit-toast-drain {
+  from { transform: scaleX(var(--toast-left, 1)); }
+  to { transform: scaleX(0); }
+}
+
+/* The kit page: a counting line held part spent. */
+.kit-toast.is-held .kit-toast__line {
+  animation: none;
+}
+
+/* Fades only, Instant, and the kit page's Reduce Motion face: no line, the
+   seconds as text. */
+html[data-motion="reduced"] .kit-toast__line,
+html[data-motion="instant"] .kit-toast__line,
+.kit-toast.is-reduced .kit-toast__line {
+  display: none;
+}
+
+html[data-motion="reduced"] .kit-toast__secs,
+html[data-motion="instant"] .kit-toast__secs,
+.kit-toast.is-reduced .kit-toast__secs {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-toast__line { display: none; }
+  .kit-toast__secs { display: inline; }
+}

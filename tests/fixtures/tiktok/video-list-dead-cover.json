@@ -1,0 +1,43 @@
+{
+  "data": {
+    "videos": [
+      {
+        "id": "7300000000000099001",
+        "video_description": "Post with dead cover URL",
+        "create_time": 1710504000,
+        "like_count": 5000,
+        "comment_count": 42,
+        "view_count": 100000,
+        "share_count": 200,
+        "cover_image_url": "https://p16-sign-va.tiktokcdn.com/expired-cover.jpg?policy=EXPIRED_POLICY_TOKEN"
+      },
+      {
+        "id": "7300000000000099002",
+        "video_description": "Post with no cover URL at all",
+        "create_time": 1710417600,
+        "like_count": 3200,
+        "comment_count": 28,
+        "view_count": 65000,
+        "share_count": 130,
+        "cover_image_url": ""
+      },
+      {
+        "id": "7300000000000099003",
+        "video_description": "Post with null cover URL",
+        "create_time": 1710331200,
+        "like_count": 2100,
+        "comment_count": 18,
+        "view_count": 42000,
+        "share_count": 85,
+        "cover_image_url": null
+      }
+    ],
+    "cursor": 0,
+    "has_more": false
+  },
+  "error": {
+    "code": "ok",
+    "message": "",
+    "log_id": "test_log_id_006"
+  }
+}

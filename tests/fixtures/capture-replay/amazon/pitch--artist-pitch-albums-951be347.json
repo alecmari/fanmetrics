@@ -1,0 +1,41 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/pitch--artist-pitch-albums-951be347",
+  "platform": "amazon",
+  "family": "pitch",
+  "role": "pitch",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 101,
+    "recordedAtMs": 1786935851200,
+    "recordedAt": "2026-08-17T03:04:11.200Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://control.artists.amazon.com/V1/web/artist/pitch/albums",
+    "urlTemplate": "control.artists.amazon.com/V1/web/artist/pitch/albums",
+    "pageUrl": "https://artists.amazon.com/reports/overview",
+    "postDataSummary": {
+      "bytes": 27,
+      "form": "json",
+      "shape": {
+        "artistAsin": "B0N4SQTC4G"
+      }
+    },
+    "postDataReconstructed": "{\"artistAsin\":\"B0N4SQTC4G\"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 544,
+    "serializedBytes": 15,
+    "recorderTruncated": false
+  },
+  "variant": "artist-pitch-albums",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "releases": []
+  }
+}

@@ -1,0 +1,779 @@
+/* styles/20-content.css — Content screen partial (S6-C0 scaffold + S6-C3
+ * comment-intelligence body + FB reaction ladder + S6-C4 post-detail extras
+ * + TASK 4-CSS V5 flat-section pass).
+ *
+ * S6-C0 owns ONLY the pill-chrome/body-rhythm wrapper around the three
+ * merged sections (screens/content/view.js). Library's content is styled by
+ * 20-posts.css and the conditional Post pill by 20-post-detail.css — those
+ * are NOT touched or duplicated here (source screens are read-only reuse
+ * this unit, mirrors 20-music.css's own documented posture).
+ * S6-C3 ADDS: the real Comments pill body (comments-view.js's
+ * renderCommentIntelBody — .cmi-*) and the FB reaction three-state honesty
+ * ladder (.rxn-*) that Content wraps around the verbatim Post-detail body.
+ * S6-C4 ADDS: post-extras.js's own wrap-around sections — the metric-header
+ * extras strip (.pxt-header-extras, pin button + engagement-source note),
+ * the Evidence expandable (.pxt-ev-*), and the cohort-comparison chart
+ * (.pxt-cohort-*).
+ * TASK 4-CSS (OVERNIGHT-SHELL-REDESIGN unit 4): every `.card`+`.card-title`
+ * heading block comments-view.js/post-extras.js used to render is now the
+ * shared flat `section()` (components/section-grammar.js, styled once in
+ * 07-section-grammar.css — `.sg-*`, NOT re-authored here). This partial's
+ * OWN card-shell rules for those retired wrappers (.cmi-rxn-card/-head,
+ * .pxt-evidence-card, .pxt-cohort-card) are removed as dead — the JS no
+ * longer emits them (verified: grepped every content/*.js file). Radii
+ * tokens resolved to the four ratified names (--radius-control/-region/
+ * -overlay/-round) — no legacy aliases (--radius-sm/-md/-pill/etc) added or
+ * kept as new consumers here. Zero Fraunces in this file (the Content
+ * screen's one authorized anchor, .pd-anchor, lives in 20-post-detail.css —
+ * that partial isn't Fraunces-budget-gated by the design gate's naming
+ * convention, since it doesn't match `20-<screen-dir-name>.css`).
+ * This partial OWNS: .ctnt-body, .cmi-*, .rxn-*, .pxt-*.
+ * Explicitly NOT redefined here (shared primitives, 00-base.css + earlier
+ * partials): .page, .page-head, .segmented / .seg, .card, .chart-empty,
+ * .badge, .prov-glyph, .cmt-handle, .cmt-heart, .pin-btn.
+ * ZERO hardcoded hex — every color is a theme var or a color-mix on one; px
+ * only for type sizes/radii off the existing scale (matches 20-data.css's/
+ * 20-music.css's own documented convention for this kind of merge-shell
+ * partial).
+ */
+
+/* ============ 1. COMMENT INTELLIGENCE (S6-C3, D3) ============ */
+
+/* ============ 2. FB REACTION HONESTY LADDER (S6-C3, D3) ============
+ * TASK 4-CSS: the old .cmi-rxn-card/.cmi-rxn-head card-shell + Fraunces
+ * `.card-title.flush` header is retired — comments-view.js's
+ * renderReactionLadder now wraps every one of its three states in the
+ * shared flat section() (07-section-grammar.css owns the head/hairline).
+ * The data-quality provenance dot that used to sit in that header now opens
+ * a small meta line, `.rxn-quality`, at the top of the section body. */
+
+/* ============ 3. POST-DETAIL EXTRAS (S6-C4, D4) ============ */
+
+.pxt-src-note { display: flex; align-items: center; gap: var(--space-2); }
+
+.pxt-ev-val {
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* ===========================================================================
+ * U-30 — THE CONTENT CHASSIS (overnight renderer port).
+ *
+ * CONTRACT: CONTENT-CALENDAR.html:188-193 (the exclusion-blend sliding pill),
+ * :195-215 (the layout and the five panes), :716-728 (the one filter bar),
+ * :596-605 (the drill-down rail).
+ *
+ * Rules this block obeys:
+ *   - Manifested token names only. No hardcoded hex, no literal duration, no
+ *     literal easing, so the chassis follows the owner accent and both theme
+ *     ladders for free.
+ *   - A9: NO GLASS in the content plane, over a scrolling table, or over a
+ *     chart canvas. The panes are flat surfaces.
+ *   - Every rule is scoped under .ctnt-chassis so nothing here can reach the
+ *     three legacy sections this partial already styles above.
+ * =========================================================================== */
+
+/* ── POLISH ITER-1 · L05 · B150 — THE 1360px CAP IS AN ORPHAN HERE ──────────
+ * DESIGN-STANDARD §3 ("no orphan max-width caps (the 1360px-cap class)";
+ * "wide windows get more content, not more margin").
+ * MEASURED BEFORE (rig, seeded profile, l05-before.log): `.page.ctnt-chassis`
+ * x=40 w=1360 at 1440; x=280 w=1360 at 1920; x=320 w=1360 at 2000 — 560px
+ * (29%) and 640px (32%) of the window became empty backdrop, while the table
+ * pane stayed 1020px wide and the calendar grid 850px at every viewport.
+ * ROOT CAUSE: view.js wraps the chassis in the shared `.page` class, whose
+ * app-wide `max-width:1360px; margin:0 auto` (00-base.css) is the single-
+ * column reading cap. This screen is not a reading column — it is a
+ * three-pane workbench whose own contract (CONTENT-CALENDAR.html:195-215)
+ * draws edge-to-edge, and both CONTENT-REFINED.html and CONTENT-CALENDAR.html
+ * render uncapped, so the cap is below the mockup floor as well as below §3.
+ * Same fix, same shape and same scoping as `.page.expl-chassis` already
+ * carries in 20-explore.css (OSB-4) — nothing outside Content changes. */
+.page.ctnt-chassis { max-width: none; }
+
+.ctnt-chassis {
+  display: grid;
+  /* OSB-2/FR-12: a 4th `auto` row for the in-body Library|Comments|Post
+   * switch (`.ctnt-subnav`, view.js's `_renderSectionSwitch`), which is now
+   * the chassis's own first child — the filter bar, the pane grid and the
+   * refnote keep their original three rows, shifted down one. */
+  grid-template-rows: auto auto auto;
+  /* 2026-09-24 optimize-16 Scroll K: no `height:100%` / `minmax(0,1fr)` — the
+   * chassis is no longer a fixed-height frame; it grows with its content and
+   * `main.content` is the one scroll plane (see the Scroll K block below). */
+}
+/* 2026-09-24 optimize-16 (owner item 20): the fourth `auto` row that held the
+ * #content-refnote strip is gone — the note now closes the right rail inside
+ * its own padding (view.js REFNOTE), so nothing sits on the panel's bottom
+ * edge. The pane row is the last row, and the region's bottom corners move
+ * onto `.ctnt-page` below. */
+.ctnt-chassis .ctnt-page { border-radius: 0 0 var(--r-md) var(--r-md); }
+
+/* FR-13 FUNCTIONAL FIX 1 (a `.view-wrap{height:100%}` pin that made the
+ * panes scroll on their own) — RETIRED 2026-09-24 optimize-16 Scroll K. The
+ * owner's 1.6 plan is one scroll plane per screen; the pin is gone and
+ * `.view-wrap` is a plain block again, as on every other route. */
+.ctnt-chassis[data-panes="1"] .ctnt-page {
+  display: grid;
+  min-height: 0;
+  /* `clip`, not `hidden`: it still trims the plate to its rounded corners but
+   * creates no scroll container, so `.ctnt-detail`'s `position: sticky`
+   * resolves against `main.content` rather than dying inside this box. */
+  overflow: clip;
+}
+/* 2026-09-24 optimize-16 Scroll K — ONE SCROLL PLANE (owner 1.6 plan).
+ * SUPERSEDES FR-13's fixed-height frame and its per-pane `overflow-y:auto`.
+ * That shape gave this screen up to three independent scrollers side by side
+ * — the 15,000px post grid, the detail, the right rail — so the trackpad
+ * chained unpredictably and two scrollbars sat next to each other. Now:
+ *   · every `.ctnt-pane` flows; the grid, the table and the calendar scroll
+ *     with `main.content`, the one plane (scroll-keeper owns its position);
+ *   · `.ctnt-detail` — the open post's detail + the right rail, one wrapper
+ *     (view.js) — is the ONE allowed secondary scroller: sticky within the
+ *     plane with its own bounded height. It is the Photos/Mail reading pane:
+ *     the list moves, the thing you are reading stays put.
+ * THE DEAD-PORT RULE (measured live 2026-09-24): no secondary scroller here
+ * sets `overscroll-behavior: contain`. A contained `overflow:auto` box with
+ * nothing to scroll (a short post, a short rail) does NOT hand the wheel on —
+ * it swallows it, so the plane froze under the pointer. Uncontained, a
+ * secondary scrolls itself while it can and the next gesture reaches the
+ * plane. */
+.ctnt-chassis[data-panes="1"] .ctnt-pane {
+  overflow-y: visible;
+  min-height: 0;
+}
+.ctnt-chassis[data-panes="1"] .ctnt-detail {
+  /* subgrid: the detail spans the page's remaining tracks and hands them to
+   * #content-middle / #content-side, so the posts view keeps its exact
+   * 0.5fr / 1fr / rail proportions (and table/calendar their 1fr / rail). */
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  max-height: var(--chrome-col-h); /* Rail Q: one chrome inset (03-sidebar.css) */
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* B151 (P0) — THE CONTENT PLANE IS A SURFACE, NOT THE BACKDROP.
+ * DESIGN-STANDARD §1.2 (content plane = "ink on paper", opaque, never
+ * atmosphere) + §1.1 (the backdrop is atmosphere, not information).
+ * MEASURED BEFORE: of the five `.ctnt-pane` nodes only #content-thumbrail and
+ * #content-side computed a fill (oklch(0.982 0.0025 60) = --sf-raised); the
+ * centre three — the post dossier, the 400-row table and the calendar grid —
+ * computed `rgba(0,0,0,0)`, so the app's densest data read directly on the
+ * drifting gradient field between two plated siblings. The CONTENT-REFINED
+ * mockup plates the centre pane, so this was below the floor too.
+ * The plate is put on `.ctnt-page` as well as on the panes: the page is the
+ * continuous ground of the whole workbench (so a pane that shrink-wraps —
+ * see #content-middle below — never exposes backdrop under itself), and each
+ * pane repeats the same token so no pane can be transparent by omission.
+ * Token, not literal: --sf-raised carries both mode ladders. */
+.ctnt-chassis .ctnt-page,
+.ctnt-chassis .ctnt-pane { background: var(--sf-raised); }
+
+/* B150 — SPEND THE RECOVERED WIDTH.
+ * With the cap gone the middle pane alone absorbed every recovered pixel and
+ * the creative rail stayed frozen at 352px / two 152.5px card columns at every
+ * viewport (§3: "wide windows get more content, not more margin"). The rail
+ * track is now `minmax(352px, 0.5fr)`: at 1440 the flex share resolves below
+ * its own 352px floor, so the 1440 layout is byte-identical to before; at
+ * 1920/2000 it grows into a third card column (see #content-tgrid,
+ * 22-content-posts.css). The table's POST column and the calendar grid absorb
+ * their share automatically (`<col>` with no width; 7 × 1fr). */
+/* F-16: the rail measure is the shared workbench property (08-workbench.css),
+ * not a literal typed here. Same 340px, one owner. */
+.ctnt-page.view-posts { grid-template-columns: minmax(352px, 0.5fr) minmax(0, 1fr) var(--wb-rail-w); }
+.ctnt-page.view-table { grid-template-columns: minmax(0, 1fr) var(--wb-rail-w); }
+.ctnt-page.view-cal   { grid-template-columns: minmax(0, 1fr) var(--wb-rail-w); }
+.ctnt-page.view-posts #content-calpane,
+.ctnt-page.view-posts #content-tablepane { display: none; }
+.ctnt-page.view-table #content-thumbrail,
+.ctnt-page.view-table #content-middle,
+.ctnt-page.view-table #content-calpane { display: none; }
+.ctnt-page.view-cal #content-thumbrail,
+.ctnt-page.view-cal #content-middle,
+.ctnt-page.view-cal #content-tablepane { display: none; }
+
+.ctnt-chassis #content-thumbrail {
+  border-right: 1px solid var(--rule);
+  background: var(--sf-raised);
+  padding: var(--space-4) var(--space-3);
+}
+/* B158 — THE DETAIL PANE'S DEAD BAND.
+ * DESIGN-STANDARD §3 ("no dead bands; vertical whitespace >80px between
+ * siblings needs a reason").
+ * MEASURED BEFORE: pane top 206 / bottom 820 with its last child ending at
+ * 669 — deadPx 151 at 1440, 330 at 1920 and 500 at 2000 — and
+ * `paneScrollH === paneClientH`, so the gap was not a scroll runway either:
+ * the pane was stretched to the grid row and simply ran out of dossier.
+ * FIX (the finding's own "at minimum"): stop stretching. `align-self:start`
+ * makes the pane shrink-wrap its dossier and `max-height:100%` keeps the
+ * independent-scroll contract intact for a long post (the pane still owns its
+ * own scrollTop — see the data-panes rule above). Because `.ctnt-page` now
+ * carries the same content-plane fill (B151), the column below the dossier is
+ * still paper, not backdrop — the surface is continuous, only the empty
+ * runway is gone. */
+.ctnt-chassis #content-middle {
+  padding: var(--space-5) var(--space-6) var(--space-8);
+  min-width: 0;
+  align-self: start;
+  max-height: 100%;
+}
+/* ── WAVE-4 LIVE-QA · D2 — RULED: THE SIDE PANE KEEPS SCROLL + FILL ──────────
+ *
+ * THE FINDING (Table view, live): `#content-side` is stretched to the whole
+ * `minmax(0, 1fr)` pane row and painted `--sf-raised` for all of it, while the
+ * rail's level-1 result summary is ~445px tall. The painted remainder grows
+ * 1:1 with the window — 457px at a 1200px viewport.
+ *
+ * TWO CANDIDATE FIXES WERE ON THE TABLE. The plate could wrap its content
+ * (`align-self: start; max-height: 100%`, the shape `#content-middle` 8 lines
+ * above already uses), or the pane could keep its own scroll-and-fill
+ * semantics. RULING: it keeps them, and here is the reasoning, because the
+ * measurement is real and the conclusion is not the obvious one.
+ *
+ * 1. B151 (:490-504) plates `.ctnt-page` AND every `.ctnt-pane` on the SAME
+ *    token, and its own note says why: "so a pane that shrink-wraps ... never
+ *    exposes backdrop under itself." The paint under a short rail is therefore
+ *    `--sf-raised` whether this pane stretches or wraps. The finding measured
+ *    a BOX, not a colour difference — shrink-wrapping removes nothing a viewer
+ *    can see.
+ *
+ * 2. What it would remove is visible: this pane's `border-left` IS the
+ *    workbench's column boundary between the table and the rail. A shrink-
+ *    wrapped pane ends that rule at 445px and leaves the column unruled for
+ *    the rest of the window. That trades an invisible dead box for a visible
+ *    broken one, in all three view modes (the boundary sits at a different
+ *    grid line in `view-posts` than in `view-table`/`view-cal`, so it cannot
+ *    simply be re-hung on a sibling).
+ *
+ * 3. `#content-middle`'s precedent does NOT transfer. That pane carries no
+ *    border, and it shrink-wraps a DOSSIER whose absence is the whole point of
+ *    the finding it fixed. This pane is a rail: a full-height column is its
+ *    identity here and in every other workbench in this tree (`.mus-rail`,
+ *    `.ctnt-thumbrail`).
+ *
+ * 4. The `[data-panes="1"]` contract (:478-484) gives every `.ctnt-pane`
+ *    `overflow-y: auto; min-height: 0` against a bounded row. Stretched, that
+ *    is satisfied natively. `align-self: start` takes the pane out of the
+ *    bounded row and forces a `max-height: 100%` to re-supply the bound — more
+ *    machinery, to preserve a contract the current shape already honours.
+ *
+ * So: no geometry change. The invariant this ruling DEPENDS on — that the page
+ * and the pane carry the same plate token, which is what makes the stretch
+ * invisible — is pinned by tests/content-side-plate-continuity.test.js. If a
+ * future edit ever un-plates `.ctnt-page`, this stretch becomes real dead
+ * paint and the ruling has to be revisited; the test is what will say so. */
+.ctnt-chassis #content-side {
+  border-left: 1px solid var(--rule);
+  background: var(--sf-raised);
+  padding: var(--space-4) var(--space-4) var(--space-8);
+}
+.ctnt-chassis #content-calpane { padding: var(--space-5) var(--space-6) var(--space-8); min-width: 0; }
+/* B173 — the calendar's 850px inner cap was the reason every day cell measured
+ * 116×96 at 1440, at 1920 AND at 2000 (§3 width discipline). It is a second
+ * orphan cap inside the one B150 removes: seven columns of `1fr` inside an
+ * 850px box can only ever be 116px wide. Uncapped, the grid fills its pane and
+ * the cells take their height from the ratio instead of a constant (see
+ * 22-content-cal.css `.cell`). */
+.ctnt-chassis #content-calpane .inner { max-width: none; margin: 0; }
+/* B160 (companion) — the top padding moves from the SCROLLPORT to its inner
+ * wrapper. Chromium anchors a sticky offset to the scroll container's CONTENT
+ * box, so with `padding-top` on the pane itself the pinned header row sat 20px
+ * below the pane's top edge and a 20px sliver of each passing row scrolled
+ * through the gap above it (measured: pane y=260 / pinned th y=280, and the
+ * bleed is visible in shots-l05-sticky/sticky-crop.png). With the pane's top
+ * padding at zero the header pins flush to the pane edge and every row passes
+ * behind it; `#content-tableinner` re-supplies the identical rhythm step, so
+ * nothing about the resting layout changes. */
+.ctnt-chassis #content-tablepane { padding: 0 var(--space-5) var(--space-8); min-width: 0; }
+.ctnt-chassis #content-tableinner { padding-top: var(--space-5); }
+
+/* B162 (part 2), superseded 2026-09-24 optimize-16 — the honesty footer is no
+ * longer a band under the panes. It is a quiet sentence at the foot of the
+ * right rail, inside that pane's padding: body face, sentence case, the
+ * meta size — not a tracked uppercase mono kicker. */
+.ctnt-chassis .ctnt-refnote {
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule-faint);
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+}
+
+.ctnt-tbar {
+  border-bottom: 1px solid var(--rule);
+  padding: var(--space-2) var(--space-5) var(--space-3);
+  background: var(--sf-base);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+/* The inline info trigger. A real button, so it is keyboard reachable — an
+ * unreachable reason is the same failure as no reason at all. */
+.ctnt-tbar .ico,
+.ctnt-chassis .ico {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  cursor: pointer;
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  line-height: 1;
+}
+.ctnt-tbar .ico:hover,
+.ctnt-chassis .ico:hover { color: var(--text); }
+
+/* The honesty chips (`.ctnt-scopes .nchip`) are retired — 2026-09-24
+ * optimize-16 moved their three facts behind the one `scope` ⓘ beside the
+ * count (filters.js `_count`), so their rules went with them. */
+
+.ctnt-chassis [data-action]:focus-visible  {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* The caption search box (.ctnt-search-input) is retired: 1.9 Plan D
+ * Content Task 4 made Caption a token of the one K4 filter field. */
+
+/* ---------- #tbar2 · TABLE-ONLY CONTROLS (CONTENT-CALENDAR.html:524-541) ----
+ * Sort and threshold, directly under the shared bar and separated from it by a
+ * hairline. Persona / platform / account / window are NOT here: they govern all
+ * three views and live in the row above, where they stay reachable from the
+ * table. Narrowing to one platform is a FILTER, never something the reader is
+ * asked to achieve by sorting and scanning 400 rows.
+ *
+ * The row is emitted in every view and only DISPLAYS in the table view, so the
+ * toolbar's own height changes with the view rather than the node appearing
+ * and disappearing from the document. */
+.ctnt-tbar2 {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  min-width: 0;
+  padding-top: var(--space-2);
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--rule-faint);
+}
+.ctnt-tbar2.on { display: flex; }
+.ctnt-tbar2 .fgroup { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.ctnt-tbar2 .flabel {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+  margin-right: 2px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.ctnt-tbar2 .sep { width: 1px; height: 17px; background: var(--rule); margin: 0 1px; }
+.ctnt-tbar2 .fabsent {
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  border: 1px dashed var(--rule);
+  border-radius: var(--r-pill);
+  padding: 3px 9px;
+}
+.ctnt-tbar2 .schip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-label);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+  color: var(--text-2);
+  background: var(--sf-raised-2);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+              background-color var(--dur-fast) var(--ease);
+}
+.ctnt-tbar2 .schip:hover { border-color: var(--rule-strong); color: var(--text); }
+.ctnt-tbar2 .schip.on {
+  border-color: var(--accent-border);
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+  font-weight: 550;
+}
+/* .ar is a directional glyph (▴/▾), not text — the kicker size classes it
+   with its sibling mono micro-marks in this bar rather than a bespoke 8px. */
+.ctnt-tbar2 .schip .ar {
+  font-family: var(--font-sans);
+  font-size: var(--fs-kicker);
+  color: inherit;
+}
+/* the threshold ladder reads as ONE control: metric picker, then the steps */
+.ctnt-tbar2 .thladder {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  background: var(--sf-raised);
+}
+.ctnt-tbar2 .thladder .schip {
+  border-color: transparent;
+  background: none;
+  padding: 2px 9px;
+  font-family: var(--font-num, var(--font-sans));
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+}
+.ctnt-tbar2 .thladder .schip.on {
+  background: var(--accent-tint);
+  border-color: var(--accent-border);
+}
+
+/* ---------- the three-view tab track ----------
+ * RECORDED DEVIATION D-W4C-1 (W4-close, CONTENT lane) — the artifact's
+ * `mix-blend-mode: exclusion` label trick is RETIRED here, and the selected
+ * fill moves from the free-floating `.pill` sibling onto the selected tab
+ * itself. Three reasons, in order of weight:
+ *
+ *   1. THE A11Y FLOOR. The blend painted every label `oklch(1 0 0)` (pure
+ *      white) and relied on the compositor to invert it. axe cannot composite,
+ *      so it measured the DECLARED ink against the nearest painted ancestor
+ *      and reported all three tabs as critical `color-contrast` failures in
+ *      BOTH themes — measured 1.11:1 on light (white on `--sf-base`) and
+ *      1.12:1 on dark (white on the `--text` pill). The contrast floor is not
+ *      on the ballot (owner ruling, 58b71697), and no ink that is legible only
+ *      after a blend step can ever be audited.
+ *   2. THE PILL WAS ALREADY MISALIGNED. `.pill` was `width: 33.3333%` of the
+ *      track, but the three labels (Posts / Table / Calendar) are of unequal
+ *      width — the artifact solved that with a measured `offsetLeft`/
+ *      `offsetWidth` script, which D-U30-6 recorded as un-portable to a
+ *      string renderer. Painting the fill on the tab element makes the
+ *      selected chip fit its own label exactly, which is what the artifact's
+ *      measured script was for.
+ *   3. NOTHING ANIMATED WAS LOST. `.pill`'s `transform` transition never
+ *      played: a view switch re-renders the whole chassis from a string
+ *      (`#content-xtabs` is not an island and no handler patches it), so the
+ *      track is destroyed and recreated with the new `data-active` and the
+ *      transition has no start value to spring from.
+ *
+ * `data-active` stays on the track — it is the state marker the chassis
+ * contract test pins, and it stays truthful whether or not CSS reads it.
+ * Both ink pairs are AA by measurement: `--text-2` on `--sf-base` = 7.30:1
+ * light / 9.16:1 dark; `--sf-base` on `--text` = 16.31:1 light / 17.51:1 dark.
+ *
+ * The same blend defect is present verbatim in `.mus-subnav .xtabs`
+ * (20-music.css:481) — out of this lane's write scope, reported to the tests/
+ * + Music lane rather than fixed here. */
+/* U6.6 · MATERIAL MOVED OUT — the same edit, and the same one-home rule, that
+   owner ruling 2026-08-20 item 10 already applied to this file's `.ctnt-subnav`
+   twin and to `.mus-subnav`. This track was the last segmented sub-nav still
+   painting its own opaque plate (`background: var(--sf-base)` + a `--rule`
+   hairline); the fill and the hairline now come from the `.xcap` glass capsule
+   that wraps it, so the two descriptions of one surface become one.
+   `flex: none` goes with them: `.tinrow` is a grid now (above), the capsule is
+   its middle track, and a flex shorthand on a grid item's CHILD was inert. */
+.ctnt-tbar .xtabs {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--r-pill);
+  padding: 3px;
+  isolation: isolate;
+}
+.ctnt-tbar .xtabs .tab {
+  position: relative;
+  z-index: 2;
+  font-size: var(--fs-body);
+  padding: 5px 20px;
+  cursor: pointer;
+  color: var(--text-2);
+  background: transparent;
+  border-radius: var(--r-pill);
+  font-weight: 550;
+  user-select: none;
+  transition: color var(--dur-fast) var(--ease-standard),
+              background-color var(--dur-fast) var(--ease-standard);
+}
+.ctnt-tbar .xtabs .tab:hover { color: var(--text); }
+.ctnt-tbar .xtabs .tab[aria-selected="true"] {
+  background: var(--text);
+  color: var(--sf-base);
+}
+.ctnt-tbar .xtabs .tab[aria-selected="true"]:hover { color: var(--sf-base); }
+.ctnt-tbar .xtabs .tab:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+  border-radius: var(--r-pill);
+}
+/* U6.6 · the liquid indicator's geometry for this track — see 20-music.css's
+ * twin block for the box, the handover gate and the ownership boundary. */
+.ctnt-tbar .xtabs .tab-liquid {
+    /* THE FILL. Same split 02-shell-topbar.css makes for the shell's own
+   * indicator (`#tabs .tab-liquid { background: var(--sel) }` lives there, its
+   * rim and sheen in 96-glass.css): the numbered partial owns the fill, the
+   * glass file owns the decoration. The value is the ONE selected treatment the
+   * owner's 2026-08-23 convergence ruled for all four segmented sub-navs — an
+   * OPAQUE tint mixed into the control plane's own rung, never an alpha wash,
+   * because §2's Finder/Safari rule forbids a translucent fill on a translucent
+   * capsule. Byte-identical to the fill the selected tab carries in the no-JS
+   * fallback below, so the handover changes WHERE the fill is, never what it
+   * looks like. */
+  background: color-mix(in oklab, var(--accent) 14%, var(--plane-control));
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 0;
+  border-radius: var(--r-pill);
+  transform-origin: 0 50%;
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.ctnt-tbar .xtabs[data-liquid="on"] .tab-liquid { opacity: 1; }
+.ctnt-tbar .xtabs[data-liquid-travel="1"] .tab-liquid { will-change: transform; }
+/* THE HANDOVER, FILL HALF (its ring and sheen are withdrawn in 96-glass.css's
+ * U6.6 section, on the same gate). One extra attribute over the selected-tab
+ * rule above, so the indicator is the only fill on screen. */
+.ctnt-tbar .xtabs[data-liquid="on"] .tab[aria-selected="true"] { background: transparent; }
+
+/* ---------- the drill-down rail ---------- */
+/* 1.9 Plan D, Content Task 12a: the rail's pieces on the kit. The host frame
+ * is the kit card, the Back control the kit button (its own six states), each
+ * level-3 figure and level 1's counts a kit stat. Same width, same levels.
+ * Spacing and radii here come from --space-* and --r-* only. */
+.ctnt-chassis #content-side .ctnt-railcard { margin-bottom: var(--space-3); }
+.ctnt-chassis #content-side [data-action="rback"] {
+  margin-bottom: var(--space-4);
+  max-width: 100%;
+}
+.ctnt-chassis .ctnt-railstats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-3);
+}
+.ctnt-chassis .ctnt-rail__empty { font-size: var(--fs-body); color: var(--text-2); margin: 0; }
+.ctnt-chassis .railnote {
+  border: 1px dashed var(--rule);
+  border-radius: var(--r-sm);
+  padding: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  background: var(--sf-raised-2);
+}
+.ctnt-chassis .dttl { font-size: var(--fs-num); font-weight: 650; color: var(--text); line-height: 1.35; }
+.ctnt-chassis .dsub { font-size: var(--fs-label); color: var(--text-3); margin-top: var(--space-1); }
+.ctnt-chassis .dstates { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-2); }
+.ctnt-chassis .dstates .sc {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: calc(var(--space-1) / 2) var(--space-2);
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+}
+.ctnt-chassis .dstates .sc.nc { border-style: dashed; color: var(--text-3); }
+.ctnt-chassis .dstates .sc.ok { border-color: var(--accent-border); color: var(--accent-tint-ink); background: var(--accent-tint); }
+.ctnt-chassis .dstates .sc.warn { border-color: var(--warn); color: var(--warn); }
+.ctnt-chassis .dsec {
+  font-family: var(--font-sans);
+  font-size: var(--fs-kicker);
+  color: var(--text-3);
+  margin: var(--space-4) 0 var(--space-2);
+}
+.ctnt-chassis .dhero .kit-cover { inline-size: 100%; block-size: auto; border-radius: var(--r-md); }
+.ctnt-chassis .dhero .kit-cover__img { block-size: auto; }
+.ctnt-chassis .caption { font-size: var(--fs-body); line-height: 1.5; color: var(--text-2); white-space: pre-wrap; margin: 0; }
+.ctnt-chassis .caption--none { color: var(--text-3); }
+.ctnt-chassis .caption .tag { color: var(--accent); }
+.ctnt-chassis .ctnt-railfigs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3) var(--space-2); }
+.ctnt-chassis .ctnt-railfig { min-width: 0; }
+
+/* A typed dash. It is dotted-underlined and carries its own reason, so it can
+ * never be mistaken for a captured zero. */
+.ctnt-chassis .nd {
+  color: var(--text-3);
+  border-bottom: 1px dotted var(--rule-strong);
+  cursor: help;
+}
+.ctnt-chassis .note {
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  border-left: 2px solid var(--rule);
+  padding-left: var(--space-2);
+  margin: var(--space-2) 0;
+}
+.ctnt-chassis .note--tight { margin: calc(var(--space-1) / -2) 0 var(--space-2); }
+.ctnt-chassis .figprov {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  margin-bottom: var(--space-2);
+}
+.ctnt-chassis .figprov .g { font-family: var(--font-mono); }
+.ctnt-chassis .figprov.unk { border-bottom: 1px dashed var(--rule); padding-bottom: var(--space-1); }
+.ctnt-chassis .dlink {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  border: 1px solid var(--rule);
+  background: var(--sf-raised-2);
+  color: var(--text-2);
+  border-radius: var(--r-pill);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-label);
+  cursor: pointer;
+}
+.ctnt-chassis .dlink:hover { border-color: var(--rule-strong); color: var(--text); }
+.ctnt-chassis .drow.gap { display: flex; gap: var(--space-2); align-items: center; color: var(--text-3); font-size: var(--fs-label); }
+.ctnt-chassis .drow.gap .rail { flex: none; color: var(--text-3); }
+
+/* A pane whose renderer has not registered yet draws the SHARED typed-absent
+ * block (components/absence.js's sectionErrorState) — same as a missing rail
+ * level. It needs no private chrome here; the private pane-absent block this
+ * file used to carry is retired (Register A6). */
+
+/* ── WIDE-WIDTH PANE BUDGET — OWNER RULING 2026-08-20 item 8 ────────────────
+   "Screens using the 3-panel layout waste space; tighten inter-panel gutters
+   and outer margins at wide widths so panels use the width."
+
+   (The audit note lives in 20-music.css, where the one real gutter is.)
+   WHAT THE AUDIT FOUND, recorded because it narrows the fix. There is no
+   shared 3-panel grid in this tree: Content (`.ctnt-page.view-posts`) and
+   Music (`.mus-page--3`) are the only genuine three-track grids, and Explore
+   (`.xpage`) and Connections (`.cnx-cols`) are two-track main+rail. Three of
+   the four already run at gap 0 with hairline-separated, self-padding panes —
+   there is no gutter left to tighten there. The one real gutter is Music's
+   --space-5, cut a rung below.
+
+   The actual waste is the FIXED TRACK: every one of these grids pins its rail
+   at exactly 340px, so every pixel a 2560px window adds lands in one column
+   while the rail keeps the measure it was given for a 1360px page. Past
+   1600px the fixed tracks are allowed to grow with `clamp()` — a share of the
+   surplus, not all of it — so the surplus is spread across the panes instead
+   of pooling in the middle. Below 1600px nothing changes at all, and every
+   existing narrowing breakpoint still wins by source order.
+   ────────────────────────────────────────────────────────────────────────── */
+@media (min-width: 1600px) {
+  .ctnt-page.view-posts {
+    grid-template-columns: minmax(352px, 0.5fr) minmax(0, 1fr) var(--wb-rail-w-wide);
+  }
+  .ctnt-page.view-table,
+  .ctnt-page.view-cal { grid-template-columns: minmax(0, 1fr) var(--wb-rail-w-wide); }
+}
+
+@media (max-width: 1420px) {
+  .ctnt-page.view-posts { grid-template-columns: 300px minmax(0, 1fr) 300px; }
+}
+/* A148: CONTENT-CALENDAR.html:220-229 SHRINKS the rail at its own 1180px
+ * breakpoint (`216px minmax(0,1fr) 264px`) — it never deletes it. Only the
+ * contract's separate 900px breakpoint (:230-235) collapses to one column,
+ * and even there the rail survives as a full-width band, never `display:
+ * none`. `#content-thumbrail { display:none }` here left the card grid — the
+ * ONLY control that fires `pick` — unreachable below 1080px with no
+ * affordance to replace it (owner defect: the middle/side panes froze on
+ * whatever creative was selected before the resize). Ported the contract's
+ * own shrunk figure at this tier's existing threshold; the contract's
+ * separate single-column collapse below ~900px is NOT ported here (see this
+ * unit's report — that is a real gap for a workspace narrower than this
+ * tier's own minimum, but a full single-column reflow crosses into this
+ * chassis's `data-panes="1"` independent-scroll architecture, which is a
+ * bigger and more central decision than this fix). */
+@media (max-width: 1080px) {
+  .ctnt-page.view-posts { grid-template-columns: 216px minmax(0, 1fr) 264px; }
+}
+
+/* F4 (PORT POLISH, port-20260818): CONTENT-CALENDAR.html:232-236 — the
+ * single-column stack A148 (above) explicitly deferred. The contract:
+ *   @media (max-width:900px) {
+ *     #page.view-posts, #page.view-cal, #page.view-table
+ *       { grid-template-columns:minmax(0,1fr); }
+ *     #side { border-left:none; border-top:1px solid var(--hairline); }
+ *     #thumbrail { border-right:none; border-bottom:1px solid var(--hairline); }
+ *   }
+ * — riding on the 1180px tier's earlier `body{overflow:auto;height:auto;
+ * display:block}` (:222), which disarms the mockup's own non-scrolling-frame
+ * shape. This tree's equivalent of that frame is `[data-panes="1"]`'s
+ * independent-scroll chassis (:359-368 above) — A148 named turning it off as
+ * "a bigger and more central decision than this fix" and this unit is that
+ * decision. It mirrors the identical disarm the Music screen's own 1100px
+ * breakpoint already ships for the same architecture (20-music.css:677-701,
+ * itself a documented RE-VERIFY FINDING 2 fix) — same defect, same shape, one
+ * tier lower because Content's rail starts narrower.
+ * No stacking rule is needed for "rail becomes a full-width band above the
+ * middle pane": `.ctnt-page`'s children are already DOM-ordered thumbrail →
+ * middle → tablepane → calpane → side (screens/content/view.js:249-253), so
+ * collapsing to one grid column lays Posts out as rail, then middle, then
+ * side for free — table/cal collapse the same way to tablepane/calpane above
+ * side. */
+@media (max-width: 900px) {
+  .ctnt-page.view-posts,
+  .ctnt-page.view-table,
+  .ctnt-page.view-cal { grid-template-columns: minmax(0, 1fr); }
+
+  /* The disarm: release the fixed-height independent-scroll frame back to
+   * the document scroller (`main.content`, 00-base.css `.content{overflow-y:
+   * auto}`), exactly as 20-music.css:688-700 does for `.mus-chassis`. */
+  .view-wrap:has(> .route-workbench__content > .page.ctnt-chassis) { height: auto; }
+  .page.ctnt-chassis { display: block; height: auto; }
+  .ctnt-chassis[data-panes="1"] .ctnt-page { overflow: visible; }
+  .ctnt-chassis[data-panes="1"] .ctnt-pane {
+    overflow-y: visible;
+    min-height: 0;
+  }
+  /* Scroll K: stacked, the detail is just the next band of the plane. */
+  .ctnt-chassis[data-panes="1"] .ctnt-detail {
+    grid-column: auto;
+    display: block;
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  /* :234-235 — the rail's border moves from the vertical edge it no longer
+   * has to the horizontal edge against the pane it now stacks above. */
+  .ctnt-chassis #content-side {
+    border-left: none;
+    border-top: 1px solid var(--rule);
+  }
+  .ctnt-chassis #content-thumbrail {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+/* ===========================================================================
+ * POLISH ITER-1 · lane L15 — hit-target pass (B174).
+ *
+ * dom-sweep's tiny-hit-target flags every `.ico` info trigger on Content
+ * (toolbar, pane headers, calendar, table) at 15x11px, two at 10x10px, on
+ * every route x viewport. `.ico`'s own declarations (here and in
+ * 22-content-table.css, which this lane does not own) never set `position` or
+ * a `::before`, so an invisible padded hit box can be layered on from here
+ * with no risk of being overridden by the more specific table-row rules that
+ * load after this file — same non-conflicting-property technique as
+ * 00-base.css's L15 block. Scoped to `.ctnt-tbar`/`.ctnt-chassis` (matching
+ * the existing owning selectors) so it never reaches an unrelated `.ico`
+ * outside Content. */
+.ctnt-tbar .ico,
+.ctnt-chassis .ico {
+  position: relative;
+}
+.ctnt-tbar .ico::before,
+.ctnt-chassis .ico::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.ctnt-chassis .dhero--tile { height: 180px; border-radius: var(--r-md); overflow: hidden; }

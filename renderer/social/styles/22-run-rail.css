@@ -1,0 +1,207 @@
+/* styles/22-run-rail.css — U-62 · the 30-day run rail, a SHARED primitive.
+ *
+ * Contract: CONNECTIONS-REFINED.html :215-232 (`.rail` / `.axis` / `.wk` /
+ * `.cap` / `.rdot` / `.capearly` / `.early` / `.ends` / `.railfoot`) and
+ * :380-381 (the collector-node card's overrides).
+ *
+ * NAMING. The artifact's top-level class is `.rail`, which is ALREADY OWNED
+ * app-wide — `styles/20-today.css:716` declares `.rail { display: grid }` for
+ * the Today board. Adopting it verbatim would silently restyle that screen, so
+ * this primitive owns `.runrail` and `.runrail-foot`, and every inner element
+ * (`.axis` `.wk` `.rdot` `.early` `.cap` `.capearly` `.ends` `.bad` `.none`)
+ * is declared ONLY as a descendant of one of those two — the same containment
+ * rule U-10 used for `#pop .ph/.pl/.g` and U-60 for `.cnxb`. The inner names
+ * are the artifact's, unchanged.
+ *
+ * COLOUR MAPPING (artifact literal → live token). Zero hardcoded values:
+ *   --hairline   → --hairline            --accent (#1f6f5c, success) → --good
+ *   --hairline2  → a weaker mix of --hairline
+ *   --blue       → --info                --red    → --bad
+ *   --faint      → --text-3              --muted  → --text-2
+ *   --surface    → --surface             --surface2 → --surface-2
+ *   --ink        → --text                --mono   → --font-mono
+ *
+ * MOTION. The artifact gives the axis a `barx` grow, the tick an `edge` spring
+ * and each dot a `pop` scaled by `--j` (`animation-delay: calc(var(--j)*32ms
+ * + 230ms)`) — an index-keyed entrance ladder. That is a mount stagger, which
+ * this campaign's design gate retired app-wide (check 11), and U-60's own
+ * chassis already made the same call: `card.js:494` emits `--i` on `.surf`
+ * while `20-connections.css` attaches no delay to it. This partial follows that
+ * precedent exactly — `--i` and `--j` ARE emitted (they are the contract's
+ * ordinal hooks and the density floor names `--j` by name), and no
+ * `animation-delay` reads them. Logged as deviation D-U62-1.
+ */
+
+/* ── the axis ─────────────────────────────────────────────────────────────── */
+
+.runrail {
+  position: relative;
+  height: 30px;
+  margin: 11px 0 0;
+}
+
+.runrail .axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15px;
+  height: 1px;
+  background: var(--hairline);
+}
+
+/* Week gridlines at 7d / 14d / 21d — exactly three, as drawn. */
+.runrail .wk {
+  position: absolute;
+  top: 11px;
+  width: 1px;
+  height: 9px;
+  background: color-mix(in oklch, var(--hairline) 55%, transparent);
+}
+
+/* ── the capture lane (a DIFFERENT source field from the dots) ────────────── */
+
+.runrail .cap {
+  position: absolute;
+  top: 2px;
+  height: 26px;
+  width: 1.5px;
+  background: var(--info);
+  opacity: 0.65;
+}
+
+.runrail .cap::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -2.25px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--info);
+}
+
+.runrail .capearly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--info);
+  opacity: 0.75;
+}
+
+/* ── the run dots: THREE distinct treatments, plus a named fourth ─────────── */
+
+.runrail .rdot {
+  position: absolute;
+  top: 15px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--sf-raised);
+  cursor: default;
+  /* A status the contract does not name (`running`, or a value added later)
+   * lands on `.unknown` below. The base carries NO fill, so a treatment is
+   * always an explicit statement about an outcome — never a default green. */
+  background: transparent;
+}
+
+.runrail .rdot.success { background: var(--good); }
+.runrail .rdot.failed { background: var(--bad); }
+
+/* CANCELLED IS NEITHER. Hollow, faint border — not a filled dot in any hue. */
+.runrail .rdot.cancelled {
+  background: var(--sf-raised);
+  border: 1.5px solid var(--text-3);
+  box-shadow: 0 0 0 2px var(--sf-raised);
+}
+
+/* An outcome that has not been recorded as one of the three. Visible (it is a
+ * real row and must never disappear), and clearly not an outcome claim. */
+.runrail .rdot.unknown {
+  background: transparent;
+  border: 1.5px dotted var(--text-3);
+  box-shadow: 0 0 0 2px var(--sf-raised);
+}
+
+.runrail .rdot:hover {
+  outline: 1.5px solid var(--text);
+  outline-offset: 1px;
+  z-index: 6;
+}
+
+/* ── the earlier-runs badge and the end labels ────────────────────────────── */
+
+/* Knocks the axis out behind itself; `background` is set inline by the caller
+ * from a validated `var(--token)` reference (components/run-rail.js). */
+.runrail .early {
+  position: absolute;
+  left: 0;
+  top: 15px;
+  transform: translate(-2px, -50%);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+  padding-right: 4px;
+}
+
+.runrail .ends {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+
+/* ── the typed-absent rail: no snapshot date, so no window to draw ────────── */
+
+.runrail-absent {
+  height: auto;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+
+.runrail-absent .why {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── the foot line ───────────────────────────────────────────────────────── */
+
+.runrail-foot {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-2);
+  margin-top: 6px;
+  line-height: 1.7;
+}
+
+.runrail-foot .bad { color: var(--bad-ink); }
+.runrail-foot .none { color: var(--text-3); }
+
+/* ── host contexts ───────────────────────────────────────────────────────── */
+
+/* On a hovered card the knock-out has to follow the card's own ground, or the
+ * badge and the dot halos read as holes (artifact :221, :228). */
+.surf:hover .runrail .rdot { box-shadow: 0 0 0 2px var(--sf-raised-2); }
+.surf:hover .runrail .early { background: var(--sf-raised-2); }
+
+/* The collector-node card paints its own surface; the badge and the end labels
+ * ride it rather than knocking it out (artifact :380-381). */
+.node .runrail .early,
+.node .runrail .ends span { background: transparent; }

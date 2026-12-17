@@ -1,0 +1,181 @@
+/* S9 · U1 (excision): the four `.cmp-*` press members that used to sit in the
+ * lists below — .cmp-split-btn, .cmp-range-pill, .cmp-saved-chip-label and
+ * .cmp-saved-chip-del — are REMOVED. Every one of them was emitted by
+ * screens/explore/compare-view.js, deleted with the Compare canvas
+ * (docs/v5-redesign/S9-EXPLORE-REDESIGN.md §2.3), and their base rules went
+ * with styles/20-compare.css. A press rule for a class nobody styles is a rule
+ * for a class nobody emits — this file's own gate says so, and it is right.
+ * The three `cmp-` primitives that DID survive (.cmp-card/.cmp-chip/
+ * .cmp-toggle, lifted into styles/21-compare-primitives.css) were never press
+ * members and are unaffected. */
+
+/* styles/26-press-family.css — the Compression gesture, applied consistently.
+ *
+ * PLAYFULNESS / INTERACTIVITY PASS (2026-07-26).
+ *
+ * WHAT THIS IS. MOTION-SPEC v2 §1.1 gesture 1: "a touched control immediately
+ * stores intent by compressing along its direction of action. It remains
+ * visibly held until release, then returns through rest without leaving a
+ * decorative wake." Recipe `control.press` (§4.1 / §9 Controls) — behavior
+ * class Acquire.
+ *
+ * WHY IT EXISTS. Before this pass the Compression gesture reached exactly
+ * 26 selectors, all of them in 00-base.css / 05-signal.css / 02-shell-topbar.css
+ * / 30-artist-modal.css / 21-controls-rail.css — i.e. the shared kit and the
+ * shell. Every control a SCREEN authored for itself (Today's signal actions,
+ * Explore's pills and saved-view chips, Compare's range pills, the Pitch Desk's
+ * segment buttons, Roster's pin, Settings' accent swatches, …) reported contact
+ * through colour alone. §23's final gate asks "does the same recipe behave
+ * identically everywhere else?" — the honest answer was no, and the app read as
+ * two products: a responsive shell wrapped around inert screens. That is the
+ * exact "sense of playfulness/interactivity" gap the owner named, and closing it
+ * needs no new law: Compression is already ratified, already tokenised, and
+ * already the house pattern. This file just finishes the job.
+ *
+ * WHY A LATE PARTIAL. scripts/build-css.mjs concatenates styles/*.css in plain
+ * lexicographic filename order. `26-` sorts after every screen partial that owns
+ * these classes (00-/05-/10-/12-/20-/21-/25-) and before 30-/95-, so the
+ * declarations below win without `!important` and without editing 20 files.
+ * The one control that lives in a LATER partial (95-toast.css's .sa-confirm-btn,
+ * the accept/cancel pair on every destructive-action dialog) carries its own
+ * copy of the same two declarations, in place. `.rail-pill` is likewise absent
+ * because 05-signal.css already declares the identical press rule for it —
+ * duplicating it here would be a second copy to keep in sync, not coverage.
+ *
+ * TOKENS ONLY, RESOLVED PER RECIPE. Nothing here is a literal:
+ *   --scale-press       .972 Calm · .958 Lively · 1 Instant   (§4.1)
+ *   --scale-press-icon  .94  Calm · .92  Lively · 1 Instant   (§6.3)
+ *   --dur-press-down    90ms Calm · 70ms  Lively · 0s Instant (§4.1 — Lively
+ *                       presses FASTER and DEEPER, never slower)
+ *   --dur-press-up      220ms Calm · 240ms Lively · 0s Instant
+ *   --ease-press-up     --ease-standard in Calm (≤0.4% rebound, i.e. none) and
+ *                       --ease-spring-press in Lively (§4.1's ≤1.5% allowance)
+ * Calm therefore stays calm: it gets the same quiet 2.8% compression the shell
+ * has had since unit 0, at Calm's own numbers. Instant resolves --scale-press to
+ * exactly 1, so the compression is REMOVED rather than sped up — §4.1's "tonal
+ * pressed state on the same frame". prefers-reduced-motion is unaffected and
+ * still the floor: 00-base.css's universal kill layer zeroes the durations, and
+ * a zero-duration transform transition lands on the same pressed/rest states
+ * without travel.
+ *
+ * WHAT IS DELIBERATELY EXCLUDED, and under which law:
+ *
+ *  • Cards, rows, table cells and any other SURFACE (.scard, .kpi-card,
+ *    .post-card, .roster-card, .expl-starter-card, .recent-export-row,
+ *    .disc-row, .posts-row, .tm-ledger-row, .jr-row, .cmi-card-drillable,
+ *    .transport-card, .shared-card, .row-clickable, .pd-k-card, .song-card …).
+ *    §1.1: Compression "never makes the surrounding container bounce", and
+ *    §18 grants the gesture to "Buttons/actions", not to Structure. A uniform
+ *    .972 on a 400px card moves its edges ~5.6px — a bounce by any other name.
+ *
+ *  • Data marks and anything that carries a value (.scatter-dot, .lane-event,
+ *    .corr-cell, .aud-cap-cell, .countrybar, .tl-cal-cell, .tl-day-event,
+ *    .geo-svg path, .data-table th). §13.2/§18: data display gets keyed
+ *    user-requested transformation only. Moving a datum to acknowledge a click
+ *    is the one thing motion must never do — a mark's position IS its value.
+ *
+ *  • Text links (.tdy-why, .expl-foot-link, .expl-pop-link, .tl-foot-link,
+ *    .tdy-foot-link, .back-link, .scard-link, .btn-accent-text, .pd-sc-mail,
+ *    .playlist-link; the toast's action, once .sa-toast-action, is the kit
+ *    button now, 1.9 Task 13). §18 Text/content is allowed
+ *    "focus/link state" ONLY; press compression is not in that row.
+ *
+ *  • Menu/palette rows (.sa-dd-item, .pal-item) and <summary> disclosures.
+ *    Those are `menu.open` / `disclosure.reveal` (Resolve), not Acquire; §9
+ *    requires the active menu item be "ready immediately", not animated.
+ *
+ *  • Native <select> (.sa-select, select.status-sel) and the hue slider thumb.
+ *    A select opens an OS popup this stylesheet does not own; a slider thumb is
+ *    direct manipulation (§11), which is 1:1 and never eased.
+ *
+ * Pinned by tests/motion-press-family-css.test.js (every selector below must
+ * resolve to a real rule, and no excluded family may appear here).
+ */
+
+/* ── Standard controls — chips, pills, segment buttons, toggles, tabs ─────── */
+.reset-banner-dismiss,
+.trace-evidence-inspect,
+.chart-legend-item,
+.pin-btn,
+.sa-dd-btn,
+.cmp-chip,
+.cmp-toggle,
+.goal-archive,
+.mc-split-seg,
+.seg-btn,
+.hist-expand,
+.legend-toggle,
+.ov-toggle,
+.persona-add-account,
+.org-accent-swatch-btn,
+.jr-chip {
+  /* Superset of every property these controls already transitioned (color,
+   * background, background-color, border-color, opacity, box-shadow, transform
+   * — verified by sweep, no other property appears), so re-declaring the
+   * shorthand here adds the transform leg without dropping anyone's tonal beat.
+   * Tonal legs ride --dur-hover (§4.2 control.hover); only the transform leg
+   * carries the press curve, so colour never wobbles. */
+  transition: color var(--dur-fast) var(--ease-standard),
+    background var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    opacity var(--dur-fast) var(--ease-standard),
+    transform var(--dur-slow) var(--ease-standard);
+}
+.reset-banner-dismiss:active,
+.trace-evidence-inspect:active,
+.chart-legend-item:active,
+.pin-btn:active,
+.sa-dd-btn:active,
+.cmp-chip:active,
+.cmp-toggle:active,
+.goal-archive:active,
+.mc-split-seg:active,
+.seg-btn:active,
+.hist-expand:active,
+.legend-toggle:active,
+.ov-toggle:active,
+.persona-add-account:active,
+.org-accent-swatch-btn:active,
+.jr-chip:active {
+  transform: scale(var(--scale-press));
+  /* Pointer-down is the FAST beat; the release above is the long quiet one.
+   * §4.1's two-beat contract, identical to .btn/.icon-btn in 00-base.css. */
+  transition-duration: var(--dur-micro);
+}
+
+/* ── Icon-only controls — close glyphs, pins, dismissals ─────────────────────
+ * §6.3 gives icon-only press its own, one-step-deeper scale token, exactly as
+ * .icon-btn / .toggle / .cbx .box already use it in 00-base.css. */
+.notif-bell-btn,
+.gscope-chip-clear,
+.cpt-chip-x,
+.lens-close,
+.lp-x,
+.pc-dismiss,
+.roster-pin,
+.roster-cmp-chip-x {
+  transition: color var(--dur-fast) var(--ease-standard),
+    background var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    opacity var(--dur-fast) var(--ease-standard),
+    transform var(--dur-slow) var(--ease-standard);
+}
+.notif-bell-btn:active,
+.gscope-chip-clear:active,
+.cpt-chip-x:active,
+.lens-close:active,
+.lp-x:active,
+.pc-dismiss:active,
+.roster-pin:active,
+.roster-cmp-chip-x:active {
+  transform: scale(var(--scale-press-icon));
+  transition-duration: var(--dur-micro);
+}
+
+/* prefers-reduced-motion: 00-base.css's single universal block (§6.4) already
+ * neutralises every transition-duration app-wide with !important. Do NOT add a
+ * local @media query here — the spec collapses those into one, and a second one
+ * would be the seventh scattered block that unit 0 spent a wave deleting. */

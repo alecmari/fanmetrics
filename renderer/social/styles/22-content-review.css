@@ -1,0 +1,78 @@
+/* 22-content-review.css — 1.9 Plan D, Content Task 11: the review region
+   under the dot strip (posts marked removed, possible duplicates). One
+   disclosure, closed by default; opens at the kit's move speed (180, --dur);
+   hover 120, press 90. Every duration is a kit token, so Reduce Motion takes
+   them all to 0. Neutral surface, never the salmon accent. */
+
+.ctnt-review {
+  margin: 0 0 var(--space-4);
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-md);
+  background: var(--accent-sf);
+}
+.ctnt-review__sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard), transform var(--dur-micro) var(--ease-standard);
+}
+.ctnt-review__sum:hover { color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent); }
+.ctnt-review__sum:active { transform: scale(0.995); }
+.ctnt-review__sum:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: -2px; }
+.ctnt-review__line { font-weight: 500; }
+.ctnt-review__chev { color: var(--text-3); display: inline-block; transition: transform var(--dur) var(--ease-standard); }
+.ctnt-review.is-open .ctnt-review__chev { transform: rotate(90deg); }
+.ctnt-review__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0 var(--space-3) var(--space-3);
+  animation: ctnt-review-in var(--dur) var(--ease-standard) both;
+}
+@keyframes ctnt-review-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.ctnt-review__h { margin: 0 0 var(--space-2); font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }
+.ctnt-review__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ctnt-review__row {
+  display: grid;
+  grid-template-columns: minmax(9rem, auto) minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--rule-faint);
+  font-size: var(--fs-body);
+}
+.ctnt-review__row--dup { display: block; padding: var(--space-2) 0; }
+/* "Show more" moves focus to the first newly shown row (out of the Tab order). */
+.ctnt-review__row:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: -2px; }
+.ctnt-review__meta { color: var(--text-2); font-size: var(--fs-label); white-space: nowrap; }
+.ctnt-review__day { color: var(--text-3); font-variant-numeric: tabular-nums lining-nums; }
+.ctnt-review__cap { color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctnt-review__when { color: var(--text-3); font-size: var(--fs-label); white-space: nowrap; }
+.ctnt-review__why { margin: 0 0 var(--space-1); font-size: var(--fs-label); color: var(--text-2); }
+.ctnt-review__ms { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.ctnt-review__m { display: grid; grid-template-columns: minmax(9rem, auto) minmax(0, 1fr); gap: var(--space-3); align-items: baseline; }
+.ctnt-review__acts { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.ctnt-review__more { display: flex; align-items: center; gap: var(--space-3); padding-top: var(--space-2); }
+.ctnt-review__shown { font-size: var(--fs-label); color: var(--text-3); }
+.ctnt-review__err { margin: 0; font-size: var(--fs-body); color: var(--text-2); }
+.ctnt-review__foot { margin: var(--space-2) 0 0; font-size: var(--fs-label); color: var(--text-3); }
+
+@container ctntgrid (max-width: 560px) {
+  .ctnt-review__row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ctnt-review__m { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctnt-review__body { animation: none; }
+}

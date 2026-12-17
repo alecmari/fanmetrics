@@ -1,0 +1,199 @@
+/* 13-kit-source-card.css — K6, the source card and the number that opens it
+   (1.9 Plan B, Task 12; components/kit/source-card.js;
+   mockups/1.9/design-direction.src.html `.pop` and `.src`; rulings R67, R68).
+
+   THE CARD is the mockup's .pop: an opaque --sf-overlay plane on --elev-3
+   with a faint inset rule (--rule-faint), --r-lg corners, at the 12px floor
+   (--fs-meta). The six facts are a two-column list: the term in --text-3,
+   the value in --text with tabular figures. A fact that is not on record
+   reads "Not recorded" in --text-3: the words say it, the ink only quiets
+   it. The source mark is the existing .prov-glyph (05-provenance.css draws
+   all six shapes); it sits before the source's name in --text-2, so the mark
+   is never the only signal. A sentence, when given, sits under a faint rule.
+
+   THE TRIGGER wraps the number and keeps its type. At rest the number
+   carries a quiet info mark after it (the mockup's .src: a 16px round slot,
+   --text-3), never an underline. Hover only steps the mark's ink to --text-2;
+   nothing opens on hover and no hover rule here changes display, opacity or
+   visibility. Pressed steps the mark to --text. Open (aria-expanded) gives
+   the mark the accent ink, the "you can press this, and you did" role. The
+   focus ring is --interact (ruling R65) round the number and its mark.
+
+   MOTION. The card opens like a menu (K5): scale(.98) to 1 with a fade over
+   --dur-fast on --ease-enter, from its anchor's corner (top left; bottom left
+   when the engine flipped it above its number, .kit-source-card--above). It
+   leaves as a fade over --dur-fast on --ease-exit (.is-closing). Nothing
+   springs. Fades only and Reduce Motion fade it in with no scale
+   (25-shell-motion.css, both twins); on Instant every speed is 0.001ms.
+
+   .kit-source-card--inline draws the card in flow, for the kit page and docs
+   only; in real use the popover engine shows it in #pop (11-popover.css lets
+   the card be the plane there). Tokens only (tests/r19-kit-source-card.test.js). */
+
+.kit-source-card {
+  box-sizing: border-box;
+  inline-size: max-content;
+  min-inline-size: calc(var(--space-8) * 4);
+  max-inline-size: calc(var(--space-8) * 7);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--r-lg);
+  background: var(--sf-overlay);
+  box-shadow: var(--elev-3), inset 0 0 0 1px var(--rule-faint);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-meta);
+  line-height: var(--lh-meta);
+  text-align: start;
+  transform-origin: top left;
+  animation: kit-source-card-in var(--dur-fast) var(--ease-enter) both;
+}
+
+.kit-source-card--above { transform-origin: bottom left; }
+
+.kit-source-card.is-closing {
+  animation: kit-source-card-out var(--dur-fast) var(--ease-exit) both;
+  pointer-events: none;
+}
+
+/* The kit page: the same card, in flow. */
+.kit-source-card--inline {
+  position: relative;
+}
+
+.kit-source-card .kit-source-card__facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.kit-source-card .kit-source-card__term {
+  margin: 0;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.kit-source-card .kit-source-card__value {
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.kit-source-card .kit-source-card__value.is-missing {
+  color: var(--text-3);
+}
+
+.kit-source-card .kit-source-card__glyph {
+  display: inline-flex;
+  align-items: center;
+  block-size: 1lh;
+  margin-inline-end: var(--space-1);
+  vertical-align: top;
+  color: var(--text-2);
+}
+
+.kit-source-card .kit-source-card__note {
+  color: var(--text-3);
+}
+
+.kit-source-card .kit-source-card__sentence {
+  margin: var(--space-2) 0 0;
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--rule-faint);
+  color: var(--text-2);
+}
+
+/* ── the trigger ────────────────────────────────────────────────────────── */
+
+.kit-source-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--r-ctl);
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.kit-source-trigger .kit-source-trigger__mark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--space-4);
+  block-size: var(--space-4);
+  flex: none;
+  border-radius: 50%;
+  color: var(--text-3);
+  transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+}
+
+.kit-source-trigger .kit-source-trigger__icon {
+  display: block;
+}
+
+.kit-source-trigger:is(:hover, .is-hover) .kit-source-trigger__mark {
+  color: var(--text-2);
+}
+
+.kit-source-trigger:is(:active, [data-pressing="1"], .is-pressed) {
+  filter: none;
+}
+
+.kit-source-trigger:is(:active, [data-pressing="1"], .is-pressed) .kit-source-trigger__mark {
+  color: var(--text);
+}
+
+.kit-source-trigger:is([aria-expanded="true"], .is-open) .kit-source-trigger__mark {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+}
+
+.kit-source-trigger:is(:focus-visible, .is-focus) {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* ── the kit page's number and pair ─────────────────────────────────────── */
+
+.kit-source-num {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.kit-source-num .kit-source-num__label {
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+}
+
+.kit-source-num .kit-source-num__fig {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-figure);
+  font-weight: var(--fw-heading);
+  line-height: var(--lh-num);
+}
+
+.kit-source-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3) var(--space-6);
+}
+
+@keyframes kit-source-card-in {
+  from { opacity: 0; transform: scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes kit-source-card-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

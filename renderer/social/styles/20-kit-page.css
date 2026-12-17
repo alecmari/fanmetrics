@@ -1,0 +1,197 @@
+/* 20-kit-page.css — K20, the kit page (1.9 Plan B, Task 6; screens/kit/).
+   Page layout only: the trays and cards draw themselves (13-kit-*.css).
+   One Fraunces anchor (the page title). Each kit item is a full-width tray;
+   its specimens wrap in a grid, so nothing scrolls sideways at 1024, 1280 or
+   1728 px. Tokens only (tests/r19-kit-page.test.js). */
+
+.kitp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--gutter) var(--space-8);
+  min-width: 0;
+}
+
+.kitp-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.kitp-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+  color: var(--text);
+}
+
+.kitp-lede {
+  margin: 0;
+  max-width: var(--measure-reading);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-2);
+}
+
+.kitp-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.kitp-meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text-3);
+}
+
+/* Specimens wrap; a column is never narrower than five --space-8 steps
+   (240px) and never wider than the tray. */
+.kitp-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--space-8) * 5)), 1fr));
+  gap: var(--tray-pad);
+  min-width: 0;
+}
+
+/* An entry with `cols` (components/kit/index.js) takes one or two wide
+   columns. Two fall back to one where each would be narrower than the
+   auto-fill minimum above: the query width is two 240px columns plus the
+   6px --tray-pad gap and the tray's own 6px padding each side (a container
+   query cannot read a custom property). The entry is the query container. */
+.kitp-entry { container: kitp-entry / inline-size; }
+
+.kitp-specs--c1 { grid-template-columns: minmax(0, 1fr); }
+.kitp-specs--c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@container kitp-entry (width < 498px) {
+  .kitp-specs--c2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+.kitp-spec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+}
+
+.kitp-spec > .kit-card { flex: 1 1 auto; }
+/* K15's icon-set specimen is wide: its cell spans the tray (Task 15). */
+.kitp-spec:has(.kit-icons) { grid-column: 1 / -1; }
+
+/* The state name sits under its card, on the tray plane. */
+.kitp-cap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-1) calc(var(--space-2) + var(--space-1) / 2) var(--space-1);
+}
+
+.kitp-state {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text-2);
+}
+
+/* One line, cut with an ellipsis; the full caption is the element's title
+   (screens/kit/index.js, live.js). */
+.kitp-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-3);
+}
+
+/* ── The live row, "Try it" (Task 19L, screens/kit/live.js) ─────────────
+   Working specimens at the top of the page. Layout only: every control is
+   the kit's own. A wide specimen (a row of buttons, the table, the filter
+   field) spans the tray. */
+.kitl-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tray-pad);
+  min-width: 0;
+}
+
+/* One column where two would be narrower than the page's auto-fill
+   minimum (the same query as .kitp-specs--c2 above). */
+@container kitp-entry (width < 498px) {
+  .kitl-specs { grid-template-columns: minmax(0, 1fr); }
+}
+
+.kitl-wide { grid-column: 1 / -1; }
+
+.kitl-stage { overflow: visible; }
+
+.kitl-spec { min-width: 0; }
+
+.kitl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.kitl-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.kitl-grow { flex: 1 1 calc(var(--space-8) * 4); min-width: 0; }
+
+/* The action menu opens under its trigger, over the cells below it. */
+.kitl-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.kitl-anchor > .kit-menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-start: 0;
+  z-index: 3;
+}
+
+.kitl-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.kitl-note {
+  margin: 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-2);
+}
+
+.kitl-load { min-height: calc(var(--ctl-h) * 3); }
+
+.kitl-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+}

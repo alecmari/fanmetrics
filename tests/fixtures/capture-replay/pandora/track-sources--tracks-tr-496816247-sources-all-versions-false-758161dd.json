@@ -1,0 +1,330 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/track-sources--tracks-tr-496816247-sources-all-versions-false-758161dd",
+  "platform": "pandora",
+  "family": "track-sources",
+  "role": "track-sources",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 282,
+    "recordedAtMs": 1786936121554,
+    "recordedAt": "2026-08-17T03:08:41.554Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/artists/AR:57398084/catalog/tracks/TR:496816247/sources?all-versions=false",
+    "urlTemplate": "amp.pandora.com/rest/artists/AR:57398084/catalog/tracks/TR:496816247/sources",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/catalog/TR:496816247/details",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1977,
+    "serializedBytes": 8619,
+    "recorderTruncated": false
+  },
+  "variant": "tracks-TR:496816247-sources--all-versions=false",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "sources": {
+      "LIFETIME": [
+        {
+          "artistId": "AR:57398084",
+          "trackId": "TR:496816247",
+          "sourceCategory": "ALGORITHMIC",
+          "spinsTotal": 4,
+          "uniqueListenersTotal": null,
+          "thumbsUpTotal": 1,
+          "percentage": 36.363636,
+          "trackTopSources": [
+            {
+              "playSourceId": "S134260073",
+              "sourceName": "Paper Lanterns",
+              "sourceType": "radio_song_algorithmic",
+              "uiSourceType": "Song Station",
+              "spinsTotal": 2,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/artist/sample-artist-b/cooler-than-me/cooler-than-me/TR9973jJbbJJgKg",
+              "pandoraId": "TR:134260073",
+              "artUrl": "https://cont-1.p-cdn.us/images/c1/e9/cb/ac/d01c6ef396d9c78109633529/130W_130H.jpg",
+              "qscore": null
+            },
+            {
+              "playSourceId": "AU:16716:8450723",
+              "sourceName": "Upside Down",
+              "sourceType": "au_album",
+              "uiSourceType": "Autoplay",
+              "spinsTotal": 1,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/artist/jack-johnson/upside-down/ALxn3r4423X9Z5c",
+              "pandoraId": "AL:8450723",
+              "artUrl": "https://cont-1.p-cdn.us/images/e3/85/31/5e/e27ea8c2d3a7a29a51b10a10/130W_130H.jpg",
+              "qscore": null
+            },
+            {
+              "playSourceId": "PL:90110477601872986:951847507",
+              "sourceName": "The Drop",
+              "sourceType": "pl_personalized",
+              "uiSourceType": "Personalized Playlist",
+              "spinsTotal": 1,
+              "thumbsUpTotal": 1,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/playlist/PL:90110477601872986:951847507",
+              "pandoraId": "PL:90110477601872986:951847507",
+              "artUrl": "https://dyn-images.p-cdn.com/?l=images/thor_assets/personalized_overlays/theme_TH-4-1;grid(images/3d/ac/ae/1a/c36a2bcffed1858e707788aa/@1/3,images/52/b4/f2/f6/06a88375ea2e8312256b0bfa/@1/3,images/06/aa/de/54/3d1e0e17901023d29cad7c92/@1/3,images/b8/9a/08/a4/ebcaf89a8dc1d2b6e5dac285/@1/3,images/b9/a3/4d/4c/8802954f43d28309f6cdca58/@1/3,images/4e/95/16/64/6ca1cc9a0924f67b59f89b29/@1/3,images/fb/8e/3f/c3/81a0f04c27abc6b27c3840b4/@1/3,images/3b/30/46/53/3fddd10707ee76d5052fb09a/@1/3,images/75/03/8b/7b/9d83a3e72465f4a04516cede/@1/3);overlay($1);overlay($0)&w=130",
+              "qscore": 100
+            }
+          ]
+        },
+        {
+          "artistId": "AR:57398084",
+          "trackId": "TR:496816247",
+          "sourceCategory": "ORGANIC",
+          "spinsTotal": 7,
+          "uniqueListenersTotal": null,
+          "thumbsUpTotal": 0,
+          "percentage": 63.636364,
+          "trackTopSources": [
+            {
+              "playSourceId": "AL:41789811",
+              "sourceName": "Come Around Again",
+              "sourceType": "album_play",
+              "uiSourceType": "Album Play",
+              "spinsTotal": 5,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/artist/sample-artist-b/i-want-you-back/AL4K2h4f743m5cq",
+              "pandoraId": "AL:41789811",
+              "artUrl": "https://cont-1.p-cdn.us/images/15/de/0b/ae/d74d73facd0a88465a44d6aa/130W_130H.jpg",
+              "qscore": null
+            },
+            {
+              "playSourceId": "R57398084",
+              "sourceName": "Sample Artist B",
+              "sourceType": "radio_artist_organic",
+              "uiSourceType": "My Artist Station",
+              "spinsTotal": 2,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/artist/sample-artist-b/ARwV595g2VlgZzc",
+              "pandoraId": "AR:57398084",
+              "artUrl": "https://cont-1.p-cdn.us/images/8f/23/ea/77/ed84a23dd51e597ca2ce6e04/130W_130H.jpg",
+              "qscore": null
+            }
+          ]
+        }
+      ],
+      "LAST_90_DAYS": [
+        {
+          "artistId": "AR:57398084",
+          "trackId": "TR:496816247",
+          "sourceCategory": "ALGORITHMIC",
+          "spinsTotal": 2,
+          "uniqueListenersTotal": null,
+          "thumbsUpTotal": 0,
+          "percentage": 66.666664,
+          "trackTopSources": [
+            {
+              "playSourceId": "S134260073",
+              "sourceName": "Paper Lanterns",
+              "sourceType": "radio_song_algorithmic",
+              "uiSourceType": "Song Station",
+              "spinsTotal": 2,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/artist/sample-artist-b/cooler-than-me/cooler-than-me/TR9973jJbbJJgKg",
+              "pandoraId": "TR:134260073",
+              "artUrl": "https://cont-1.p-cdn.us/images/c1/e9/cb/ac/d01c6ef396d9c78109633529/130W_130H.jpg",
+              "qscore": null
+            }
+          ]
+        },
+        {
+          "artistId": "AR:57398084",
+          "trackId": "TR:496816247",
+          "sourceCategory": "ORGANIC",
+          "spinsTotal": 1,
+          "uniqueListenersTotal": null,
+          "thumbsUpTotal": 0,
+          "percentage": 33.333332,
+          "trackTopSources": [
+            {
+              "playSourceId": "R57398084",
+              "sourceName": "Sample Artist B",
+              "sourceType": "radio_artist_organic",
+              "uiSourceType": "My Artist Station",
+              "spinsTotal": 1,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/artist/sample-artist-b/ARwV595g2VlgZzc",
+              "pandoraId": "AR:57398084",
+              "artUrl": "https://cont-1.p-cdn.us/images/8f/23/ea/77/ed84a23dd51e597ca2ce6e04/130W_130H.jpg",
+              "qscore": null
+            }
+          ]
+        }
+      ],
+      "LAST_28_DAYS": [
+        {
+          "artistId": "AR:57398084",
+          "trackId": "TR:496816247",
+          "sourceCategory": "ALGORITHMIC",
+          "spinsTotal": 1,
+          "uniqueListenersTotal": 1,
+          "thumbsUpTotal": 0,
+          "percentage": 100,
+          "trackTopSources": [
+            {
+              "playSourceId": "S134260073",
+              "sourceName": "Paper Lanterns",
+              "sourceType": "radio_song_algorithmic",
+              "uiSourceType": "Song Station",
+              "spinsTotal": 1,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": 1,
+              "shareableUrl": "https://www.pandora.com/artist/sample-artist-b/cooler-than-me/cooler-than-me/TR9973jJbbJJgKg",
+              "pandoraId": "TR:134260073",
+              "artUrl": "https://cont-1.p-cdn.us/images/c1/e9/cb/ac/d01c6ef396d9c78109633529/130W_130H.jpg",
+              "qscore": null
+            }
+          ]
+        }
+      ],
+      "LAST_365_DAYS": [
+        {
+          "artistId": "AR:57398084",
+          "trackId": "TR:496816247",
+          "sourceCategory": "ALGORITHMIC",
+          "spinsTotal": 4,
+          "uniqueListenersTotal": null,
+          "thumbsUpTotal": 1,
+          "percentage": 36.363636,
+          "trackTopSources": [
+            {
+              "playSourceId": "S134260073",
+              "sourceName": "Paper Lanterns",
+              "sourceType": "radio_song_algorithmic",
+              "uiSourceType": "Song Station",
+              "spinsTotal": 2,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/artist/sample-artist-b/cooler-than-me/cooler-than-me/TR9973jJbbJJgKg",
+              "pandoraId": "TR:134260073",
+              "artUrl": "https://cont-1.p-cdn.us/images/c1/e9/cb/ac/d01c6ef396d9c78109633529/130W_130H.jpg",
+              "qscore": null
+            },
+            {
+              "playSourceId": "AU:16716:8450723",
+              "sourceName": "Upside Down",
+              "sourceType": "au_album",
+              "uiSourceType": "Autoplay",
+              "spinsTotal": 1,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/artist/jack-johnson/upside-down/ALxn3r4423X9Z5c",
+              "pandoraId": "AL:8450723",
+              "artUrl": "https://cont-1.p-cdn.us/images/e3/85/31/5e/e27ea8c2d3a7a29a51b10a10/130W_130H.jpg",
+              "qscore": null
+            },
+            {
+              "playSourceId": "PL:90110477601872986:951847507",
+              "sourceName": "The Drop",
+              "sourceType": "pl_personalized",
+              "uiSourceType": "Personalized Playlist",
+              "spinsTotal": 1,
+              "thumbsUpTotal": 1,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/playlist/PL:90110477601872986:951847507",
+              "pandoraId": "PL:90110477601872986:951847507",
+              "artUrl": "https://dyn-images.p-cdn.com/?l=images/thor_assets/personalized_overlays/theme_TH-4-1;grid(images/3d/ac/ae/1a/c36a2bcffed1858e707788aa/@1/3,images/52/b4/f2/f6/06a88375ea2e8312256b0bfa/@1/3,images/06/aa/de/54/3d1e0e17901023d29cad7c92/@1/3,images/b8/9a/08/a4/ebcaf89a8dc1d2b6e5dac285/@1/3,images/b9/a3/4d/4c/8802954f43d28309f6cdca58/@1/3,images/4e/95/16/64/6ca1cc9a0924f67b59f89b29/@1/3,images/fb/8e/3f/c3/81a0f04c27abc6b27c3840b4/@1/3,images/3b/30/46/53/3fddd10707ee76d5052fb09a/@1/3,images/75/03/8b/7b/9d83a3e72465f4a04516cede/@1/3);overlay($1);overlay($0)&w=130",
+              "qscore": 100
+            }
+          ]
+        },
+        {
+          "artistId": "AR:57398084",
+          "trackId": "TR:496816247",
+          "sourceCategory": "ORGANIC",
+          "spinsTotal": 7,
+          "uniqueListenersTotal": null,
+          "thumbsUpTotal": 0,
+          "percentage": 63.636364,
+          "trackTopSources": [
+            {
+              "playSourceId": "AL:41789811",
+              "sourceName": "Come Around Again",
+              "sourceType": "album_play",
+              "uiSourceType": "Album Play",
+              "spinsTotal": 5,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/artist/sample-artist-b/i-want-you-back/AL4K2h4f743m5cq",
+              "pandoraId": "AL:41789811",
+              "artUrl": "https://cont-1.p-cdn.us/images/15/de/0b/ae/d74d73facd0a88465a44d6aa/130W_130H.jpg",
+              "qscore": null
+            },
+            {
+              "playSourceId": "R57398084",
+              "sourceName": "Sample Artist B",
+              "sourceType": "radio_artist_organic",
+              "uiSourceType": "My Artist Station",
+              "spinsTotal": 2,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": null,
+              "shareableUrl": "https://www.pandora.com/artist/sample-artist-b/ARwV595g2VlgZzc",
+              "pandoraId": "AR:57398084",
+              "artUrl": "https://cont-1.p-cdn.us/images/8f/23/ea/77/ed84a23dd51e597ca2ce6e04/130W_130H.jpg",
+              "qscore": null
+            }
+          ]
+        }
+      ],
+      "LAST_7_DAYS": [
+        {
+          "artistId": "AR:57398084",
+          "trackId": "TR:496816247",
+          "sourceCategory": "ALGORITHMIC",
+          "spinsTotal": 1,
+          "uniqueListenersTotal": 1,
+          "thumbsUpTotal": 0,
+          "percentage": 100,
+          "trackTopSources": [
+            {
+              "playSourceId": "S134260073",
+              "sourceName": "Paper Lanterns",
+              "sourceType": "radio_song_algorithmic",
+              "uiSourceType": "Song Station",
+              "spinsTotal": 1,
+              "thumbsUpTotal": 0,
+              "thumbsDownTotal": 0,
+              "uniqueListenersTotal": 1,
+              "shareableUrl": "https://www.pandora.com/artist/sample-artist-b/cooler-than-me/cooler-than-me/TR9973jJbbJJgKg",
+              "pandoraId": "TR:134260073",
+              "artUrl": "https://cont-1.p-cdn.us/images/c1/e9/cb/ac/d01c6ef396d9c78109633529/130W_130H.jpg",
+              "qscore": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

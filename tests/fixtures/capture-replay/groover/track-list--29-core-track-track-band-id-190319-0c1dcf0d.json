@@ -1,0 +1,506 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/track-list--29-core-track-track-band-id-190319-0c1dcf0d",
+  "platform": "groover",
+  "family": "track-list",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 643,
+    "recordedAtMs": 1786937699042,
+    "recordedAt": "2026-08-17T03:34:59.042Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/track/track/?band_id=190319",
+    "urlTemplate": "groover.co/core/track/track/",
+    "pageUrl": "https://groover.co/en/band/homepage/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 3428,
+    "serializedBytes": 12919,
+    "recorderTruncated": false
+  },
+  "variant": "core-track-track--band_id=190319",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$": 11
+  },
+  "body": [
+    {
+      "id": 1941358,
+      "name": "Pantomime",
+      "release_date": null,
+      "latest_draft_date": null,
+      "info": "",
+      "event": "",
+      "secondary_link": "https://open.spotify.com/track/ge5eSFOBZycvViaWSYyQ6A?si=ae14d82dfc6e4e26",
+      "tags": {
+        "identity": {
+          "artist_kind": [],
+          "subgenre": [],
+          "lyrics_lang": [],
+          "mood": [],
+          "format": [],
+          "track_age": []
+        }
+      },
+      "in_previous_campaign": false,
+      "upsells": [],
+      "link": "https://www.youtube.com/watch?v=K1G2nlrVXEG&list=OLAK5uy_ny_5SCsGDVAF-UKihli6W4eC3NnnPog-U",
+      "track_file": null,
+      "is_exclu": false,
+      "is_demo": false,
+      "is_boosted": null,
+      "is_archived": true,
+      "is_public": true,
+      "date_created": "2025-01-31T17:10:05.913225Z",
+      "extra_pictures": [],
+      "album_cover": null,
+      "album_link": null,
+      "ep_link": "",
+      "files_update_timestamp": null,
+      "groover_score": null,
+      "deleted": false,
+      "press_release": null,
+      "created_from_profile": true,
+      "generated_from": "profile",
+      "lyrics": "",
+      "copy_of": null,
+      "identity_tags": []
+    },
+    {
+      "id": 5848408,
+      "name": "Marlow",
+      "release_date": null,
+      "latest_draft_date": null,
+      "info": "",
+      "event": "",
+      "secondary_link": "https://open.spotify.com/track/Xg73rO7H4x1MZLNNMMLXV9?si=419be9feb09c41d3",
+      "tags": {
+        "identity": {
+          "artist_kind": [],
+          "subgenre": [],
+          "lyrics_lang": [],
+          "mood": [],
+          "format": [],
+          "track_age": []
+        }
+      },
+      "in_previous_campaign": false,
+      "upsells": [],
+      "link": "https://www.youtube.com/watch?v=tVugLJy1FR7&list=OLAK5uy_lfe1uH_u_dUTuWi0uh7kZN0RFwimpRyZI",
+      "track_file": null,
+      "is_exclu": false,
+      "is_demo": false,
+      "is_boosted": null,
+      "is_archived": true,
+      "is_public": false,
+      "date_created": "2025-01-31T17:10:28.658529Z",
+      "extra_pictures": [],
+      "album_cover": null,
+      "album_link": null,
+      "ep_link": "",
+      "files_update_timestamp": null,
+      "groover_score": null,
+      "deleted": false,
+      "press_release": null,
+      "created_from_profile": true,
+      "generated_from": "profile",
+      "lyrics": "",
+      "copy_of": null,
+      "identity_tags": []
+    },
+    {
+      "id": 7613025,
+      "name": "September",
+      "release_date": "2026-05-08",
+      "latest_draft_date": "2026-05-12T15:41:54.362954Z",
+      "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+      "event": "",
+      "secondary_link": "https://open.spotify.com/track/OrkcgpNhy2bRMl66uR4UdQ",
+      "tags": {
+        "identity": {
+          "artist_kind": [],
+          "subgenre": [],
+          "lyrics_lang": [
+            649
+          ],
+          "mood": [],
+          "format": [],
+          "track_age": [
+            637
+          ]
+        }
+      },
+      "in_previous_campaign": true,
+      "upsells": [],
+      "link": "https://soundcloud.com/sample-artist-b/september-feat-megan-spencer?utm_medium=api&utm_campaign=social_sharing&utm_source=id_59007",
+      "track_file": null,
+      "is_exclu": false,
+      "is_demo": false,
+      "is_boosted": null,
+      "is_archived": false,
+      "is_public": false,
+      "date_created": "2026-05-12T03:02:30.218559Z",
+      "extra_pictures": [],
+      "album_cover": null,
+      "album_link": "",
+      "ep_link": "https://open.spotify.com/album/BwB8FUzQ9UY02pKIvAtjbS",
+      "files_update_timestamp": "2026-05-12T03:10:37.489255Z",
+      "groover_score": null,
+      "deleted": false,
+      "press_release": null,
+      "created_from_profile": false,
+      "generated_from": "spotify",
+      "lyrics": "",
+      "copy_of": null,
+      "identity_tags": [
+        649,
+        637
+      ]
+    },
+    {
+      "id": 5470911,
+      "name": "Marlow",
+      "release_date": "2024-12-04",
+      "latest_draft_date": "2025-02-11T12:46:32.637833Z",
+      "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+      "event": "",
+      "secondary_link": "https://open.spotify.com/track/Xg73rO7H4x1MZLNNMMLXV9",
+      "tags": {
+        "identity": {
+          "artist_kind": [],
+          "subgenre": [],
+          "lyrics_lang": [
+            649
+          ],
+          "mood": [],
+          "format": [],
+          "track_age": [
+            637
+          ]
+        }
+      },
+      "in_previous_campaign": true,
+      "upsells": [],
+      "link": "https://www.youtube.com/watch?v=tVugLJy1FR7",
+      "track_file": null,
+      "is_exclu": false,
+      "is_demo": false,
+      "is_boosted": null,
+      "is_archived": false,
+      "is_public": false,
+      "date_created": "2025-01-31T17:31:51.104982Z",
+      "extra_pictures": [],
+      "album_cover": null,
+      "album_link": null,
+      "ep_link": "",
+      "files_update_timestamp": "2025-02-07T17:52:16.405196Z",
+      "groover_score": null,
+      "deleted": false,
+      "press_release": null,
+      "created_from_profile": false,
+      "generated_from": "draft",
+      "lyrics": "",
+      "copy_of": null,
+      "identity_tags": [
+        649,
+        637
+      ]
+    },
+    {
+      "id": 3341837,
+      "name": "Paper Lanterns",
+      "release_date": "2025-12-05",
+      "latest_draft_date": "2026-06-19T18:41:23.911206Z",
+      "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+      "event": "",
+      "secondary_link": "https://open.spotify.com/track/1DCoy2HxC0mH80xBcpkVI9",
+      "tags": {
+        "identity": {
+          "artist_kind": [],
+          "subgenre": [],
+          "lyrics_lang": [
+            649
+          ],
+          "mood": [],
+          "format": [],
+          "track_age": [
+            637
+          ]
+        }
+      },
+      "in_previous_campaign": true,
+      "upsells": [],
+      "link": "https://soundcloud.com/sample-artist-b/cooler-than-me?utm_medium=api&utm_campaign=social_sharing&utm_source=id_59007",
+      "track_file": null,
+      "is_exclu": false,
+      "is_demo": false,
+      "is_boosted": null,
+      "is_archived": false,
+      "is_public": false,
+      "date_created": "2026-01-07T18:41:31.772578Z",
+      "extra_pictures": [],
+      "album_cover": null,
+      "album_link": "",
+      "ep_link": "https://open.spotify.com/album/hxNbNidoVJP3Ub2XEQxz4z",
+      "files_update_timestamp": "2026-06-19T18:23:55.243620Z",
+      "groover_score": null,
+      "deleted": false,
+      "press_release": null,
+      "created_from_profile": false,
+      "generated_from": "spotify",
+      "lyrics": "",
+      "copy_of": null,
+      "identity_tags": [
+        649,
+        637
+      ]
+    },
+    {
+      "id": 1598953,
+      "name": "Middle of Nowhere",
+      "release_date": "2026-01-16",
+      "latest_draft_date": "2026-06-22T18:49:15.035365Z",
+      "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+      "event": "",
+      "secondary_link": "https://open.spotify.com/track/lc2BhxBCwVGwqpyGCU88hf",
+      "tags": {
+        "identity": {
+          "artist_kind": [],
+          "subgenre": [],
+          "lyrics_lang": [
+            649
+          ],
+          "mood": [],
+          "format": [],
+          "track_age": [
+            637
+          ]
+        }
+      },
+      "in_previous_campaign": true,
+      "upsells": [],
+      "link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "track_file": null,
+      "is_exclu": false,
+      "is_demo": false,
+      "is_boosted": null,
+      "is_archived": false,
+      "is_public": false,
+      "date_created": "2026-01-31T01:32:06.141994Z",
+      "extra_pictures": [],
+      "album_cover": null,
+      "album_link": "",
+      "ep_link": "https://open.spotify.com/album/f76jVnuvw32BpfePDz29PU",
+      "files_update_timestamp": "2026-06-22T18:35:09.970383Z",
+      "groover_score": null,
+      "deleted": false,
+      "press_release": null,
+      "created_from_profile": false,
+      "generated_from": "soundcloud",
+      "lyrics": "",
+      "copy_of": null,
+      "identity_tags": [
+        649,
+        637
+      ]
+    },
+    {
+      "id": 9877861,
+      "name": "Rooms I Outgrew",
+      "release_date": "2025-02-28",
+      "latest_draft_date": "2025-07-16T18:00:59.057429Z",
+      "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+      "event": "",
+      "secondary_link": "https://open.spotify.com/track/zO2oSh9OdwBDXILRSQGhBJ",
+      "tags": {
+        "identity": {
+          "artist_kind": [],
+          "subgenre": [],
+          "lyrics_lang": [
+            649
+          ],
+          "mood": [],
+          "format": [],
+          "track_age": [
+            637
+          ]
+        }
+      },
+      "in_previous_campaign": true,
+      "upsells": [],
+      "link": "https://youtu.be/mRjrE4o52KD?si=mce-pradgRkQpezg",
+      "track_file": null,
+      "is_exclu": false,
+      "is_demo": false,
+      "is_boosted": null,
+      "is_archived": false,
+      "is_public": false,
+      "date_created": "2025-03-06T22:48:56.748528Z",
+      "extra_pictures": [],
+      "album_cover": null,
+      "album_link": null,
+      "ep_link": "https://open.spotify.com/album/DwUfW97OMhGqUtUEhAXbhI?si=O4SituQcTui2rmfzk20Idg",
+      "files_update_timestamp": "2025-07-16T17:51:27.444322Z",
+      "groover_score": null,
+      "deleted": false,
+      "press_release": null,
+      "created_from_profile": false,
+      "generated_from": "draft",
+      "lyrics": "",
+      "copy_of": null,
+      "identity_tags": [
+        649,
+        637
+      ]
+    },
+    {
+      "id": 5526339,
+      "name": "Come Around Again",
+      "release_date": "2026-02-27",
+      "latest_draft_date": "2026-03-31T18:59:18.628104Z",
+      "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+      "event": "",
+      "secondary_link": "https://open.spotify.com/track/CII3ru044YF9nC1uE2UIoD",
+      "tags": {
+        "identity": {
+          "artist_kind": [],
+          "subgenre": [],
+          "lyrics_lang": [],
+          "mood": [],
+          "format": [],
+          "track_age": [
+            637
+          ]
+        }
+      },
+      "in_previous_campaign": true,
+      "upsells": [],
+      "link": "https://soundcloud.com/sample-artist-b/i-want-you-back?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "track_file": null,
+      "is_exclu": false,
+      "is_demo": false,
+      "is_boosted": null,
+      "is_archived": false,
+      "is_public": false,
+      "date_created": "2026-03-03T20:40:17.132660Z",
+      "extra_pictures": [],
+      "album_cover": null,
+      "album_link": "",
+      "ep_link": "https://open.spotify.com/album/z3ybwcy5BfwWAuX8gq1TBQ",
+      "files_update_timestamp": "2026-03-31T18:48:18.767826Z",
+      "groover_score": null,
+      "deleted": false,
+      "press_release": null,
+      "created_from_profile": true,
+      "generated_from": "profile",
+      "lyrics": "",
+      "copy_of": null,
+      "identity_tags": [
+        637
+      ]
+    },
+    {
+      "id": 7082539,
+      "name": "Amber Signal",
+      "release_date": "2025-09-19",
+      "latest_draft_date": "2025-11-14T17:19:16.792840Z",
+      "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+      "event": "",
+      "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+      "tags": {
+        "identity": {
+          "artist_kind": [],
+          "subgenre": [],
+          "lyrics_lang": [
+            649
+          ],
+          "mood": [],
+          "format": [],
+          "track_age": [
+            637
+          ]
+        }
+      },
+      "in_previous_campaign": true,
+      "upsells": [],
+      "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+      "track_file": null,
+      "is_exclu": false,
+      "is_demo": false,
+      "is_boosted": null,
+      "is_archived": false,
+      "is_public": false,
+      "date_created": "2025-09-19T16:30:56.501616Z",
+      "extra_pictures": [],
+      "album_cover": null,
+      "album_link": null,
+      "ep_link": "",
+      "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+      "groover_score": 0.0011729490863474148,
+      "deleted": false,
+      "press_release": null,
+      "created_from_profile": false,
+      "generated_from": "draft",
+      "lyrics": "",
+      "copy_of": null,
+      "identity_tags": [
+        649,
+        637
+      ]
+    },
+    {
+      "id": 8224111,
+      "name": "September (feat. Ava Lindqvist)",
+      "release_date": "2026-05-08",
+      "latest_draft_date": "2026-06-19T18:17:10.254703Z",
+      "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+      "event": "",
+      "secondary_link": "https://open.spotify.com/track/OrkcgpNhy2bRMl66uR4UdQ",
+      "tags": {
+        "identity": {
+          "artist_kind": [],
+          "subgenre": [],
+          "lyrics_lang": [],
+          "mood": [],
+          "format": [],
+          "track_age": [
+            637
+          ]
+        }
+      },
+      "in_previous_campaign": true,
+      "upsells": [],
+      "link": "https://soundcloud.com/sample-artist-b/september-feat-megan-spencer?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "track_file": null,
+      "is_exclu": false,
+      "is_demo": false,
+      "is_boosted": null,
+      "is_archived": false,
+      "is_public": false,
+      "date_created": "2026-06-19T17:14:06.953492Z",
+      "extra_pictures": [],
+      "album_cover": null,
+      "album_link": "",
+      "ep_link": "https://open.spotify.com/album/BwB8FUzQ9UY02pKIvAtjbS",
+      "files_update_timestamp": "2026-06-19T17:14:49.764708Z",
+      "groover_score": null,
+      "deleted": false,
+      "press_release": null,
+      "created_from_profile": false,
+      "generated_from": "soundcloud",
+      "lyrics": "",
+      "copy_of": null,
+      "identity_tags": [
+        637
+      ]
+    }
+  ]
+}

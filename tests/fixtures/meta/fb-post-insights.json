@@ -1,0 +1,28 @@
+{
+  "data": [
+    {
+      "id": "111222333444555_999888777666555/insights/post_impressions",
+      "name": "post_impressions",
+      "period": "lifetime",
+      "values": [
+        { "value": 18500, "end_time": "2026-06-02T07:00:00+0000" }
+      ],
+      "title": "Post Impressions",
+      "description": "The number of impressions for a post"
+    },
+    {
+      "id": "111222333444555_999888777666555/insights/post_video_views",
+      "name": "post_video_views",
+      "period": "lifetime",
+      "values": [
+        { "value": 12400, "end_time": "2026-06-02T07:00:00+0000" }
+      ],
+      "title": "Post Video Views",
+      "description": "The number of times your video was played for at least 3 seconds"
+    }
+  ],
+  "paging": {
+    "previous": "https://graph.facebook.com/...",
+    "next": "https://graph.facebook.com/..."
+  }
+}

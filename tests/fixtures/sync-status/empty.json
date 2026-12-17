@@ -1,0 +1,9 @@
+{
+  "_comment": "First run: no cursor, no publishers, no sync history. Well-formed envelope, genuinely empty.",
+  "connection": "connected",
+  "lastAppliedCursor": null,
+  "lastSyncAt": null,
+  "catchUp": { "active": false },
+  "publishers": [],
+  "lastError": null
+}

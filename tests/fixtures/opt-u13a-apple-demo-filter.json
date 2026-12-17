@@ -1,0 +1,1687 @@
+{
+ "_provenance": "Trimmed from the owner census recording ops/4a-census/sessions/apple-walkthrough-1/events.jsonl (recorded 2026-08-17). Numbers, dates, ids are verbatim; per-row meta (artwork/album copy) dropped. eventIndex = 0-based line.",
+ "events": [
+  {
+   "eventIndex": 224,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22viewBy%22%3A%22song%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22breakout%22%3A%22song%22%2C%22viewBy%22%3A%22song%22%2C%22limit%22%3A%22200%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22breakoutIds%22%3A%5B%5D%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "kpiTotal": 39330,
+       "isRollup": true,
+       "kpiType": "count",
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "plays"
+       }
+      },
+      {
+       "kpiTotal": 10288,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "2677178824",
+        "feature": "plays"
+       }
+      },
+      {
+       "kpiTotal": 7020,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7847842740",
+        "feature": "plays"
+       }
+      },
+      {
+       "kpiTotal": 5697,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "8982229535",
+        "feature": "plays"
+       }
+      },
+      {
+       "kpiTotal": 4312,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1512888057",
+        "feature": "plays"
+       }
+      },
+      {
+       "kpiTotal": 3942,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1740246045",
+        "feature": "plays"
+       }
+      },
+      {
+       "kpiTotal": 2778,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "4405538623",
+        "feature": "plays"
+       }
+      },
+      {
+       "kpiTotal": 2674,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7537586343",
+        "feature": "plays"
+       }
+      },
+      {
+       "kpiTotal": 2255,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "5064773936",
+        "feature": "plays"
+       }
+      },
+      {
+       "kpiTotal": 1402,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7843216849",
+        "feature": "plays"
+       }
+      },
+      {
+       "kpiTotal": 445,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "6446360802",
+        "feature": "plays"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "eventIndex": 241,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22gender%22%3A%221%22%2C%22viewBy%22%3A%22song%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22gender%22%3A%221%22%2C%22breakout%22%3A%22song%22%2C%22viewBy%22%3A%22song%22%2C%22limit%22%3A%22200%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22breakoutIds%22%3A%5B%5D%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "kpiTotal": 16838,
+       "isRollup": true,
+       "kpiType": "count",
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "plays",
+        "gender": 1
+       }
+      },
+      {
+       "kpiTotal": 4104,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "2677178824",
+        "feature": "plays",
+        "gender": 1
+       }
+      },
+      {
+       "kpiTotal": 2910,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7847842740",
+        "feature": "plays",
+        "gender": 1
+       }
+      },
+      {
+       "kpiTotal": 2358,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "8982229535",
+        "feature": "plays",
+        "gender": 1
+       }
+      },
+      {
+       "kpiTotal": 2142,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1512888057",
+        "feature": "plays",
+        "gender": 1
+       }
+      },
+      {
+       "kpiTotal": 1729,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1740246045",
+        "feature": "plays",
+        "gender": 1
+       }
+      },
+      {
+       "kpiTotal": 1267,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7537586343",
+        "feature": "plays",
+        "gender": 1
+       }
+      },
+      {
+       "kpiTotal": 1219,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "4405538623",
+        "feature": "plays",
+        "gender": 1
+       }
+      },
+      {
+       "kpiTotal": 1049,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "5064773936",
+        "feature": "plays",
+        "gender": 1
+       }
+      },
+      {
+       "kpiTotal": 697,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7843216849",
+        "feature": "plays",
+        "gender": 1
+       }
+      },
+      {
+       "kpiTotal": 194,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "6446360802",
+        "feature": "plays",
+        "gender": 1
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "eventIndex": 242,
+   "url": "https://artists.apple.com/api/measure/stats/time_series?period=ltd&granularity=m&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22gender%22%3A%221%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "timeSeries": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "values": [
+        {
+         "periodStart": "2015-06-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2015-07-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2015-08-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2015-09-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2015-10-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2015-11-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2015-12-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-01-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-02-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-03-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-04-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-05-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-06-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-07-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-08-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-09-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-10-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-11-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2016-12-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-01-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-02-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-03-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-04-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-05-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-06-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-07-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-08-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-09-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-10-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-11-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2017-12-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-01-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-02-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-03-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-04-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-05-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-06-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-07-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-08-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-09-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-10-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-11-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2018-12-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-01-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-02-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-03-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-04-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-05-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-06-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-07-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-08-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-09-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-10-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-11-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2019-12-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-01-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-02-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-03-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-04-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-05-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-06-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-07-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-08-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-09-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-10-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-11-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2020-12-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-01-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-02-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-03-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-04-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-05-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-06-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-07-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-08-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-09-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-10-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-11-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2021-12-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-01-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-02-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-03-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-04-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-05-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-06-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-07-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-08-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-09-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-10-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-11-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2022-12-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-01-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-02-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-03-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-04-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-05-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-06-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-07-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-08-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-09-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-10-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-11-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2023-12-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-01-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-02-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-03-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-04-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-05-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-06-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-07-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-08-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-09-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-10-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-11-01T00:00:00Z",
+         "timeSeriesPrivacyThresholdEnforced": true
+        },
+        {
+         "periodStart": "2024-12-01T00:00:00Z",
+         "value": 338,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-01-01T00:00:00Z",
+         "value": 369,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-02-01T00:00:00Z",
+         "value": 279,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-03-01T00:00:00Z",
+         "value": 1168,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-04-01T00:00:00Z",
+         "value": 276,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-05-01T00:00:00Z",
+         "value": 315,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-06-01T00:00:00Z",
+         "value": 159,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-07-01T00:00:00Z",
+         "value": 165,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-08-01T00:00:00Z",
+         "value": 161,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-09-01T00:00:00Z",
+         "value": 773,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-10-01T00:00:00Z",
+         "value": 643,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-11-01T00:00:00Z",
+         "value": 609,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2025-12-01T00:00:00Z",
+         "value": 1562,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2026-01-01T00:00:00Z",
+         "value": 3002,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2026-02-01T00:00:00Z",
+         "value": 1245,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2026-03-01T00:00:00Z",
+         "value": 2194,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2026-04-01T00:00:00Z",
+         "value": 744,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2026-05-01T00:00:00Z",
+         "value": 1760,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2026-06-01T00:00:00Z",
+         "value": 630,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2026-07-01T00:00:00Z",
+         "value": 592,
+         "timeSeriesPrivacyThresholdEnforced": false
+        },
+        {
+         "periodStart": "2026-08-01T00:00:00Z",
+         "value": 384,
+         "timeSeriesPrivacyThresholdEnforced": false
+        }
+       ],
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "plays",
+        "gender": 1
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "eventIndex": 246,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22gender%22%3A%222%22%2C%22viewBy%22%3A%22song%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22gender%22%3A%222%22%2C%22breakout%22%3A%22song%22%2C%22viewBy%22%3A%22song%22%2C%22limit%22%3A%22200%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22breakoutIds%22%3A%5B%5D%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "kpiTotal": 12686,
+       "isRollup": true,
+       "kpiType": "count",
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "plays",
+        "gender": 2
+       }
+      },
+      {
+       "kpiTotal": 3079,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "2677178824",
+        "feature": "plays",
+        "gender": 2
+       }
+      },
+      {
+       "kpiTotal": 2378,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7847842740",
+        "feature": "plays",
+        "gender": 2
+       }
+      },
+      {
+       "kpiTotal": 1624,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "8982229535",
+        "feature": "plays",
+        "gender": 2
+       }
+      },
+      {
+       "kpiTotal": 1533,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1512888057",
+        "feature": "plays",
+        "gender": 2
+       }
+      },
+      {
+       "kpiTotal": 1240,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1740246045",
+        "feature": "plays",
+        "gender": 2
+       }
+      },
+      {
+       "kpiTotal": 1063,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "4405538623",
+        "feature": "plays",
+        "gender": 2
+       }
+      },
+      {
+       "kpiTotal": 813,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7537586343",
+        "feature": "plays",
+        "gender": 2
+       }
+      },
+      {
+       "kpiTotal": 726,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "5064773936",
+        "feature": "plays",
+        "gender": 2
+       }
+      },
+      {
+       "kpiTotal": 305,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7843216849",
+        "feature": "plays",
+        "gender": 2
+       }
+      },
+      {
+       "kpiTotal": 163,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "6446360802",
+        "feature": "plays",
+        "gender": 2
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "eventIndex": 253,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%222%22%2C%22viewBy%22%3A%22song%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%222%22%2C%22breakout%22%3A%22song%22%2C%22viewBy%22%3A%22song%22%2C%22limit%22%3A%22200%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22breakoutIds%22%3A%5B%5D%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "kpiTotal": 10911,
+       "isRollup": true,
+       "kpiType": "count",
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "plays",
+        "age": 2
+       }
+      },
+      {
+       "kpiTotal": 2877,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7847842740",
+        "feature": "plays",
+        "age": 2
+       }
+      },
+      {
+       "kpiTotal": 2282,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "2677178824",
+        "feature": "plays",
+        "age": 2
+       }
+      },
+      {
+       "kpiTotal": 1633,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "8982229535",
+        "feature": "plays",
+        "age": 2
+       }
+      },
+      {
+       "kpiTotal": 1407,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1740246045",
+        "feature": "plays",
+        "age": 2
+       }
+      },
+      {
+       "kpiTotal": 917,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7537586343",
+        "feature": "plays",
+        "age": 2
+       }
+      },
+      {
+       "kpiTotal": 889,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1512888057",
+        "feature": "plays",
+        "age": 2
+       }
+      },
+      {
+       "kpiTotal": 757,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "5064773936",
+        "feature": "plays",
+        "age": 2
+       }
+      },
+      {
+       "kpiTotal": 617,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "4405538623",
+        "feature": "plays",
+        "age": 2
+       }
+      },
+      {
+       "kpiTotal": 259,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7843216849",
+        "feature": "plays",
+        "age": 2
+       }
+      },
+      {
+       "kpiTotal": 126,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "6446360802",
+        "feature": "plays",
+        "age": 2
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "eventIndex": 259,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%223%22%2C%22viewBy%22%3A%22song%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%223%22%2C%22breakout%22%3A%22song%22%2C%22viewBy%22%3A%22song%22%2C%22limit%22%3A%22200%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22breakoutIds%22%3A%5B%5D%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "kpiTotal": 8126,
+       "isRollup": true,
+       "kpiType": "count",
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "plays",
+        "age": 3
+       }
+      },
+      {
+       "kpiTotal": 2260,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "2677178824",
+        "feature": "plays",
+        "age": 3
+       }
+      },
+      {
+       "kpiTotal": 1574,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7847842740",
+        "feature": "plays",
+        "age": 3
+       }
+      },
+      {
+       "kpiTotal": 1152,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1512888057",
+        "feature": "plays",
+        "age": 3
+       }
+      },
+      {
+       "kpiTotal": 985,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "8982229535",
+        "feature": "plays",
+        "age": 3
+       }
+      },
+      {
+       "kpiTotal": 633,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1740246045",
+        "feature": "plays",
+        "age": 3
+       }
+      },
+      {
+       "kpiTotal": 614,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "4405538623",
+        "feature": "plays",
+        "age": 3
+       }
+      },
+      {
+       "kpiTotal": 499,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7537586343",
+        "feature": "plays",
+        "age": 3
+       }
+      },
+      {
+       "kpiTotal": 445,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "5064773936",
+        "feature": "plays",
+        "age": 3
+       }
+      },
+      {
+       "kpiTotal": 268,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7843216849",
+        "feature": "plays",
+        "age": 3
+       }
+      },
+      {
+       "kpiTotal": 113,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "6446360802",
+        "feature": "plays",
+        "age": 3
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "eventIndex": 264,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%224%22%2C%22viewBy%22%3A%22song%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%224%22%2C%22breakout%22%3A%22song%22%2C%22viewBy%22%3A%22song%22%2C%22limit%22%3A%22200%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22breakoutIds%22%3A%5B%5D%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "kpiTotal": 4033,
+       "isRollup": true,
+       "kpiType": "count",
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "plays",
+        "age": 4
+       }
+      },
+      {
+       "kpiTotal": 1120,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "2677178824",
+        "feature": "plays",
+        "age": 4
+       }
+      },
+      {
+       "kpiTotal": 725,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1512888057",
+        "feature": "plays",
+        "age": 4
+       }
+      },
+      {
+       "kpiTotal": 474,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "8982229535",
+        "feature": "plays",
+        "age": 4
+       }
+      },
+      {
+       "kpiTotal": 361,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1740246045",
+        "feature": "plays",
+        "age": 4
+       }
+      },
+      {
+       "kpiTotal": 334,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7847842740",
+        "feature": "plays",
+        "age": 4
+       }
+      },
+      {
+       "kpiTotal": 325,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "4405538623",
+        "feature": "plays",
+        "age": 4
+       }
+      },
+      {
+       "kpiTotal": 288,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7843216849",
+        "feature": "plays",
+        "age": 4
+       }
+      },
+      {
+       "kpiTotal": 265,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7537586343",
+        "feature": "plays",
+        "age": 4
+       }
+      },
+      {
+       "kpiTotal": 222,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "5064773936",
+        "feature": "plays",
+        "age": 4
+       }
+      },
+      {
+       "kpiTotal": 47,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "6446360802",
+        "feature": "plays",
+        "age": 4
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "eventIndex": 269,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%225%22%2C%22viewBy%22%3A%22song%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%225%22%2C%22breakout%22%3A%22song%22%2C%22viewBy%22%3A%22song%22%2C%22limit%22%3A%22200%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22breakoutIds%22%3A%5B%5D%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "kpiTotal": 4375,
+       "isRollup": true,
+       "kpiType": "count",
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "plays",
+        "age": 5
+       }
+      },
+      {
+       "kpiTotal": 865,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "2677178824",
+        "feature": "plays",
+        "age": 5
+       }
+      },
+      {
+       "kpiTotal": 733,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "8982229535",
+        "feature": "plays",
+        "age": 5
+       }
+      },
+      {
+       "kpiTotal": 531,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7847842740",
+        "feature": "plays",
+        "age": 5
+       }
+      },
+      {
+       "kpiTotal": 402,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1512888057",
+        "feature": "plays",
+        "age": 5
+       }
+      },
+      {
+       "kpiTotal": 401,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1740246045",
+        "feature": "plays",
+        "age": 5
+       }
+      },
+      {
+       "kpiTotal": 368,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "4405538623",
+        "feature": "plays",
+        "age": 5
+       }
+      },
+      {
+       "kpiTotal": 298,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7537586343",
+        "feature": "plays",
+        "age": 5
+       }
+      },
+      {
+       "kpiTotal": 274,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "5064773936",
+        "feature": "plays",
+        "age": 5
+       }
+      },
+      {
+       "kpiTotal": 125,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7843216849",
+        "feature": "plays",
+        "age": 5
+       }
+      },
+      {
+       "kpiTotal": 68,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "6446360802",
+        "feature": "plays",
+        "age": 5
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "eventIndex": 274,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%226%22%2C%22viewBy%22%3A%22song%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%226%22%2C%22breakout%22%3A%22song%22%2C%22viewBy%22%3A%22song%22%2C%22limit%22%3A%22200%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22breakoutIds%22%3A%5B%5D%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "kpiTotal": 2451,
+       "isRollup": true,
+       "kpiType": "count",
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "plays",
+        "age": 6
+       }
+      },
+      {
+       "kpiTotal": 607,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "2677178824",
+        "feature": "plays",
+        "age": 6
+       }
+      },
+      {
+       "kpiTotal": 505,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7847842740",
+        "feature": "plays",
+        "age": 6
+       }
+      },
+      {
+       "kpiTotal": 389,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "4405538623",
+        "feature": "plays",
+        "age": 6
+       }
+      },
+      {
+       "kpiTotal": 269,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1512888057",
+        "feature": "plays",
+        "age": 6
+       }
+      },
+      {
+       "kpiTotal": 230,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1740246045",
+        "feature": "plays",
+        "age": 6
+       }
+      },
+      {
+       "kpiTotal": 203,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "8982229535",
+        "feature": "plays",
+        "age": 6
+       }
+      },
+      {
+       "kpiTotal": 118,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "5064773936",
+        "feature": "plays",
+        "age": 6
+       }
+      },
+      {
+       "kpiTotal": 99,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7537586343",
+        "feature": "plays",
+        "age": 6
+       }
+      },
+      {
+       "kpiTotal": 63,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7843216849",
+        "feature": "plays",
+        "age": 6
+       }
+      },
+      {
+       "kpiTotal": 33,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "6446360802",
+        "feature": "plays",
+        "age": 6
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "eventIndex": 279,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%227%22%2C%22viewBy%22%3A%22song%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22age%22%3A%227%22%2C%22breakout%22%3A%22song%22%2C%22viewBy%22%3A%22song%22%2C%22limit%22%3A%22200%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22breakoutIds%22%3A%5B%5D%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "kpiTotal": 1687,
+       "isRollup": true,
+       "kpiType": "count",
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "plays",
+        "age": 7
+       }
+      },
+      {
+       "kpiTotal": 476,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "2677178824",
+        "feature": "plays",
+        "age": 7
+       }
+      },
+      {
+       "kpiTotal": 450,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1512888057",
+        "feature": "plays",
+        "age": 7
+       }
+      },
+      {
+       "kpiTotal": 191,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "4405538623",
+        "feature": "plays",
+        "age": 7
+       }
+      },
+      {
+       "kpiTotal": 170,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "8982229535",
+        "feature": "plays",
+        "age": 7
+       }
+      },
+      {
+       "kpiTotal": 154,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7847842740",
+        "feature": "plays",
+        "age": 7
+       }
+      },
+      {
+       "kpiTotal": 95,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "1740246045",
+        "feature": "plays",
+        "age": 7
+       }
+      },
+      {
+       "kpiTotal": 88,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7537586343",
+        "feature": "plays",
+        "age": 7
+       }
+      },
+      {
+       "kpiTotal": 75,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "5064773936",
+        "feature": "plays",
+        "age": 7
+       }
+      },
+      {
+       "kpiTotal": 27,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "7843216849",
+        "feature": "plays",
+        "age": 7
+       }
+      },
+      {
+       "kpiTotal": null,
+       "kpiType": "count",
+       "query": {
+        "targetType": "song",
+        "targetId": "6446360802",
+        "feature": "plays",
+        "age": 7
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

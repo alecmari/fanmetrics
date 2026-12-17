@@ -1,0 +1,294 @@
+/*
+ * 31-present-streaming.css — the Streaming slides of the weekly deck (deck-17, U2):
+ * stream-total, stream-cumulative, stream-weekly-spike, stream-songs. Stage units
+ * (--pr-sh) and tokens only: no raw colour, no gradient, no glass. Markup:
+ * screens/present/slides/streaming.js.
+ *
+ * Platform paint: every service carries --h, its `var(--pf-<service>)` hue from
+ * 06-platform-hues.css; --st-mark is that hue at the stage's mark lightness so it
+ * reads on Stage Dark and Stage Light. A service without a hue is the neutral ink.
+ * Type floor: 2.7 stage units (12px at a 445px-tall stage); nothing smaller.
+ */
+
+.pr-st { --h: var(--pr-ink-2); gap: calc(1.6 * var(--pr-sh)); }
+.pr-st [style*="--h"] { --st-mark: oklch(from var(--h) var(--pr-mark-l) c h); }
+
+/* ── shared ─────────────────────────────────────────────────────────────── */
+
+.pr-st-top { display: flex; align-items: flex-start; justify-content: space-between; gap: calc(2 * var(--pr-sh)); }
+.pr-st-top .pr-headline { flex: 1 1 auto; min-width: 0; }
+
+.pr-st-big {
+  font-size: calc(14 * var(--pr-sh));
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pr-st-mid {
+  font-size: calc(9 * var(--pr-sh));
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.pr-st-unit {
+  font-size: calc(3.5 * var(--pr-sh));
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  margin-top: calc(0.8 * var(--pr-sh));
+}
+.pr-st-soft { color: var(--pr-ink-2); }
+
+.pr-st-logo { display: inline-flex; flex: none; line-height: 0; }
+.pr-st-logo svg { width: calc(4.4 * var(--pr-sh)); height: calc(4.4 * var(--pr-sh)); }
+
+.pr-st-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: calc(0.4 * var(--pr-sh)) calc(1.4 * var(--pr-sh));
+  border: calc(0.2 * var(--pr-sh)) solid var(--pr-rule);
+  border-radius: calc(2 * var(--pr-sh));
+  font-size: calc(2.7 * var(--pr-sh));
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--pr-ink);
+  white-space: nowrap;
+}
+.pr-st-chip.is-soft { color: var(--pr-ink-2); font-weight: 500; }
+.pr-st-chip.is-up { color: var(--pr-good); border-color: currentColor; }
+.pr-st-chip.is-down { color: var(--pr-bad); border-color: currentColor; }
+.pr-st-chip.is-up .pr-tri, .pr-st-chip.is-down .pr-tri { fill: currentColor; }
+.pr-st-chip.is-sameAge, .pr-st-chip.is-state.is-spike { color: var(--pr-accent); border-color: currentColor; }
+.pr-st-chip.is-state.is-quiet { color: var(--pr-ink-2); border-style: dashed; }
+
+/* coverage: filled and hollow service dots, then the words */
+.pr-st-cov { display: inline-flex; align-items: center; gap: calc(1.2 * var(--pr-sh)); }
+.pr-st-dots { display: inline-flex; gap: calc(0.7 * var(--pr-sh)); }
+.pr-st-dot {
+  display: block;
+  width: calc(2.2 * var(--pr-sh));
+  height: calc(2.2 * var(--pr-sh));
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: calc(0.3 * var(--pr-sh)) solid var(--st-mark, var(--pr-ink-2));
+  background: transparent;
+}
+.pr-st-dot.is-on { background: var(--st-mark, var(--pr-ink-2)); }
+.pr-st-covtext { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); }
+.pr-st-covrow { display: flex; align-items: center; margin-top: auto; }
+
+/* the ⓘ: honesty behind a hover or focus tooltip */
+.pr-st-i {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pr-ink-2);
+  border-radius: 50%;
+  cursor: help;
+  outline: none;
+}
+.pr-st-i svg { width: calc(3.4 * var(--pr-sh)); height: calc(3.4 * var(--pr-sh)); }
+.pr-st-i:hover, .pr-st-i:focus-visible { color: var(--pr-ink); }
+.pr-st-i:focus-visible { outline: calc(0.3 * var(--pr-sh)) solid var(--pr-accent); outline-offset: calc(0.4 * var(--pr-sh)); }
+.pr-st-tip {
+  position: absolute;
+  top: calc(100% + 1 * var(--pr-sh));
+  right: 0;
+  z-index: 5;
+  width: calc(78 * var(--pr-sh));
+  padding: calc(1.6 * var(--pr-sh)) calc(2 * var(--pr-sh));
+  background: var(--pr-bg-2);
+  border: calc(0.2 * var(--pr-sh)) solid var(--pr-rule);
+  border-radius: calc(1.2 * var(--pr-sh));
+  color: var(--pr-ink);
+  font-size: calc(2.7 * var(--pr-sh));
+  line-height: 1.3;
+  font-weight: 500;
+  text-align: start;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-fast) linear;
+}
+.pr-st-tip li + li { margin-top: calc(0.8 * var(--pr-sh)); }
+.pr-st-i:hover .pr-st-tip, .pr-st-i:focus .pr-st-tip, .pr-st-i:focus-within .pr-st-tip { opacity: 1; visibility: visible; }
+.pr-slide.is-static .pr-st-tip, .pr-rehearse .pr-st-tip { display: none; }
+
+/* ── 1 · stream-total ───────────────────────────────────────────────────── */
+
+.pr-st-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(4 * var(--pr-sh)); margin-top: calc(1 * var(--pr-sh)); }
+.pr-st-heromain, .pr-st-heroside { min-width: 0; }
+.pr-st-heroside { text-align: end; }
+
+.pr-st-bar {
+  display: flex;
+  gap: calc(0.3 * var(--pr-sh));
+  height: calc(5.6 * var(--pr-sh));
+  margin-top: calc(3 * var(--pr-sh));
+  border-radius: calc(1 * var(--pr-sh));
+  overflow: hidden;
+}
+.pr-st-seg { display: block; flex-basis: 0; min-width: calc(0.5 * var(--pr-sh)); background: var(--st-mark); }
+
+.pr-st-cols {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+  gap: calc(1.2 * var(--pr-sh));
+  margin-top: calc(2 * var(--pr-sh));
+}
+.pr-st-cols[data-count="1"] { --cols: 1; }
+.pr-st-cols[data-count="2"] { --cols: 2; }
+.pr-st-cols[data-count="3"] { --cols: 3; }
+.pr-st-cols[data-count="4"] { --cols: 4; }
+.pr-st-cols[data-count="5"] { --cols: 5; }
+.pr-st-cols[data-count="6"] { --cols: 6; }
+.pr-st-cols[data-count="7"] { --cols: 7; }
+.pr-st-col { display: flex; flex-direction: column; gap: calc(0.5 * var(--pr-sh)); min-width: 0; }
+.pr-st-colbar { display: block; height: calc(0.6 * var(--pr-sh)); background: var(--st-mark); border-radius: calc(0.3 * var(--pr-sh)); margin-bottom: calc(0.8 * var(--pr-sh)); }
+.pr-st-colname { font-size: calc(2.7 * var(--pr-sh)); font-weight: 600; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-st-colval { font-size: calc(4.2 * var(--pr-sh)); font-weight: 600; line-height: 1.1; }
+.pr-st-colsub { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* a service with no gain reading or not read recently: dimmed logo, dashed rule */
+.pr-st-col.is-off .pr-st-logo { opacity: 0.4; }
+.pr-st-col.is-off .pr-st-colname, .pr-st-col.is-off .pr-st-colval { color: var(--pr-ink-2); }
+.pr-st-col.is-off .pr-st-colbar { background: transparent; border-top: calc(0.3 * var(--pr-sh)) dashed var(--pr-rule); height: 0; }
+
+/* ── 2 · stream-cumulative ──────────────────────────────────────────────── */
+
+.pr-st-herorow { display: flex; align-items: baseline; gap: calc(2.4 * var(--pr-sh)); flex-wrap: wrap; }
+.pr-st-herorow .pr-st-unit { margin-top: 0; }
+.pr-st-herorow .pr-st-cov { margin-left: auto; }
+
+.pr-st-plotwrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: calc(12 * var(--pr-sh)) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) calc(4 * var(--pr-sh));
+  padding-top: calc(1.4 * var(--pr-sh));
+  column-gap: calc(1 * var(--pr-sh));
+}
+.pr-st-ylabels { position: relative; grid-column: 1; grid-row: 1; }
+.pr-st-ytick {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  font-size: calc(2.7 * var(--pr-sh));
+  font-weight: 500;
+  color: var(--pr-ink-2);
+  line-height: 1;
+}
+/* inset by half a dot so the last total's dot stays inside the safe edge */
+.pr-st-plot { position: relative; grid-column: 2; grid-row: 1; min-height: 0; margin-right: calc(1 * var(--pr-sh)); border-bottom: calc(0.2 * var(--pr-sh)) solid var(--pr-rule); }
+.pr-st-plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
+.pr-st-grid { stroke: var(--pr-rule); stroke-width: 1; stroke-dasharray: 2 6; vector-effect: non-scaling-stroke; opacity: 0.6; }
+.pr-st-soft-fill { fill: var(--pr-ink); fill-opacity: 0.07; stroke: none; }
+.pr-st-area { fill: var(--st-mark); fill-opacity: 0.5; stroke: var(--pr-bg); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pr-st-line { stroke: var(--pr-ink); stroke-width: calc(0.55 * var(--pr-sh)); stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pr-st-pt {
+  position: absolute;
+  width: calc(1.6 * var(--pr-sh));
+  height: calc(1.6 * var(--pr-sh));
+  margin: calc(-0.8 * var(--pr-sh)) 0 0 calc(-0.8 * var(--pr-sh));
+  transform: translateY(0);
+  border-radius: 50%;
+  background: var(--pr-ink);
+  box-sizing: border-box;
+  border: calc(0.3 * var(--pr-sh)) solid var(--pr-ink);
+}
+.pr-st-pt.is-approx { background: var(--pr-bg); }
+.pr-st-nototal { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(3.5 * var(--pr-sh)); color: var(--pr-ink-2); font-weight: 500; }
+.pr-st-xlabels { position: relative; grid-column: 2; grid-row: 2; margin-right: calc(1 * var(--pr-sh)); }
+.pr-st-xtick { position: absolute; top: calc(1 * var(--pr-sh)); transform: translateX(-50%); font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); white-space: nowrap; }
+.pr-st-xtick:first-child { transform: none; }
+.pr-st-xtick.is-last { transform: translateX(-100%); }
+
+/* one column per service under the plot: lifetime and share */
+.pr-st-cumcols { margin-top: calc(1.4 * var(--pr-sh)); margin-bottom: calc(1.6 * var(--pr-sh)); margin-left: calc(13 * var(--pr-sh)); }
+.pr-st-cumcols .pr-st-colval { font-size: calc(3.5 * var(--pr-sh)); }
+
+/* the marker for history from before the combined total existed */
+.pr-st-earlier {
+  position: absolute;
+  left: calc(1.4 * var(--pr-sh));
+  bottom: calc(1.4 * var(--pr-sh));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.6 * var(--pr-sh));
+  padding: calc(0.4 * var(--pr-sh)) calc(1.4 * var(--pr-sh)) calc(0.4 * var(--pr-sh)) calc(0.8 * var(--pr-sh));
+  border: calc(0.2 * var(--pr-sh)) dashed var(--pr-rule);
+  border-radius: calc(2 * var(--pr-sh));
+  background: var(--pr-bg);
+  font-size: calc(2.7 * var(--pr-sh));
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--pr-ink-2);
+  white-space: nowrap;
+}
+.pr-st-earlier svg { width: calc(2.4 * var(--pr-sh)); height: calc(2.4 * var(--pr-sh)); }
+
+/* ── 3 · stream-weekly-spike ────────────────────────────────────────────── */
+
+.pr-st-spikebody { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: calc(52 * var(--pr-sh)) minmax(0, 1fr); gap: calc(6 * var(--pr-sh)); align-items: stretch; }
+.pr-st-spikehero { display: flex; flex-direction: column; align-items: flex-start; gap: calc(1.4 * var(--pr-sh)); justify-content: center; }
+.pr-st-spikehero .pr-st-unit { margin-top: calc(-0.6 * var(--pr-sh)); }
+.pr-st-spikeline { font-size: calc(3.5 * var(--pr-sh)); font-weight: 600; }
+.pr-st-chart { min-width: 0; min-height: 0; display: flex; }
+.pr-st-chartplot { --st-axis: calc(3.6 * var(--pr-sh)); position: relative; flex: 1 1 auto; min-height: 0; }
+.pr-st-plane { position: absolute; left: 0; right: 0; top: var(--st-axis); bottom: var(--st-axis); pointer-events: none; z-index: 2; }
+.pr-st-bars12 { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(1 * var(--pr-sh)); }
+.pr-st-bar12 { position: relative; display: grid; grid-template-rows: var(--st-axis) minmax(0, 1fr) var(--st-axis); min-width: 0; }
+.pr-st-barcol { position: relative; display: flex; align-items: flex-end; border-bottom: calc(0.2 * var(--pr-sh)) solid var(--pr-rule); }
+/* Every prior week is ONE mid tone (solid or hatched); only the current week is strong. */
+.pr-st-bars12 { --st-prior: color-mix(in oklab, var(--pr-ink-2) 45%, var(--pr-bg)); }
+.pr-st-barcol i { display: block; width: 100%; background: var(--st-prior); border-radius: calc(0.6 * var(--pr-sh)) calc(0.6 * var(--pr-sh)) 0 0; }
+.pr-st-bar12.is-current .pr-st-barcol i { background: var(--pr-accent); }
+/* a bar that is mostly scaled to 7 days from a longer span: a light hatch over the same mid tone, never an outline */
+.pr-st-bar12.is-long:not(.is-gap):not(.is-missing) .pr-st-barcol i {
+  background-color: var(--st-prior);
+  background-image: repeating-linear-gradient(135deg, transparent 0 calc(1.1 * var(--pr-sh)), color-mix(in oklab, var(--pr-bg) 70%, transparent) calc(1.1 * var(--pr-sh)) calc(1.5 * var(--pr-sh)));
+}
+.pr-st-bar12.is-current .pr-st-barcol i { background-image: none; opacity: 1; }
+.pr-st-barcol .pr-st-stub { height: calc(0.8 * var(--pr-sh)); background: transparent; border-top: calc(0.3 * var(--pr-sh)) dashed var(--pr-rule); border-radius: 0; }
+.pr-st-barlab { position: absolute; right: 0; z-index: 3; margin-bottom: calc(0.6 * var(--pr-sh)); padding: calc(0.3 * var(--pr-sh)) calc(0.8 * var(--pr-sh)); background: var(--pr-bg); border-radius: calc(0.8 * var(--pr-sh)); font-size: calc(3.5 * var(--pr-sh)); font-weight: 600; white-space: nowrap; line-height: 1.1; color: var(--pr-accent); box-shadow: calc(0.4 * var(--pr-sh)) 0 0 var(--pr-bg); }
+.pr-st-endstack { grid-column: 2; display: flex; height: calc(1.6 * var(--pr-sh)); margin-top: calc(1 * var(--pr-sh)); border-radius: calc(0.8 * var(--pr-sh)); overflow: hidden; gap: calc(0.3 * var(--pr-sh)); }
+.pr-st-endstack i { display: block; background: var(--h); }
+.pr-st-barv { align-self: end; justify-self: center; font-size: calc(3.5 * var(--pr-sh)); font-weight: 600; white-space: nowrap; line-height: 1.1; }
+.pr-st-barx { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); text-align: center; white-space: nowrap; padding-top: calc(0.8 * var(--pr-sh)); overflow: visible; }
+/* a reading gap: a dotted stub, not a bar */
+.pr-st-bar12.is-gap .pr-st-barcol .pr-st-stub { border-top-style: dotted; }
+/* the usual band (middle half of the prior weeks) and the median line */
+.pr-st-band, .pr-st-median { position: absolute; left: 0; right: 0; }
+.pr-st-band {
+  border-top: calc(0.25 * var(--pr-sh)) dotted var(--pr-ink-2);
+  border-bottom: calc(0.25 * var(--pr-sh)) dotted var(--pr-ink-2);
+  box-sizing: border-box;
+}
+.pr-st-median { border-top: calc(0.3 * var(--pr-sh)) solid var(--pr-ink); height: 0; }
+.pr-st-median span { position: absolute; left: 0; bottom: calc(0.6 * var(--pr-sh)); font-size: calc(2.7 * var(--pr-sh)); font-weight: 600; background: var(--pr-bg); padding: 0 calc(0.8 * var(--pr-sh)); white-space: nowrap; }
+
+/* ── 4 · stream-songs ───────────────────────────────────────────────────── */
+
+.pr-st-key { display: flex; align-items: center; gap: calc(1 * var(--pr-sh)); font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); }
+.pr-st-keyfill { display: block; width: calc(3 * var(--pr-sh)); height: calc(1.2 * var(--pr-sh)); background: var(--pr-accent); border-radius: calc(0.4 * var(--pr-sh)); }
+.pr-st-keytick { display: block; width: calc(0.4 * var(--pr-sh)); height: calc(3 * var(--pr-sh)); background: var(--pr-ink); margin-left: calc(2 * var(--pr-sh)); }
+.pr-st-songlist { display: flex; flex-direction: column; gap: calc(1.4 * var(--pr-sh)); flex: 1 1 auto; min-height: 0; justify-content: center; }
+.pr-st-song {
+  display: grid;
+  grid-template-columns: calc(7.4 * var(--pr-sh)) calc(34 * var(--pr-sh)) minmax(0, 1fr) calc(14 * var(--pr-sh)) calc(40 * var(--pr-sh));
+  align-items: center;
+  gap: calc(2 * var(--pr-sh));
+}
+.pr-st-cover { position: relative; display: block; width: calc(7.4 * var(--pr-sh)); height: calc(7.4 * var(--pr-sh)); border-radius: calc(1 * var(--pr-sh)); overflow: hidden; background: var(--pr-bg-2); border: calc(0.15 * var(--pr-sh)) solid var(--pr-rule); box-sizing: border-box; }
+.pr-st-cover-tile { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(3.5 * var(--pr-sh)); font-weight: 600; color: var(--pr-ink-2); }
+.pr-st-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pr-st-songname { font-size: calc(3.5 * var(--pr-sh)); font-weight: 600; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pr-st-track { position: relative; display: block; height: calc(2.4 * var(--pr-sh)); border-bottom: calc(0.15 * var(--pr-sh)) solid var(--pr-rule); }
+.pr-st-fill { position: absolute; left: 0; bottom: 0; display: block; height: calc(1.6 * var(--pr-sh)); background: var(--pr-accent); border-radius: 0 calc(0.4 * var(--pr-sh)) calc(0.4 * var(--pr-sh)) 0; }
+.pr-st-tick { position: absolute; bottom: calc(-0.6 * var(--pr-sh)); display: block; width: calc(0.4 * var(--pr-sh)); height: calc(3.6 * var(--pr-sh)); margin-left: calc(-0.2 * var(--pr-sh)); background: var(--pr-ink); }
+.pr-st-songval { font-size: calc(3.5 * var(--pr-sh)); font-weight: 600; text-align: end; }
+.pr-st-songchips { display: flex; flex-wrap: wrap; gap: calc(0.8 * var(--pr-sh)); min-width: 0; }
+.pr-st-more { font-size: calc(2.7 * var(--pr-sh)); font-weight: 500; color: var(--pr-ink-2); }

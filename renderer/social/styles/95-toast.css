@@ -1,0 +1,278 @@
+/*
+ * 95-toast.css — toast + needs-wiring popup (core/toast.js).
+ *
+ * Generated into styles.css by scripts/build-css.mjs. Zero hardcoded hex:
+ * every color is a theme.js var(--…) or a color-mix() over those vars, so the
+ * toast re-themes in light/dark like the rest of the surface. Tone treatment
+ * mirrors the .reset-banner pattern (color-mix in oklch over --good/--warn/--bad).
+ */
+
+.sa-toast-root {
+  position: fixed;
+  /* w1d (2026-09-25 optimize-16) — DESIGN-1.6 §3.2 "Toast": bottom-centre of
+     the CONTENT pane (the window minus the sidebar), 16px up. */
+  left: calc(var(--sb-w, 0px) + (100vw - var(--sb-w, 0px)) / 2);
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 4000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  pointer-events: none;
+  max-width: min(480px, calc(100vw - var(--sb-w, 0px) - 40px));
+}
+.sa-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px var(--space-5, 20px);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--rule);
+  background: var(--sf-raised);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.4;
+  max-width: 100%;
+  /* Enter/exit animation — slide up + fade. Off-screen + transparent at rest. */
+  opacity: 0;
+  transform: translateY(var(--dist-toast-enter));
+  /* KICKOFF §4.2 (unit 0): --ease-spring (bounce) was deleted — MOTION-SPEC
+   * forbids bounce on surfaces. Repointed to --ease-standard; the inline bounce
+   * fallback that used to smuggle the banned curve through is gone.
+   *
+   * PLAYFULNESS PASS (2026-07-26) — toast.enter / toast.dismiss are the ONE
+   * recipe Q29 names by hand ("Calm/Lively/Instant must be PERCEPTIBLY
+   * different on toast arrival"), and the pre-pass toast failed that on both
+   * axes: it rode --dur-slow, so "Lively" made the toast arrive 100ms LATER
+   * than Calm, and its 18px travel broke §1.1's 12px surface-travel ceiling.
+   * Now: 220ms/5px Calm, 270ms/10px Lively, same-frame in Instant — matching
+   * the §4.2 matrix row exactly. */
+  /* w1d (2026-09-25 optimize-16) — DESIGN-1.6 §3.2: smooth in, on the smooth
+     spring (§3.1 tokens; the Instant profile zeroes --spring-smooth-dur). */
+  transition: opacity var(--dur-slow) var(--ease-standard),
+              transform var(--dur-slow) var(--ease-enter);
+}
+.sa-toast.lg {
+  background: transparent;
+  overflow: hidden;
+}
+/* 1.9 K10 (Task 13): the toast's face is the kit toast (13-kit-toast.css),
+   drawn as this host's content layer. The host keeps its placement, its
+   arrival and leaving, its glass and its shadow; the face draws the plane,
+   the edge and the padding, so the host lends none of its own and takes the
+   face's radius. */
+.sa-toast.lg:has(> .kit-toast) {
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-lg);
+}
+.sa-toast.lg > .kit-toast {
+  display: flex;
+  height: auto;
+  border-radius: inherit;
+}
+
+.sa-toast.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* w1d: 150ms out, opacity only (§3.2). --dur-rm-fade IS the 150ms fade
+   token and is 0 under the Instant profile, which is the exit this wants. */
+.sa-toast.is-out {
+  opacity: 0;
+  transform: translateY(0);
+  transition: opacity var(--dur-fast) var(--ease-exit);
+}
+
+/* The success receipt (MOTION-SPEC §1.1 gesture 5) is the kit toast's tick,
+ * drawn once (13-kit-toast.css). */
+
+/* Attribution v1 (D10 "undo toast" contract): the optional action is the
+ * kit toast's small kit button now (13-kit-toast.css). */
+
+/* The kind lives on the kit face (13-kit-toast.css: glyph and tone). The host
+ * still carries sa-toast-<kind> as a hook, but paints no tint of its own: the
+ * old warn/error tints lost to .sa-toast.lg (transparent) and the kit face's
+ * border: 0 above, so they were removed (1.9 Plan B final fix wave). */
+
+/* prefers-reduced-motion: the universal block in 00-base.css (§6.4) covers
+ * .toast — do NOT add a local @media block here (it was one of the six scattered
+ * blocks the spec collapses into one). */
+
+/* ─── Confirm modal (core/toast.js confirmModal) ─────────────────────────────
+ *
+ * Root (#sa-confirm-root) is appended to document.body (outside #app) so it
+ * survives central render() wipes. Zero hardcoded hex — theme vars only.
+ * Overlay z-index sits above the toast root (4000) so a simultaneous toast
+ * does not obscure the dialog.
+ */
+
+#sa-confirm-root {
+  /* The root itself is invisible; the backdrop inside it carries the overlay. */
+}
+
+.sa-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--scrim);
+  /* U3.4 (audit F-40): the `backdrop-filter: blur(3px)` that stood here moved
+     to 96-glass.css, with the other two scrims. This file sorts BEFORE 96-,
+     so re-adding it here would be overridden anyway. Geometry stays. */
+  /* Enter/exit animation — ovfade §6.2.
+   * PLAYFULNESS PASS (2026-07-26): the third modal family joins the other two
+   * on §4.2's `dialog.open` / `overlay.close` rows. Before this, the confirm
+   * dialog was the ONE surface a user meets on every destructive action and it
+   * got 100ms SLOWER when they asked for Lively. */
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+
+.sa-confirm-backdrop.is-in {
+  opacity: 1;
+}
+
+.sa-confirm-backdrop.is-out {
+  opacity: 0;
+  pointer-events: none;
+  /* W-MOTION T2: exit is crisper than entrance — faster + accelerating. */
+  transition: opacity var(--dur-fast) var(--ease-exit);
+}
+
+.sa-confirm-dialog {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-xl);
+  padding: 24px;
+  width: min(400px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* modalin §6.2: scale(.96) translateY(--dist-dialog-enter) → none */
+  transform: scale(0.96) translateY(var(--dist-dialog-enter));
+  transition: transform var(--dur-slow) var(--ease-standard);
+}
+.sa-confirm-dialog.lg {
+  background: transparent;
+  padding: 0;
+  overflow: hidden;
+}
+.sa-confirm-dialog.lg > .sa-confirm-dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: auto;
+  padding: var(--space-6);
+  border-radius: inherit;
+}
+
+.sa-confirm-backdrop.is-in .sa-confirm-dialog {
+  transform: scale(1) translateY(0);
+}
+
+/* W-MOTION T2: exit is crisper than entrance — faster + accelerating,
+ * matching the backdrop's is-out timing above. */
+.sa-confirm-backdrop.is-out .sa-confirm-dialog {
+  transition: transform var(--dur-fast) var(--ease-exit);
+}
+
+.sa-confirm-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.sa-confirm-body {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--text-2);
+  /* white-space:pre-wrap renders \n newlines without innerHTML */
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.sa-confirm-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sa-confirm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  /* PLAYFULNESS PASS (2026-07-26) — `control.hover` + `control.press`. The
+   * tonal legs move onto --dur-hover (§4.2: 120ms Calm / 140ms Lively / snap in
+   * Instant) and the Compression gesture (§1.1 gesture 1) is added. This
+   * control's copy lives here rather than in 26-press-family.css only because
+   * 95- sorts AFTER 26- in the build concat, so a rule there could not win. */
+  transition: background var(--dur-fast) var(--ease-standard),
+              border-color var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard),
+              transform var(--dur-slow) var(--ease-standard);
+  line-height: 1;
+}
+.sa-confirm-btn:active {
+  transform: scale(var(--scale-press));
+  transition-duration: var(--dur-micro);
+}
+
+.sa-confirm-cancel {
+  background: transparent;
+  color: var(--text-2);
+  border-color: var(--rule);
+}
+
+.sa-confirm-cancel:hover {
+  background: var(--bg-2);
+  color: var(--text);
+  border-color: var(--rule-strong);
+}
+
+.sa-confirm-accept {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.sa-confirm-accept:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+}
+
+.sa-confirm-accept.danger {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: var(--accent-ink);
+}
+
+.sa-confirm-accept.danger:hover {
+  background: color-mix(in oklch, var(--bad) 85%, var(--text));
+  border-color: color-mix(in oklch, var(--bad) 85%, var(--text));
+}
+
+.sa-confirm-btn:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* prefers-reduced-motion: the universal block in 00-base.css (§6.4) covers
+ * .sa-confirm-backdrop and .sa-confirm-dialog — local block deleted. */

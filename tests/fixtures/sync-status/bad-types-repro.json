@@ -1,0 +1,6 @@
+{
+  "_comment": "Finding 1 repro (a): connection wrong type, lastSyncAt unparseable, publishers wrong type. Must degrade to 'unavailable', never 'up-to-date' or 'stale'.",
+  "connection": 12345,
+  "lastSyncAt": "not-a-real-timestamp",
+  "publishers": "bad"
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemma-video-creative-analysis-lab"
+version = "0.1.0"
+description = "CLI-first research harness for Gemma creative analysis of short social videos."
+requires-python = ">=3.9"
+dependencies = ["yt-dlp>=2025.1.15"]
+
+[project.optional-dependencies]
+google = ["google-genai>=1.0.0"]
+audio = ["faster-whisper>=1.1.0", "librosa>=0.10.0", "openai-whisper>=20240930", "shazamio>=0.8.0"]
+
+[project.scripts]
+gemma-video-lab = "gemma_video_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

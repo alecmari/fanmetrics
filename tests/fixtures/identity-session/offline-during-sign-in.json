@@ -1,0 +1,16 @@
+{
+  "_comment": "LOGIN-UX-1 fixture. Anchor now = 2026-08-03T12:00:00.000Z. A sign-in attempt is in flight but the network is unreachable, with a PRIOR validated binding still intact locally -> honest offline state, never a fabricated signed-in and never a silently-retried signing-in spinner (plan §4).",
+  "binding": {
+    "installationId": "coworker:priya",
+    "role": "coworker",
+    "label": "Priya",
+    "validatedAt": "2026-07-15T12:00:00.000Z"
+  },
+  "session": null,
+  "attempt": {
+    "inFlight": true,
+    "startedAt": "2026-08-03T11:59:00.000Z"
+  },
+  "connection": "offline",
+  "lastError": null
+}

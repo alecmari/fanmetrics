@@ -1,0 +1,109 @@
+/* ── PLAN-SYNC-1.7 U9 · READER FRESHNESS STRIP ─────────────────────────────
+   One quiet line at the top of data screens on the reader Mac
+   (components/freshness-strip.js). Figure-first, ≥12px, tokens only, every
+   theme. Amber (warn) only for the honest trouble states. */
+.content > .fstrip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  min-height: 28px;
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  font-size: max(12px, var(--fs-meta));
+  line-height: 1.35;
+}
+.fstrip .fs-dot {
+  width: 6px; height: 6px; flex: 0 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--text-3, var(--text-2));
+}
+.fstrip[data-state="ok"] .fs-dot { background: var(--accent); }
+.fstrip .fs-fig { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fstrip .fs-sep { color: var(--text-3, var(--text-2)); }
+.fstrip .fk-tip { margin-inline-start: auto; }
+.fstrip[data-tone="warn"] { background: var(--warn-sf, var(--warn-tint)); color: var(--warn-ink); }
+.fstrip[data-tone="warn"] .fs-dot { background: var(--warn); }
+.fstrip[data-tone="bad"] { background: var(--sf-raised); color: var(--text); }
+
+/* ── PLAN-SYNC-1.7 U9 · OWNER-DATA WRITES ON A READER MAC ──────────────────
+   Layer 2 of state/collect-role.js OWNER_DATA_WRITE_ACTIONS (render removal is
+   layer 1, the dispatcher refusal layer 3). app.js stamps
+   html[data-owner-data="read"] whenever canWriteOwnerData(ctx) is false. */
+html[data-owner-data="read"] [data-owner-write] { display: none !important; }
+html[data-owner-data="read"] [data-action="release-delete"],
+html[data-owner-data="read"] [data-action="rw-edit"],
+html[data-owner-data="read"] [data-action="rw-save"],
+html[data-owner-data="read"] [data-action="rw-clear"],
+html[data-owner-data="read"] [data-action="rw-convert"],
+html[data-owner-data="read"] [data-action="upload-release-cover"],
+html[data-owner-data="read"] [data-action="release-cover-reject"],
+html[data-owner-data="read"] [data-action="release-cover-apply-suggested"],
+html[data-owner-data="read"] [data-action="release-cover-find-now"],
+html[data-owner-data="read"] [data-action="playlisting-log-pitch"],
+html[data-owner-data="read"] [data-action="playlisting-log-pitch-submit"],
+html[data-owner-data="read"] [data-action="pitch-status-update"],
+html[data-owner-data="read"] [data-action="pitch-row-delete"],
+html[data-owner-data="read"] [data-action="pitch-row-reassign"],
+html[data-owner-data="read"] [data-action="pitch-rows-reassign"],
+html[data-owner-data="read"] [data-action="pp-correct-open"],
+html[data-owner-data="read"] [data-action="pp-correct-save"],
+html[data-owner-data="read"] [data-action="pp-correct-cancel"],
+html[data-owner-data="read"] [data-action="pp-correct-undo"],
+html[data-owner-data="read"] [data-action="ah-move-artist"],
+html[data-owner-data="read"] [data-action="ah-merge-artist"],
+html[data-owner-data="read"] [data-action="ah-tool-undo"],
+html[data-owner-data="read"] [data-action="ah-keep-apply"],
+html[data-owner-data="read"] [data-action="import"],
+html[data-owner-data="read"] [data-action="import-pick"],
+html[data-owner-data="read"] [data-action="import-commit-all"],
+html[data-owner-data="read"] [data-action="import-commit-file"],
+html[data-owner-data="read"] [data-action="ah-hide-span"],
+html[data-owner-data="read"] [data-action="ah-show-span"],
+html[data-owner-data="read"] [data-action="ah-delete-history"],
+html[data-owner-data="read"] [data-action="ah-edit-handle"],
+html[data-owner-data="read"] [data-action="ah-remove-typed"],
+html[data-owner-data="read"] [data-action="ah-stop-tracking"],
+html[data-owner-data="read"] [data-action="ah-keep-tracking"],
+html[data-owner-data="read"] [data-action="ah-move-persona"],
+html[data-owner-data="read"] [data-action="ah-persona-rename"],
+html[data-owner-data="read"] [data-action="ah-persona-new"],
+html[data-owner-data="read"] [data-action="ah-persona-save"],
+html[data-owner-data="read"] [data-action="ah-add-open"],
+html[data-owner-data="read"] [data-action="artist-drawer-remove"],
+html[data-owner-data="read"] [data-action="artist-drawer-remove-confirm"],
+html[data-owner-data="read"] [data-action="artist-drawer-remove-platform"],
+html[data-owner-data="read"] [data-action="persona-create-open"],
+html[data-owner-data="read"] [data-action="persona-create-save"],
+html[data-owner-data="read"] [data-action="persona-rename-open"],
+html[data-owner-data="read"] [data-action="persona-rename-save"],
+html[data-owner-data="read"] [data-action="persona-delete"],
+html[data-owner-data="read"] [data-action="persona-account-remove"],
+html[data-owner-data="read"] [data-action="persona-assign-platform"],
+html[data-owner-data="read"] [data-action="persona-merge"],
+html[data-owner-data="read"] [data-action="persona-assign-unassigned"],
+html[data-owner-data="read"] [data-action="content-merge"],
+html[data-owner-data="read"] [data-action="content-notsame"],
+html[data-owner-data="read"] [data-action="content-split"],
+html[data-owner-data="read"] [data-action="content-ungroup"],
+html[data-owner-data="read"] [data-action="content-select"],
+html[data-owner-data="read"] [data-action="content-group-selected"],
+html[data-owner-data="read"] [data-action="content-ungroup-selected"],
+html[data-owner-data="read"] [data-action="content-select-clear"],
+html[data-owner-data="read"] [data-action="content-groupwith-open"],
+html[data-owner-data="read"] [data-action="content-groupwith"],
+html[data-owner-data="read"] [data-action="content-rel-link"],
+html[data-owner-data="read"] [data-action="attribution-tag-post"],
+html[data-owner-data="read"] [data-action="attribution-undo-link"],
+html[data-owner-data="read"] [data-action="attribution-marker-input"],
+html[data-owner-data="read"] [data-action="attribution-scan"],
+html[data-owner-data="read"] [data-action="attribution-rescan"],
+html[data-owner-data="read"] [data-action="settings-import-setup"],
+html[data-owner-data="read"] [data-action="settings-import-workspace"],
+html[data-owner-data="read"] [data-action="capture"],
+html[data-owner-data="read"] [data-action="connections-open-capture"],
+html[data-owner-data="read"] [data-action="import-history-open"],
+html[data-owner-data="read"] [data-action="import-history-commit"],
+html[data-owner-data="read"] [data-action="import-history-undo"] { display: none !important; }

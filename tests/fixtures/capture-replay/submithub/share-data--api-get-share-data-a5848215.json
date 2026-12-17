@@ -1,0 +1,92 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "submithub/share-data--api-get-share-data-a5848215",
+  "platform": "submithub",
+  "family": "share-data",
+  "role": null,
+  "source": {
+    "session": "sh-walkthrough-1",
+    "eventIndex": 81,
+    "recordedAtMs": 1786938320122,
+    "recordedAt": "2026-08-17T03:45:20.122Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.submithub.com/api/get-share-data",
+    "urlTemplate": "api.submithub.com/api/get-share-data",
+    "pageUrl": "https://www.submithub.com/song/sample-artist-b-green-light?view=results",
+    "postDataSummary": {
+      "bytes": 644,
+      "form": "json",
+      "shape": {
+        "approvals": [
+          {
+            "_id": "YQiCJJqwMdLWtHsox",
+            "blog": "tobias-ahlers",
+            "url": "https://open.spotify.com/playlist/grHF6Anfmg64xYLJVsGe78,https://www.youtube.com/playlist?list=PLVcNSXqJyWd0cVY2xq_SVFGoplXnp8wwi",
+            "feedback": {
+              "how": [
+                "approve-spotify",
+                "approve-apple",
+                "yt-playlist",
+                "approve-sc-playlist"
+              ]
+            }
+          },
+          {
+            "_id": "WxmGpSbopBXKKA77D",
+            "blog": "the-engagement-land",
+            "url": "https://open.spotify.com/playlist/E0IakqoLRvVIgDXjDE7lcw,https://www.youtube.com/playlist?list=PLyI0MBC0pPcch-hivWazMWJYDoqPof_5j,https://www.deezer.com/en/playlist/13112801603",
+            "feedback": {
+              "how": [
+                "approve-spotify",
+                "approve-deezer",
+                "yt-playlist",
+                "approve-sc-playlist"
+              ]
+            }
+          }
+        ],
+        "withRes": true
+      }
+    },
+    "postDataReconstructed": "{\"approvals\":[{\"_id\":\"YQiCJJqwMdLWtHsox\",\"blog\":\"tobias-ahlers\",\"url\":\"https://open.spotify.com/playlist/grHF6Anfmg64xYLJVsGe78,https://www.youtube.com/playlist?list=PLVcNSXqJyWd0cVY2xq_SVFGoplXnp8wwi\",\"feedback\":{\"how\":[\"approve-spotify\",\"approve-apple\",\"yt-playlist\",\"approve-sc-playlist\"]}},{\"_id\":\"WxmGpSbopBXKKA77D\",\"blog\":\"the-engagement-land\",\"url\":\"https://open.spotify.com/playlist/E0IakqoLRvVIgDXjDE7lcw,https://www.youtube.com/playlist?list=PLyI0MBC0pPcch-hivWazMWJYDoqPof_5j,https://www.deezer.com/en/playlist/13112801603\",\"feedback\":{\"how\":[\"approve-spotify\",\"approve-deezer\",\"yt-playlist\",\"approve-sc-playlist\"]}}],\"withRes\":true}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 464,
+    "serializedBytes": 231,
+    "recorderTruncated": false
+  },
+  "variant": "api-get-share-data",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": [
+    {
+      "_id": "YQiCJJqwMdLWtHsox",
+      "stats": [
+        {
+          "type": "listeners",
+          "platform": "Spotify",
+          "range": true,
+          "count": 148,
+          "days": 31
+        }
+      ]
+    },
+    {
+      "_id": "WxmGpSbopBXKKA77D",
+      "stats": [
+        {
+          "type": "listeners",
+          "platform": "Spotify",
+          "range": true,
+          "count": 136,
+          "days": 21
+        }
+      ]
+    }
+  ]
+}

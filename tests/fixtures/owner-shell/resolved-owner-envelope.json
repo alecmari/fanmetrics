@@ -1,0 +1,17 @@
+{
+  "_comment": "P0/P1 owner-shell fixture. Anchor now = 2026-08-03T12:00:00.000Z. Standalone envelope owned by owner-shell tests (not shared with the identity-session adapter's own corpus) for a resolved-phase, validated owner binding + live unexpired session -> shellState portal.",
+  "binding": {
+    "installationId": "owner:alec:mini",
+    "role": "owner",
+    "label": "Alec — Mac mini",
+    "validatedAt": "2026-08-01T09:00:00.000Z"
+  },
+  "session": {
+    "state": "active",
+    "signedInAt": "2026-08-03T08:00:00.000Z",
+    "expiresAt": "2026-08-10T08:00:00.000Z"
+  },
+  "attempt": null,
+  "connection": "connected",
+  "lastError": null
+}

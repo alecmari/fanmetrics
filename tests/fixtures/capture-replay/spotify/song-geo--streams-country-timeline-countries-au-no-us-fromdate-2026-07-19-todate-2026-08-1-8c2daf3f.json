@@ -1,0 +1,175 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/song-geo--streams-country-timeline-countries-au-no-us-fromdate-2026-07-19-todate-2026-08-1-8c2daf3f",
+  "platform": "spotify",
+  "family": "song-geo",
+  "role": "song-geo",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 894,
+    "recordedAtMs": 1786934954881,
+    "recordedAt": "2026-08-17T02:49:14.881Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/song-stats-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/streams/country/timeline?fromDate=2026-07-19&toDate=2026-08-15&countries=AU,NO,US",
+    "urlTemplate": "generic.wg.spotify.com/song-stats-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/streams/country/timeline",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/song/1DCoy2HxC0mH80xBcpkVI9/location",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 458,
+    "serializedBytes": 2858,
+    "recorderTruncated": false
+  },
+  "variant": "streams-country-timeline--countries=AU,NO,US&fromDate=2026-07-19&toDate=2026-08-15",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.countryTimelines[0].timelinePoint": 28,
+    "$.countryTimelines[1].timelinePoint": 28,
+    "$.countryTimelines[2].timelinePoint": 28
+  },
+  "body": {
+    "countryTimelines": [
+      {
+        "countryCode": "NO",
+        "timelinePoint": [
+          {
+            "date": "2026-07-19",
+            "num": "2"
+          },
+          {
+            "date": "2026-07-20",
+            "num": "3"
+          },
+          {
+            "date": "2026-07-21",
+            "num": "0"
+          },
+          {
+            "date": "2026-07-22",
+            "num": "3"
+          },
+          {
+            "date": "2026-07-23",
+            "num": "3"
+          },
+          {
+            "date": "2026-07-24",
+            "num": "6"
+          },
+          {
+            "date": "2026-07-25",
+            "num": "1"
+          },
+          {
+            "date": "2026-07-26",
+            "num": "0"
+          },
+          {
+            "date": "2026-07-27",
+            "num": "0"
+          },
+          {
+            "date": "2026-07-28",
+            "num": "6"
+          }
+        ]
+      },
+      {
+        "countryCode": "AU",
+        "timelinePoint": [
+          {
+            "date": "2026-07-19",
+            "num": "2"
+          },
+          {
+            "date": "2026-07-20",
+            "num": "4"
+          },
+          {
+            "date": "2026-07-21",
+            "num": "3"
+          },
+          {
+            "date": "2026-07-22",
+            "num": "5"
+          },
+          {
+            "date": "2026-07-23",
+            "num": "23"
+          },
+          {
+            "date": "2026-07-24",
+            "num": "4"
+          },
+          {
+            "date": "2026-07-25",
+            "num": "7"
+          },
+          {
+            "date": "2026-07-26",
+            "num": "6"
+          },
+          {
+            "date": "2026-07-27",
+            "num": "3"
+          },
+          {
+            "date": "2026-07-28",
+            "num": "5"
+          }
+        ]
+      },
+      {
+        "countryCode": "US",
+        "timelinePoint": [
+          {
+            "date": "2026-07-19",
+            "num": "40"
+          },
+          {
+            "date": "2026-07-20",
+            "num": "39"
+          },
+          {
+            "date": "2026-07-21",
+            "num": "42"
+          },
+          {
+            "date": "2026-07-22",
+            "num": "23"
+          },
+          {
+            "date": "2026-07-23",
+            "num": "77"
+          },
+          {
+            "date": "2026-07-24",
+            "num": "73"
+          },
+          {
+            "date": "2026-07-25",
+            "num": "33"
+          },
+          {
+            "date": "2026-07-26",
+            "num": "28"
+          },
+          {
+            "date": "2026-07-27",
+            "num": "41"
+          },
+          {
+            "date": "2026-07-28",
+            "num": "36"
+          }
+        ]
+      }
+    ]
+  }
+}

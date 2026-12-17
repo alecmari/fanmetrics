@@ -1,0 +1,29 @@
+/*
+ * 24-vf-audience.css — VISUAL-FIRST-17 unit vf-audience (screens/explore/audience/growing.js).
+ * Growing?: a service is its brand logo (handle stays for accounts), the orientation total
+ * carries a slim share bar of its member accounts, left-out accounts are dimmed logos, and
+ * a ring on the logo marks an aging / stale / partly unread row. Tokens only.
+ */
+.aud-acct__id .sv-logo,
+.aud-srow__id .sv-logo,
+.aud-jc__hd .sv-logo { flex: none; }
+
+/* the orientation total: figure, slim share bar, left-out logos, then the ⓘ */
+.aud-orient { gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
+.aud-orient__bar { width: 72px; flex: none; }
+.aud-orient__bar .sv-bar-track { height: 6px; }
+.aud-orient .sv-cov { gap: var(--space-1); }
+
+/* member list inside the ⓘ: logo in place of the platform name */
+.aud-om__p { display: inline-flex; align-items: center; align-self: center; }
+
+/* the unusual lead: logo + handle, one inline unit */
+.aud-who { display: inline-flex; align-items: center; gap: var(--space-1); vertical-align: middle; }
+.aud-who__h { font-weight: 500; color: var(--text); }
+
+/* a bare service row (no handle): the noun sits next to the logo, no empty name column */
+.aud-srow--bare .aud-srow__id { grid-column: span 2; }
+.aud-srow__kn { font-size: var(--pp-meta); color: var(--text-2); white-space: nowrap; }
+@container aud (max-width: 860px) {
+  .aud-srow--bare .aud-srow__id { grid-column: auto; }
+}

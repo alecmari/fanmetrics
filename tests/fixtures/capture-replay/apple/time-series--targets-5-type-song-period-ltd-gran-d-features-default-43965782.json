@@ -1,0 +1,431 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/time-series--targets-5-type-song-period-ltd-gran-d-features-default-43965782",
+  "platform": "apple",
+  "family": "time-series",
+  "role": "time-series",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 369,
+    "recordedAtMs": 1786936501019,
+    "recordedAt": "2026-08-17T03:15:01.019Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/stats/time_series?period=ltd&granularity=d&targets=%5B%7B%22targetId%22%3A%222677178824%22%2C%22targetType%22%3A%22song%22%2C%22feature%22%3A%22plays%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22includeTotal%22%3A%22true%22%7D%2C%7B%22targetId%22%3A%222677178824%22%2C%22targetType%22%3A%22song%22%2C%22feature%22%3A%22listeners%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22includeTotal%22%3A%22true%22%7D%2C%7B%22targetId%22%3A%222677178824%22%2C%22targetType%22%3A%22song%22%2C%22feature%22%3A%22song_sales%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22includeTotal%22%3A%22true%22%7D%2C%7B%22targetId%22%3A%222677178824%22%2C%22targetType%22%3A%22song%22%2C%22feature%22%3A%22spins%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22includeTotal%22%3A%22true%22%7D%2C%7B%22targetId%22%3A%222677178824%22%2C%22targetType%22%3A%22song%22%2C%22feature%22%3A%22tags%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22includeTotal%22%3A%22true%22%7D%5D",
+    "urlTemplate": "artists.apple.com/api/measure/stats/time_series",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/your-music/song/2677178824?period=ltd&sortKey=plays&sortOrder=desc&sortKey=plays&sortOrder=desc",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 62153,
+    "serializedBytes": 1873174,
+    "recorderTruncated": false
+  },
+  "variant": "targets-5--type-song--period-ltd--gran-d--features-default",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.timeSeries.results[0].values": 4065,
+    "$.timeSeries.results[1].values": 4065,
+    "$.timeSeries.results[2].values": 4065,
+    "$.timeSeries.results[3].values": 4065,
+    "$.timeSeries.results[4].values": 4065
+  },
+  "body": {
+    "timeSeries": {
+      "startDate": "2015-06-30T00:00:00Z",
+      "endDate": "2026-08-15T23:59:59Z",
+      "results": [
+        {
+          "values": [
+            {
+              "periodStart": "2015-06-30T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-02T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-03T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-04T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-05T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-06T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-07T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-08T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-09T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiTotal": 10288,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "plays"
+          },
+          "meta": {
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [
+            {
+              "periodStart": "2015-06-30T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-02T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-03T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-04T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-05T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-06T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-07T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-08T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-09T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiTotal": 5731,
+          "kpiAverage": 22.474509803921567,
+          "kpiType": "daily_average",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "listeners"
+          },
+          "meta": {
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [
+            {
+              "periodStart": "2015-06-30T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-02T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-03T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-04T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-05T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-06T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-07T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-08T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-09T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiTotal": 29,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "song_sales"
+          },
+          "meta": {
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [
+            {
+              "periodStart": "2015-06-30T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-02T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-03T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-04T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-05T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-06T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-07T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-08T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-09T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiTotal": 4,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "spins"
+          },
+          "meta": {
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [
+            {
+              "periodStart": "2015-06-30T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-02T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-03T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-04T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-05T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-06T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-07T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-08T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-09T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiTotal": 97,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "tags"
+          },
+          "meta": {
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

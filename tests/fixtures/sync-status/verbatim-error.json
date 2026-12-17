@@ -1,0 +1,9 @@
+{
+  "_comment": "Finding 5 repro: an unrecognized/free-text lastError. errorDetail must be adapter-authored generic copy, never the verbatim caller text; the raw text (if kept at all) lives in errorRaw, documented as unescaped.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00300",
+  "lastSyncAt": "2026-08-03T11:00:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [],
+  "lastError": "<script>alert(1)</script> unexpected 500 from provider"
+}

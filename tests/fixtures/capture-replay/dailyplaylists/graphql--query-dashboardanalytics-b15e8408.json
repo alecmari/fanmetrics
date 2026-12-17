@@ -1,0 +1,49 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "dailyplaylists/graphql--query-dashboardanalytics-b15e8408",
+  "platform": "dailyplaylists",
+  "family": "graphql",
+  "role": null,
+  "source": {
+    "session": "dp-walkthrough-1",
+    "eventIndex": 115,
+    "recordedAtMs": 1786938047185,
+    "recordedAt": "2026-08-17T03:40:47.185Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.dailyplaylists.com/graphql",
+    "urlTemplate": "api.dailyplaylists.com/graphql",
+    "pageUrl": "https://dailyplaylists.com/dashboard?reconnectSpotify=1",
+    "postDataSummary": {
+      "bytes": 161,
+      "form": "json",
+      "shape": {
+        "query": "\n    query {\n      dashboardAnalytics {\n        songs\n        submissions\n        approved\n        pending\n        ratings\n      }\n    }\n  "
+      }
+    },
+    "postDataReconstructed": "{\"query\":\"\\n    query {\\n      dashboardAnalytics {\\n        songs\\n        submissions\\n        approved\\n        pending\\n        ratings\\n      }\\n    }\\n  \"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 400,
+    "serializedBytes": 100,
+    "recorderTruncated": false
+  },
+  "variant": "query-dashboardAnalytics",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "dashboardAnalytics": {
+        "songs": 12,
+        "submissions": 128,
+        "approved": 46,
+        "pending": 0,
+        "ratings": 0
+      }
+    }
+  }
+}

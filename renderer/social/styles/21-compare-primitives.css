@@ -1,0 +1,113 @@
+/* styles/21-compare-primitives.css — the three `cmp-*` primitives that outlive
+ * the Compare canvas.
+ *
+ * S9 · U1 (excision), docs/v5-redesign/S9-EXPLORE-REDESIGN.md §2.3: the
+ * blended Compare canvas is deleted (screens/explore/compare-view.js +
+ * compare-handlers.js), and styles/20-compare.css — 133 rules of `.cmp-bar*`,
+ * `.cmp-cohort*`, `.cmp-cell*`, `.cmp-col*` and friends, every one of them
+ * that view's own — retires with it.
+ *
+ * Three rule families in that file were NOT the canvas's. They are shared
+ * chip/card primitives that two OTHER live screens emit and that nothing else
+ * in the stylesheet defines:
+ *
+ *   .cmp-chip / .cmp-toggle  — screens/music/comparable-overlay-view.js
+ *                              (eligibility chips + overlay toggles) and
+ *                              screens/roster/compare.js
+ *   .cmp-card                — the same two
+ *
+ * (Both of those screens have since been retired; screens/explore/compare/
+ * view.js emits these primitives today.)
+ *
+ * Deleting 20-compare.css without lifting these would have stripped the Music
+ * comparable overlay and the Roster comparison of their chip styling — the
+ * failure mode a "delete the fossil" sweep exists to avoid, so the rules move
+ * rather than die. Copied VERBATIM: same declarations, same token references,
+ * same state modifiers (`.is-active` / `.is-on` / `.is-disabled`), so this is a
+ * relocation with zero pixel delta, not a restyle.
+ *
+ * The `cmp-` prefix is kept deliberately. Renaming would touch two live views
+ * for no behavioural gain, and `26-press-family.css` already reaches these
+ * classes by name in its shared active-state selector list.
+ *
+ * Numbered 21- so it lands after the 20-<screen> partials (where 20-compare.css
+ * sat) and keeps the same cascade position it had. */
+
+.cmp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard),
+              background var(--dur-fast) var(--ease-standard),
+              border-color var(--dur-fast) var(--ease-standard);
+}
+.cmp-chip:hover { border-color: var(--rule-strong); color: var(--text); }
+.cmp-chip.is-active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-tint-ink);
+}
+.cmp-chip.is-disabled { opacity: 0.45; cursor: not-allowed; }
+.cmp-chip.is-disabled:hover { border-color: var(--rule); color: var(--text-2); }
+
+.cmp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 5px 10px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard),
+              background var(--dur-fast) var(--ease-standard),
+              border-color var(--dur-fast) var(--ease-standard);
+}
+.cmp-toggle:hover { border-color: var(--rule-strong); color: var(--text); }
+.cmp-toggle.is-on {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-tint-ink);
+}
+.cmp-toggle svg { flex: 0 0 auto; }
+
+/* ── The app-wide accent text-button ────────────────────────────────────────
+ *
+ * `.btn-accent-text` used to live in styles/20-dashboard.css, which S9 · U1
+ * also retires (the Dashboard route was retired into Today at S4-U2; its
+ * partial's remaining rules — `.dash-page .grid`, `.kpi-spark`,
+ * `.reach-hero-spark`, `.status-chip`, `.hl-row.div`, `.rel-mini-title.strong`,
+ * `.dash-persona-wrap` — have zero emitters left in renderer/**).
+ *
+ * This one does NOT. It is a shared primitive with live emitters across Music
+ * (release/view.js), Settings (organization.js,
+ * workspace.js) and Release detail, and 00-base.css only supplies its FOCUS
+ * ring (`.btn-accent-text::before`) — the colour, weight and hover underline
+ * were defined nowhere else. Lifted here verbatim so deleting the Dashboard
+ * partial cannot silently un-style five live screens. */
+.btn-accent-text {
+  color: var(--accent);
+  font-weight: 600;
+  /* The Dashboard partial typed `13px` here. That number IS the type ladder's
+   * body rung (01-tokens.css `--fs-body: 13px`), so lifting it as a token is a
+   * byte-identical computed value AND stops the relocation from raising the
+   * gate's raw-px font-size ratchet by one. Nothing else about the rule moves. */
+  font-size: var(--fs-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-accent-text:hover { text-decoration: underline; }
+html[data-mode="light"] .btn-accent-text { color: var(--accent-2); }

@@ -1,0 +1,47 @@
+/*
+ * 07-section-grammar.css — the shared V5 section grammar (`.sg-*`).
+ *
+ * Mirrors the ratified `.tdy-*` geometry from 20-today.css exactly (Today's
+ * `_ui.js` is now a thin re-export of components/section-grammar.js bound to
+ * prefix 'tdy' — its own CSS in 20-today.css is unchanged and still owns the
+ * `.tdy-*` rules). This file styles the generic 'sg' prefix every NEW screen
+ * uses. Tokens only — no hardcoded hex/rgb. No shadows on sections, no
+ * hover-lift, no shimmer on the skeleton, no colored "stale" badge (dimming
+ * IS the staleness signal).
+ */
+
+/* ── section shell (flat: title + hairline + right note, then body) ───────── */
+.sg-sec { margin-bottom: var(--space-6); }
+.sg-sec:last-of-type { margin-bottom: 0; }
+.sg-sec-note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.sg-guided {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--rule);
+  border-radius: var(--r-md);
+  text-align: center;
+}
+/* 1.9 Plan B, Task 18: guidedEmpty() draws the kit's empty state
+   (13-kit-empty.css) inside this root; the root centres it. The
+   .sg-guided-ic/-title/-body/-cta rules below are now kept only for the
+   hand-written Release-not-found block (screens/music/release/view.js). */
+.sg-guided > .kit-empty { align-items: center; text-align: center; }
+.sg-guided-title { margin: 0; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--text); }
+.sg-guided-body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.5; color: var(--text-2); max-width: 52ch; }
+.sg-guided-cta { margin-top: var(--space-2); }
+/* ── focus visibility (keyboard) ────────────────────────────────────────────── */
+
+.sg-guided-cta:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--r-sm);
+}

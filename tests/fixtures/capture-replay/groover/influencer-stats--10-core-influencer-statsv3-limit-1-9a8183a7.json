@@ -1,0 +1,674 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/influencer-stats--10-core-influencer-statsv3-limit-1-9a8183a7",
+  "platform": "groover",
+  "family": "influencer-stats",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 623,
+    "recordedAtMs": 1786937698591,
+    "recordedAt": "2026-08-17T03:34:58.591Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/influencer/statsv3/?limit=1",
+    "urlTemplate": "groover.co/core/influencer/statsv3/",
+    "pageUrl": "https://groover.co/en/band/homepage/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1974,
+    "serializedBytes": 7040,
+    "recorderTruncated": false
+  },
+  "variant": "core-influencer-statsv3--limit=1",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.results[0].tags.hated.subgenre": 46
+  },
+  "body": {
+    "next": true,
+    "count": 3369,
+    "results": [
+      {
+        "id": 108,
+        "pk": 108,
+        "entity": "Pseudonym Juniper-65a9219f",
+        "contest": null,
+        "cost": 4,
+        "is_scout": false,
+        "date_joined": "2018-05-23T11:04:17.232354Z",
+        "followers": 9995,
+        "groover_note": null,
+        "has_profile_picture": true,
+        "slug": "curator-9cf9b7bf",
+        "visible": true,
+        "internal_status": null,
+        "tags": {
+          "liked": {
+            "subgenre": [
+              342,
+              331,
+              334,
+              341,
+              333,
+              345,
+              355,
+              356,
+              344,
+              357
+            ],
+            "mood": [
+              595,
+              585,
+              571,
+              594,
+              598,
+              584,
+              603
+            ],
+            "format": [
+              616
+            ],
+            "artist_kind": [
+              646,
+              642,
+              641,
+              640
+            ]
+          },
+          "neutral": {
+            "subgenre": [
+              347,
+              348,
+              350,
+              351,
+              337,
+              349
+            ],
+            "mood": [],
+            "format": [],
+            "artist_kind": [
+              797
+            ]
+          },
+          "hated": {
+            "subgenre": [
+              382,
+              363,
+              698,
+              746,
+              701,
+              728,
+              360,
+              699,
+              747,
+              704
+            ],
+            "mood": [],
+            "format": [
+              620,
+              607,
+              611,
+              610,
+              613,
+              618,
+              609,
+              726
+            ],
+            "artist_kind": []
+          },
+          "identity": {
+            "influencer_kind": [
+              798
+            ],
+            "influencer_badge": [
+              706,
+              730
+            ],
+            "country": [
+              456
+            ],
+            "city": [],
+            "influencer_mark": []
+          },
+          "exclusivity": {
+            "country": [
+              476,
+              559
+            ],
+            "lyrics_lang": [
+              649
+            ],
+            "track_age": [
+              738
+            ]
+          }
+        },
+        "latest_stats": {
+          "acceptation_rate": 0.12626262626262627,
+          "answer_rate_monthly": 0.875,
+          "average_share_time": 3377505,
+          "median_answer_delay": 339980,
+          "median_share_time": 3004990,
+          "best_rating_criteria": [
+            "honest",
+            "smooth_communication"
+          ],
+          "genres_accepted_often": [
+            342,
+            341,
+            334,
+            331,
+            345
+          ],
+          "genres_acceptance_rates": {
+            "331": 0.1304,
+            "332": 0.0924,
+            "333": 0.0904,
+            "334": 0.1296,
+            "337": 0.1042,
+            "341": 0.1606,
+            "342": 0.1486,
+            "344": 0.1294,
+            "345": 0.1731,
+            "347": 0.1071,
+            "348": 0.0694,
+            "349": 0.1429,
+            "350": 0.087,
+            "355": 0.1471,
+            "356": 0.1333,
+            "357": 0.1444,
+            "694": 0.15,
+            "727": 0.1429,
+            "729": 0.1017,
+            "760": 0.0806
+          },
+          "feedback_count": 1449,
+          "feedback_count_monthly": 21,
+          "stars_rate": {
+            "type": "overall",
+            "value": 3.9,
+            "rating_number": 246
+          },
+          "satisfaction_rate": {
+            "type": "feedback",
+            "value": 60.256410256410255,
+            "rating_number": 234
+          },
+          "avg_feedback_rating": 3.6624,
+          "avg_share_rating": 4.1667,
+          "shared_count_by_subgenre_30d": {},
+          "shared_stats_by_subgenre_90d": {
+            "330": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "331": {
+              "shared_count": 0,
+              "received_count": 13
+            },
+            "332": {
+              "shared_count": 0,
+              "received_count": 15
+            },
+            "333": {
+              "shared_count": 0,
+              "received_count": 13
+            },
+            "334": {
+              "shared_count": 0,
+              "received_count": 18
+            },
+            "335": {
+              "shared_count": 0,
+              "received_count": 5
+            },
+            "336": {
+              "shared_count": 0,
+              "received_count": 8
+            },
+            "337": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "338": {
+              "shared_count": 0,
+              "received_count": 6
+            },
+            "339": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "340": {
+              "shared_count": 0,
+              "received_count": 6
+            },
+            "341": {
+              "shared_count": 0,
+              "received_count": 36
+            },
+            "342": {
+              "shared_count": 0,
+              "received_count": 31
+            },
+            "343": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "344": {
+              "shared_count": 0,
+              "received_count": 7
+            },
+            "345": {
+              "shared_count": 0,
+              "received_count": 9
+            },
+            "346": {
+              "shared_count": 0,
+              "received_count": 7
+            },
+            "347": {
+              "shared_count": 0,
+              "received_count": 8
+            },
+            "348": {
+              "shared_count": 0,
+              "received_count": 12
+            },
+            "349": {
+              "shared_count": 0,
+              "received_count": 8
+            },
+            "350": {
+              "shared_count": 0,
+              "received_count": 6
+            },
+            "351": {
+              "shared_count": 0,
+              "received_count": 5
+            },
+            "352": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "354": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "355": {
+              "shared_count": 0,
+              "received_count": 10
+            },
+            "356": {
+              "shared_count": 0,
+              "received_count": 8
+            },
+            "357": {
+              "shared_count": 0,
+              "received_count": 9
+            },
+            "358": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "359": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "364": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "365": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "366": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "367": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "368": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "371": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "372": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "373": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "374": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "375": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "376": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "377": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "378": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "379": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "380": {
+              "shared_count": 0,
+              "received_count": 11
+            },
+            "381": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "382": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "383": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "384": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "385": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "386": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "387": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "388": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "390": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "393": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "394": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "396": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "397": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "398": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "399": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "400": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "684": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "685": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "686": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "687": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "688": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "689": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "691": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "692": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "693": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "694": {
+              "shared_count": 0,
+              "received_count": 7
+            },
+            "695": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "696": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "703": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "727": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "729": {
+              "shared_count": 0,
+              "received_count": 8
+            },
+            "736": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "737": {
+              "shared_count": 0,
+              "received_count": 12
+            },
+            "743": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "744": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "745": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "759": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "760": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "761": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "763": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "764": {
+              "shared_count": 0,
+              "received_count": 4
+            },
+            "765": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "766": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "767": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "772": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "773": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "774": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "775": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "776": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "777": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "778": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "779": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "780": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "782": {
+              "shared_count": 0,
+              "received_count": 8
+            },
+            "800": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "801": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "802": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "803": {
+              "shared_count": 0,
+              "received_count": 1
+            },
+            "810": {
+              "shared_count": 0,
+              "received_count": 11
+            },
+            "811": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "812": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "813": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "814": {
+              "shared_count": 0,
+              "received_count": 5
+            },
+            "815": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "816": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "817": {
+              "shared_count": 0,
+              "received_count": 3
+            },
+            "818": {
+              "shared_count": 0,
+              "received_count": 2
+            },
+            "819": {
+              "shared_count": 0,
+              "received_count": 2
+            }
+          },
+          "evolution": {
+            "answer_rate": -0.0417,
+            "feedback_count": 26
+          }
+        },
+        "primary_opportunities": [
+          "article"
+        ],
+        "secondary_opportunities": [
+          "permanent-social-media-share",
+          "spotify-playlist"
+        ],
+        "service": 0,
+        "excluded_from_bulk_add": false
+      }
+    ]
+  }
+}

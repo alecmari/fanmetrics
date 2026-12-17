@@ -1,0 +1,472 @@
+{
+ "_provenance": "Trimmed from the owner census recording ops/4a-census/sessions/apple-walkthrough-1/events.jsonl (recorded 2026-08-17): the three Radio station breakout responses (artist Lifetime; one song Lifetime, two request shapes). URLs, ids, numbers and station/geo metadata verbatim; nothing else recorded contains a non-empty station or playlist breakout. eventIndex = 0-based line.",
+ "events": [
+  {
+   "eventIndex": 218,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22spins%22%2C%22city%22%3A%22%22%2C%22breakout%22%3A%22station%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "values": [],
+       "kpiTotal": 8,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "299416",
+        "feature": "spins"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 39.09973,
+         "longitude": -94.57857,
+         "id": 4393217,
+         "name": "Kansas City",
+         "geoType": "CITY",
+         "countryCode": "USA",
+         "continentCode": "NA",
+         "areaName": "Missouri"
+        },
+        "station": {
+         "id": 299416,
+         "callSign": "KKFI 90.1 FM",
+         "band": "FM",
+         "frequency": "90.1",
+         "timezone": "America/Chicago"
+        }
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 2,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "288429",
+        "feature": "spins"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 41.4995,
+         "longitude": -81.69541,
+         "id": 5150529,
+         "name": "Cleveland",
+         "geoType": "CITY",
+         "countryCode": "USA",
+         "continentCode": "NA",
+         "areaName": "Ohio"
+        },
+        "station": {
+         "id": 288429,
+         "callSign": "WRUW FM 91.1",
+         "band": "FM",
+         "frequency": "91.1",
+         "timezone": "America/New_York"
+        }
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 2,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "283513",
+        "feature": "spins"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 40.71427,
+         "longitude": -74.00597,
+         "id": 5128581,
+         "name": "New York City",
+         "geoType": "CITY",
+         "countryCode": "USA",
+         "continentCode": "NA",
+         "areaName": "New York"
+        },
+        "station": {
+         "id": 283513,
+         "callSign": "Folk Music Notebook",
+         "band": null,
+         "frequency": null,
+         "timezone": "America/New_York"
+        }
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 1,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "293847",
+        "feature": "spins"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 52.37403,
+         "longitude": 4.88969,
+         "id": 2759794,
+         "name": "Amsterdam",
+         "geoType": "CITY",
+         "countryCode": "NLD",
+         "continentCode": "EU",
+         "areaName": "North Holland"
+        },
+        "station": {
+         "id": 293847,
+         "callSign": "Radio Purmerend",
+         "band": null,
+         "frequency": null,
+         "timezone": "Europe/Amsterdam"
+        }
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 1,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "286127",
+        "feature": "spins"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 42.09869,
+         "longitude": -75.91797,
+         "id": 5109177,
+         "name": "Binghamton",
+         "geoType": "CITY",
+         "countryCode": "USA",
+         "continentCode": "NA",
+         "areaName": "New York"
+        },
+        "station": {
+         "id": 286127,
+         "callSign": "WHRW 90.5 FM Binghamton",
+         "band": "FM",
+         "frequency": "90.5",
+         "timezone": "America/New_York"
+        }
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 1,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "288030",
+        "feature": "spins"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 45.67965,
+         "longitude": -111.03856,
+         "id": 5641727,
+         "name": "Bozeman",
+         "geoType": "CITY",
+         "countryCode": "USA",
+         "continentCode": "NA",
+         "areaName": "Montana"
+        },
+        "station": {
+         "id": 288030,
+         "callSign": "KGLT FM 91.9",
+         "band": "FM",
+         "frequency": "91.9",
+         "timezone": "America/Denver"
+        }
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 1,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "305722",
+        "feature": "spins"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 41.38901,
+         "longitude": -70.51336,
+         "id": 4935645,
+         "name": "Edgartown",
+         "geoType": "CITY",
+         "countryCode": "USA",
+         "continentCode": "NA",
+         "areaName": "Massachusetts"
+        },
+        "station": {
+         "id": 305722,
+         "callSign": "WMVY FM 88.7",
+         "band": "FM",
+         "frequency": "88.7",
+         "timezone": "America/New_York"
+        }
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 1,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "199216",
+        "feature": "spins"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 38.97167,
+         "longitude": -95.23525,
+         "id": 4274277,
+         "name": "Lawrence",
+         "geoType": "CITY",
+         "countryCode": "USA",
+         "continentCode": "NA",
+         "areaName": "Kansas"
+        },
+        "station": {
+         "id": 199216,
+         "callSign": "Kansas Public Radio KPR1",
+         "band": null,
+         "frequency": null,
+         "timezone": "America/Chicago"
+        }
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 1,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "295811",
+        "feature": "spins"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 36.16589,
+         "longitude": -86.78444,
+         "id": 4644585,
+         "name": "Nashville",
+         "geoType": "CITY",
+         "countryCode": "USA",
+         "continentCode": "NA",
+         "areaName": "Tennessee"
+        },
+        "station": {
+         "id": 295811,
+         "callSign": "WMTS 88.3 FM",
+         "band": "FM",
+         "frequency": "88.3",
+         "timezone": "America/Chicago"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "eventIndex": 368,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&targets=%5B%7B%22targetId%22%3A%222677178824%22%2C%22targetType%22%3A%22song%22%2C%22feature%22%3A%22spins%22%2C%22breakout%22%3A%22station%22%2C%22limit%22%3A%226%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "values": [],
+       "kpiTotal": 3,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "299416",
+        "feature": "spins",
+        "song": "2677178824"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 39.09973,
+         "longitude": -94.57857,
+         "id": 4393217,
+         "name": "Kansas City",
+         "geoType": "CITY",
+         "countryCode": "USA",
+         "continentCode": "NA",
+         "areaName": "Missouri"
+        },
+        "station": {
+         "id": 299416,
+         "callSign": "KKFI 90.1 FM",
+         "band": "FM",
+         "frequency": "90.1",
+         "timezone": "America/Chicago"
+        }
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 1,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "293847",
+        "feature": "spins",
+        "song": "2677178824"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 52.37403,
+         "longitude": 4.88969,
+         "id": 2759794,
+         "name": "Amsterdam",
+         "geoType": "CITY",
+         "countryCode": "NLD",
+         "continentCode": "EU",
+         "areaName": "North Holland"
+        },
+        "station": {
+         "id": 293847,
+         "callSign": "Radio Purmerend",
+         "band": null,
+         "frequency": null,
+         "timezone": "Europe/Amsterdam"
+        }
+       }
+      }
+     ],
+     "pagingMetadata": {
+      "offset": 0,
+      "limit": 6,
+      "total": 2
+     }
+    }
+   }
+  },
+  {
+   "eventIndex": 460,
+   "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=d&includePreviousPeriod=true&targets=%5B%7B%22targetId%22%3A%222677178824%22%2C%22targetType%22%3A%22song%22%2C%22feature%22%3A%22spins%22%2C%22song%22%3A%222677178824%22%2C%22viewBy%22%3A%22station%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%2C%7B%22targetId%22%3A%222677178824%22%2C%22targetType%22%3A%22song%22%2C%22feature%22%3A%22spins%22%2C%22song%22%3A%222677178824%22%2C%22breakout%22%3A%22station%22%2C%22viewBy%22%3A%22station%22%2C%22limit%22%3A%22200%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22breakoutIds%22%3A%5B%5D%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+   "json": {
+    "kpi": {
+     "startDate": "2015-06-30T00:00:00Z",
+     "endDate": "2026-08-15T23:59:59Z",
+     "results": [
+      {
+       "values": [],
+       "kpiTotal": 4,
+       "kpiAverage": null,
+       "isRollup": true,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "artist",
+        "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+        "feature": "spins",
+        "song": "2677178824"
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 3,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "299416",
+        "feature": "spins",
+        "song": "2677178824"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 39.09973,
+         "longitude": -94.57857,
+         "id": 4393217,
+         "name": "Kansas City",
+         "geoType": "CITY",
+         "countryCode": "USA",
+         "continentCode": "NA",
+         "areaName": "Missouri"
+        },
+        "station": {
+         "id": 299416,
+         "callSign": "KKFI 90.1 FM",
+         "band": "FM",
+         "frequency": "90.1",
+         "timezone": "America/Chicago"
+        }
+       }
+      },
+      {
+       "values": [],
+       "kpiTotal": 1,
+       "kpiAverage": null,
+       "kpiType": "count",
+       "previousAverage": null,
+       "query": {
+        "targetType": "station",
+        "targetId": "293847",
+        "feature": "spins",
+        "song": "2677178824"
+       },
+       "meta": {
+        "geo": {
+         "latitude": 52.37403,
+         "longitude": 4.88969,
+         "id": 2759794,
+         "name": "Amsterdam",
+         "geoType": "CITY",
+         "countryCode": "NLD",
+         "continentCode": "EU",
+         "areaName": "North Holland"
+        },
+        "station": {
+         "id": 293847,
+         "callSign": "Radio Purmerend",
+         "band": null,
+         "frequency": null,
+         "timezone": "Europe/Amsterdam"
+        }
+       }
+      }
+     ],
+     "pagingMetadata": {
+      "offset": 0,
+      "limit": 200,
+      "total": 2
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,695 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/submissions-page--20-band-id-408028-offset-0-all-tracks-e38b8081",
+  "platform": "groover",
+  "family": "submissions-page",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 406,
+    "recordedAtMs": 1786937680159,
+    "recordedAt": "2026-08-17T03:34:40.159Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/submission/submissions/?band_id=408028&offset=0&limit=20",
+    "urlTemplate": "groover.co/core/submission/submissions/",
+    "pageUrl": "https://groover.co/en/band/dashboard/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 9305,
+    "serializedBytes": 50631,
+    "recorderTruncated": false
+  },
+  "variant": "band_id=408028&offset=0&all-tracks",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.results": 20
+  },
+  "body": {
+    "count": 73,
+    "next": "http://groover.co/core/submission/submissions/?band_id=408028&limit=20&offset=20",
+    "previous": null,
+    "results": [
+      {
+        "id": 91953194,
+        "answer": {
+          "id": 99915763,
+          "link": "https://open.spotify.com/playlist/u22LXDLlYrgrnS3iCVmFIS",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": "2026-06-24T19:07:46.289112Z",
+          "asked_files": [
+            "album_cover",
+            "extra_pictures"
+          ],
+          "decisions": [
+            18,
+            10
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 58370042,
+              "opportunity": "spotify-playlist",
+              "links": [
+                "https://open.spotify.com/playlist/u22LXDLlYrgrnS3iCVmFIS"
+              ],
+              "status": "done",
+              "context": {
+                "https://open.spotify.com/playlist/u22LXDLlYrgrnS3iCVmFIS": {
+                  "position": 0,
+                  "spotify_track_id": "8kP5VKXcY7axyu1tKb6nfD"
+                }
+              },
+              "date_created": "2026-06-24T19:07:44.861661Z",
+              "date_updated": "2026-06-24T19:07:46.276582Z",
+              "completed_at": "2026-06-24T19:07:46.276401Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 4375946,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 6657239,
+          "name": "Rise Up and Wander On",
+          "link": "https://www.youtube.com/watch?v=5emEPvHh8kD",
+          "secondary_link": "https://open.spotify.com/track/8kP5VKXcY7axyu1tKb6nfD",
+          "files_update_timestamp": "2026-06-26T14:05:59.687717Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2018-08-07",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": "https://groover-images.s3.eu-west-3.amazonaws.com/prod%2Ftrack-files%2F1600936%2Falbum_cover%2Fsample-artist-a-sample-track-one-album_cover.jpg",
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": [
+            "https://groover-images.s3.eu-west-3.amazonaws.com/prod%2Ftrack-files%2F1600936%2Fextra_pictures%2Fsample-artist-a.jpg",
+            "https://groover-images.s3.eu-west-3.amazonaws.com/prod%2Ftrack-files%2F1600936%2Fextra_pictures%2Fsample-artist-a_1.jpg"
+          ]
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se",
+          "Wa"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-06-30T05:00:00Z",
+        "date_sent": "2026-06-22T18:25:56.260283Z",
+        "date_answered": "2026-06-24T19:07:44.865065Z",
+        "date_shared": "2026-06-24T19:07:46.276401Z",
+        "last_read_agency": "2026-06-26T14:06:05.456307Z",
+        "update_timestamp": "2026-06-26T14:06:00.362949Z",
+        "influencer": 1892,
+        "influencer_email": "user-eccad693@example.com",
+        "had_file_upload": true,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-06-24T19:07:46.276401+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 73125212,
+        "answer": null,
+        "campaign": {
+          "id": 4375946,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 6657239,
+          "name": "Rise Up and Wander On",
+          "link": "https://www.youtube.com/watch?v=5emEPvHh8kD",
+          "secondary_link": "https://open.spotify.com/track/8kP5VKXcY7axyu1tKb6nfD",
+          "files_update_timestamp": "2026-06-26T14:05:59.687717Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2018-08-07",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": "https://groover-images.s3.eu-west-3.amazonaws.com/prod%2Ftrack-files%2F1600936%2Falbum_cover%2Fsample-artist-a-sample-track-one-album_cover.jpg",
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": [
+            "https://groover-images.s3.eu-west-3.amazonaws.com/prod%2Ftrack-files%2F1600936%2Fextra_pictures%2Fsample-artist-a.jpg",
+            "https://groover-images.s3.eu-west-3.amazonaws.com/prod%2Ftrack-files%2F1600936%2Fextra_pictures%2Fsample-artist-a_1.jpg"
+          ]
+        },
+        "status": "Ex",
+        "status_history": [],
+        "info_track": null,
+        "expiry_date": "2026-06-30T05:00:00Z",
+        "date_sent": "2026-06-22T18:25:56.260362Z",
+        "date_answered": null,
+        "date_shared": null,
+        "last_read_agency": "2026-06-30T05:00:07.120441Z",
+        "update_timestamp": "2026-06-22T18:25:56.260378Z",
+        "influencer": 5002,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "4.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-06-30T05:00:00+00:00",
+        "progress_status": "expired"
+      },
+      {
+        "id": 31303456,
+        "answer": {
+          "id": 13958878,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 92067005,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-06-20T15:59:06.228648Z",
+              "date_updated": "2026-06-20T15:59:06.228665Z",
+              "completed_at": null
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 1537124,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 9193197,
+          "name": "Rise Up and Wander On",
+          "link": "https://www.youtube.com/watch?v=5emEPvHh8kD",
+          "secondary_link": "https://open.spotify.com/track/8kP5VKXcY7axyu1tKb6nfD",
+          "files_update_timestamp": "2026-06-19T17:02:48.003094Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2018-08-07",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-06-27T05:00:00Z",
+        "date_sent": "2026-06-19T17:54:26.447464Z",
+        "date_answered": "2026-06-20T15:59:06.233030Z",
+        "date_shared": null,
+        "last_read_agency": "2026-06-22T15:23:07.013919Z",
+        "update_timestamp": "2026-06-20T15:59:06.238937Z",
+        "influencer": 33859,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-06-20T15:59:06.233030+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 33258858,
+        "answer": {
+          "id": 96069318,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 60799292,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-06-20T14:01:46.829122Z",
+              "date_updated": "2026-06-20T14:01:46.829139Z",
+              "completed_at": null
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 1537124,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 9193197,
+          "name": "Rise Up and Wander On",
+          "link": "https://www.youtube.com/watch?v=5emEPvHh8kD",
+          "secondary_link": "https://open.spotify.com/track/8kP5VKXcY7axyu1tKb6nfD",
+          "files_update_timestamp": "2026-06-19T17:02:48.003094Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2018-08-07",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-06-27T05:00:00Z",
+        "date_sent": "2026-06-19T17:54:26.447386Z",
+        "date_answered": "2026-06-20T14:01:46.832972Z",
+        "date_shared": null,
+        "last_read_agency": "2026-07-13T16:08:47.584718Z",
+        "update_timestamp": "2026-06-20T14:01:46.838095Z",
+        "influencer": 76398,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-06-20T14:01:46.832972+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 89563726,
+        "answer": {
+          "id": 6643675,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 5944704,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-03-16T16:27:12.260031Z",
+              "date_updated": "2026-03-16T16:27:12.260046Z",
+              "completed_at": null
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 7597641,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 3435222,
+          "name": "The Quiet Acres",
+          "link": "https://www.youtube.com/watch?v=6l1Cuchkpza",
+          "secondary_link": "https://open.spotify.com/track/x1gTcLVqG3vokfpKJ1tihV",
+          "files_update_timestamp": null,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2014-05-20",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": "Thanks for taking the time to listen to this submission.",
+        "expiry_date": "2026-03-21T05:00:00Z",
+        "date_sent": "2026-03-13T21:26:11.137389Z",
+        "date_answered": "2026-03-16T16:27:12.263685Z",
+        "date_shared": null,
+        "last_read_agency": "2026-03-19T16:32:33.264159Z",
+        "update_timestamp": "2026-03-16T16:27:12.268303Z",
+        "influencer": 1927,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": "very_selective_refusal",
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-03-16T16:27:12.263685+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 40735261,
+        "answer": {
+          "id": 1703364,
+          "link": "https://open.spotify.com/playlist/4vYc5g9mMbun6nXKwnOQ5s",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": "2026-03-14T07:25:38.388631Z",
+          "asked_files": [],
+          "decisions": [
+            18,
+            10
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 2040917,
+              "opportunity": "spotify-playlist",
+              "links": [],
+              "status": "pending",
+              "context": {},
+              "date_created": "2026-03-14T07:18:31.470350Z",
+              "date_updated": "2026-03-14T07:18:31.470366Z",
+              "completed_at": null
+            }
+          ],
+          "messages": [
+            {
+              "id": 8552073,
+              "message": "https://open.spotify.com/playlist/4vYc5g9mMbun6nXKwnOQ5s",
+              "date_created": "2026-03-26T09:25:11.862922Z",
+              "date_updated": "2026-03-26T09:25:11.862928Z"
+            }
+          ]
+        },
+        "campaign": {
+          "id": 7597641,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 3435222,
+          "name": "The Quiet Acres",
+          "link": "https://www.youtube.com/watch?v=6l1Cuchkpza",
+          "secondary_link": "https://open.spotify.com/track/x1gTcLVqG3vokfpKJ1tihV",
+          "files_update_timestamp": null,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2014-05-20",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se",
+          "Wa"
+        ],
+        "info_track": "Thanks for taking the time to listen to this submission.",
+        "expiry_date": "2026-03-21T05:00:00Z",
+        "date_sent": "2026-03-13T21:26:11.137322Z",
+        "date_answered": "2026-03-14T07:18:31.474520Z",
+        "date_shared": "2026-03-14T07:25:38.483160Z",
+        "last_read_agency": "2026-03-19T16:32:55.680661Z",
+        "update_timestamp": "2026-03-14T07:25:38.487951Z",
+        "influencer": 32856,
+        "influencer_email": "user-f6770a72@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-03-14T07:25:38.483160+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 83560958,
+        "answer": null,
+        "campaign": {
+          "id": 7597641,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 3435222,
+          "name": "The Quiet Acres",
+          "link": "https://www.youtube.com/watch?v=6l1Cuchkpza",
+          "secondary_link": "https://open.spotify.com/track/x1gTcLVqG3vokfpKJ1tihV",
+          "files_update_timestamp": null,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2014-05-20",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Ex",
+        "status_history": [],
+        "info_track": "Thanks for taking the time to listen to this submission.",
+        "expiry_date": "2026-03-21T05:00:00Z",
+        "date_sent": "2026-03-13T21:26:11.137445Z",
+        "date_answered": null,
+        "date_shared": null,
+        "last_read_agency": "2026-03-21T05:00:53.266627Z",
+        "update_timestamp": "2026-03-13T21:26:11.137459Z",
+        "influencer": 55384,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-03-21T05:00:00+00:00",
+        "progress_status": "expired"
+      },
+      {
+        "id": 19033192,
+        "answer": {
+          "id": 9562389,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3,
+            16
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 6485399,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-01-31T17:28:41.338622Z",
+              "date_updated": "2026-01-31T17:28:41.338622Z",
+              "completed_at": "2026-01-31T17:28:41.338622Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 2968035,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 9193197,
+          "name": "Rise Up and Wander On",
+          "link": "https://www.youtube.com/watch?v=5emEPvHh8kD",
+          "secondary_link": "https://open.spotify.com/track/8kP5VKXcY7axyu1tKb6nfD",
+          "files_update_timestamp": "2026-06-19T17:02:48.003094Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2018-08-07",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-02-07T05:00:00Z",
+        "date_sent": "2026-01-31T01:57:42.896442Z",
+        "date_answered": "2026-01-31T17:28:40.184477Z",
+        "date_shared": null,
+        "last_read_agency": "2026-02-02T16:19:39.268061Z",
+        "update_timestamp": "2026-01-31T17:28:40.186878Z",
+        "influencer": 77941,
+        "influencer_email": "user-da54eab7@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "6.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-01-31T17:28:40.184477+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 14204725,
+        "answer": null,
+        "campaign": {
+          "id": 2968035,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 9193197,
+          "name": "Rise Up and Wander On",
+          "link": "https://www.youtube.com/watch?v=5emEPvHh8kD",
+          "secondary_link": "https://open.spotify.com/track/8kP5VKXcY7axyu1tKb6nfD",
+          "files_update_timestamp": "2026-06-19T17:02:48.003094Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2018-08-07",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Ex",
+        "status_history": [],
+        "info_track": null,
+        "expiry_date": "2026-02-07T05:00:00Z",
+        "date_sent": "2026-01-31T01:57:42.896508Z",
+        "date_answered": null,
+        "date_shared": null,
+        "last_read_agency": "2026-02-07T05:00:23.935670Z",
+        "update_timestamp": "2026-01-31T01:57:42.896521Z",
+        "influencer": 8651,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-02-07T05:00:00+00:00",
+        "progress_status": "expired"
+      },
+      {
+        "id": 5347253,
+        "answer": {
+          "id": 9543891,
+          "link": "https://open.spotify.com/playlist/HQLxcV6EzDvsH10Ov0RfVw?si=6c3f4e57872a42a9",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": "2025-07-19T14:31:54.676636Z",
+          "asked_files": [],
+          "decisions": [
+            18,
+            10
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 8225548,
+              "opportunity": "spotify-playlist",
+              "links": [
+                "https://open.spotify.com/playlist/HQLxcV6EzDvsH10Ov0RfVw?si=6c3f4e57872a42a9"
+              ],
+              "status": "done",
+              "context": {},
+              "date_created": "2025-07-19T14:31:54.837817Z",
+              "date_updated": "2025-07-19T14:31:54.837817Z",
+              "completed_at": "2025-07-19T14:31:54.676636Z"
+            }
+          ],
+          "messages": [
+            {
+              "id": 5848119,
+              "message": "https://open.spotify.com/playlist/HQLxcV6EzDvsH10Ov0RfVw?si=6c3f4e57872a42a9",
+              "date_created": "2026-03-26T09:24:36.526348Z",
+              "date_updated": "2026-03-26T09:24:36.526354Z"
+            }
+          ]
+        },
+        "campaign": {
+          "id": 739255,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 576009,
+          "name": "Dwell With It",
+          "link": "https://www.youtube.com/watch?v=go6tDrygApu",
+          "secondary_link": "https://open.spotify.com/track/9Pt2fWTXso4plAfDKVA0ci",
+          "files_update_timestamp": "2025-07-11T15:49:24.150888Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": null,
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se",
+          "Wa"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-07-19T05:00:00Z",
+        "date_sent": "2025-07-11T15:52:34.585544Z",
+        "date_answered": "2025-07-14T16:08:13.267106Z",
+        "date_shared": "2025-07-19T14:31:54.837549Z",
+        "last_read_agency": "2026-02-04T18:22:30.966122Z",
+        "update_timestamp": "2025-07-19T14:31:54.841286Z",
+        "influencer": 67499,
+        "influencer_email": "user-9d8c2974@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": "big_impact",
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "4.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-07-19T14:31:54.837549+00:00",
+        "progress_status": "done"
+      }
+    ]
+  }
+}

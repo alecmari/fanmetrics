@@ -1,0 +1,46 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/events--artist-ar-57398084-events-40b7e879",
+  "platform": "pandora",
+  "family": "events",
+  "role": "events",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 184,
+    "recordedAtMs": 1786936068823,
+    "recordedAt": "2026-08-17T03:07:48.823Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/artist/AR:57398084/events",
+    "urlTemplate": "amp.pandora.com/rest/artist/AR:57398084/events",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/insights",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 942,
+    "serializedBytes": 345,
+    "recorderTruncated": false
+  },
+  "variant": "artist-AR:57398084-events",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "events": [
+      {
+        "dmaCode": 616,
+        "state": "MO",
+        "url": "https://www.songkick.com/festivals/3789754-22nd-annual-kkfi-crossroads-music-fest/id/43253512-22nd-annual-kkfi-crossroads-music-fest-2026?utm_source=34592&utm_medium=partner",
+        "venue": "Kansas City West Bottoms",
+        "date": "09/12/2026",
+        "city": "Kansas City",
+        "zipCode": "64101",
+        "dmaName": "Kansas City, MO"
+      }
+    ]
+  }
+}

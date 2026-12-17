@@ -1,0 +1,195 @@
+/* ============ OWNER OBJECTS: release window · goal editor · where-this-lives ============ */
+/* 2026-09-25 optimize-16 w1e (unit 1.5). Three small surfaces the Wave 2
+   screens use as doors:
+     · .rw   — components/release-window.js, the release page's window block
+     · .ge-  — components/goal-editor.js, the self-mounted goal sheet
+     · .wtl  — components/where-this-lives.js, the "On this Mac" chip
+   Content is opaque (§2.1); only the goal sheet's frame is glass. Motion uses
+   the §3.1 spring tokens; Reduce Motion fades. Numbers never tween. */
+
+/* ---- where this lives ---- */
+.wtl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--pp-meta, 12px);
+  line-height: 1.3;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.wtl__g { flex: none; }
+
+/* ---- release window block ---- */
+.rw {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+}
+.rw[data-state="running"] { box-shadow: inset 3px 0 0 var(--accent); }
+.rw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.rw-t { margin: 0; font: 600 15px/1.3 var(--font-sans); letter-spacing: -0.008em; color: var(--text); }
+.rw-line { margin: 0; font-size: var(--fs-body); line-height: 1.45; color: var(--text); }
+.rw-sub { margin: 0; font-size: var(--fs-meta); line-height: 1.45; color: var(--text-2); }
+.rw-dim { color: var(--text-3); }
+.rw-warn { color: var(--warn-ink, var(--warn)); }
+.rw-status { font-weight: 600; }
+.rw-status[data-state="running"] { color: var(--accent-text, var(--accent)); }
+.rw-tag { color: var(--text-2); }
+.rw-actions { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+.rw-legacy {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-radius: var(--r-row);
+  background: color-mix(in oklch, var(--text) 4%, transparent);
+}
+.rw-set, .rw-recap { justify-self: start; }
+.rw-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text, var(--accent));
+  font: 500 13px/1.3 var(--font-sans);
+  cursor: pointer;
+}
+.rw-link:hover { text-decoration: underline; }
+.rw-link:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: 2px; border-radius: var(--r-cell); }
+.rw-edit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  align-items: end;
+  gap: 10px 12px;
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: var(--r-row);
+  background: color-mix(in oklch, var(--text) 4%, transparent);
+  animation: rw-open var(--dur-slow) var(--ease-enter) both;
+}
+@keyframes rw-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rw-edit { animation: rw-fade var(--dur-fast) linear both; } }
+@keyframes rw-fade { from { opacity: 0; } to { opacity: 1; } }
+.rw-f { display: grid; gap: 4px; }
+.rw-f__l { font-size: var(--fs-meta); color: var(--text-2); }
+.rw-opt { color: var(--text-3); }
+.rw-in {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 10px;
+  font: 400 13px/1 var(--font-sans);
+  color: var(--text);
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+}
+.rw-in:focus-visible { outline: none; border-color: var(--interact); box-shadow: 0 0 0 var(--focus-w) var(--accent-ring, var(--interact)); }
+.rw-edit__n { grid-column: 1 / -1; margin: 0; font-size: var(--fs-meta); color: var(--text-2); min-height: 1em; }
+.rw-err { grid-column: 1 / -1; margin: 0; font-size: var(--fs-meta); color: var(--bad); }
+/* An error (role=alert) speaks for itself: no blank day-count row above it. */
+.rw-edit__n:empty:has(+ .rw-err) { display: none; }
+.rw > .rw-err { margin-top: 6px; }
+.rw-edit__b { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; }
+.rw-btn__s { font-weight: 500; color: var(--text-2); }
+.rw-btn.is-live .rw-btn__s { color: var(--accent-text, var(--accent)); }
+
+/* ---- goal editor sheet (mounted in #goal-editor-host, outside #app) ---- */
+.ge-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 125;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(var(--gutter), 8vh) var(--gutter) var(--gutter);
+}
+.ge-scrim { position: absolute; inset: 0; background: var(--scrim); }
+.ge-sheet {
+  --g-radius: var(--r-card);
+  position: relative;
+  width: min(520px, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100vh - 2 * var(--gutter));
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-card);
+  background: var(--sf-overlay);
+  border: 1px solid var(--rule);
+  box-shadow: var(--elev-modal), var(--elev-1);
+  overflow: hidden;
+  transform-origin:
+    calc(var(--ge-ox, 50vw) - (100vw - min(520px, calc(100vw - 2 * var(--gutter)))) / 2)
+    calc(var(--ge-oy, 20vh) - max(var(--gutter), 8vh));
+}
+.ge-sheet.lg { background: transparent; }
+.ge-sheet.lg > .ge-sheet__content,
+.ge-sheet > .ge-sheet__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: inherit;
+  padding: 20px 22px 18px;
+  gap: 14px;
+}
+.ge-overlay[data-enter] .ge-scrim { animation: rw-fade var(--dur-slow) var(--ease-standard) both; animation-delay: var(--ge-elapsed); }
+.ge-overlay[data-enter] .ge-sheet {
+  animation: ge-grow var(--dur-slow) var(--ease-enter) both, rw-fade var(--dur) var(--ease-standard) both;
+  animation-delay: var(--ge-elapsed), var(--ge-elapsed);
+}
+@keyframes ge-grow { from { transform: scale(.9); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ge-overlay[data-enter] .ge-sheet { animation: rw-fade var(--dur-fast) linear both; }
+}
+.ge-head { display: grid; gap: 4px; }
+.ge-title { margin: 0; font: 650 18px/1.25 var(--font-sans); letter-spacing: -0.01em; color: var(--text); }
+.ge-lede { margin: 0; font-size: var(--fs-body); line-height: 1.45; color: var(--text-2); }
+.ge-pace {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-row);
+  background: color-mix(in oklch, var(--text) 4%, transparent);
+}
+.ge-pace__s { font-weight: 600; font-size: var(--fs-body); color: var(--text); }
+.ge-pace__s[data-tone="success"] { color: var(--good-ink, var(--good)); }
+.ge-pace__s[data-tone="warn"] { color: var(--warn-ink, var(--warn)); }
+.ge-pace__s[data-tone="danger"] { color: var(--bad-ink, var(--bad)); }
+.ge-pace__l { font-size: var(--fs-body); color: var(--text-2); }
+.ge-pace__n { flex-basis: 100%; margin: 0; font-size: var(--fs-meta); color: var(--text-3); }
+.ge-foot { display: flex; padding-top: 10px; border-top: 1px solid var(--rule-faint); }
+.ge-sheet .goal-form { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.ge-sheet .goal-input:disabled { opacity: .7; }
+.ge-sheet .goal-field { display: grid; gap: 4px; }
+.ge-sheet .goal-field-label { font-size: var(--fs-meta); color: var(--text-2); }
+.ge-sheet .goal-field-opt { color: var(--text-3); }
+.ge-sheet .goal-input {
+  height: 30px;
+  padding: 0 10px;
+  font: 400 13px/1 var(--font-sans);
+  color: var(--text);
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+}
+.ge-sheet .goal-input:focus-visible { outline: none; border-color: var(--interact); box-shadow: 0 0 0 var(--focus-w) var(--accent-ring, var(--interact)); }
+.ge-sheet .goal-form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.ge-sheet .goal-form-warn { margin: 0; font-size: var(--fs-meta); color: var(--warn-ink, var(--warn)); }
+.ge-sheet .goal-form-error { margin: 0; font-size: var(--fs-meta); color: var(--bad); }
+.ge-foot .ah-remove {
+  padding: 4px 6px;
+  margin-left: -6px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--bad);
+  font: 500 13px/1.2 var(--font-sans);
+  cursor: pointer;
+}

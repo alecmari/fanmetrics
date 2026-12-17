@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "id": "17854360000001111/insights/views/lifetime",
+      "name": "views",
+      "period": "lifetime",
+      "values": [
+        { "value": 28500, "end_time": "2026-06-02T07:00:00+0000" }
+      ],
+      "title": "Views",
+      "description": "The number of times your post has been seen"
+    }
+  ],
+  "paging": {
+    "previous": "https://graph.facebook.com/...",
+    "next": "https://graph.facebook.com/..."
+  }
+}

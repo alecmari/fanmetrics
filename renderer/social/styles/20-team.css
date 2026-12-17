@@ -1,0 +1,80 @@
+/*
+ * 20-team.css — Team & Devices screen partial (screens/data/team/**).
+ *
+ * V5 REWRITE (OVERNIGHT-SHELL-REDESIGN unit 7, TASK 7-DEVICES). File name
+ * kept for git-history continuity — the screen itself is now reached only
+ * through the Data screen's "Devices & Sync" subbar pill (no standalone
+ * 'team' route exists any more).
+ *
+ * Tokens only — ZERO hardcoded hex/rgb, every color a theme.js var or an
+ * oklch()/color-mix() over one. Radii are the four ratified tokens
+ * (--radius-control / -region / -overlay / -round) — no legacy aliases
+ * added as new consumers here. No static card shadows on this file's own
+ * rules, no hover-lift (row hover is a background-color change only, never
+ * a transform), no shimmer, no decorative gradients/glows. The pairing
+ * ceremony (SAS word compare) is a TRUST RITUAL — its chrome stays plain and
+ * calm, never manufactured urgency (no pulsing dots, no countdown framing).
+ *
+ * The flat section shell (title + hairline + right-aligned honesty note) is
+ * NOT re-authored here — this screen imports the shared 'sg'-prefixed
+ * section-grammar helpers (components/section-grammar.js), styled once in
+ * styles/07-section-grammar.css. This partial owns only the Team-specific
+ * `tm-*` chrome: the masthead, summary-scard row spacing (shared .scard
+ * primitives, 00-base.css), the peer/lane LEDGER register, the merge-log
+ * rows, and the pairing modal's internal layout (the modal SHELL itself —
+ * scrim, surface, border, shadow, enter/exit motion — is the shared
+ * `.modal-overlay`/`.modal` primitive, 00-base.css; this file only overrides
+ * width and lays out the header/body).
+ *
+ * `.tm-layout` (the screen's root wrapper) and `.tm-roster-card` /
+ * `.tm-fresh-card` / `.tm-conflicts-card` are DELIBERATELY UNSTYLED marker
+ * classes — pure identity hooks for tests/smoke (tests/screens-team.test.js,
+ * tests/smoke-electron.cjs, tests/interaction-contract.test.js) that predate
+ * this rewrite. All real visual treatment comes from `.tm-measure` (the
+ * working-width column) and the flat `section()`s rendered inside each
+ * marker div. Do not add box/border/shadow rules to any of the four.
+ *
+ * KNOWN INHERITED GAP (not introduced by this unit, not fixable from this
+ * file): the shared `.scard`/`.scard-row` primitives (00-base.css) still
+ * carry a static box-shadow AND a `:hover { transform: translateY(-2px); }`
+ * hover-lift — both hard-law violations, but 00-base.css sits outside both
+ * this task's file ownership and the v5-design-gate SCOPE_MANIFEST (unit 0's
+ * PROGRESS.md already flags this as unit-10 sweep work). Flagged, not fixed.
+ */
+
+/* ============ Status chip (sync status + relay health line) ===============
+ * Static — no pulse/shimmer. Dimming/tone alone carries the state. */
+.tm-head-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: 0 0 auto;
+}
+
+/* ============ Banners ======================================================
+ * Reuses the shared .reset-banner primitive; .warn is Team's own tone (the
+ * shared file only ships .info/.success/.error). */
+.reset-banner.warn {
+  border-color: color-mix(in oklch, var(--warn) 40%, var(--rule));
+  background: color-mix(in oklch, var(--warn) 10%, var(--bg-2));
+  color: var(--text);
+}
+
+/* PX-mid-19 / PX-empty-5: MEMBER and APP VERSION cells the relay has not
+ * reported carry the shared `.gap-mark` (00-base.css) — the same "knowably
+ * absent, hover for why" idiom the Content library's dashes use. Nothing
+ * team-specific to add here; the class is the whole treatment. */
+.tm-presence-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+  flex: 0 0 auto;
+}
+.tm-presence-dot.is-online { background: var(--good); }
+.tm-presence-dot.is-offline { background: var(--text-3); }
+.tm-presence-dot.is-revoked { background: var(--bad); }
+
+/* ============ Responsive ==================================================== */
+

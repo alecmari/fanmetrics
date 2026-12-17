@@ -1,0 +1,704 @@
+/* =========================================================================
+ * 22-music-pitch.css — PORT UNIT U-42
+ *
+ * Music ▸ Pitching mode: the centre pane (`.mpt*`, MUSIC-CATALOG-REFINED.html
+ * :502-582, styled at :191-222) and the third pane in pitching mode
+ * (`.mpr*`, :584-615). U-40 owns the `.mus-page` chassis and U-41 the
+ * streaming panes; this file adds NOTHING to the grid, exactly as
+ * 22-music-release.css does not.
+ *
+ * NO GLASS ON THIS PLANE (A9): a stat tile, a chip row and a table are
+ * content-plane surfaces. Plain raised panels with a rule, matching the rail
+ * and the release panes beside them.
+ *
+ * ZERO raw hex, zero literal durations/easings, radius only through the closed
+ * --radius-control|-region|-overlay|-round quad (G-1). The contract's own pixel
+ * geometry (the 5-column row grid, the 5px status bar, the credit-slot rules)
+ * is GEOMETRY, not colour, and ports as drawn.
+ *
+ * RECORDED DEVIATION D-U42-8: the artifact sets `.dashedpanel .t` and
+ * `.plname` in var(--disp) — Fraunces here. This screen's ONE authored
+ * Fraunces anchor is already spent (`.mrl-head-t`, 20-music.css), so both
+ * render in the body face at the drawn size. Geometry, weight and colour are
+ * the artifact's.
+ * ========================================================================= */
+
+.mpt-lane-n { font-size: var(--fs-meta); }
+
+/* ── WAVE-4 LIVE-QA · D1 · THE PITCHING PANES TAKE THEIR CAP FROM THE WINDOW ──
+ *
+ * `.mpt-rows` used to read `max-height: 520px`. A viewport-independent number
+ * is the wrong instrument twice over: on a short window it is taller than the
+ * pane, so the pane scrolls a box that is itself scrolling (two scrollbars,
+ * one list); on a tall one it stops at 520px and leaves the rest of the column
+ * empty while the list still has rows to show.
+ *
+ * The chassis already knows the right number. `.mus-detail` / `.mus-right` are
+ * bounded columns with `min-height: 0` (20-music.css:709-723) — the four-link
+ * chain documented there ends at these two panes. So the cap is "whatever the
+ * column has left", expressed as a flex column with ONE growing row, and the
+ * pane stops being a scroller because nothing inside it can exceed it any more.
+ *
+ * Scoped by `:has()` to the pitching bodies only, so Catalog and Release keep
+ * the pane-scrolls-as-a-block behaviour they were built for.
+ *
+ * THE BOTTOM GUTTER is the one both panes already carry —
+ * `padding-bottom: var(--space-8)` (20-music.css:721-722). It used to be
+ * consumed by the pane's own scroll; with the panes clipping, `height: 100%` /
+ * `flex: 1` resolve against the CONTENT box, so both plates now stop a full
+ * gutter short of the window's bottom edge instead of running into it. */
+.mus-chassis[data-panes="1"] .mus-detail:has(> .mus-body > .mpt) {
+  display: flex;
+  flex-direction: column;
+}
+.mus-chassis[data-panes="1"] .mus-detail:has(> .mus-body > .mpt) > .mus-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* THE 1FR ROW IS THE CAP. `max-height: none` is stated rather than deleted so
+ * the removal is visible at the site a future edit would type a number back
+ * into. */
+.mpt-rows {
+  max-height: none;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+/* 2026-09-24 optimize-16 Scroll K: SUPERSEDES D1's "the column's leftover is
+ * the cap" above. The column is no longer bounded — the pitching log flows
+ * into `main.content`, the one scroll plane — so the list has no inner
+ * scroller (a contained one with nothing to scroll swallowed the wheel). */
+
+/* Five columns, the artifact's own track sizing. A real <button> so Enter and
+ * Space operate the row natively (D-U42-5) — the button reset below is what
+ * keeps it looking like the drawn <div>. */
+.mpt-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1.3fr) minmax(0, 1fr) auto 52px;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  padding: 7px var(--space-2);
+  border: none;
+  border-bottom: 1px solid var(--rule-faint);
+  border-radius: var(--r-sm);
+  background: none;
+  font: inherit;
+  font-size: var(--fs-meta);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mpt-row:hover { background: var(--sf-sunken); }
+.mpt-row.is-sel {
+  background: var(--accent-tint);
+  outline: 1.5px solid var(--accent);
+  outline-offset: -1.5px;
+}
+.mpt-pg-n { font-size: var(--fs-meta); color: var(--text-3); }
+
+.mpr-plat-n { font-size: var(--fs-meta); }
+/* =========================================================================
+ * POLISH ITERATION 1 — LANE L10 (pitch desk + release dossier)
+ *
+ * Rules below own surfaces that live on the Pitch Desk (`.pd-*`, `.funnel`,
+ * `.playlist-scard-row`, `.pl-*`). They sit in THIS partial rather than in
+ * 20-playlisting.css / 10-charts.css for two reasons: the build concatenates
+ * partials in filename order, so 22- lands after 20- and can correct the
+ * pitch-desk geometry without editing rules another lane owns; and
+ * 10-charts.css is the shared chart-primitive partial, which this lane does
+ * not write. Every rule names the finding it closes and the measurement.
+ * ========================================================================= */
+
+/* ── B228 / B229 · THE FUNNEL LANE ───────────────────────────────────────────
+   See components/chart-bars.js's funnel() for the full before-measurement.
+   In short: the steps were centred (three stages, three left edges — x=467 /
+   472 / 556 on one card) and the value rendered outside and clipped whenever
+   the bar was short ("12" reading as "2" at x=943 against the card border).
+   DESIGN-STANDARD §8 (a comparison needs a common baseline; an encoding must
+   be uniform) and §3 (alignment carries meaning; nothing critical clipped).
+   The lane is a three-column grid — label · bar track · value gutter — so
+   every bar starts at ONE x, every value sits outside-right in ONE column,
+   and the bar carries length and fill only. Because the label and the value
+   left the bar, the fill's ink question disappears with them: one fill per
+   stage (the primitive's alpha ramp, unchanged), one ink for all labels and
+   all values, on the card surface where it is always legible (B229). */
+.funnel {
+  --fstep-lab-w: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  width: 100%;
+  overflow: hidden;
+}
+.fstep-lane {
+  display: grid;
+  grid-template-columns: var(--fstep-lab-w) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+.fstep-lane .fstep-lab {
+  color: var(--text-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 1;
+}
+.fstep-lane .fstep {
+  display: block;
+  min-height: 0;
+  height: 18px;
+  padding: 0;
+  min-width: 3px;
+  max-width: 100%;
+  justify-self: start;
+}
+.fstep-lane .fstep-count {
+  justify-self: end;
+  text-align: right;
+  margin-left: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* The connector between stages: it points down the lane stack now. It sits in
+   the bar-track column so it reads as part of the pipeline, not as a bullet. */
+.funnel > .fstep-chevron {
+  display: block;
+  margin: calc(-1 * var(--space-1)) 0 calc(-1 * var(--space-1)) calc(var(--fstep-lab-w) + var(--space-2));
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  line-height: 1;
+  transform: rotate(90deg);
+  transform-origin: left center;
+}
+
+/* A zero-count stage is dimmed, never hidden — the bar keeps its clamped
+   width and the lane keeps its true count. */
+.fstep-lane.dim .fstep { opacity: 0.45; }
+.fstep-lane.dim .fstep-lab,
+.fstep-lane.dim .fstep-count { color: var(--text-3); }
+
+/* WAVE-4 LIVE-QA · D1, right-pane half. Same treatment as the centre pane
+ * above: the pane clips and the PLATE is the scroller, so the plate is exactly
+ * the column minus `.mus-right`'s own `padding-bottom: var(--space-8)`
+ * (20-music.css:721-722) rather than a card that scrolls off the bottom edge
+ * of the window. `min-height: 100%` above becomes an exact height here — it
+ * has to, or `flex: 1` inside a scrolling parent has nothing to resolve
+ * against. Scoped by `:has()` so only the pitching third column changes. */
+/* 2026-09-24 optimize-16 Scroll K: SUPERSEDED — the right pane flows into
+ * the page's one scroll plane with the rest of the release page, so the plate
+ * is no longer a scroller (measured: a contained port with nothing to scroll,
+ * swallowing every wheel over the facts column). */
+
+/* =========================================================================
+ * B224 (POLISH ITER-1 RESIDUAL, RES-B) · THE PITCH DESK'S FACT REGISTERS
+ * COLLAPSE TO THREE
+ *
+ * MEASURED BEFORE (rig census, `.mus-scopebreak` onward, fact-purpose
+ * elements only — excludes identity names/titles, hero KPI numerals already
+ * governed by the shared `.t-num-md`/`.scard-value` primitives, and
+ * shared/foreign chart/table/absence primitives this lane does not own):
+ *   mono   10.5px  .pd-k-age (normal + .hot weight-600 variant)
+ *   mono   11.5px  .pd-sc-followers.mono, .pd-trend
+ *   mono   10.5px / 0.105em tracking  .pd-eyebrow
+ *   mono   14px / -0.015em (inherited t-num-md)  .pd-cr-v
+ *   mono   10px / -0.015em (inherited)  .pd-cr-glyph
+ *   mono   10px  .pd-cr-sub (see above)
+ *   mono   10.5px  .pd-cr-foot
+ *   mono   ambient (12-13px, no explicit size)  .song-pop / .song-pop-item
+ *   hanken 12px   .pd-cr-l, .pd-scope-note, .mus-scopebreak-s
+ *   hanken 12.5px .pd-resolved (and everything inheriting its font-size)
+ * — eight-plus distinct tuples (four-plus mono sizes, two Hanken sizes, two
+ * mono tracking variants layered on top), DESIGN-STANDARD §4 (hierarchy is a
+ * matched set; three label levels max) and §7 (at most three visual
+ * registers at rest per surface).
+ *
+ * THE COLLAPSE, using L01's published ladder (the --fs-/--ty- token family in 01-tokens.css;
+ * mono fact floor 11px, kicker 9.5 uppercase-only — mus-scopebreak-k's fix is
+ * in 20-music.css, right beside the rule it collapses):
+ *   body facts    → --fs-label  (12px Hanken) — already the register .pd-cr-l
+ *                   / .pd-scope-note / .mus-scopebreak-s sat at; only
+ *                   .pd-resolved's 12.5px needed to fold in.
+ *   numerals/stamps → --fs-stamp (11px mono, the same floor B237 established
+ *                   for .mpt-note) — every mono fact value/label below.
+ *   kicker        → --fs-kicker (9.5px mono, uppercase) — .mus-scopebreak-k
+ *                   only; no other kicker-shaped (uppercase+tracked) mono
+ *                   exists on the desk, so this register is a singleton.
+ *
+ * BEFORE → AFTER, every collapsed tuple:
+ *   .pd-eyebrow        10.5px  0.105em        → 11px  --tr-stamp (mono stamp)
+ *   .pd-cr-v.t-num-md  14px    -0.015em, w700 → 11px  --tr-stamp, w400 (stamp)
+ *   .pd-cr-sub         10px    0.02em         → 11px  --tr-stamp (stamp)
+ *   .pd-cr-glyph       10px    -0.015em, w700 → 11px  --tr-stamp, w400 (stamp)
+ *   .pd-cr-foot        10.5px  normal         → 11px  --tr-stamp (stamp)
+ *   .pd-k-age (+.hot)  10.5px  normal         → 11px  --tr-stamp (stamp)
+ *   .pd-sc-followers   11.5px  normal         → 11px  --tr-stamp (stamp)
+ *   .pd-trend          (inherits the above — no separate rule needed)
+ *   .song-pop*         ambient (unset)        → 11px  --tr-stamp (stamp)
+ *   .pd-resolved       12.5px                 → 12px  --fs-label (body)
+ * ROOT CAUSE for `.pd-cr-v`/`.pd-cr-glyph`: both inherit weight/tracking from
+ * the shared `.t-num-md` hero-numeral utility (00-base.css) — correct for an
+ * actual hero figure, wrong for a small side-panel fact. The rules below win
+ * on specificity (two classes) so they hold regardless of partial order.
+ *
+ * NOT collapsed, and why: curator/song/chip identity names (.pd-cc-name,
+ * .pd-k-curator, .pd-sc-name, .song-title) are a naming register, not a fact
+ * register — every screen in this app keeps identity text one step up from
+ * its facts (the fact ladder's own "primary" rung, §4). The by-song
+ * acceptance-rate hero (.song-rate-val.t-num-md, 22px) and the summary
+ * strip's KPI figures (.scard-value) are the shared hero-numeral primitive
+ * used the same way on every screen in the product — re-sizing THAT register
+ * here would fork it, which is the opposite of what §4 asks for. Both are
+ * out of this lane's writable set regardless (10-charts.css / 00-base.css).
+ * ========================================================================= */
+.pd-eyebrow {
+  font-size: var(--fs-stamp);
+  font-weight: var(--fw-stamp);
+  letter-spacing: var(--tr-stamp);
+  line-height: var(--lh-stamp);
+}
+/* =========================================================================
+ * PITCHING 1.6 — Follow-ups | Curators | Log (`.ptc*`, screens/music/pitching/
+ * view.js, followups-view.js, log-view.js, curators-view.js; DESIGN-1.6 §5.4;
+ * optimize-16 w2b1, unit u25, 2026-09-25).
+ *
+ * The `.mpt*` / `.mpr*` rules above belong to the retired release-scoped
+ * surface (screens/music/pitching.js is now a bridge) and go in wave 3.2.
+ *
+ * Content is opaque: raised cards on the window, hairlines, no glass (§2.1).
+ * Tokens only; Hanken for everything, tabular lining figures for numbers
+ * (`.n`). Type floor 12px, body 13px+, table numbers 14px (§6 TV floor).
+ * Layout by container queries on the pane (`mus-detail`), never the viewport.
+ * ========================================================================= */
+
+/* Pitching takes the whole pane: no catalog rail, no facts column (neither
+   is about anything on this screen). The scope switch above it is retired. */
+.mus-chassis .mus-page:has(> .mus-detail .ptc[data-rail="collapsed"]) { grid-template-columns: minmax(0, 1fr); }
+.mus-chassis .mus-page:has(> .mus-detail .ptc[data-rail="collapsed"]) > .mus-rail,
+.mus-chassis .mus-page:has(> .mus-detail .ptc[data-rail="collapsed"]) > .mus-right { display: none; }
+.mus-body > .mus-scope:has(+ .ptc) { display: none; }
+
+.ptc {
+  --ptc-gap: var(--space-4);
+  --ptc-row-rule: var(--rule-faint);
+  min-width: 0;
+  max-inline-size: 2400px;
+  margin-inline: auto;
+  padding-bottom: var(--space-8, 48px);
+  color: var(--text);
+}
+.ptc .n { font-family: var(--font-num, var(--font-sans)); font-variant-numeric: tabular-nums lining-nums; }
+.ptc-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---- head ---------------------------------------------------------------- */
+.ptc-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+.ptc-head__main { flex: 1 1 420px; min-width: 0; }
+.ptc-sub { margin: 6px 0 0; font-size: var(--fs-body); line-height: 1.45; color: var(--text-2); max-width: 80ch; }
+.ptc-head__acts { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.ptc-h2 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.ptc-h4 { margin: var(--space-4) 0 var(--space-2); font-size: var(--fs-body); font-weight: 600; }
+
+/* ---- freshness: an inline row, not a banner ------------------------------ *
+ * 2026-09-25 w2b1 fix round: no box, no tint, no radius. It is one line of the
+ * page (warn icon, the sentence, the writer's bordered capture buttons),
+ * sitting between the header and the cards like a caption. */
+.ptc-fresh {
+  display: flex;
+  align-items: center;
+  gap: 6px var(--space-3);
+  flex-wrap: wrap;
+  margin: calc(var(--space-2) * -1) 0 var(--ptc-gap);
+  padding: 0;
+}
+.ptc-fresh__i { flex: none; color: var(--warn); }
+.ptc-fresh__t { flex: 0 1 auto; margin: 0; font-size: var(--fs-body); line-height: 1.45; color: var(--text-2); }
+.ptc-fresh__acts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ptc-cap { border: 1px solid var(--rule-strong); }
+
+.ptc-caution {
+  margin: 0 0 var(--ptc-gap);
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-inline-start: 3px solid var(--warn);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  font-size: var(--fs-body);
+}
+.ptc-caution__h { margin: 0 0 4px; font-weight: 600; }
+.ptc-caution ul { margin: 0; padding-inline-start: 18px; color: var(--text-2); }
+
+/* ---- cards ---------------------------------------------------------------- */
+.ptc-card {
+  min-width: 0;
+  padding: 18px 20px 16px;
+  background: var(--sf-raised);
+  border: 1px solid var(--plane-content-rule, var(--rule));
+  border-radius: var(--r-md);
+  box-shadow: var(--elev-1);
+}
+.ptc-card__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 14px; }
+.ptc-card__t { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; letter-spacing: -0.008em; color: var(--text); }
+.ptc-card__stamp { margin: 0; font-size: var(--fs-body); color: var(--text-2); }
+.ptc-quiet { margin: 0; font-size: var(--fs-body); line-height: 1.45; color: var(--text-2); }
+.ptc-note { margin: var(--space-3) 0 0; font-size: var(--fs-meta); line-height: 1.45; color: var(--text-3); max-width: 80ch; }
+.ptc-note-inline { color: var(--text-3); }
+.ptc-absent { color: var(--text-3); font-size: var(--fs-meta); }
+.ptc-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: var(--r-cell, var(--r-sm));
+}
+.ptc-link:hover { text-decoration-color: currentColor; }
+.ptc-link:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+
+/* ---- truth cards ------------------------------------------------------------ */
+.ptc-truths { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ptc-gap); margin-bottom: var(--ptc-gap); align-items: start; }
+@container mus-detail (min-width: 1150px) {
+  .ptc-truths { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .ptc-truths:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+}
+@container mus-detail (min-width: 1900px) {
+  .ptc-truths:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+/* W2 integrate (2026-09-27): when the Daily Playlists card carries its chart it
+   takes the whole row — figures and the reconcile line in a side column, the
+   step chart beside them — and the other platforms' cards share the next row,
+   growing to fill it (flex), so no card sits beside an empty block. */
+@container mus-detail (min-width: 1150px) {
+  .ptc-truths:has(> .ptc-truth--dailyplaylists .ptc-truth__chart) { display: flex; flex-wrap: wrap; align-items: stretch; }
+  .ptc-truths:has(> .ptc-truth--dailyplaylists .ptc-truth__chart) > .ptc-card { flex: 1 1 420px; min-width: 0; }
+  .ptc-truths:has(> .ptc-truth--dailyplaylists .ptc-truth__chart) > .ptc-truth--dailyplaylists.ptc-card {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 2.6fr);
+    grid-template-areas: "head head" "side chart";
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+  .ptc-truth--dailyplaylists:has(.ptc-truth__chart) > .ptc-card__head { grid-area: head; }
+  .ptc-truth--dailyplaylists:has(.ptc-truth__chart) > .ptc-truth__side { grid-area: side; }
+  .ptc-truth--dailyplaylists:has(.ptc-truth__chart) > .ptc-truth__chart { grid-area: chart; margin-top: 0; }
+}
+.ptc-figs { display: flex; flex-wrap: wrap; gap: var(--space-3) 32px; }
+.ptc-fig { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ptc-fig__v { font-size: 22px; font-weight: 600; line-height: 1.1; letter-spacing: -0.012em; color: var(--text); }
+.ptc-fig--big .ptc-fig__v { font-size: 28px; }
+.ptc-fig__v--absent { color: var(--text-2); font-weight: 500; }
+.ptc-fig__why { font-size: var(--fs-meta); color: var(--text-3); }
+.ptc-fig__l { font-size: var(--fs-meta); color: var(--text-2); }
+.ptc-fig__k { font-size: 15px; font-weight: 500; color: var(--text-2); letter-spacing: 0; }
+.ptc-fig__sep { color: var(--text-3); font-weight: 400; }
+.ptc-truth__chart { margin-top: var(--space-4); }
+/* Full width of the card (§5.4 "a full-width step chart"). The plot scales;
+   chart-fit keeps the axis type at its declared size (§6: type never grows). */
+.ptc-truth__chart .ck-plot { inline-size: 100%; }
+.ptc-truth__chart .ck-summary { font-size: var(--fs-meta); color: var(--text-2); }
+.ptc-truth__chart .ck-foot { font-size: var(--fs-meta); }
+.ptc-truth__low { margin: 4px 0 0; font-size: var(--fs-meta); color: var(--text-2); }
+.ptc-truth__rec {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--ptc-row-rule);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ---- lanes: 1 column < 1150; Awaiting (2 rows) | Pitch next / Outcomes to
+   1899; three columns from 1900 (§5.4). ------------------------------------ */
+.ptc-lanes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "await" "next" "out";
+  gap: var(--ptc-gap);
+  align-items: start;
+  margin-bottom: var(--ptc-gap);
+}
+.ptc-lane--await { grid-area: await; }
+.ptc-lane--next { grid-area: next; }
+.ptc-lane--out { grid-area: out; }
+@container mus-detail (min-width: 1150px) {
+  .ptc-lanes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "await next" "await out";
+    grid-template-rows: auto 1fr;
+  }
+  /* W2 integrate (2026-09-27): Awaiting fills its two-row span and Outcomes
+     fills the rest of its row, so neither column ends in an empty block. */
+  .ptc-lane--await, .ptc-lane--out { align-self: stretch; }
+}
+@container mus-detail (min-width: 1900px) {
+  .ptc-lanes {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "await next out";
+    grid-template-rows: auto;
+  }
+  .ptc-lane--await, .ptc-lane--out { align-self: start; }
+}
+.ptc-lane__lede { margin: -6px 0 var(--space-2); font-size: var(--fs-body); color: var(--text-2); max-width: 70ch; }
+.ptc-lane__foot { margin: var(--space-3) 0 0; font-size: var(--fs-meta); line-height: 1.45; color: var(--text-3); }
+.ptc-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 1px 9px;
+  border-radius: var(--r-pill);
+  background: color-mix(in oklch, var(--text) 8%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.ptc-badge--new { background: var(--accent-tint); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 45%, transparent); }
+.ptc-seen { margin-inline-start: auto; }
+
+.ptc-grp + .ptc-grp { margin-top: var(--space-4); }
+.ptc-grp__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0 0 2px; font-size: var(--fs-body); }
+.ptc-grp__l { font-weight: 600; color: var(--text); }
+.ptc-grp__c { color: var(--text-2); font-size: var(--fs-meta); }
+.ptc-rows { list-style: none; margin: 0; padding: 0; }
+.ptc-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 0;
+  border-top: 1px solid var(--ptc-row-rule);
+}
+.ptc-rows > .ptc-row:first-child { border-top-color: transparent; }
+.ptc-row__main { flex: 1 1 auto; min-width: 0; }
+.ptc-row__l1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; margin: 0; font-size: var(--fs-body); line-height: 1.35; }
+.ptc-row__song { font-weight: 600; color: var(--text); }
+.ptc-row__arrow { color: var(--text-3); }
+.ptc-row__target { color: var(--text); }
+.ptc-row__target--none { color: var(--text-2); }
+.ptc-row__plat { font-size: var(--fs-meta); color: var(--text-3); }
+.ptc-row__l2 { margin: 3px 0 0; font-size: var(--fs-meta); line-height: 1.4; color: var(--text-2); overflow-wrap: anywhere; }
+.ptc-row__l3 { margin: 2px 0 0; font-size: var(--fs-meta); color: var(--text-3); }
+.ptc-row--demoted .ptc-row__song { font-weight: 500; color: var(--text-2); }
+.ptc-row__song--none { font-weight: 500; color: var(--text-2); }
+.ptc-row:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; border-radius: var(--r-cell, var(--r-sm)); }
+
+/* The Awaiting row context menu (Remind me). A menu is chrome, not content:
+   an opaque overlay surface; the scrim is transparent and only catches the
+   outside click. Enter uses the shared menu recipe (ddin, --dur-menu-open). */
+.ptc-menu__scrim { position: fixed; inset: 0; z-index: 4990; background: transparent; }
+.ptc-menu {
+  position: fixed;
+  z-index: 5000;
+  min-inline-size: 168px;
+  padding: 4px;
+  background: var(--sf-overlay);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  box-shadow: var(--elev-2, var(--elev-1));
+  animation: ddin var(--dur-fast) var(--ease-enter) both;
+  transform-origin: top left;
+}
+.ptc-menu__i {
+  display: block;
+  inline-size: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--r-cell, var(--r-sm));
+  background: none;
+  font: inherit;
+  font-size: var(--fs-body);
+  text-align: start;
+  color: var(--text);
+  cursor: pointer;
+}
+.ptc-menu__i:hover, .ptc-menu__i:focus-visible { background: var(--accent-tint); outline: none; }
+@media (prefers-reduced-motion: reduce) { .ptc-menu { animation: none; } }
+.ptc-row__acts, .ptc-row__end { flex: none; display: flex; align-items: center; gap: var(--space-2); }
+/* Row actions show on hover and on keyboard focus; always reachable by Tab. */
+.ptc-hover { opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.ptc-row:hover .ptc-hover,
+.ptc-row:focus-within .ptc-hover,
+.ptc-hover:focus-visible { opacity: 1; }
+@media (hover: none) { .ptc-hover { opacity: 1; } }
+.ptc-row--out { padding-inline-start: 16px; }
+.ptc-dot { position: absolute; inset-inline-start: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--accent); }
+.ptc-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 1px 9px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-2);
+  background: color-mix(in oklch, var(--text) 7%, transparent);
+}
+.ptc-chip--ok, .ptc-chip--accepted { color: var(--good-ink); background: var(--good-sf); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--good) 40%, transparent); }
+.ptc-chip--wait, .ptc-chip--pending { color: var(--warn-ink); background: var(--warn-sf); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--warn) 40%, transparent); }
+.ptc-more { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 9px 0 0; border-top: 1px solid var(--ptc-row-rule); font-size: var(--fs-meta); color: var(--text-2); }
+.ptc-more--block { margin: var(--space-3) 0 0; }
+
+/* ---- performance (collapsed) ------------------------------------------------ */
+.ptc-perf { padding-block: 14px; }
+.ptc-perf__sum { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; cursor: pointer; list-style: none; border-radius: var(--r-cell, var(--r-sm)); }
+.ptc-perf__sum::-webkit-details-marker { display: none; }
+.ptc-perf__sum::after { content: "Show"; margin-inline-start: auto; font-size: var(--fs-body); font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+.ptc-perf[open] > .ptc-perf__sum::after { content: "Hide"; }
+.ptc-perf__sum:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 3px; }
+.ptc-perf__body { padding-top: var(--space-4); }
+.ptc-perf__lede { margin: 0; font-size: 14px; color: var(--text); }
+.ptc-perf__tbls { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-4); }
+@container mus-detail (min-width: 1500px) { .ptc-perf__tbls { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
+.ptc-list { margin: 0; padding-inline-start: 18px; font-size: var(--fs-body); }
+
+/* ---- tables (Performance, Curators, Log, review) ---------------------------- */
+.ptc-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+.ptc-tbl caption:not(.ptc-vh) { text-align: start; padding: 0 0 6px; font-size: var(--fs-body); font-weight: 600; color: var(--text); }
+.ptc-tbl th, .ptc-tbl td { padding: 8px 10px; text-align: start; vertical-align: middle; border-bottom: 1px solid var(--ptc-row-rule); }
+.ptc-tbl thead th { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); white-space: nowrap; background: var(--sf-raised); }
+.ptc-tbl tbody th { font-weight: 500; color: var(--text); }
+.ptc-tbl .r { text-align: end; }
+.ptc-tbl td.n, .ptc-tbl td .n { font-size: 14px; }
+.ptc-tbl tbody tr:hover > * { background: color-mix(in oklch, var(--text) 3.5%, var(--sf-raised)); }
+.ptc-rate { display: block; }
+.ptc-rate__sub { display: block; font-size: var(--fs-meta); color: var(--text-3); }
+
+/* ---- Log / Curators -------------------------------------------------------- */
+.ptc-log, .ptc-curators {
+  padding: 18px 20px 16px;
+  background: var(--sf-raised);
+  border: 1px solid var(--plane-content-rule, var(--rule));
+  border-radius: var(--r-md);
+  box-shadow: var(--elev-1);
+}
+.ptc-log__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
+.ptc-log__count { margin: 0; font-size: var(--fs-body); color: var(--text-2); }
+.ptc-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
+.ptc-search {
+  min-width: 240px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--sf-base);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+}
+.ptc-search:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 1px; }
+.ptc-log__scroll { position: relative; max-height: min(72vh, 1400px); overflow: auto; border-top: 1px solid var(--rule); }
+.ptc-log__scroll thead th { position: sticky; top: 0; z-index: 2; box-shadow: inset 0 -1px 0 var(--rule); }
+/* 1.9 Plan D Task 11a: the Log is the kit's K12 table; it scrolls inside the card. */
+.ptc-log { --kit-table-max: min(72vh, 1400px); }
+.ptc-log__song { max-width: 26ch; }
+.ptc-log__moved { display: block; font-size: var(--fs-meta); font-weight: 400; color: var(--text-3); }
+.ptc-log__who { min-width: 0; }
+.ptc-log__pl { display: block; color: var(--text); }
+.ptc-log__cur, .ptc-cur__pl { display: block; font-size: var(--fs-meta); color: var(--text-2); font-weight: 400; }
+.ptc-log__d { white-space: nowrap; font-size: var(--fs-body); }
+.ptc-log__src { display: block; font-size: var(--fs-meta); color: var(--text-3); }
+/* The hand-set status (uncaptured platforms): a real dropdown, its status tinted. */
+.ptc-st--accepted .sa-dd-btn { color: var(--good-ink); }
+.ptc-st--pending .sa-dd-btn { color: var(--warn-ink); }
+.ptc-st--rejected .sa-dd-btn { color: var(--text-2); }
+.ptc-log__fb { display: block; margin-top: 2px; font-size: var(--fs-meta); color: var(--text-2); max-width: 60ch; }
+.ptc-log__fbl { display: inline-block; margin-top: 2px; font-size: var(--fs-meta); }
+.ptc-log__pl.ptc-link { display: block; text-align: start; }
+/* Row actions are always legible (never dimmed below 4.5:1): quiet --text-2
+   ink at rest, full --text on the row's hover or focus. */
+.ptc-log__actw { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap; }
+.ptc-log__actw .btn.ghost, .ptc-log__actw .sa-dd-btn { color: var(--text-2); transition: color var(--dur-fast) var(--ease-standard); }
+.ptc-log .kit-table__row:hover .ptc-log__actw .btn.ghost, .ptc-log .kit-table__row:focus-within .ptc-log__actw .btn.ghost,
+.ptc-log .kit-table__row:hover .ptc-log__actw .sa-dd-btn, .ptc-log .kit-table__row:focus-within .ptc-log__actw .sa-dd-btn { color: var(--text); }
+.ptc-log__d--age { white-space: normal; min-inline-size: 16ch; color: var(--text-2); }
+.ptc-pg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: var(--space-3); }
+.ptc-pg__c { margin-inline-end: auto; font-size: var(--fs-body); color: var(--text-2); }
+.ptc-pg__b {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  font: inherit;
+  font-size: var(--fs-body);
+  color: var(--text-2);
+  cursor: pointer;
+}
+.ptc-pg__b:hover:not([disabled]) { background: color-mix(in oklch, var(--text) 6%, transparent); color: var(--text); }
+.ptc-pg__b.is-on { background: var(--accent-tint); color: var(--text); font-weight: 600; }
+.ptc-pg__b[disabled] { opacity: .4; cursor: default; }
+.ptc-pg__b:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 1px; }
+.ptc-pg__gap { color: var(--text-3); padding: 0 4px; }
+
+/* ---- review sheet ---------------------------------------------------------- */
+.ptc-rev { width: min(760px, 94vw); }
+.ptc-rev__t thead th { font-size: var(--fs-meta); }
+.ptc-rev__diff > th, .ptc-rev__diff > td:last-child { color: var(--text); font-weight: 600; }
+
+/* ---- empty + skeleton: the kit's K17 (1.9 Plan D Task 11) ----------------- */
+.ptc[data-state="loading"] > .kit-skel { margin-bottom: var(--ptc-gap); }
+/* No entrance of its own: the route crossfade (§3.2, ≤150ms, no rise) is the only motion on arrival. */
+@media (prefers-contrast: more) {
+  .ptc-card, .ptc-log, .ptc-curators { border-color: var(--rule-strong); }
+  .ptc-row { border-top-color: var(--rule); }
+}
+.ptc-log__scroll:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+.ptc-rev .ptc-tbl thead th { background: var(--sf-overlay); }
+
+/* B6 #42 — the lead figure: last 90 days vs the previous 90 + oldest waiting. */
+.ptc-lead { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--space-4); margin: 0 0 var(--space-4); }
+.ptc-lead__pair { display: flex; align-items: flex-start; gap: var(--space-5, 24px); padding: var(--space-3) var(--space-4); border-radius: var(--r-md); background: var(--sf-sunken); }
+.ptc-lead__col,
+.ptc-lead__wait { display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: var(--space-2); row-gap: 2px; min-width: 0; }
+.ptc-lead__wait { padding: var(--space-3) var(--space-4); border-radius: var(--r-md); background: var(--sf-sunken); grid-template-columns: auto auto auto; }
+.ptc-lead__lab { grid-column: 1 / -1; font-size: var(--fs-label); color: var(--text-2); }
+.ptc-lead__big { font-family: var(--font-num, inherit); font-size: 28px; font-weight: 650; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums lining-nums; }
+.ptc-lead__unit,
+.ptc-lead__sub { font-size: var(--fs-label); color: var(--text-2); }
+.ptc-lead__rate { grid-column: 1 / -1; font-size: var(--fs-body); font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums lining-nums; }
+.ptc-lead__bar { grid-column: 1 / -1; position: relative; display: block; width: 120px; height: 6px; border-radius: var(--r-pill); background: color-mix(in oklch, var(--text-3) 18%, transparent); overflow: hidden; }
+.ptc-lead__bar > span { position: absolute; inset: 0 auto 0 0; width: calc(var(--s, 0) * 100%); border-radius: inherit; background: var(--accent); }
+.ptc-lead__col.is-prev .ptc-lead__big,
+.ptc-lead__col.is-prev .ptc-lead__rate { color: var(--text-2); }
+.ptc-lead__col.is-prev .ptc-lead__bar > span { background: var(--text-3); }
+.ptc-lead__sub { grid-column: 1 / -1; }
+.ptc-lead__who { font-size: var(--fs-body); }
+.ptc-lead.is-none { align-items: center; gap: var(--space-2); }
+
+/* 1.9 Plan D Task 11 — curator badges (K15), the followers number host, the
+ * lead's one fact line, the quiet tray after the lanes. */
+.ptc-cur { display: inline-flex; align-items: center; gap: var(--space-1); vertical-align: middle; }
+.ptc-cur__n { min-width: 0; }
+.ptc-row__fol { white-space: nowrap; }
+.ptc-lead__fact { flex: 1 0 100%; margin: 0; font-size: var(--fs-meta); color: var(--text-3); }
+/* Live-look fix (2026-11-17): the two tiles share the row's width, so the
+   lead leaves no empty right third at 1280. */
+.ptc-lead > .ptc-lead__pair { flex: 2 1 auto; }
+.ptc-lead > .ptc-lead__wait { flex: 1 1 auto; }
+.ptc-lead.is-none .ptc-lead__fact { flex: 1 1 auto; }
+.ptc-lead__note { grid-column: 1 / -1; margin: 0; max-width: 60ch; font-size: var(--fs-meta); color: var(--text-3); }
+.ptc .kit-banner { margin: 0 0 var(--ptc-gap); }
+.ptc-quiet { margin: var(--ptc-gap) 0; }
+.ptc-quiet .ptc-fresh { margin: 0 0 var(--ptc-gap); }
+.ptc-quiet .ptc-truths:last-child,
+.ptc-quiet .ptc-fresh:last-child { margin-bottom: 0; }

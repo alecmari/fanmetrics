@@ -1,0 +1,152 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/hydrate--web-hydrate-titlesettrack-e66c1687",
+  "platform": "amazon",
+  "family": "hydrate",
+  "role": "hydrate",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 117,
+    "recordedAtMs": 1786935851813,
+    "recordedAt": "2026-08-17T03:04:11.813Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://catalog.artists.amazon.com/V1/web/hydrate/titleSetTrack",
+    "urlTemplate": "catalog.artists.amazon.com/V1/web/hydrate/titleSetTrack",
+    "pageUrl": "https://artists.amazon.com/reports/overview",
+    "postDataSummary": {
+      "bytes": 106,
+      "form": "json",
+      "shape": {
+        "asins": [
+          "B091TKQPQS",
+          "B0T5LVI3M6",
+          "B0KP1DA34X",
+          "B0EARRT2C6",
+          "B0BHCAX0KE"
+        ],
+        "locale": "en_US"
+      }
+    },
+    "postDataReconstructed": "{\"asins\":[\"B091TKQPQS\",\"B0T5LVI3M6\",\"B0KP1DA34X\",\"B0EARRT2C6\",\"B0BHCAX0KE\"],\"locale\":\"en_US\"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 3642,
+    "serializedBytes": 3114,
+    "recorderTruncated": false
+  },
+  "variant": "web-hydrate-titleSetTrack",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "B0BHCAX0KE": {
+        "album": "B0EX8SXIRD",
+        "artistAsins": [
+          "B0N4SQTC4G"
+        ],
+        "asin": "B0BHCAX0KE",
+        "globalAsin": "B0BHCAX0KE",
+        "images": {
+          "artExtraLarge": "https://m.media-amazon.com/images/I/qUoQuplawoZ._SX1440_SY1440_.jpg",
+          "artLarge": "https://m.media-amazon.com/images/I/qXZnS4JMeLw.jpg",
+          "artMedium": "https://m.media-amazon.com/images/I/qUoQuplawoZ._SX250_SY250_.jpg",
+          "artSmall": "https://m.media-amazon.com/images/I/qUoQuplawoZ._SX100_SY100_.jpg"
+        },
+        "localOriginalReleaseDate": "2025-09-19",
+        "title": "Amber Signal",
+        "trackNumber": 1
+      },
+      "B0T5LVI3M6": {
+        "album": "B0GBX611NW",
+        "artistAsins": [
+          "B0N4SQTC4G"
+        ],
+        "asin": "B0T5LVI3M6",
+        "globalAsin": "B0T5LVI3M6",
+        "images": {
+          "artExtraLarge": "https://m.media-amazon.com/images/I/sH9Mz4WBAM0._SX1440_SY1440_.jpg",
+          "artLarge": "https://m.media-amazon.com/images/I/YKNYI4vGo1E.jpg",
+          "artMedium": "https://m.media-amazon.com/images/I/sH9Mz4WBAM0._SX250_SY250_.jpg",
+          "artSmall": "https://m.media-amazon.com/images/I/sH9Mz4WBAM0._SX100_SY100_.jpg"
+        },
+        "localOriginalReleaseDate": "2025-12-05",
+        "title": "Paper Lanterns",
+        "trackNumber": 1
+      },
+      "B0EARRT2C6": {
+        "album": "B0FLUV9VQY",
+        "artistAsins": [
+          "B0N4SQTC4G"
+        ],
+        "asin": "B0EARRT2C6",
+        "globalAsin": "B0EARRT2C6",
+        "images": {
+          "artExtraLarge": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX1440_SY1440_.jpg",
+          "artLarge": "https://m.media-amazon.com/images/I/U8Dj7GTpHhI.jpg",
+          "artMedium": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX250_SY250_.jpg",
+          "artSmall": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX100_SY100_.jpg"
+        },
+        "localOriginalReleaseDate": "2025-02-28",
+        "title": "Watch the Clock",
+        "trackNumber": 4
+      },
+      "T3LKM3N6RD": {
+        "album": "B0USJPYIJ4",
+        "artistAsins": [
+          "B0N4SQTC4G"
+        ],
+        "asin": "T3LKM3N6RD",
+        "globalAsin": "B0FZH9Q210",
+        "images": {
+          "artExtraLarge": "https://m.media-amazon.com/images/I/mVPEIHRpBWm._SX1440_SY1440_.jpg",
+          "artLarge": "https://m.media-amazon.com/images/I/K5Cz0BolS6G.jpg",
+          "artMedium": "https://m.media-amazon.com/images/I/mVPEIHRpBWm._SX250_SY250_.jpg",
+          "artSmall": "https://m.media-amazon.com/images/I/mVPEIHRpBWm._SX100_SY100_.jpg"
+        },
+        "localOriginalReleaseDate": "2026-02-27",
+        "title": "Come Around Again",
+        "trackNumber": 1
+      },
+      "B0KP1DA34X": {
+        "album": "B0FLUV9VQY",
+        "artistAsins": [
+          "B0N4SQTC4G"
+        ],
+        "asin": "B0KP1DA34X",
+        "globalAsin": "B0KP1DA34X",
+        "images": {
+          "artExtraLarge": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX1440_SY1440_.jpg",
+          "artLarge": "https://m.media-amazon.com/images/I/U8Dj7GTpHhI.jpg",
+          "artMedium": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX250_SY250_.jpg",
+          "artSmall": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX100_SY100_.jpg"
+        },
+        "localOriginalReleaseDate": "2025-02-28",
+        "title": "Rooms I Outgrew",
+        "trackNumber": 3
+      },
+      "B091TKQPQS": {
+        "album": "B0GB73UWQB",
+        "artistAsins": [
+          "B0N4SQTC4G"
+        ],
+        "asin": "B091TKQPQS",
+        "globalAsin": "B091TKQPQS",
+        "images": {
+          "artExtraLarge": "https://m.media-amazon.com/images/I/Ybi1f7Ibip0._SX1440_SY1440_.jpg",
+          "artLarge": "https://m.media-amazon.com/images/I/vCEQvrIOz5h.jpg",
+          "artMedium": "https://m.media-amazon.com/images/I/Ybi1f7Ibip0._SX250_SY250_.jpg",
+          "artSmall": "https://m.media-amazon.com/images/I/Ybi1f7Ibip0._SX100_SY100_.jpg"
+        },
+        "localOriginalReleaseDate": "2026-01-16",
+        "title": "Middle of Nowhere",
+        "trackNumber": 1
+      }
+    },
+    "failedAsins": []
+  }
+}

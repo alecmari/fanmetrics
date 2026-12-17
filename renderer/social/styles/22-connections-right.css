@@ -1,0 +1,988 @@
+/* ==========================================================================
+   U-63 · Connections — the RIGHT PANE, the COLLECTOR-NODE panel, the
+   CAPTURE-PROCEDURE STEPPER.   (CONNECTIONS-REFINED.html · renderRight()
+   :1458 · nodePanel() :1292 · actions() :1124-1163)
+   ==========================================================================
+
+   SCOPING RULE — the same one U-60 set in 20-connections.css, and for the same
+   reason. The artifact's class vocabulary is a set of very short, very generic
+   names — `.dev` `.drow` `.sect` `.step` `.steps` `.win` `.node` `.hchip`
+   `.glegend`. Every one of those already exists at top level somewhere in this
+   bundle meaning something else (`.dev` in 22-settings-b/22-today-w2, `.drow`
+   in 20-content/22-content-cal, `.sect` in 22-content-cal, `.step` in
+   22-content-table, `.hchip` in 22-today-w2, `.glegend` in 20-release-detail).
+   So NOTHING below is declared at top level: the node panel and the stepper
+   live under `.cnxb` (U-60's board root) and the right pane lives under
+   `.cnxr`, which is the ONE new top-level name this unit claims.
+
+   NO HARDCODED COLOUR, NO LITERAL DURATION, NO LITERAL EASING. The artifact's
+   own palette maps onto the ratified roles exactly as U-60 mapped it: green →
+   `--good`, amber → `--warn`, red → `--bad`, blue → `--accent`. The node
+   panel's `--node` / `--nodeink` / `--nodeline` "technical-muted" palette is
+   declared here as a LOCAL alias layer over the ratified tokens, so the panel
+   reads as its own material without introducing a colour the theme engine does
+   not own — it follows both theme ladders and the owner's accent for free.
+
+   RADII: only the gate's allowed quad (`--radius-control` / `-region` /
+   `-overlay` / `-round`). The ramp is CLOSED at four (G-1).
+
+   THE DISPLAY FACE IN THIS PARTIAL — one rule, and why it is here (B301,
+   POLISH iteration 1). v5-design-gate check 6 counts Fraunces anchors inside
+   `styles/20-<screen>.css` only, and this screen's budget there is spent on ONE
+   rule that now names the family for the group heading and the two card names
+   together. The collector-node panel's own head (`.cnxb .node .ntitle`) steps
+   the display ladder here instead of the retired 17px Hanken literal: §4
+   assigns headlines to Fraunces and L01's ladder carries no 17px Hanken step to
+   snap to. Every other heading below is the mono face or the UI face at a
+   ladder step; nothing declares a fresh px literal.
+   ========================================================================== */
+
+/* ==========================================================================
+   0 · THE TWO-COLUMN BODY   `.cnxb .cnx-cols`      (W1c stack FIX, finding 1)
+   ==========================================================================
+   The artifact's shell is `#page { display:grid;
+   grid-template-columns: minmax(0,1fr) 340px }` over `#canvas .inner` and
+   `#rightpane` (CONNECTIONS-REFINED.html:84-87). `#page` and `#canvas` are the
+   APP shell's, not this screen's, so the same grid is expressed on the board's
+   own body element with the artifact's own 340px measure, its hairline rule and
+   its narrow-viewport collapse (:92-94). Nothing else about the shell moves. */
+
+.cnxb .cnx-cols {
+  display: grid;
+  /* F-16: shared workbench rail measure + gutter — 08-workbench.css. */
+  grid-template-columns: minmax(0, 1fr) var(--wb-rail-w);
+  gap: var(--wb-gutter);
+  align-items: start;
+}
+
+/* WIDE-WIDTH PANE BUDGET — owner ruling 2026-08-20 item 8. Same rule and same
+   reason as Explore's `.xpage`: the 340px rail is a 1360px-page measure, and
+   past 1600px it takes a share of the surplus rather than leaving all of it in
+   the main column. The full audit note is in 20-music.css. */
+@media (min-width: 1600px) {
+  .cnxb .cnx-cols { grid-template-columns: minmax(0, 1fr) var(--wb-rail-w-wide); }
+}
+
+
+/* The artifact's left column carries its own right gutter before the rule
+   (`#canvas { padding:26px 34px 70px }`, :85). The rail's outer margin used to
+   stand in for it; now that the rail sits on its own track edge (below), the
+   gutter belongs here, where the artifact puts it. */
+.cnxb .cnx-cols > .inner { min-width: 0; padding-right: 24px; }
+
+/* A240 fix — this rail used to scroll away with the page and simply stop
+   partway down a 2500px+ document, leaving the right 340px column empty
+   background for the rest of the scroll while the left column kept going.
+   ELEVATED-APP.html's own finish system pins every rail this way
+   (`.railcol { position:sticky; top:calc(var(--chrome-h) + 16px) }`,
+   :1639/:2033/:2226) and this shell already carries the identical idiom for
+   a rail beside a single shared scroller (20-today.css `.dock`:
+   `position:sticky; top:var(--chrome-h,54px); max-height:calc(100vh - 96px)`
+   over its own `overflow-y:auto` inner scroller). `top` clears the sticky
+   `.cnx-topband` above it (measured: ~150px at 1440px width) rather than the
+   bare masthead height, since that band is ALSO pinned to the same scroller
+   and the rail must start below it, not under it. */
+/* OSB-5 conform pass — the artifact's `#rightpane` is `padding:18px 20px 60px`
+   (CONNECTIONS-REFINED.html:87): TWENTY pixels on BOTH sides, with the rule at
+   the grid track's own left edge and no extra margin outside it. This rail had
+   `padding-left:20px; padding-right:0` plus a 24px outer margin, so every
+   right-aligned mono value in the pane — `◇ not published`, `◇ no device
+   reports a build`, `◇ never recorded` — ended flush against the rail's own
+   overflow scrollbar with nothing between the last glyph and the edge, which
+   reads as a clipped value rather than a finished one. Restoring the
+   artifact's symmetric gutter and dropping the outer margin (the border IS the
+   divider) nets the pane 4px MORE text width than it had, not less. */
+.cnxb .cnx-cols > .cnxr {
+  border-left: 1px solid var(--hairline);
+  padding: 2px var(--wb-pane-pad) 0;
+  margin-left: 0;
+  position: sticky;
+  top: 150px;
+  align-self: start;
+  max-height: calc(100vh - 168px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+  /* 2026-09-24 optimize-16 Scroll K: NOT `contain`. The rail is the screen's
+     one sticky secondary; a contained port with nothing to scroll (measured:
+     593/593) swallowed every wheel over it and the page froze under the
+     pointer. Uncontained it scrolls itself while it can, then the plane. */
+}
+
+/* The artifact's own collapse (:92-94): one column, the rule moves to the top. */
+@media (max-width: 1180px) {
+  .cnxb .cnx-cols { grid-template-columns: minmax(0, 1fr); }
+  /* stacked: there is no rail beside the canvas to keep clear of */
+  .cnxb .cnx-cols > .inner { padding-right: 0; }
+  .cnxb .cnx-cols > .cnxr {
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+    padding: 20px 0 0;
+    margin-left: 0;
+    margin-top: 28px;
+    /* Stacked under `.inner` at this width — the artifact's own collapse — so
+       it reads with the page again instead of pinning a second, narrower
+       copy of the masthead offset over stacked content. */
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   B301 (POLISH iteration 1) · THE SAME SIX REGISTERS, IN THE RAIL AND THE
+   NODE PANEL.
+   ──────────────────────────────────────────────────────────────────────────
+   20-connections.css carries the full derivation. Short version: the board
+   measured 29 family/size/weight combinations across 14 sizes with 36% of its
+   text under 10px, and this partial owned 43 of those px literals — including
+   FOUR cuts of one register (`.sect`/`.drole`/`.hchip`/`.paneft` at 9px, the
+   `.drow .dv` values at 11, `.paneabs`/`.lostrow`/`.glegend` at 12, `.cnxr`
+   itself at 12.5). Every rule below now steps L01's ladder (01-tokens.css):
+
+     R1 TITLE   --fs-title    the node panel's own head
+     R3 BODY    --fs-body     prose, the pane's inherited base, step labels
+     R4 LABEL   --fs-label    compact rows, coverage chips, absence prose
+     R5 STAMP   --fs-stamp    every mono carrying a FACT — the 11px floor
+     R6 KICKER  --fs-kicker   uppercase section/state kickers, the one sub-11
+
+   The node panel's own title steps R1 rather than the old 17px Hanken literal:
+   §4 assigns headlines to the display face, and the ladder carries no 17px
+   Hanken step to snap to. RECORDED ELEVATION (FR-P4), same rationale as the
+   capture cards in 20-connections.css — one rule, reversible.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* R1 · TITLE */
+.cnxb .node .ntitle {
+  font-family: var(--font-sans);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+}
+
+/* R3 · BODY */
+.cnxr,
+.cnxr .paneabs,
+.cnxr .dzero,
+.cnxb .node .nlede,
+.cnxb .node .why,
+.cnxb .steps .step .sl,
+.cnxb .steps .step .sd {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
+}
+
+/* R4 · LABEL */
+.cnxr .dmeta,
+.cnxr .win .wcap,
+.cnxr .lostrow,
+.cnxb .node .covchip,
+.cnxb .node .noderow,
+.cnxb .node .nn,
+.cnxb .node .nm,
+.cnxb .node .nfoot,
+.cnxb .steps .stitle,
+.cnxb .steps .nb {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+}
+
+/* R5 · STAMP — mono, 11px floor, all of these carry a reading */
+.cnxr .drow .dg,
+.cnxr .drow .dv,
+.cnxr .drow .dv .fing.na,
+.cnxr .win .wnum,
+.cnxr .lostrow .lv,
+.cnxb .node .nchip,
+.cnxb .node .covchip b,
+.cnxb .node .noderow .nu,
+.cnxb .node .noderow .ng,
+.cnxb .node .noderow .nd,
+.cnxb .steps .step .sn,
+.cnxb .steps .prog {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  font-weight: var(--fw-stamp);
+  letter-spacing: var(--tr-stamp);
+}
+
+/* B301 · THE ONE CROSS-SCREEN LEAK THIS CENSUS EXPOSED. The rail's device rows
+   use `.dev` / `.dname` / `.dmeta` — the same three class names the TODAY
+   team-integrity widget declares UNSCOPED in 22-today-w2.css:162-168, which
+   sorts after this partial. On equal specificity (0,2,0) Today's cuts were
+   winning these rows: `.dname` was painting 12.5px/650 and `.dmeta` was
+   painting JetBrains Mono 9px in the Connections inspector, two registers this
+   surface never declared and two of the census's leftover sizes. Scoping to
+   `.cnxr` (0,3,0) takes them back for this surface's own ladder without
+   touching Today's file. */
+.cnxr .dev .dname {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+}
+.cnxr .dev .dmeta {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--tr-label);
+}
+
+/* B301 (second pass) · THE FACT FLOOR, ENFORCED AT THE ONE PLACE IT LEAKED.
+   `nw()` (adapters/_shared/format.js:245) wraps every unbreakable NUMBER this
+   product prints in `.nd` — so a `.nd` is a reading by construction and may
+   never sit at R6. R6 is stated as "uppercase, no numbers" and the census
+   caught three kicker rows quietly carrying one anyway (`.dvsum`'s verb count,
+   the node panel's `everything else the node reports · 11`, and the section
+   heading's `0 at error`, now relocated to `.sfact`). Wherever a kicker row
+   legitimately carries a count, THAT SPAN steps to R5 while the label around it
+   stays R6. Case and colour are inherited on purpose: this is a size floor, not
+   a second register. */
+.cnxr .sect .nd,
+.cnxr .dverbs > .dvsum .nd,
+.cnxb .node .nsect .nd {
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  letter-spacing: var(--tr-stamp);
+}
+
+/* R6 · KICKER — uppercase, no numbers */
+.cnxr .dev .hchip,
+.cnxr .sect,
+.cnxr .drole,
+.cnxr .hchip,
+.cnxr .paneft,
+.cnxr .dverbs .dvsum,
+.cnxb .node .ntag,
+.cnxb .node .nsect,
+.cnxb .node .nh,
+.cnxb .steps .ssrc {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker);
+  letter-spacing: var(--tr-kicker);
+}
+
+/* ==========================================================================
+   1 · THE RIGHT PANE   `.cnxr`
+   ========================================================================== */
+
+.cnxr {
+  display: block;
+  color: var(--text-2);
+}
+
+.cnxr .hz { cursor: help; }
+.cnxr .hz:hover { color: var(--text); }
+
+.cnxr .mono { font-family: var(--font-mono); }
+
+/* a value the ledger does not carry — never a zero, never a dash alone */
+.cnxr .na {
+  color: var(--text-3);
+  font-style: italic;
+}
+
+/* ---- section heading ---- */
+/* B307 — the section rhythm steps down one rung (--space-5 → --space-4). With
+   six flat sections it was the only thing separating them; with three open
+   sections and two disclosures the gap no longer has to do that work alone,
+   and the rung it frees is what brings the pane's last row back inside a
+   900px viewport (§3, "nothing critical at the window bottom edge"). */
+.cnxr .sect {
+  color: var(--text-3);
+  margin: var(--space-4) 0 var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--rule-faint);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.cnxr .sect:first-child { margin-top: 0; }
+
+/* ---- B307 · a COLLAPSED section ----
+   The summary IS the section heading (same R6 register, same rule under it),
+   with the block's headline fact right-aligned on it and a marker that states
+   which way it opens. `details` gives the keyboard behaviour and the
+   `aria-expanded` semantics for free; the UA triangle is replaced because it
+   is drawn at a size and colour this rail has no register for. */
+/* the rhythm lives on the disclosure box, not on the summary inside it, so a
+   collapsed section keeps the SAME gap above it as an expanded one (§3, "group
+   by whitespace") instead of the summary's own margin being swallowed by the
+   `details` box it opens. */
+.cnxr .sectd { margin-top: var(--space-4); }
+.cnxr .sectd > summary.sect {
+  margin-top: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  cursor: pointer;
+  list-style: none;
+}
+.cnxr .sectd > summary.sect::-webkit-details-marker { display: none; }
+.cnxr .sectd > summary.sect::after {
+  content: '+';
+  margin-left: var(--space-2);
+  color: var(--text-3);
+  transition: color var(--dur-fast) var(--ease);
+}
+.cnxr .sectd[open] > summary.sect::after { content: '\2212'; }
+.cnxr .sectd > summary.sect:hover { color: var(--text-2); }
+.cnxr .sectd > summary.sect:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+/* the sname/sfact pair belongs to the SECTION HEADING idiom, not to the
+   disclosure — an open `div.sect` and a collapsed `summary.sect` state their
+   headline fact the same way (B301, second pass). */
+.cnxr .sect .sname { flex: 0 1 auto; min-width: 0; }
+.cnxr .sect .sfact {
+  margin-left: auto;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  font-weight: var(--fw-stamp);
+  letter-spacing: var(--tr-stamp);
+  text-transform: none;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.cnxr .sect .sfact .na { color: var(--text-3); font-style: italic; }
+
+/* ---- B308 · the all-zero disposition register ----
+   One sentence where four '0 of 0' rows used to be, and the four verbs one
+   click below it — every one of them still a COUNTED 0 with its own reason. */
+.cnxr .dzero {
+  color: var(--text-3);
+  padding: var(--space-2) 0;
+}
+.cnxr .dverbs > .dvsum {
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-3);
+  padding: var(--space-1) 0 var(--space-2);
+}
+.cnxr .dverbs > .dvsum::-webkit-details-marker { display: none; }
+.cnxr .dverbs > .dvsum::after {
+  content: '+';
+  margin-left: var(--space-2);
+}
+.cnxr .dverbs[open] > .dvsum::after { content: '\2212'; }
+.cnxr .dverbs > .dvsum:hover { color: var(--text-2); }
+.cnxr .dverbs > .dvsum:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+/* B301 (second pass) · THE FACT FLOOR, HELD WHERE THE KICKER MEETS A NUMBER.
+   This summary sits in the R6 kicker register, and this `b` is the count it
+   collapses — `0 of N`, a reading. The rule below already reset family, weight,
+   tracking and case to the STAMP register but left `font-size` to inherit, so
+   the one number on the row still rendered at 9.5px: a fact under the 11px
+   floor B301 set for itself. Size and leading now move with the rest of the
+   matched set (§4, "size + weight + leading + tracking move together"). */
+.cnxr .dverbs > .dvsum b {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  font-weight: var(--fw-stamp);
+  letter-spacing: var(--tr-stamp);
+  text-transform: none;
+  color: var(--text-2);
+}
+
+/* ---- a block that has nothing to say, saying which nothing ---- */
+.cnxr .paneabs {
+  color: var(--text-3);
+  padding: var(--space-2) 0;
+}
+
+/* ---- BLOCK 1 · device rows ---- */
+.cnxr .dev {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'pip name role'
+    '.   meta meta'
+    '.   chip chip';
+  align-items: center;
+  gap: 2px var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.cnxr .dev:last-of-type { border-bottom: none; }
+
+.cnxr .pipd {
+  grid-area: pip;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  align-self: start;
+  margin-top: 5px;
+}
+.cnxr .pipd.up { background: var(--good); }
+.cnxr .pipd.off { background: var(--text-3); }
+/* three-valued: a row that carried no liveness reading is NOT drawn as offline */
+.cnxr .pipd.unknown {
+  background: transparent;
+  border: 1.5px dashed var(--text-3);
+}
+
+.cnxr .dname {
+  grid-area: name;
+  font-weight: 650;
+  color: var(--text);
+  /* A238 — a hostname like "Alecs-MacBook-Pro-5.local" has a hyphen the UA
+     treats as a valid line-break opportunity even with no explicit
+     word-break rule, so a narrow 340px rail wrapped it to a second line the
+     right-aligned ROLE chip (grid-area: role, sized to the FIRST line only)
+     never reached — leaving the wrapped remainder ("5.local") orphaned under
+     an empty gutter. A machine identifier is one token: ellipsise it instead
+     of ever letting it wrap. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cnxr .drole {
+  grid-area: role;
+  color: var(--text-3);
+  white-space: nowrap;
+  max-width: 100%;
+}
+.cnxr .drole.self { color: var(--accent-text); }
+.cnxr .drole.revoked { color: var(--bad-ink); }
+.cnxr .dmeta {
+  grid-area: meta;
+  color: var(--text-3);
+  /* a teammate-supplied build/meta string may be one unbroken token */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cnxr .hchip {
+  grid-area: chip;
+  justify-self: start;
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-pill);
+  padding: 1px 8px;
+  color: var(--text-3);
+}
+.cnxr .hchip.ok { color: var(--good-ink); border-color: var(--good); }
+.cnxr .hchip.wait { border-style: dashed; }
+
+/* ---- BLOCK 2/3/5 · the short row: subject · value ----
+   A237 fix — this was `display:flex; align-items:baseline` with the label
+   `flex:1 1 auto` and the value `flex:none`. Flexbox has no column tracks: two
+   SIBLINGS that each wrap onto a second line lay their second lines out in
+   the same flex-layout pass as everything else, so a long label ("report the
+   same app build") and a long value ("◇ no device reports a build") wrapping
+   at the same time interleave — the value's first line sits on the label's
+   first line, and the label's second line and the value's continuation both
+   fight for the row below with nothing keeping them in their own lane. CSS
+   Grid gives each cell an actual COLUMN: text wraps inside its own track and
+   never crosses into a sibling's. */
+.cnxr .drow {
+  display: grid;
+  grid-template-columns: 13px 1fr auto;
+  align-items: start;
+  gap: 3px var(--space-2);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.cnxr .drow:last-child { border-bottom: none; }
+.cnxr .drow .dg {
+  color: var(--text-3);
+  text-align: center;
+}
+.cnxr .drow > span:nth-child(2) {
+  min-width: 0;
+}
+.cnxr .drow .dv {
+  color: var(--text);
+  text-align: right;
+  min-width: 0;
+}
+.cnxr .drow .dv.ok { color: var(--good-ink); }
+.cnxr .drow .dv.warn { color: var(--warn-ink); }
+/* a COUNTED zero is a real reading — it is dimmed, never hidden, and never
+   given the ◇ absent styling (acceptance (b)) */
+.cnxr .drow .dv.zero { color: var(--text-3); }
+/* the fingerprint value keeps its own larger/letter-spaced treatment even
+   nested inside a drow's value column (A237 gave it a label; its face is
+   unchanged) */
+/* B301 — the fingerprint is a NUMERAL readout, so it steps the ladder's mono
+   numeral rung (--fs-num) rather than a 15px literal; its typed-absent form
+   drops to the R5 stamp floor with the rest of the pane's absence register. */
+.cnxr .drow .dv .fing {
+  display: block;
+  font-size: var(--fs-num);
+  line-height: var(--lh-num);
+  font-weight: var(--fw-num);
+  letter-spacing: var(--tr-num);
+  color: var(--text);
+  padding: 0;
+  text-align: right;
+}
+.cnxr .drow .dv .fing.na {
+  color: var(--text-3);
+  font-style: italic;
+}
+
+/* ---- BLOCK 3 · the fingerprint ----
+   A237 — the fingerprint value now always renders labeled, inside a `.drow`
+   (`.cnxr .drow .dv .fing` above carries its face); there is no longer a
+   bare top-level `.fing` block to style here. */
+
+/* ---- BLOCK 4 · the capture-or-lose window bars ---- */
+.cnxr .win {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.cnxr .win:last-of-type { border-bottom: none; }
+.cnxr .win .wtop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.cnxr .win .wname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 650;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cnxr .win .wnum {
+  color: var(--text-2);
+  flex: none;
+}
+.cnxr .win .wtrk {
+  position: relative;
+  height: 5px;
+  margin: 5px 0 3px;
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+  overflow: hidden;
+}
+.cnxr .win .wfill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--w) * 100%);
+  background: var(--accent);
+  transition: width var(--dur) var(--ease);
+}
+.cnxr .win .wfill.narrow { background: var(--warn); }
+.cnxr .win .wfill.past { background: var(--bad); }
+.cnxr .win .wcap {
+  color: var(--text-3);
+}
+.cnxr .win .wcap b { color: var(--text); font-weight: 650; }
+
+/* ---- BLOCK 6 · past N days · window unknown ---- */
+.cnxr .lostrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 0;
+}
+.cnxr .lostrow > span:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cnxr .lostrow .lv {
+  flex: none;
+  color: var(--text-2);
+}
+
+/* ---- BLOCK 7 · three states, three glyphs — DELETED (B309) ----
+   `.glegend`/`.glegendnote` are gone with `renderGlyphLegend()`. The legend is
+   printed ONCE, by the canvas's `.legendnote` one-liner; a dormant second
+   styling of the same vocabulary is how the two drift back apart. */
+
+/* ---- the pane foot ---- */
+.cnxr .paneft {
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule-faint);
+  color: var(--text-3);
+}
+
+.cnxr .plogo {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   2 · THE COLLECTOR-NODE PANEL   `.cnxb .node`
+   ==========================================================================
+   The panel is a read-only MIRROR and it is meant to read as a different
+   material from the two hand-run lanes: technical, muted, no affordances. The
+   three names below are the artifact's own (`--node` / `--nodeink` /
+   `--nodeline`), declared here as aliases over ratified tokens so the panel
+   still follows both theme ladders.
+   ========================================================================== */
+
+.cnxb .node {
+  --node: var(--text-3);
+  --nodeink: var(--text-2);
+  --nodeline: var(--rule);
+  display: block;
+  background: var(--sf-sunken);
+  border: 1px solid var(--nodeline);
+  border-radius: var(--r-md);
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+  color: var(--nodeink);
+}
+
+.cnxb .node .na { color: var(--text-3); font-style: italic; }
+
+.cnxb .node .ntag {
+  color: var(--node);
+}
+.cnxb .node .ntitle {
+  color: var(--text);
+  margin-top: 3px;
+}
+.cnxb .node .ntitle b { font-weight: inherit; }
+.cnxb .node .nlede {
+  color: var(--nodeink);
+  margin-top: 5px;
+}
+.cnxb .node .nlede b { color: var(--text); font-weight: 650; }
+
+.cnxb .node .nchipbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-3);
+}
+.cnxb .node .nchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--nodeline);
+  border-radius: var(--r-pill);
+  padding: 2px 9px;
+  color: var(--nodeink);
+  background: var(--sf-raised);
+}
+.cnxb .node .nchip.na { border-style: dashed; }
+.cnxb .node .nchip b { color: var(--text); font-weight: 500; }
+.cnxb .node .pipd {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+}
+.cnxb .node .pipd.up { background: var(--good); }
+.cnxb .node .pipd.off { background: var(--text-3); }
+.cnxb .node .pipd.unknown { background: transparent; border: 1.5px dashed var(--text-3); }
+
+.cnxb .node .nsect {
+  color: var(--node);
+  margin: var(--space-4) 0 var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--nodeline);
+}
+
+/* ---- coverage chips ---- */
+.cnxb .node .ncover {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+/* A241 — a coverage chip is a READOUT (how many rows this node mirrors for a
+   platform, and their worst health, as a hover-disclosed underline), never a
+   control: it carries no `data-action` and nothing responds to a click. The
+   bordered/filled/`--radius-control` box gave it the same pill geometry as
+   the live lane/health filter buttons up in the fbar, so it read as
+   clickable when it is not. It keeps its one real signal — the health-
+   coloured underline — without the button chrome around it. */
+.cnxb .node .covchip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--nodeink);
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 2px 2px 6px;
+}
+.cnxb .node .covchip b { color: var(--text); }
+.cnxb .node .covchip .plogo { display: inline-flex; align-items: center; }
+.cnxb .node .covchip .cw {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: var(--r-pill);
+}
+.cnxb .node .covchip .cw.ok { background: var(--good); }
+.cnxb .node .covchip .cw.warn { background: var(--warn); }
+.cnxb .node .covchip .cw.error { background: var(--bad); }
+/* covered, and nothing grades it — a ring's worth of nothing, never a green */
+.cnxb .node .covchip .cw.ungraded {
+  background: transparent;
+  border-top: 2px dashed var(--text-3);
+}
+
+/* ---- the failure card ---- */
+.cnxb .node .nodecard {
+  background: var(--sf-raised);
+  border: 1px solid var(--nodeline);
+  border-left: 2px solid var(--bad);
+  border-radius: var(--r-md);
+  padding: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.cnxb .node .nodecard.ambertone { border-left-color: var(--warn); }
+.cnxb .node .nhead {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  grid-template-areas:
+    'logo name health'
+    '.    meta meta';
+  align-items: center;
+  gap: 1px var(--space-2);
+}
+.cnxb .node .nhead .plogo { grid-area: logo; display: inline-flex; align-items: center; }
+.cnxb .node .nn {
+  grid-area: name;
+  font-weight: 650;
+  color: var(--text);
+}
+.cnxb .node .nm {
+  grid-area: meta;
+  color: var(--text-3);
+}
+.cnxb .node .nh {
+  grid-area: health;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--nodeink);
+}
+.cnxb .node .nh .pip {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+}
+.cnxb .node .nh .pip.ok { background: var(--good); }
+.cnxb .node .nh .pip.warn { background: var(--warn); }
+.cnxb .node .nh .pip.error { background: var(--bad); }
+.cnxb .node .nh .pip.ungraded { background: transparent; border: 1.5px dashed var(--text-3); }
+
+.cnxb .node .why {
+  color: var(--nodeink);
+  margin-top: 7px;
+}
+.cnxb .node .why b { color: var(--text); font-weight: 650; }
+.cnxb .node .why .em {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text);
+}
+
+/* ---- the compact row list ---- */
+.cnxb .node .noderow {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1.6fr) minmax(0, 1fr) auto minmax(0, 1.4fr);
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.cnxb .node .noderow:last-child { border-bottom: none; }
+.cnxb .node .noderow .plogo { display: inline-flex; align-items: center; }
+.cnxb .node .noderow .nw,
+.cnxb .node .noderow .nu,
+.cnxb .node .noderow .nd {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cnxb .node .noderow .nw b { color: var(--text); font-weight: 650; }
+.cnxb .node .noderow .nu { color: var(--text-3); }
+.cnxb .node .noderow .ng {
+  color: var(--text-2);
+  text-align: right;
+}
+.cnxb .node .noderow .ng.warn { color: var(--warn-ink); }
+.cnxb .node .noderow .ng.error { color: var(--bad-ink); }
+.cnxb .node .noderow .ng.ungraded { color: var(--text-3); }
+.cnxb .node .noderow .nd { color: var(--text-3); }
+/* the disposition row line spans the full width under its row */
+.cnxb .node .noderow .ndisp { grid-column: 2 / -1; }
+
+.cnxb .node .nfoot {
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--nodeline);
+  color: var(--text-3);
+}
+.cnxb .node .nfoot b { color: var(--text-2); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .cnxb .node .noderow {
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+  }
+  .cnxb .node .noderow .nu,
+  .cnxb .node .noderow .nd { display: none; }
+  .cnxb .node .noderow .ndisp { grid-column: 1 / -1; }
+}
+
+/* ==========================================================================
+   3 · THE CAPTURE-PROCEDURE STEPPER   `.cnxb .steps`
+   ==========================================================================
+   U-60's card emits the `.steps` container (and hides it while empty); this
+   unit fills it. Only ONE surface ever has a written procedure — every other
+   card renders the chassis's `procedure pending` state instead, which is
+   styled in 20-connections.css.
+   ========================================================================== */
+
+.cnxb .steps {
+  margin-top: var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--space-3);
+  background: var(--sf-sunken);
+}
+.cnxb .steps .shead {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule-faint);
+  margin-bottom: var(--space-2);
+}
+.cnxb .steps .stitle {
+  font-weight: 650;
+  color: var(--text);
+}
+.cnxb .steps .ssrc {
+  color: var(--text-3);
+}
+
+.cnxb .steps .step {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  grid-template-areas:
+    'sn sl'
+    '.  sd';
+  gap: 2px var(--space-2);
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: none;
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 6px 7px;
+  cursor: pointer;
+  color: var(--text-3);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.cnxb .steps .step:hover { background: var(--sf-raised); color: var(--text-2); }
+.cnxb .steps .step:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+.cnxb .steps .step .sn {
+  grid-area: sn;
+  line-height: 18px;
+  text-align: center;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  width: 18px;
+  height: 18px;
+}
+.cnxb .steps .step .sl {
+  grid-area: sl;
+}
+.cnxb .steps .step .sd {
+  grid-area: sd;
+  display: none;
+  color: var(--text-2);
+}
+.cnxb .steps .step .sd b { color: var(--text); font-weight: 650; }
+.cnxb .steps .step .sd .warnline { color: var(--warn-ink); font-weight: 500; }
+
+/* the step behind the cursor: done, and it says so with its own ✓ */
+.cnxb .steps .step.done .sn {
+  color: var(--good-ink);
+  border-color: var(--good);
+}
+
+/* the current step is the ONLY one that opens its "why" */
+.cnxb .steps .step.on {
+  background: var(--sf-raised);
+  color: var(--text);
+}
+.cnxb .steps .step.on .sn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.cnxb .steps .step.on .sl { font-weight: 650; }
+.cnxb .steps .step.on .sd { display: block; }
+
+.cnxb .steps .snav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule-faint);
+}
+.cnxb .steps .nb {
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+  background: var(--sf-raised);
+  color: var(--text-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: 3px 11px;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.cnxb .steps .nb:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.cnxb .steps .nb:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+.cnxb .steps .nb[disabled] {
+  cursor: default;
+  color: var(--text-3);
+  border-style: dashed;
+}
+.cnxb .steps .nb[disabled]:hover {
+  background: var(--sf-raised);
+  color: var(--text-3);
+  border-color: var(--rule);
+}
+.cnxb .steps .prog {
+  margin-left: auto;
+  color: var(--text-3);
+}

@@ -1,0 +1,80 @@
+{
+  "entries": [
+    {
+      "version": "1.8.4",
+      "date": "2026-11-20",
+      "notes": [
+        "Team sync — One Mac per team can now be the collector that runs the scheduled sweeps (Settings › Connections & keys), once the owner makes it the team’s writer.",
+        "Numbers you can trust — Scheduled sweeps cover every artist you include, one at a time, catch up once after a missed or offline sweep, and take a verified backup first.",
+        "Smoother feel — On the collector Mac, Run sweep now re-runs only the artists not yet swept successfully this period, for example after you reconnect a platform.",
+        "Plain words — Status shows each artist’s last sweep, the next one, and why a sweep was missed or failed."
+      ]
+    },
+    {
+      "version": "1.8.3",
+      "date": "2026-11-04",
+      "notes": [
+        "Team sync — A sync status dot, plain-language cards when a team update is held, and an Undo for a bad team update.",
+        "Numbers you can trust — Fewer false “Use the team’s data” prompts after streaming captures.",
+        "Smoother feel — TikTok comments now keep loading past the first page.",
+        "Clearer layout — Apple Music labels weekly monthly listeners and 28-day streams separately.",
+        "Plain words — New Help articles on the team-data prompt, Spotify All time and the safety net."
+      ]
+    },
+    {
+      "version": "1.8.2",
+      "date": "2026-10-27",
+      "notes": [
+        "Team sync — Each Mac now registers its own signing key with the team, so “Publish streaming history to the team” and shared streaming captures work.",
+        "Clearer device list — Settings › Team lists each Mac by its own name instead of “This device”."
+      ]
+    },
+    {
+      "version": "1.8.1",
+      "date": "2026-10-27",
+      "notes": [
+        "Audience at a glance — Audience opens on one screen of tiles, each with one number and what it means. Click a tile for the full chart and details.",
+        "Artist switcher — The artist switcher now sits in the window's top bar, beside the window buttons.",
+        "Charts that say what changed — Chart headlines state the finding with real numbers and the period, and weekly labels name the exact days.",
+        "Team sync — Cancelling a sweep while the team is switching to shared streaming history now stops it for good.",
+        "Plain words — Report covers, Ask answers and screen-reader labels read more cleanly."
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "date": "2026-10-27",
+      "notes": [
+        "Team sync — A manager can install Fanmetrics on their own Mac, see the same numbers, and share the streaming captures. Only one Mac captures a service at a time.",
+        "Charts that say what changed — Chart headlines now state the finding with real numbers and the period, such as \"Followers are up 12% over the last 12 months\".",
+        "Typical range — Weekly numbers show the usual range for that account, so an ordinary week no longer looks like news.",
+        "Smoother feel — Scrolling stretches softly at the edges and panels settle with springs. Reduce Motion is respected everywhere.",
+        "Clearer layout — Text sizes, spacing and corners follow one scale, and controls line up the same way on every screen.",
+        "Plain words — Labels and empty states use everyday language, and times read like \"Updated 5 minutes ago\"."
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-09-24",
+      "notes": [
+        "Ask — Explore is now Ask. Pick a suggested question or type your own, and the answer comes first, with what might explain it underneath.",
+        "Journal — Keep notes on an artist, a release, a post or a date. They are saved on this Mac and show up as markers on release charts.",
+        "Playlists and the map — Music has a Playlists tab showing where your songs are placed. The audience map now places nearly every city and has a slider to step through each capture date.",
+        "Widgets, menu bar and Present — Customize Today from a widget gallery, see this week's streams in the Mac menu bar, and present a report full screen or as a one-page summary.",
+        "Capture walkthrough — The capture window shows one clear next step at a time, and keeps extras Apple and Spotify already send, such as milestones, radio adds and Shazam counts.",
+        "A new look — A sidebar with every screen one click away, four themes (Daylight, Dusk, Midnight and System), glass surfaces, smoother motion and one scroll per screen.",
+        "Numbers you can trust — Changes are only shown between like-for-like readings, one artist's figures never appear under another, and alerts are fewer, with old ones aging out after 30 days."
+      ]
+    },
+    {
+      "version": "1.5.3",
+      "date": "2026-08-29",
+      "notes": [
+        "Fanmetrics is much smaller and lighter — it takes up about half the space it used to, and the first launch after an update is quicker.",
+        "Charts and answers that used to pause for a moment now come up right away.",
+        "Old backup copies of your data tidy themselves up instead of piling up, and only the newest few are kept.",
+        "Settings has a new Data & storage panel that shows what is using space, with a safe way to clear out old backups.",
+        "The app is quieter behind the scenes — no more error lines at startup when there is nothing wrong."
+      ]
+    }
+  ]
+}

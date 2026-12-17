@@ -1,0 +1,17 @@
+{
+  "_comment": "LOGIN-UX-1 fixture. Anchor now = 2026-08-03T12:00:00.000Z. Coworker installation, validated binding, live unexpired session -> signed-in but capabilities MUST stay false (plan §9 portal-exclusion seam).",
+  "binding": {
+    "installationId": "coworker:jordan",
+    "role": "coworker",
+    "label": "Jordan",
+    "validatedAt": "2026-07-20T10:00:00.000Z"
+  },
+  "session": {
+    "state": "active",
+    "signedInAt": "2026-08-03T09:00:00.000Z",
+    "expiresAt": "2026-08-10T09:00:00.000Z"
+  },
+  "attempt": null,
+  "connection": "connected",
+  "lastError": null
+}

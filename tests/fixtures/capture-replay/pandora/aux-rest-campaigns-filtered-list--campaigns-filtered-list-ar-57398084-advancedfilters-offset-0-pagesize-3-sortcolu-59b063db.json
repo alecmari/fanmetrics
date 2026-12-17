@@ -1,0 +1,36 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/aux-rest-campaigns-filtered-list--campaigns-filtered-list-ar-57398084-advancedfilters-offset-0-pagesize-3-sortcolu-59b063db",
+  "platform": "pandora",
+  "family": "aux-rest-campaigns-filtered-list",
+  "role": null,
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 143,
+    "recordedAtMs": 1786936062414,
+    "recordedAt": "2026-08-17T03:07:42.414Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/campaigns/filtered-list/AR:57398084?advancedFilters=&statuses=COMPLETED&types=&offset=0&pageSize=3&sortColumn=end_date&sortDirection=DESC",
+    "urlTemplate": "amp.pandora.com/rest/campaigns/filtered-list/AR:57398084",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/home",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 742,
+    "serializedBytes": 31,
+    "recorderTruncated": false
+  },
+  "variant": "campaigns-filtered-list-AR:57398084--advancedFilters=&offset=0&pageSize=3&sortColumn=end_date&sortDirection=DESC&statuses=COMPLETED&types=",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "campaigns": [],
+    "totalCount": 0
+  }
+}

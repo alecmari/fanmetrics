@@ -1,0 +1,122 @@
+/*
+ * 31-present-followers.css — the Followers board slide (deck-17, U4).
+ * Stage units (--pr-sh) and tokens only. One row per platform: logo, mono
+ * count, a change bar from a centre axis with a tick at the usual week, a
+ * verdict chip and an info mark. A dimmed row keeps the logo at low strength
+ * and shows its status word instead of a bar.
+ */
+.pr-fb-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(0.4 * var(--pr-sh));
+  margin-top: calc(3.2 * var(--pr-sh));
+  margin-bottom: calc(2.4 * var(--pr-sh));
+}
+/* A tall board (7 or more platforms) tightens the row so it never touches the
+ * title or the footer. */
+.pr-fb-list[data-rows="7"], .pr-fb-list[data-rows="8"], .pr-fb-list[data-rows="9"], .pr-fb-list[data-rows="10"] { margin-top: calc(4 * var(--pr-sh)); gap: 0; }
+.pr-fb-list[data-rows="7"] .pr-fb-row, .pr-fb-list[data-rows="8"] .pr-fb-row, .pr-fb-list[data-rows="9"] .pr-fb-row, .pr-fb-list[data-rows="10"] .pr-fb-row {
+  padding: calc(0.45 * var(--pr-sh)) 0; font-size: calc(2.5 * var(--pr-sh));
+}
+.pr-fb-list[data-rows="7"] .pr-fb-count, .pr-fb-list[data-rows="8"] .pr-fb-count, .pr-fb-list[data-rows="9"] .pr-fb-count, .pr-fb-list[data-rows="10"] .pr-fb-count { font-size: calc(3.2 * var(--pr-sh)); }
+.pr-fb-row {
+  display: grid;
+  grid-template-columns: calc(5 * var(--pr-sh)) calc(20 * var(--pr-sh)) calc(17 * var(--pr-sh)) minmax(0, 1fr) calc(24 * var(--pr-sh)) calc(17 * var(--pr-sh)) calc(4 * var(--pr-sh));
+  align-items: center;
+  column-gap: calc(2 * var(--pr-sh));
+  padding: calc(0.9 * var(--pr-sh)) 0;
+  border-bottom: calc(0.15 * var(--pr-sh)) solid color-mix(in oklch, var(--pr-rule) 35%, transparent);
+  font-size: calc(2.7 * var(--pr-sh));
+  line-height: 1.2;
+  color: var(--pr-ink);
+}
+.pr-fb-row:last-child { border-bottom: 0; }
+.pr-fb-logo { display: inline-flex; width: calc(4.6 * var(--pr-sh)); height: calc(4.6 * var(--pr-sh)); }
+.pr-fb-logo svg { width: 100%; height: 100%; }
+.pr-fb-row.is-dimmed .pr-fb-logo { opacity: .35; filter: grayscale(1); }
+.pr-fb-row.is-dimmed .pr-fb-name,
+.pr-fb-row.is-dimmed .pr-fb-count { color: var(--pr-ink-2); }
+.pr-fb-name { display: flex; flex-direction: column; font-weight: 600; min-width: 0; }
+.pr-fb-noun { font-weight: 500; color: var(--pr-ink-2); }
+.pr-fb-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: calc(3.6 * var(--pr-sh));
+  font-weight: 600;
+  text-align: right;
+}
+
+/* The change bar: the shaded band is the usual zone (inside it the chip says
+ * Usual), the fill runs from zero to this week's move, the tick marks the usual
+ * week. --from, --to and --at are percent of the track. */
+.pr-fb-bar { position: relative; height: calc(2.6 * var(--pr-sh)); }
+.pr-fb-band {
+  position: absolute; top: 0; bottom: 0;
+  left: calc(var(--from) * 1%);
+  width: calc((var(--to) - var(--from)) * 1%);
+  border-radius: calc(0.6 * var(--pr-sh));
+  background: color-mix(in oklch, var(--pr-ink-2) 22%, transparent);
+}
+.pr-fb-axis {
+  position: absolute; top: 0; bottom: 0;
+  left: calc(var(--at) * 1%);
+  width: calc(0.2 * var(--pr-sh));
+  background: var(--pr-rule);
+}
+.pr-fb-fill {
+  position: absolute; top: 28%; bottom: 28%;
+  left: calc(var(--from) * 1%);
+  width: calc((var(--to) - var(--from)) * 1% + 0.4 * var(--pr-sh));
+  border-radius: calc(0.6 * var(--pr-sh));
+  background: var(--pr-mark);
+  opacity: .9;
+}
+.pr-fb-fill[data-side="neg"] { background: var(--pr-loss); }
+.pr-fb-fill[data-verdict="above"] { background: var(--pr-accent); opacity: 1; }
+.pr-fb-tick {
+  position: absolute; top: -8%; bottom: -8%;
+  left: calc(var(--at) * 1%);
+  width: calc(0.4 * var(--pr-sh));
+  background: var(--pr-ink);
+}
+.pr-fb-bar.is-empty { border-bottom: calc(0.2 * var(--pr-sh)) dashed var(--pr-rule); height: 50%; opacity: .5; }
+
+.pr-fb-delta { display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+.pr-fb-change { font-family: var(--font-mono); font-weight: 600; font-size: calc(3.1 * var(--pr-sh)); }
+.pr-fb-change[data-dir="down"] { color: var(--pr-loss); }
+.pr-fb-span,
+.pr-fb-status { color: var(--pr-ink-2); font-weight: 500; }
+
+.pr-fb-chip {
+  justify-self: start;
+  padding: calc(0.4 * var(--pr-sh)) calc(1.4 * var(--pr-sh));
+  border-radius: calc(2 * var(--pr-sh));
+  border: calc(0.2 * var(--pr-sh)) solid var(--pr-rule);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pr-fb-chip[data-verdict="above"] { border-color: var(--pr-accent); color: var(--pr-accent); }
+.pr-fb-chip[data-verdict="below"] { border-color: var(--pr-loss); color: var(--pr-loss); }
+.pr-fb-chip.is-quiet { border-style: dashed; color: var(--pr-ink-2); font-weight: 500; }
+
+/* ⓘ holds the compare window; it opens on hover or focus, never a paragraph. */
+.pr-fb-info { position: relative; color: var(--pr-ink-2); cursor: default; text-align: center; }
+.pr-fb-tip {
+  display: none;
+  position: absolute; right: 0; bottom: 120%;
+  width: calc(46 * var(--pr-sh));
+  padding: calc(1.2 * var(--pr-sh)) calc(1.6 * var(--pr-sh));
+  border-radius: calc(1 * var(--pr-sh));
+  background: var(--pr-bg-2);
+  border: calc(0.2 * var(--pr-sh)) solid var(--pr-rule);
+  color: var(--pr-ink);
+  font-weight: 500;
+  text-align: left;
+  z-index: 2;
+}
+.pr-fb-info:hover .pr-fb-tip,
+.pr-fb-info:focus .pr-fb-tip,
+.pr-fb-info:focus-visible .pr-fb-tip { display: block; }

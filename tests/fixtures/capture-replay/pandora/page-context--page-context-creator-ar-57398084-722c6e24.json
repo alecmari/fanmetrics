@@ -1,0 +1,46 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/page-context--page-context-creator-ar-57398084-722c6e24",
+  "platform": "pandora",
+  "family": "page-context",
+  "role": "page-context",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 160,
+    "recordedAtMs": 1786936062599,
+    "recordedAt": "2026-08-17T03:07:42.599Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/page-context/creator/AR:57398084",
+    "urlTemplate": "amp.pandora.com/rest/page-context/creator/AR:57398084",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/home",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 988,
+    "serializedBytes": 391,
+    "recorderTruncated": false
+  },
+  "variant": "page-context-creator-AR:57398084",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "creatorName": "Sample Artist B",
+    "token": "[redacted:0e2728fc]",
+    "curatorToken": "[redacted:693425c2]",
+    "curatorDomain": "EXTERNAL",
+    "curatorId": "CU:2814749767108392155",
+    "artistId": "AR:57398084",
+    "image": "https://cont-1.p-cdn.us/images/8f/23/ea/77/ed84a23dd51e597ca2ce6e04/_500W_500H.jpg",
+    "permissionLevel": "OWNER",
+    "hasEditPermission": true,
+    "hasRadio": true,
+    "isProgrammer": true,
+    "monthlyListeners": 6
+  }
+}

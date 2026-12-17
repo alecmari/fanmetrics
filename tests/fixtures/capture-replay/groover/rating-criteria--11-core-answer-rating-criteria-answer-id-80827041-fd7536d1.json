@@ -1,0 +1,90 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/rating-criteria--11-core-answer-rating-criteria-answer-id-80827041-fd7536d1",
+  "platform": "groover",
+  "family": "rating-criteria",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 794,
+    "recordedAtMs": 1786937710809,
+    "recordedAt": "2026-08-17T03:35:10.809Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/answer/rating-criteria/?answer_id=80827041",
+    "urlTemplate": "groover.co/core/answer/rating-criteria/",
+    "pageUrl": "https://groover.co/en/band/dashboard/?submission=11369751&page=0",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 603,
+    "serializedBytes": 523,
+    "recorderTruncated": false
+  },
+  "variant": "core-answer-rating-criteria--answer_id=80827041",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": [
+    {
+      "id": 13,
+      "name": "high_impact",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 14,
+      "name": "match_my_musical_style",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 15,
+      "name": "smooth_communication",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 16,
+      "name": "shared_quickly",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 17,
+      "name": "low_impact",
+      "rules": {
+        "score__lte": 4
+      }
+    },
+    {
+      "id": 18,
+      "name": "not_shared_in_the_expected_playlist",
+      "rules": {
+        "score__lte": 4
+      }
+    },
+    {
+      "id": 19,
+      "name": "playlist_share_too_short",
+      "rules": {
+        "score__lte": 4
+      }
+    },
+    {
+      "id": 20,
+      "name": "marked_as_shared_but_wasnt",
+      "rules": {
+        "score__lte": 4
+      }
+    }
+  ]
+}

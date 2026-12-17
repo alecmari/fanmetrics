@@ -1,0 +1,16 @@
+{
+  "_comment": "Long-offline catch-up with interleaved updates from BOTH owner installations. Publisher timestamps must stay distinct/attributed, never merged.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00500",
+  "lastSyncAt": "2026-08-03T11:58:00.000Z",
+  "catchUp": {
+    "active": true,
+    "retrievedCount": 214,
+    "appliedThroughCursor": "cur_00410"
+  },
+  "publishers": [
+    { "installationId": "owner:alec:mini", "label": "Mac mini", "lastPublishedAt": "2026-08-03T11:57:00.000Z" },
+    { "installationId": "owner:alec:mbp", "label": "MacBook Pro", "lastPublishedAt": "2026-08-03T11:45:00.000Z" }
+  ],
+  "lastError": null
+}

@@ -1,0 +1,265 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/kpi--targets-1-type-artist-period-ltd-gran-m-features-plays-tags-listeners-spins-91546c5f",
+  "platform": "apple",
+  "family": "kpi",
+  "role": "kpi",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 287,
+    "recordedAtMs": 1786936420939,
+    "recordedAt": "2026-08-17T03:13:40.939Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22breakout%22%3A%22city%22%2C%22limit%22%3A%225%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%7D%5D&features=plays%2Ctags%2Clisteners%2Cspins",
+    "urlTemplate": "artists.apple.com/api/measure/stats/kpi",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/places?period=ltd",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1934,
+    "serializedBytes": 3263,
+    "recorderTruncated": false
+  },
+  "variant": "targets-1--type-artist--period-ltd--gran-m--features-plays,tags,listeners,spins",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "kpi": {
+      "startDate": "2015-06-30T00:00:00Z",
+      "endDate": "2026-08-15T23:59:59Z",
+      "results": [
+        {
+          "values": [],
+          "kpiTotal": 4083,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "1850147"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 35.6895,
+              "longitude": 139.69171,
+              "id": 1850147,
+              "name": "Tokyo",
+              "geoType": "CITY",
+              "countryCode": "JPN",
+              "continentCode": "AS",
+              "areaName": "Tokyo"
+            }
+          },
+          "features": {
+            "plays": {
+              "kpiTotal": 4083,
+              "kpiAverage": 4083,
+              "kpiType": "count"
+            },
+            "listeners": {
+              "kpiTotal": 727,
+              "kpiAverage": 34.61904761904762,
+              "kpiType": "monthly_average"
+            },
+            "tags": {
+              "kpiTotal": 31,
+              "kpiAverage": 31,
+              "kpiType": "count"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 1719,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "4393217"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 39.09973,
+              "longitude": -94.57857,
+              "id": 4393217,
+              "name": "Kansas City",
+              "geoType": "CITY",
+              "countryCode": "USA",
+              "continentCode": "NA",
+              "areaName": "Missouri"
+            }
+          },
+          "features": {
+            "plays": {
+              "kpiTotal": 1719,
+              "kpiAverage": 1719,
+              "kpiType": "count"
+            },
+            "listeners": {
+              "kpiTotal": 457,
+              "kpiAverage": 21.761904761904763,
+              "kpiType": "monthly_average"
+            },
+            "spins": {
+              "kpiTotal": 8,
+              "kpiAverage": 8,
+              "kpiType": "count"
+            },
+            "tags": {
+              "kpiTotal": 5,
+              "kpiAverage": 5,
+              "kpiType": "count"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 1104,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "5128581"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 40.71427,
+              "longitude": -74.00597,
+              "id": 5128581,
+              "name": "New York City",
+              "geoType": "CITY",
+              "countryCode": "USA",
+              "continentCode": "NA",
+              "areaName": "New York"
+            }
+          },
+          "features": {
+            "plays": {
+              "kpiTotal": 1104,
+              "kpiAverage": 1104,
+              "kpiType": "count"
+            },
+            "listeners": {
+              "kpiTotal": 245,
+              "kpiAverage": 11.666666666666666,
+              "kpiType": "monthly_average"
+            },
+            "spins": {
+              "kpiTotal": 2,
+              "kpiAverage": 2,
+              "kpiType": "count"
+            },
+            "tags": {
+              "kpiTotal": 3,
+              "kpiAverage": 3,
+              "kpiType": "count"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 1062,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "1853909"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 34.69374,
+              "longitude": 135.50218,
+              "id": 1853909,
+              "name": "Osaka",
+              "geoType": "CITY",
+              "countryCode": "JPN",
+              "continentCode": "AS",
+              "areaName": "Ōsaka"
+            }
+          },
+          "features": {
+            "plays": {
+              "kpiTotal": 1062,
+              "kpiAverage": 1062,
+              "kpiType": "count"
+            },
+            "listeners": {
+              "kpiTotal": 213,
+              "kpiAverage": 10.142857142857142,
+              "kpiType": "monthly_average"
+            },
+            "tags": {
+              "kpiTotal": 5,
+              "kpiAverage": 5,
+              "kpiType": "count"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 809,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "2643743"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 51.50853,
+              "longitude": -0.12574,
+              "id": 2643743,
+              "name": "London",
+              "geoType": "CITY",
+              "countryCode": "GBR",
+              "continentCode": "EU",
+              "areaName": "England"
+            }
+          },
+          "features": {
+            "plays": {
+              "kpiTotal": 809,
+              "kpiAverage": 809,
+              "kpiType": "count"
+            },
+            "listeners": {
+              "kpiTotal": 224,
+              "kpiAverage": 11.789473684210526,
+              "kpiType": "monthly_average"
+            },
+            "tags": {
+              "kpiTotal": 2,
+              "kpiAverage": 2,
+              "kpiType": "count"
+            }
+          }
+        }
+      ],
+      "pagingMetadata": {
+        "offset": 0,
+        "limit": 5,
+        "total": 851
+      }
+    }
+  }
+}

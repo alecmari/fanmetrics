@@ -1,0 +1,227 @@
+/* styles/20-import-csv.css — multi-file Import-CSV overlay (D4).
+ *
+ * Owned solely by overlays/import-csv.js. Shared primitives (.modal-overlay,
+ * .modal, .modal-head, .modal-foot, .svc-row, .svc-bubble, .dropzone,
+ * .mini-spinner, .icon-btn, .btn) live in the frozen 00-base.css and are reused
+ * as-is. This partial adds ONLY the multi-file staging classes (imp-*).
+ *
+ * ZERO HEX: every color is a theme.js var() or a color-mix over one. Status
+ * tints reuse --good / --bad / --warn / --accent (the only status tokens).
+ */
+
+/* R2-11: responsive max-width so the modal never clips on narrow windows. */
+.imp-modal { width: min(620px, calc(100vw - 48px)); }
+
+/* The import surface is glass at the host and scrolls only inside its content
+ * layer.  The shared `.modal` padding would otherwise paint an opaque gutter
+ * beneath the mounted lens. */
+.imp-modal.lg {
+  background: transparent;
+  padding: 0;
+  overflow: hidden;
+}
+.imp-modal.lg > .imp-modal__content {
+  display: block;
+  height: auto;
+  max-height: 90vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-6);
+  border-radius: inherit;
+}
+
+/* Section labels (Service / Files) — mirrors .import-label spacing. */
+.imp-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+  letter-spacing: normal;
+  margin: 16px 0 8px;
+}
+
+.imp-dropzone { cursor: pointer; }
+.imp-dropzone:disabled { opacity: 0.6; cursor: default; }
+.imp-link { color: var(--accent); font-weight: 600; }
+
+.imp-sm { font-size: var(--fs-meta); }
+.muted.imp-sm { color: var(--text-3); }
+
+/* Staged-file list. */
+.imp-files {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.imp-file {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: var(--space-4, 16px);
+  background: var(--bg-2);
+}
+
+.imp-file-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.imp-file-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+  flex-shrink: 0;
+}
+
+.imp-file-name { flex: 1; min-width: 0; }
+.imp-file-title {
+  font-weight: 600;
+  font-size: var(--fs-body);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.imp-file-hint { margin-top: 2px; }
+
+/* Per-file status pill. */
+.imp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+  background: var(--bg-3);
+  color: var(--text-2);
+}
+.imp-status-detected { background: var(--bg-3); color: var(--text-2); }
+/* OE-U3: dropped from an 18% tint to 10% (matching the canonical .badge.pos
+   convention) — against this pill's real substrate (.imp-file sits on
+   --bg-2), --good-ink/--bad-ink at 18% measured 4.07-4.19:1 in light mode
+   (below AA); 10% clears 4.5-4.6:1. .imp-status-busy/-previewed now route
+   through the new --accent-tint-ink (calibrated for text on the --accent
+   tint, unlike --accent-ink which targets a solid --accent fill and often
+   resolves to near-white here — see theme.js). .imp-status-error uses 8%,
+   not 10%: live-verified in a real Electron window that dark mode's
+   --bad-ink (ink=fill there, L=71.1%) actually needs a HIGHER tint share to
+   stay legible against the dark --bg-2 substrate — at 10% it measures
+   4.42:1 in dark mode (below AA); 8% clears both modes (light 4.91:1, dark
+   4.79:1). */
+.imp-status-busy      { background: color-mix(in oklch, var(--accent) 10%, transparent); color: var(--accent-tint-ink); }
+.imp-status-previewed { background: color-mix(in oklch, var(--accent) 10%, transparent); color: var(--accent-tint-ink); }
+.imp-status-committed { background: color-mix(in oklch, var(--good) 10%, transparent); color: var(--good-ink, var(--good)); }
+.imp-status-error     { background: color-mix(in oklch, var(--bad) 8%, transparent);  color: var(--bad-ink, var(--bad)); }
+
+/* Read-only auto-detect chips (Q50 — no override dropdown). */
+.imp-detected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+}
+.imp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-3);
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+/* OE-U3: dropped 18%→8% — against this chip's real substrate (.imp-file's
+   --bg-2), --warn-ink at 18% measured 4.06:1 and even 10% measured 4.48:1
+   (both below AA); 8% clears 4.60:1. */
+.imp-chip.warn {
+  background: color-mix(in oklch, var(--warn) 8%, transparent);
+  color: var(--warn-ink, var(--warn));
+}
+
+/* Per-file diff (counts). */
+.imp-diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 0 4px;
+}
+.imp-diff-item { display: flex; flex-direction: column; gap: 2px; }
+.imp-num { font-size: 17px; font-weight: 700; color: var(--text); }
+
+.imp-file-summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  background: var(--sf-raised);
+  border-radius: var(--r-sm);
+  margin-top: 8px;
+}
+
+.imp-errors { margin-top: 10px; }
+.imp-error-row { font-size: var(--fs-meta); color: var(--text-3); padding: 2px 0; }
+
+/* OE-U3: dropped 18%->8% (not 10% — live-verified: dark mode's --bad-ink
+   needs a HIGHER tint share to stay legible, failing at 10% in dark mode;
+   8% clears both modes, see .imp-status-error's comment above). */
+.imp-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--r-sm);
+  background: color-mix(in oklch, var(--bad) 8%, transparent);
+  color: var(--bad-ink, var(--bad));
+  font-size: var(--fs-meta);
+  margin-top: 10px;
+}
+
+/* OE-U3: dropped 18%→10% — against this row's real substrate (.imp-file's
+   --bg-2), --good-ink at 18% measured 4.07:1 (below AA); 10% clears 4.51:1. */
+.imp-committed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--r-sm);
+  background: color-mix(in oklch, var(--good) 10%, transparent);
+  color: var(--good-ink, var(--good));
+  font-size: var(--fs-meta);
+  margin-top: 10px;
+}
+
+/* Per-file actions row. */
+.imp-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.imp-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: var(--fs-meta);
+}
+.imp-btn-ghost {
+  margin-left: auto;
+  border: none;
+  background: none;
+  color: var(--text-3);
+  padding: 6px;
+}
+.imp-btn-ghost:hover { color: var(--bad); }
+
+/* @media (max-width: 680px) { .imp-modal { width: 100%; } } — removed; the
+ * min() expression above handles this without a breakpoint (R2-11). */

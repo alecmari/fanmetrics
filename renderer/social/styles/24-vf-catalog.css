@@ -1,0 +1,68 @@
+/*
+ * 24-vf-catalog.css — VISUAL-FIRST-17 for Releases (grid cards + streams totals panel).
+ * Spec: docs/v5-redesign/VISUAL-FIRST-17.md; component: components/service-viz.js.
+ * Tokens only; 12px floor. The services are DRAWN (stacked bar + logos), the
+ * clauses live behind the ⓘ / aria-label.
+ */
+
+/* ── grid card: cover, title, meta, hero gain, one bar, one quiet total ── */
+.catgr-card .gx-fig { gap: 0; }
+.catgr-card .gx-gain-n { font-size: 20px; line-height: 1.15; }
+.catgr-card .sv-bar { gap: 6px; margin-top: 2px; }
+.catgr-card .sv-bar-track { height: 6px; }
+.catgr-card .sv-legend { gap: 2px 8px; }
+/* a fixed legend block (two pair rows + a tail row) so hero, bar and total share a line across a row */
+.catgr-card .sv-legend { min-height: 58px; align-content: flex-start; }
+.catgr-card .gx-total--quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-label, 12px);
+  color: var(--text-3);
+}
+.catgr-card .gx-total--quiet .n { font-weight: 500; color: var(--text-2); }
+
+/* ── streams totals panel: hero, one full-width bar, one quiet total line ── */
+.gx-tot--vf .gx-tot-main { display: flex; flex-direction: column; gap: var(--space-2); max-width: none; }
+.gx-tot--vf .gx-tot-fig { gap: 8px; }
+.gx-tot--vf .gx-tot-bar { width: 100%; }
+.gx-tot--vf .sv-bar { gap: var(--space-3); }
+.gx-tot--vf .sv-bar-track { height: 10px; }
+.gx-tot--vf .sv-legend { gap: var(--space-2) var(--space-4); }
+.gx-tot--vf .gx-tot-life {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  color: var(--text-2);
+}
+.gx-tot--vf .gx-tot-life .sv-cov { align-self: center; }
+/* the ≈ hugs its number: one wrapper, no negative margin */
+.gx-tot--vf .gx-tot-lifen { display: inline-flex; align-items: baseline; gap: 2px; }
+/* a ringed (behind) logo gets room so its ring never touches the next mark */
+.gx-tot--vf .sv-cov-logos { gap: 7px; }
+/* card legend: the top pairs, then every other service as a small logo */
+.catgr-card .sv-legend { flex-wrap: wrap; }
+
+/* ── one full-width bar: the panel is a single column (the older partial gave it two) ── */
+.gx-tot.gx-tot--vf,
+.gx-tot--vf.catr-tot.pa-panel { grid-template-columns: minmax(0, 1fr); }
+.gx-tot--vf .gx-tot-main { width: 100%; }
+
+/* ── legend: top pairs, then the rest as small logos only ── */
+.sv-tail { display: inline-flex; align-items: center; gap: 8px; }
+.sv-legend .sv-tail { margin-left: 2px; }
+
+/* ── grid: equal-height cards; hero, bar and total sit on one shared baseline ── */
+.catgr > .catgr-card { min-width: 0; }
+.catgr-card .gx-fig { margin-top: auto; }
+.catgr-card .gx-total--quiet { white-space: nowrap; }
+
+/* ── left-out logos stay legible on a dark surface ── */
+:is(.catgr-card, .gx-tot--vf, .catr-st) .sv-logo--dim { opacity: 0.4; filter: grayscale(0.6); }
+html[data-mode="dark"] :is(.catgr-card, .gx-tot--vf, .catr-st) .sv-logo--dim {
+  opacity: 0.55;
+  filter: none;
+}
+

@@ -1,0 +1,315 @@
+/* styles/30-answer-sheet.css — THE ANSWER SHEET (unit 2.7 "Ask as an action",
+ * optimize-16 w2c, 2026-09-27; components/answer-sheet.js).
+ *
+ * DESIGN-1.6 §5.6 content, §3.2 motion ("Palette and sheets: open on the
+ * sheet spring, close 150ms fade"), §3.4 Reduce Motion, §4.8 type, §7.
+ *
+ * MATERIAL. The sheet is OPAQUE (`--sf-overlay`, the reserved topmost rung):
+ * it carries an answer, its figure and an evidence table, and content is never
+ * glass (tests/no-content-glass.test.js). The dimming scrim is the sheet's
+ * SIBLING inside a transparent layer, never its ancestor, so nothing
+ * translucent sits behind the numbers in the tree either.
+ *
+ * STACKING. The layer mounts on <body> in `#answer-sheet-root` (outside #app).
+ * It sits one rung BELOW the ⌘K palette (950), so ⌘K opened from an answer
+ * lands over it, and far below the toast root (4000), so "Pinned" shows.
+ */
+
+#answer-sheet-root { display: contents; }
+
+.ask-sheet-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 64px 16px 24px;
+  pointer-events: none;
+}
+
+.ask-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklch, var(--scrim) 55%, transparent);
+  pointer-events: auto;
+}
+
+.ask-sheet {
+  position: relative;
+  pointer-events: auto;
+  width: min(var(--measure-reading, 760px), 100%);
+  max-height: calc(100vh - 96px);
+  display: flex;
+  flex-direction: column;
+  background: var(--sf-overlay);
+  color: var(--text);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-card);
+  box-shadow: var(--elev-modal);
+  overflow: hidden;
+  transform-origin: 50% 0;
+  font-family: var(--font-sans);
+}
+
+/* ── head ─────────────────────────────────────────────────────────────── */
+.ask-sheet-head {
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.ask-sheet-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: var(--fs-kicker);
+  font-weight: 500;
+  color: var(--text-3);
+}
+.ask-sheet-kicker svg { color: var(--accent); }
+.ask-sheet-q {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+  border-radius: var(--r-cell);
+}
+.ask-sheet-q:focus { outline: none; }
+.ask-sheet-q:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: 4px; }
+
+/* ── body (the one scroller) ─────────────────────────────────────────── */
+.ask-sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ask-sheet-lede {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.ask-sheet-fig-n {
+  font-size: var(--pp-hero, 30px);
+  font-weight: var(--pp-hero-w, 600);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.ask-sheet-why,
+.ask-sheet-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); max-width: 78ch; }
+.ask-sheet-moved {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  color: var(--text);
+  background: color-mix(in oklch, var(--warn) 12%, var(--sf-overlay));
+  border: 1px solid color-mix(in oklch, var(--warn) 40%, var(--rule));
+  border-radius: var(--r-row);
+}
+
+/* evidence: a real table (th scope), numbers right-aligned, ≥14px */
+.ask-sheet-ev { margin: 2px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.ask-sheet-ev-cap { font-size: var(--fs-meta); color: var(--text-3); line-height: 1.4; }
+.ask-sheet-ev-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--r-row); }
+.ask-sheet-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ask-sheet-table th[scope="col"] {
+  text-align: start;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--sf-overlay);
+  white-space: nowrap;
+}
+.ask-sheet-table th[scope="row"] { text-align: start; font-weight: 500; }
+.ask-sheet-table th[scope="row"],
+.ask-sheet-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid color-mix(in oklch, var(--rule) 60%, transparent);
+  vertical-align: top;
+}
+.ask-sheet-table tr:last-child > * { border-bottom: 0; }
+.ask-sheet-table .num { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.ask-sheet-chart { margin: 2px 0 0; }
+
+/* loading: final geometry, no shimmer (§3.3 no looping motion) */
+.ask-sheet-loading { display: flex; flex-direction: column; gap: 12px; }
+.ask-sheet-wait { margin: 0; font-size: var(--fs-body); color: var(--text-3); }
+.ask-sheet-skel { display: block; border-radius: var(--r-cell); background: color-mix(in oklch, var(--text) 7%, transparent); }
+.ask-sheet-skel--lede { height: 22px; width: 82%; }
+.ask-sheet-skel--fig { height: 34px; width: 38%; }
+.ask-sheet-skel--ev { height: 150px; width: 100%; }
+
+/* the honest fallback: the nearest question families */
+.ask-sheet-groups { display: grid; gap: 14px; }
+.ask-sheet-gh { margin: 0 0 4px; font-size: var(--fs-body); font-weight: 600; color: var(--text-2); }
+.ask-sheet-glist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ask-sheet-gq {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: start;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.ask-sheet-gq:hover { background: color-mix(in oklch, var(--text) 6%, transparent); }
+.ask-sheet-gq:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: 0; }
+.ask-sheet-gq-q { font-size: 14px; font-weight: 500; }
+.ask-sheet-gq-t { font-size: var(--fs-meta); color: var(--text-3); }
+
+/* ── footer: the doors ────────────────────────────────────────────────── */
+.ask-sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 14px 24px;
+  border-top: 1px solid var(--rule);
+}
+.ask-sheet-sp { flex: 1 1 auto; }
+.ask-sheet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-row);
+  background: var(--sf-overlay);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.ask-sheet-btn:hover:not([disabled]) { background: color-mix(in oklch, var(--text) 6%, var(--sf-overlay)); }
+.ask-sheet-btn:active:not([disabled]) { filter: brightness(.96); }
+.ask-sheet-btn:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: 2px; }
+.ask-sheet-btn[disabled] { color: var(--text-3); cursor: default; }
+.ask-sheet-btn--on { color: var(--accent); border-color: color-mix(in oklch, var(--accent) 40%, var(--rule)); }
+.ask-sheet-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.ask-sheet-btn--primary:hover:not([disabled]) { background: color-mix(in oklch, var(--accent) 88%, var(--text)); }
+
+/* ── motion (§3.2 sheets; §3.4 reduce motion) ─────────────────────────── */
+@keyframes ask-sheet-in { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes ask-sheet-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ask-sheet-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+.ask-sheet-layer.is-entering .ask-sheet { animation: ask-sheet-in var(--dur-slow) var(--ease-enter) both; }
+.ask-sheet-layer.is-entering .ask-sheet-scrim { animation: ask-sheet-fade-in var(--dur) var(--ease-standard) both; }
+.ask-sheet-layer.is-closing { animation: ask-sheet-fade-out var(--dur-fast) var(--ease-exit) both; pointer-events: none; }
+.ask-sheet-layer.is-closing .ask-sheet,
+.ask-sheet-layer.is-closing .ask-sheet-scrim { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-sheet-layer.is-entering .ask-sheet { animation: ask-sheet-fade-in var(--dur-fast) linear both; }
+}
+
+/* Increase Contrast: hairlines go strong (§7). */
+@media (prefers-contrast: more) {
+  .ask-sheet, .ask-sheet-head, .ask-sheet-foot, .ask-sheet-ev-scroll, .ask-sheet-btn { border-color: var(--rule-strong); }
+}
+
+/* Short windows: the sheet keeps its doors on screen; the body scrolls. */
+@media (max-height: 640px) {
+  .ask-sheet-layer { padding-top: 24px; }
+  .ask-sheet { max-height: calc(100vh - 48px); }
+}
+
+/* ── 2026-09-27 optimize-16 cmdk · FIGURE FIRST ───────────────────────────
+ * figure (big number, window named) → picture → ONE sentence + ⓘ. The
+ * method moved behind the ⓘ (figure-kit infoTip → components/popover.js). */
+.ask-hero { display: flex; flex-direction: column; gap: 4px; }
+.ask-hero-fig { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; }
+.ask-hero-n {
+  font-size: calc(var(--pp-hero, 30px) * 1.45);
+  font-weight: var(--pp-hero-w, 600);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.ask-hero-u { font-size: 15px; font-weight: 500; color: var(--text-2); }
+.ask-hero-win {
+  margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: var(--fs-body); color: var(--text-3);
+}
+.ask-subj { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-weight: 500; }
+.ask-sheet-lede--after { font-size: 15px; font-weight: 500; line-height: 1.45; color: var(--text); max-width: 68ch; }
+.ask-sheet-lede .fk-tip { margin-left: 6px; vertical-align: 1px; }
+
+/* bar list (growth · curators · countries · outliers) */
+.ask-bars { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.ask-bars-cap { font-size: var(--fs-meta); color: var(--text-3); }
+.ask-bars-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ask-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 26px;
+  font-size: var(--fs-body);
+}
+.ask-bar-lead { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ask-bar-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.ask-bar-track { height: 8px; border-radius: var(--r-pill); background: color-mix(in oklch, var(--text) 7%, transparent); overflow: hidden; }
+.ask-bar-fill {
+  display: block; height: 100%; width: var(--ask-w, 0%); border-radius: inherit;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  animation: ask-bar-grow var(--dur-slow) var(--ease-enter) both;
+}
+.ask-bar-n { font-size: var(--fs-body); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); text-align: right; min-width: 4.5ch; }
+.ask-bar--mult { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; }
+.ask-bar--mult .fk-mult { width: 100%; }
+@keyframes ask-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .ask-bar-fill { animation: none; } }
+:root[data-motion="instant"] .ask-bar-fill { animation: none; }
+
+/* timing strip: the rise window as a band, events as numbered dots */
+.ask-strip { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.ask-strip-track {
+  position: relative; height: 34px; --r-outer: var(--r-cell); --pad: 4px; border-radius: var(--r-cell);
+  background: color-mix(in oklch, var(--text) 5%, transparent);
+}
+.ask-strip-band {
+  position: absolute; top: 4px; bottom: 4px; border-radius: var(--r-inner);
+  background: color-mix(in oklch, var(--accent) 28%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 55%, transparent);
+}
+.ask-strip-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.ask-strip-i {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: var(--sf-overlay); color: var(--text); box-shadow: 0 0 0 1.5px var(--text-3);
+}
+.ask-strip-dot.is-co .ask-strip-i { box-shadow: 0 0 0 1.5px var(--accent); }
+.ask-strip-axis { display: flex; justify-content: space-between; font-size: var(--fs-meta); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ask-strip-legend { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ask-strip-legend li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; font-size: var(--fs-body); }
+.ask-strip-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-strip-w { font-size: var(--fs-meta); color: var(--text-3); white-space: nowrap; }
+/* a handle is the row's identity: it never truncates; the caption does */
+.ask-bar-lead .fk-acct { flex: none; }
+.ask-bar-lead .fk-acct-h { white-space: nowrap; }

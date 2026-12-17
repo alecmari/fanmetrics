@@ -1,0 +1,344 @@
+/*
+ * 11-absence.css — the shared typed-absence engine's one stylesheet.
+ *
+ * Unit U-09 (overnight renderer port, W0-B). Register A6 unifies four
+ * per-surface absence dialects into one component; this file is the one place
+ * their appearance is decided. Emitters: components/absence.js only.
+ *
+ * PREFIX BAND. `11-` sits ABOVE the existing shared kit (`10-*`) and BELOW
+ * `12-dropdown.css` and every `20-*` screen partial, so a screen can always
+ * override a primitive without the primitive having to know about the screen.
+ * The bundle is a plain lexicographic concatenation of the partials, so the
+ * filename IS the cascade position.
+ *
+ * THE LAW THIS FILE EXISTS TO KEEP: IDENTICAL GEOMETRY ACROSS ALL FOURTEEN
+ * TYPED STATES (register section 8.7). The envelope is a three-slot grid --
+ * body, action, footer -- and every state uses all three in the same order. A
+ * state may leave a slot empty; no state may reorder or remove one. `.absence-tone`
+ * is the ONLY thing a state changes, and it changes ink, never metrics.
+ *
+ * NO SHIMMER. S-2 allows a static skeleton for first-load geometry and nothing
+ * else. There is not one keyframe or animation declaration in this file, and
+ * `.absence-skel-row` is a flat tinted bar on purpose. A shimmer is motion that
+ * carries no information.
+ *
+ * B-1 -- never end on a red number. The footer is the LAST child of the
+ * envelope in every state, so an error state ends on its provenance stamp
+ * rather than on a figure. That is structural here, not a matter of care.
+ *
+ * H-7 -- provenance and coverage glyphs are SHAPE-ONLY and colour-neutral: they
+ * inherit `currentColor` and this file never gives one a hue of its own.
+ *
+ * No hardcoded hex or rgb values -- tokens only. No literal asterisk-slash
+ * inside comment prose (it terminates the comment early and can poison every
+ * rule after it in the generated bundle; there is a guard test for this).
+ */
+
+/* -- the envelope ---------------------------------------------------------- */
+
+/* ── U6.4 · THE PLATE, OPT-IN ──────────────────────────────────────────────
+ * OWNER DIRECTIVE 2026-08-22: "it looks weird when its directly on the
+ * background. there needs to be hierarchy and separation so that the
+ * background is the BACK GROUND." This is B151's law ("the content plane is a
+ * surface, never the backdrop", 20-content.css:489) reaching the absence
+ * family.
+ *
+ * OPT-IN, AND IT HAS TO BE. `.absence` renders INSIDE a card on almost every
+ * surface in the app (widget interiors, `.sn-panel`, `.xa-panel`, every
+ * `section()` body) — those already sit on `--sf-raised`, and plating the
+ * envelope unconditionally would double-plate every one of them. The plate is
+ * therefore a SEPARATE class the PAGE-LEVEL callers wear, never a property of
+ * `.absence` itself.
+ *
+ * NO NEW MATERIAL TIER. This is the same `--sf-raised` card fill, the same
+ * `--rule-faint` hairline and the same `--radius-region` corner every resting
+ * surface in the product already uses (`.wcard`, 20-today.css:846). It adds
+ * no shadow: a resting plate in this app has none (the board's own card rule
+ * says so in as many words), and a shadow here would be decoration rather
+ * than hierarchy.
+ *
+ * GEOMETRY IS A LOCAL CONCERN. A route partial (prefix band `20-`) always
+ * lands after this file and may set its own padding — the plate contributes
+ * the FILL and the edge, not the metrics. */
+.absence-plate {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-md);
+  padding: var(--space-4);
+}
+
+.absence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* The body slot. `flex: 1` is what makes the geometry identical: the footer is
+ * pinned to the bottom of whatever box the caller gave the block, so a loading
+ * skeleton and a fatal error and a populated section all put their stamp in the
+ * same place. */
+.absence-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* -- the noData block, ported from the contract ---------------------------- */
+/* `.nodata` / `.nt` / `.nm` / `.ndc` are the artifact's own class names
+ * (TODAY-REFINED.html) and are ported as drawn. `.ndc` is the ONE-ROW density:
+ * at 1x1 / 2x1 / row the renderer prints the statement alone and the
+ * explanation is read from the stamp's info popover instead, so an absent state
+ * can never overflow the card it is explaining. */
+.nodata {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.nodata .nt {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+.nodata .nm {
+  font-family: var(--font-body);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-3);
+  max-width: var(--measure-working);
+}
+.nodata.ndc .nm { display: none; }
+
+/* A29 -- a date never wraps. `.nd` is claimed by U-08 (format.js emits it) and
+ * had no stylesheet rule until now; U-08's SD-U08-4 asks the first unit to own
+ * a shared partial to declare it. The non-breaking-space substitution in `nw()`
+ * stays load-bearing regardless -- it is what enforces the law inside a `title`
+ * attribute, where no stylesheet reaches. Do not remove it now that this rule
+ * exists. */
+.nd { white-space: nowrap; }
+
+/* -- tone: ink only, never metrics ----------------------------------------- */
+/* `.kit-empty__line` is what noData() draws since 1.9 (the kit empty state);
+ * `.nt` stays for the hand-written blocks (today board, view, dock). */
+.absence-tone--quiet .nodata :is(.nt, .kit-empty__line) { color: var(--text-3); }
+.absence-tone--warn .nodata :is(.nt, .kit-empty__line) { color: var(--warn-ink); }
+.absence-tone--bad .nodata :is(.nt, .kit-empty__line) { color: var(--bad-ink); }
+
+/* -- the action slot: S-3's ONE action ------------------------------------- */
+.absence-act {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.absence-act-btn {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--rule);
+  background: var(--sf-raised);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-standard),
+              border-color var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard);
+}
+.absence-act-btn:hover { background: var(--sf-raised-2); color: var(--text); }
+/* Visible and inert. An action that cannot run yet is still drawn, because
+ * hiding it would hide the fact that it exists -- it carries its reason on
+ * `title` and in the `.absence-act-why` line beside it. */
+.absence-act-btn[disabled] {
+  cursor: default;
+  opacity: 0.62;
+  background: var(--sf-raised);
+  color: var(--text-3);
+}
+.absence-act-btn[disabled]:hover { background: var(--sf-raised); color: var(--text-3); }
+.absence-act-why {
+  font-family: var(--font-body);
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  color: var(--text-3);
+  min-width: 0;
+}
+
+/* -- the static first-load skeleton (S-2) ---------------------------------- */
+/* Geometry only. Flat, still, and never animated. */
+.absence-skel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.absence-skel-row {
+  height: 10px;
+  border-radius: var(--r-sm);
+  background: var(--bg-3);
+}
+.absence-skel-row:nth-child(2) { width: 82%; }
+.absence-skel-row:nth-child(3) { width: 64%; }
+.absence-skel-row:nth-child(4) { width: 74%; }
+.absence-skel-row:nth-child(5) { width: 56%; }
+.absence-skel-row:nth-child(6) { width: 68%; }
+
+/* -- the provenance + freshness footer (H-1, on every state) --------------- */
+.absence-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  min-width: 0;
+}
+.absence-foot-prov {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+/* The incomplete pair says so in words. A bare glyph with no date, or a date
+ * with no origin, passes a glance and fails H-1 -- so the half that is missing
+ * is named rather than dropped. */
+.absence-foot-unknown {
+  text-decoration: underline dotted var(--rule-strong);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.absence-foot-stamp { margin-left: auto; white-space: nowrap; }
+.absence-foot-note {
+  flex-basis: 100%;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-family: var(--font-body);
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  color: var(--text-3);
+}
+
+/* -- the four-state coverage vocabulary (A4) ------------------------------- */
+/* FOUR states, never three. The glyph is a shape, colour-neutral, and the
+ * `--none` variant is a real element with real width: a true zero prints no
+ * glyph in the calendar's set, and the legend row for it must still line up
+ * with the three that do. */
+.cov-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  min-width: 14px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: 1;
+  color: currentColor;
+}
+.cov-glyph--none { color: transparent; }
+.cov-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+.cov-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: help;
+  min-width: 0;
+}
+
+.cov-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.cov-legrow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  cursor: help;
+  min-width: 0;
+}
+.cov-legtext {
+  font-family: var(--font-body);
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+  color: var(--text-3);
+  min-width: 0;
+}
+.cov-legtext b { color: var(--text-2); font-weight: 600; }
+.cov-legnote {
+  font-family: var(--font-body);
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+  color: var(--text-3);
+  cursor: help;
+  text-decoration: underline dotted var(--rule-strong);
+  text-underline-offset: 3px;
+}
+
+/* -- guarded denominators (CAP-40 / CAP-41) -------------------------------- */
+/* `N of M` when the denominator is known; `total unknown` in words when it is
+ * not. The unknown form is marked so it cannot be skimmed as a completed count
+ * -- implying completeness by omission is the exact failure CAP-41 names. */
+.gd-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+}
+.gd-count--unknown {
+  text-decoration: underline dotted var(--rule-strong);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+/* Three-valued, and `partial` renders DISTINCTLY -- it is neither the satisfied
+ * treatment nor the missing one. There is no boolean "done" state to style. */
+.role-state {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule);
+  color: var(--text-3);
+  background: var(--sf-raised);
+}
+.role-state--satisfied {
+  color: var(--good-ink);
+  border-color: var(--good);
+}
+.role-state--partial {
+  color: var(--warn-ink);
+  border-color: var(--warn-border);
+  border-style: dashed;
+}
+.role-state--missing {
+  color: var(--text-3);
+  border-style: dotted;
+}
+.role-state--blocked {
+  color: var(--text-3);
+  border-style: dotted;
+  opacity: 0.72;
+}

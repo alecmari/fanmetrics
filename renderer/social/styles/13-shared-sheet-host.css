@@ -1,0 +1,21 @@
+/* 13-shared-sheet-host.css — a source card over a mounted sheet (1.9 Plan D,
+   Group 0, Task 4b; components/sheet-host.js). #pop lives on <body> at 95;
+   while a real (not inline) kit scrim is up, the card a trigger inside the
+   sheet opens draws above the sheet scrim (4400) and under the number menu
+   (4450). */
+body:has(.kit-scrim:not(.kit-scrim--inline)) #pop {
+  z-index: 4420;
+}
+
+/* SHARED-F I1: while a real kit scrim is up, a toast (its Undo included) and
+   the About-this-number card opened from inside the sheet draw above the
+   veil (4400): the toast root (4000 in 95-toast.css) at 4410, the About
+   layer (900 in 05-passport.css) at 4420; both stay under the number menu
+   (4450) and the confirm dialog (4500). */
+body:has(.kit-scrim:not(.kit-scrim--inline)) .sa-toast-root {
+  z-index: 4410;
+}
+
+body:has(.kit-scrim:not(.kit-scrim--inline)) .pp-about-layer {
+  z-index: 4420;
+}

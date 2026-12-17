@@ -1,0 +1,234 @@
+/*
+ * 22-today-desk.css — Today's desk tiles (1.9 Plan D, Today Tasks 4 to 6a).
+ * Each tile is the board's frame (a kit tray holding one raised card); this
+ * partial lays out only what sits inside the card. Tokens only. Motion uses
+ * the named speeds (hover 120 is --dur-fast; numbers and charts --dur-chart).
+ */
+
+/* ── Streams gained (desk-streams, Task 4) ─────────────────────────────── */
+.dk-hero { display: flex; flex-direction: column; gap: var(--space-1); min-height: 0; height: 100%; }
+.dk-hero__span { margin: 0; font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--inv-text-2); }
+.dk-hero__note { margin: 0; font-size: var(--fs-meta); color: var(--inv-text-2); }
+.dk-hero__line { margin: 0; font-size: var(--fs-label); color: var(--inv-text-2); }
+.dk-hero__bars { flex: 1 1 0; min-height: 0; margin-top: var(--space-2); display: flex; flex-direction: column; overflow: hidden; }
+/* Live look 2 (2026-11-17): the plane takes the room under the number and its
+   lines; its height never comes from the chart. After a paint the bars are
+   drawn again at the plane's own pixel size (desk-streams.js fitHeroBars), so
+   the svg is drawn 1:1 and the zero line, bar feet and axis labels sit inside
+   at every width and in edit mode. */
+.dk-hero__bars .ck { flex: 1 1 0; min-height: 0; margin: 0; gap: 0; }
+.dk-hero__bars .ck-svg { width: 100%; height: auto; }
+.dk-hero__bars rect { transition: opacity var(--dur-fast) var(--ease-standard); }
+.dk-hero__bars rect:hover { opacity: 0.8; }
+.dk-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.dk-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-2); }
+.dk-row__who { display: flex; flex-direction: column; min-width: 0; }
+.dk-row__span { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--inv-text-2); }
+.dk-row__fail { font-size: var(--fs-meta); color: var(--inv-text-2); }
+.dk-hero__more { margin-top: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-hero__bars rect { transition: none; }
+}
+
+/* ── This week's capture (desk-capture, Task 5) ────────────────────────── */
+.dk-cap { display: flex; flex-direction: column; gap: var(--space-1); height: 100%; min-height: 0; }
+.dk-cap__count { display: flex; align-items: flex-end; gap: var(--space-2); }
+/* Live look 2, measured (Elias Thorne III, a queue to show, 1x1): the md stat's
+   box was 72 px and pushed Continue capture 15 to 37 px under the frame. The
+   count reads as one line, the number then its words, with no box. */
+.dk-cap__count .kit-stat { flex-direction: row; align-items: baseline; gap: var(--space-2); padding: 0; background: none; }
+.dk-cap__count .kit-stat__value { order: 1; margin: 0; }
+.dk-cap__count .kit-stat__label { order: 2; }
+.dk-cap__urgent { font-size: var(--fs-meta); color: var(--text-2); padding-bottom: var(--space-1); }
+.dk-cap__queue { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); font-size: var(--fs-meta); color: var(--text-2); }
+.dk-cap__next { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); color: var(--text); }
+.dk-cap__whos { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.dk-cap__who { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--text-2); }
+.dk-cap__line { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
+.dk-cap__act { margin-top: auto; }
+
+/* ── Needs you (desk-needs, Task 6) ─────────────────────────────────────── */
+.dk-needs { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; min-height: 0; }
+.dk-needs__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.dk-need { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--ctl-h); border-bottom: 1px solid var(--rule); }
+.dk-need:last-child { border-bottom: 0; }
+.dk-need__words { min-width: 0; font-size: var(--fs-label); }
+.dk-need__quote { color: var(--text-2); }
+.dk-needs__more { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
+.dk-needs__gap { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
+.dk-needs__foot { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: auto; }
+.dk-needs__n { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-2); }
+/* T11: the per-artist split and the pitch age bands, under the row's words. */
+.dk-need__lines { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 2px; }
+.dk-need__sub { display: block; font-size: var(--fs-meta); color: var(--text-2); overflow-wrap: anywhere; }
+/* Live look: the pitch basis is one quiet short line; the full sentence is on the row's title. */
+.dk-need__basis { max-width: 100%; }
+
+/* ── Coverage (desk-coverage, Task 7) ───────────────────────────────────── */
+/* Live look 2, measured: grid, legend and the "Coverage map" line need 113 of
+   the 2x1 body's 110 px with a 4 px gap; a 2 px gap fits them. */
+.desk-cov { display: flex; flex-direction: column; gap: calc(var(--space-1) / 2); height: 100%; min-height: 0; }
+.desk-cov-grid { border-collapse: collapse; width: 100%; table-layout: auto; }
+/* Live look 2, measured: in edit at 1920 the grid ran 2 px past a 369 px body;
+   a 2 px side pad per cell fits it. */
+.desk-cov-grid th, .desk-cov-grid td { padding: calc(var(--space-1) / 2); text-align: center; vertical-align: middle; }
+.desk-cov-grid thead th { font-weight: 400; padding-block: 0; }
+.desk-cov-who { text-align: left; display: flex; align-items: center; gap: var(--space-1); font-weight: 400; }
+/* Live look 2, measured (Elias Thorne III, edit at 1920): the artist cell took
+   its words' full width and pushed the last meter 2 px out of the body. The
+   artist column takes what the meters leave; its words end in an ellipsis
+   before a meter is ever cut. */
+.desk-cov-grid tbody td:first-child, .desk-cov-grid thead th:first-child { width: 100%; max-width: 0; }
+.desk-cov-counts { overflow: hidden; text-overflow: ellipsis; }
+.desk-cov-whotxt { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 100%; }
+/* Live look 2 follow-up: the cell rule above centres every th; the artist
+   cell is left-aligned, its name over its counts line. */
+.desk-cov-grid th.desk-cov-who { text-align: left; }
+.desk-cov-name { font-size: var(--fs-label); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk-cov-counts { font-size: var(--fs-meta); color: var(--text-2); white-space: nowrap; }
+/* In a cell the meter's word is in its accessible name; the segments carry the state. */
+.desk-cov-cell .kit-age__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Stopped by choice: a hatched bar, a shape and not only a hue. */
+.desk-cov-stop { display: inline-flex; align-items: center; }
+.desk-cov-stop__mark { display: inline-block; width: 18px; height: 6px; border-radius: calc(var(--space-1) / 4);
+  border: 1px solid var(--rule-faint);
+  background: repeating-linear-gradient(135deg, var(--text-3) 0 2px, transparent 2px 4px); }
+.desk-cov-legend { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1);
+  font-size: var(--fs-meta); color: var(--text-2); }
+.desk-cov-legend__i { display: inline-flex; align-items: center; gap: var(--space-1); }
+.desk-cov-legend__sep { color: var(--text-3); }
+.desk-cov-missing { margin: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1);
+  font-size: var(--fs-meta); color: var(--text-2); }
+/* A brief that could not be read for an artist: words, never a meter. */
+.desk-cov-failed { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
+.desk-cov-grid td.desk-cov-failed { text-align: left; }
+
+/* ── What changed (desk-changed, Task 8) ─────────────────────────────────── */
+.dk-chgs { display: flex; flex-direction: column; gap: var(--space-1); height: 100%; min-height: 0; }
+.dk-chgs__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+/* Live look 2: a compact row. Name, sparkline and figure on one line, the sub
+   line under them across the row; the thumb spans both lines. The figure is
+   the stat's number, chip and source trigger inline, never the stat box. */
+.dk-chg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "th ti sp nu" "th su su su"; align-items: center; column-gap: var(--space-2); row-gap: 0;
+  padding-block: 0; border-bottom: 1px solid var(--rule); }
+/* Live look 2, measured: at 2x1 two rows (39 + 38 px), the gap and the 26 px
+   "and N more" door fill 107 of the body's 112 px; any row padding pushes the
+   door under the frame. The rule between rows and the 20 px title line keep
+   the rows apart. */
+.dk-chg:last-child { border-bottom: 0; }
+.dk-chg__thumb { grid-area: th; display: flex; }
+.dk-chg__name { display: contents; }
+.dk-chg__title { grid-area: ti; min-width: 0; font-size: var(--fs-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-chg__sub { grid-area: su; min-width: 0; font-size: var(--fs-meta); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-chg__spark { grid-area: sp; display: flex; align-items: center; color: var(--text-2); }
+.dk-chg__num { grid-area: nu; justify-self: end; }
+.dk-chg__num .kit-stat { flex-direction: row; align-items: center; gap: var(--space-1); padding: 0; background: none; }
+.dk-chg__num .kit-stat__value { order: 1; margin: 0; font-size: var(--fs-body); font-weight: var(--fw-label); line-height: var(--lh-body); }
+.dk-chg__num .kit-stat__label { order: 2; font-size: var(--fs-meta); color: var(--text-2); }
+.dk-chg__num .kit-stat__foot { order: 3; margin: 0; }
+.dk-chgs__line, .dk-chg__for { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
+.dk-chgs__more { margin: 0; }
+
+/* ── Unusual moves (desk-unusual, Task 9) ───────────────────────────────── */
+.dk-um { display: flex; flex-direction: column; gap: var(--space-1); height: 100%; min-height: 0; }
+.dk-um__bars { list-style: none; margin: 0; padding: 0; flex: 1 1 auto; min-height: var(--space-4);
+  display: flex; align-items: flex-end; gap: var(--space-1); }
+/* Height is the move's distance past its own unusual bar, never a raw count. */
+.dk-um__bar { flex: 1 1 0; max-width: var(--space-4); height: calc(var(--h, 0) * 100%); min-height: 2px;
+  border-radius: calc(var(--space-1) / 2) calc(var(--space-1) / 2) 0 0; background: var(--text-3);
+  transition: opacity var(--dur-fast) var(--ease-standard); }
+.dk-um__bar.is-accent { background: var(--accent); }
+.dk-um__bar:hover { opacity: 0.8; }
+.dk-um__bar:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+.dk-um__note, .dk-um__for { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
+.dk-um__line { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+.dk-um__words { margin: 0; min-width: 0; font-size: var(--fs-label); overflow: hidden; text-overflow: ellipsis;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+/* Live look 2, measured: the md stat's own padding made the line 75 px and
+   ran 6 px under the 2x1 frame, and left the bars 16 px. The figure, its
+   source trigger and its chip stay; the box padding goes. */
+.dk-um__chip .kit-stat { align-items: flex-end; padding: 0; background: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-um__bar { transition: none; }
+}
+
+/* ── Unusual moves review sheet (unusual-review.js, T11) ────────────────── */
+/* Kit card, tray, stat and buttons carry the look; these only lay out rows. */
+.uv-sheet { display: flex; flex-direction: column; gap: var(--space-3); }
+.uv-range, .uv-for, .uv-note { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
+.uv-lead { display: flex; flex-direction: column; gap: var(--space-2); }
+.uv-lead__head, .uv-row__head { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.uv-row__head .uv-fig { margin-left: auto; }
+.uv-who { min-width: 0; font-size: var(--fs-label); overflow-wrap: anywhere; }
+.uv-when { margin-left: auto; font-size: var(--fs-meta); color: var(--text-2); }
+.uv-quote { margin: 0; font-size: var(--fs-label); color: var(--text-2); overflow-wrap: anywhere; }
+.uv-lead__x { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); }
+.uv-x { font-size: var(--fs-figure); font-weight: var(--fw-num); line-height: 1; }
+.uv-lead__sub { display: inline-flex; align-items: baseline; gap: var(--space-1); color: var(--text-2); }
+.uv-usual { font-size: var(--fs-meta); }
+.uv-words { margin: 0; font-size: var(--fs-label); overflow-wrap: anywhere; }
+.uv-sub { margin: 0; font-size: var(--fs-meta); color: var(--text-2); overflow-wrap: anywhere; }
+.uv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.uv-row { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2) 0; border-bottom: 1px solid var(--rule); }
+.uv-row:last-child { border-bottom: 0; }
+.uv-row:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+.uv-doors { display: flex; justify-content: flex-end; gap: var(--space-1); }
+
+/* ── Next up (desk-next, Task 10) ───────────────────────────────────────── */
+.dk-next { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; min-height: 0; }
+.dk-next__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.dk-next__row { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; border-bottom: 1px solid var(--rule); }
+.dk-next__row:last-child { border-bottom: 0; }
+.dk-next__words { display: flex; flex-direction: column; min-width: 0; }
+.dk-next__name { font-size: var(--fs-label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-next__sub { font-size: var(--fs-meta); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Live look 2 follow-up: the standing and the held-here note carry reasons;
+   they wrap, never "…". */
+.dk-next__echo { font-size: var(--fs-meta); color: var(--text-2); min-width: 0; }
+.dk-next__held { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-3); min-width: 0; }
+.dk-next__src { display: inline-flex; }
+.dk-next__for { margin: 0; font-size: var(--fs-meta); color: var(--text-2); }
+
+/* ── Since your last capture (desk-since, Task 11) ──────────────────────── */
+.dk-since { display: flex; flex-direction: column; gap: var(--space-1); height: 100%; min-height: 0; }
+.dk-since__stats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+/* At 1x1 each stat is one compact 26 px line. */
+.dk-since__stat { display: grid; grid-template-columns: minmax(0, 6em) minmax(0, 1fr); align-items: center; gap: var(--space-2); min-height: 26px; border-bottom: 1px solid var(--rule); }
+.dk-since__stat:last-child { border-bottom: 0; }
+.dk-since--wide .dk-since__stat { align-items: start; padding: var(--space-1) 0; }
+.dk-since__label { font-size: var(--fs-meta); color: var(--text-2); }
+.dk-since__rows { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); min-width: 0; }
+.dk-since--wide .dk-since__rows { flex-direction: column; align-items: flex-start; }
+.dk-since__pc { display: inline-flex; align-items: center; gap: var(--space-1); font-variant-numeric: tabular-nums; min-width: 0; }
+.dk-since__n { font-size: var(--fs-label); }
+.dk-since__n--up { color: var(--good); }
+.dk-since__now { font-size: var(--fs-meta); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Live look 2 follow-up: a gap's words are a reason; they wrap, never "…". */
+.dk-since__words { font-size: var(--fs-meta); color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
+.dk-since__more { font-size: var(--fs-meta); }
+.dk-since__left, .dk-since__note, .dk-since__for { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); font-size: var(--fs-meta); color: var(--text-2); }
+.dk-since__left > span:first-child { min-width: 0; }
+/* Live look 2026-11-17: at 1x1 the label column takes only its words. The
+   left-out line names the services in short words; "+N more" (or the words
+   themselves) opens the card that gives every reason. */
+.dk-since--compact .dk-since__stat { grid-template-columns: auto minmax(0, 1fr); }
+.dk-since--compact .dk-since__rows { flex-wrap: nowrap; }
+.dk-since--compact .dk-since__more { flex: none; }
+.dk-since__range { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-2); }
+/* Live look 2 follow-up: the window is the body's first line (never beside
+   the title); at 1x1 the "N left out" trigger shares it and wraps under it
+   when the tile is narrow. The stats are 22 px lines at 1x1. */
+.dk-since__top { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-2); }
+.dk-since--compact .dk-since__stat { min-height: 22px; }
+
+/* Today WB I-2: the board's notices (an unreadable saved record, the desk
+   move), kit banners under What's missing and above the board. */
+.dk-notices { display: flex; flex-direction: column; gap: var(--space-2); margin: 0 0 var(--space-4); }
+
+/* Live look 2: the board's hover-only freshness footnote is not drawn on a desk
+   tile. It sat over the tile's own controls (+ Task, + Goal, a figure, a door),
+   and every desk number carries its own source card with its day. */
+.wcard[data-tpl^="desk-"] .wfresh { display: none; }

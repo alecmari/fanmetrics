@@ -1,0 +1,41 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/aux-catalog-details-playlists--ami-identity-ea49209ca6778c2e02dce36ba9339fec-details-playlists-limit-5-offset-0-93d0a23a",
+  "platform": "apple",
+  "family": "aux-catalog-details-playlists",
+  "role": null,
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 330,
+    "recordedAtMs": 1786936489068,
+    "recordedAt": "2026-08-17T03:14:49.068Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/catalog/ami:identity:ea49209ca6778c2e02dce36ba9339fec/details/playlists?offset=0&limit=5&sortKey=plays&sortOrder=desc&period=ltd",
+    "urlTemplate": "artists.apple.com/api/measure/catalog/ami:identity:ea49209ca6778c2e02dce36ba9339fec/details/playlists",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/your-music?period=ltd",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1278,
+    "serializedBytes": 68,
+    "recorderTruncated": false
+  },
+  "variant": "ami:identity:ea49209ca6778c2e02dce36ba9339fec-details-playlists--limit=5&offset=0&period=ltd&sortKey=plays&sortOrder=desc",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "total": 0,
+      "offset": 0,
+      "limit": 5,
+      "results": []
+    },
+    "messages": []
+  }
+}

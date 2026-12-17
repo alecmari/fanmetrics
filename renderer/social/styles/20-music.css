@@ -1,0 +1,1317 @@
+/* styles/20-music.css — Music screen partial (S5-M0 scaffold).
+ *
+ * S5-M0 owns ONLY the body-rhythm wrapper around the three merged sections
+ * (screens/music/view.js). Each section's OWN content is styled by its own
+ * existing partial (20-discography.css, 20-release-detail.css if present,
+ * 20-playlisting.css) — those are NOT touched or duplicated here (source
+ * screens are read-only reuse this unit).
+ * This partial OWNS: .mus-body (the screen reuses .page verbatim — no
+ * separate wrapper class, matching every other top-level screen).
+ * Explicitly NOT redefined here (shared primitives, 00-base.css + earlier
+ * partials): .page, .page-head (still emitted by each pill's OWN inner
+ * pageHeader() call, just no longer at Music's own outer level — see the
+ * TASK 3-SHELL note below), .segmented / .seg, .card.
+ * ZERO hardcoded hex — every color is a theme var or a color-mix on one; px
+ * only for type sizes/radii off the existing scale (matches 20-data.css's
+ * own documented convention for this kind of merge-shell partial).
+ *
+ * TASK 3-SHELL (overnight-shell unit 3): the Catalog · Pitching · conditional
+ * Release pill rail moved OUT of the page body into the topbar subbar
+ * (layout/shell.js's `.tb-subbar-*` rules, styles/02-shell-topbar.css — not
+ * this partial). It never had music-specific CSS of its own to begin with —
+ * the retired `_sectionPills()` in view.js rendered the shared
+ * `segmented('music-section-set', …)` component verbatim, styled entirely by
+ * the shared `.segmented`/`.seg` primitives (00-base.css or an earlier
+ * partial), so there is no dead pill-rail rule to remove from this file. The
+ * removed outer "Music" pageHeader was likewise unstyled by this partial
+ * (page.js's own `.page-head` rules, also not here) — nothing to clean up
+ * there either. `.mus-body`'s own rhythm rule below is unchanged: it still
+ * wraps the active section's body, just with no pill rail or pageHeader
+ * above it anymore.
+ */
+
+/* ============ 0. BODY RHYTHM (mirrors .dh-body in 20-data.css) ============ */
+.page .mus-body { margin-top: var(--space-5); }
+.mus-body > * + * { margin-top: var(--section-gap); }
+
+/* ============ 1. CATALOG TOOLBAR (view-mode toggle + sort) — S5-M1 (D4) ====
+ * Sits above the momentum-card grid (cards mode) or above the verbatim
+ * discography table (compact mode, toggle-only — the table's own sort select
+ * already lives inside it). `.segmented`/`.select` are the shared control
+ * primitives (components/controls.js) — this rule only owns the row layout. */
+.mc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* ============ 2. MOMENTUM CARDS GRID — S5-M1 (D4-A) ========================
+ * Ranked per-release cards: cover, title/type/date, a per-service presence
+ * split bar, total + weekly delta, provenance glyph. Card itself is the
+ * 'open-release' drill-in (an <a>, matching discography's own row-as-link
+ * convention). Theme tokens only — no hardcoded hex/px-off-scale radii. */
+.mc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+.mc-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  position: relative;
+  background: var(--sf-raised);
+  /* A release card is an independently-actionable object → one border,
+   * --radius-region, --surface, NO shadow (static objects never carry a card
+   * shadow; the hover changes border-color only, never lifts). Matches the
+   * Pitch-Desk bounded-region treatment. */
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-md);
+  padding: var(--space-4);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+.mc-card:hover, .mc-card:focus-visible {
+  border-color: var(--rule-strong);
+}
+.mc-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.mc-cover {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-sm);
+  background: var(--bg-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--text-3);
+  overflow: hidden;
+}
+.mc-card-titles { flex: 1; min-width: 0; }
+.mc-card-title {
+  /* Object title → Hanken (type ramp: object titles 14-16/650 are the UI face,
+   * not Fraunces). Fraunces is reserved for the ONE authored narrative anchor
+   * per surface (the release dossier title in 20-release-detail.css). */
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mc-card-meta { margin-top: 2px; }
+.mc-split {
+  display: flex;
+  height: 6px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--bg-3);
+}
+.mc-split-seg { flex: 1; }
+.mc-split-empty { background: var(--bg-3); }
+
+/* P4-1: share-based split bar (real per-platform stream %, see catalog-
+ * cards.js's _renderSplitBar / adapters/discography-adapter.js's
+ * _buildShareSegments). Segments carry an inline `width:<pct>%` from the
+ * VM — this rule only owns the interactive/positioning chrome (the
+ * presence-only fallback above stays flex:1 equal-width, untouched). The
+ * wrapper is the Lens's `data-action="lens-open"` target (nested inside the
+ * card's own `<a>`; see the component's own header comment for why that's
+ * safe here), so it needs its own stacking context for the pinned Lens
+ * popover to anchor against. */
+.mc-split-shares { position: relative; min-width: 0; }
+.mc-split-shares .mc-split-seg {
+  min-width: 3px;
+  cursor: pointer;
+  outline-offset: -1px;
+}
+.mc-split-shares .mc-split-seg:focus-visible {
+  outline: 2px solid var(--interact);
+  z-index: 1;
+}
+.mc-card-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.mc-card-total {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.mc-card-chev {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-3);
+  color: var(--text-3);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.mc-card:hover .mc-card-chev, .mc-card:focus-visible .mc-card-chev { opacity: 1; }
+
+/* W-INT-4 (INTERACTION-SPEC.md §2 VERB 3 COMPARE): the pin button lives in a
+ * plain wrapper AROUND the card (never nested inside its <a data-action=
+ * "open-release">, see catalog-cards.js's _pinButton comment) — positioned
+ * absolutely in the card's top-right corner, above the drill chevron
+ * (z-index) so the two affordances never visually collide even though they
+ * occupy the same corner region. .mc-card-wrap needs its own position:
+ * relative since .mc-card itself is a separate sibling, not an ancestor, of
+ * .pin-btn now. */
+.mc-card-wrap { position: relative; }
+.mc-card-wrap > .pin-btn {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+}
+.mc-card-wrap:hover > .pin-btn,
+.mc-card-wrap > .pin-btn:focus-visible,
+.mc-card-wrap > .pin-btn.pinned {
+  opacity: 1;
+}
+
+/* W-INT-6 (INTERACTION-SPEC.md §3 rule 1): the provenance glyph moved OUT of
+ * .mc-card's own <a> (the exact same nested-competing-data-action conflict
+ * the pin button above already worked around) into its own lens-open
+ * target, a sibling inside .mc-card-wrap. Positioned top-left, opposite the
+ * pin button's/chevron's shared top-right corner — a plain inline glyph by
+ * default (not hidden — Law 1 provenance stays visible at rest, unlike the
+ * hover-revealed pin/chevron), just now with a real click/focus target
+ * wrapping it. */
+.mc-card-wrap > .mc-prov-target {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  display: inline-flex;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+}
+.mc-card-wrap > .mc-prov-target:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ============ 3. AUDIENCE COLLAPSED CARD — RETIRED (S7-A3) =================
+ * The "Audience — moving to the Audience surface" collapsed card (S5-M1,
+ * orchestrator ruling 1) and its .mus-audience-* chrome classes are removed.
+ * That data now lives on the real Audience surface (screens/audience/**,
+ * styles/20-audience.css) — see screens/music/catalog/view.js's retirement
+ * note for the full rationale. */
+
+/* FR-14 (b): the wr-exit button's sibling wayfinding control (Back to
+ * catalog) — same row, same gap rhythm as the rest of the head. */
+
+/* Panel 1 — Streams by service */
+
+/* Panel 2 — Streams over time (mini) */
+
+/* Panel 3 — Playlists */
+
+/* Panel 4 — Sources */
+
+/* Panel 5 — Freshness */
+
+/* Panel 6 — Pitching */
+
+/* ============ 9. THE CATALOG CHASSIS + RAIL — PORT UNIT U-40 ================
+ * Contract: MUSIC-CATALOG-REFINED.html:57 + :283-291 (the #page grid and its
+ * two breakpoints), :120-157 (the rail's own block).
+ *
+ * TWO PANES TONIGHT, THREE BY CONTRACT. The contract's third column
+ * (#rightpane — release facts / tracklist / evidence / exceptions) is U-41's
+ * deliverable and is not in this unit's writable set. Rather than ship an
+ * empty 340px column, the grid is two-column here and `.mus-page--3` (below)
+ * is the single class U-41's view adds to switch the third column on. Both
+ * forms carry the contract's own breakpoints.
+ *
+ * NO GLASS ON THIS PLANE (A9): the rail scrolls a list and sits beside a
+ * chart canvas. It is a plain raised surface with a rule, like every other
+ * content-plane column in the product.
+ *
+ * ZERO hardcoded hex, zero literal durations/easings — every value is a
+ * manifested token or a color-mix on one. The contract's own numbers (400px /
+ * 320px column, the 42px thumb, the 100×22 spark box) are geometry, not
+ * colour, and port as drawn.
+ * ========================================================================= */
+
+/* ---- the `.xtabs` subnav (contract :50-52 + :275-281) --------------------
+ * RECORDED DEVIATION D-W4C-1 (W4-close, applied here from the CONTENT lane's
+ * ruling at 20-content.css:690 — same defect, same fix, verbatim pattern).
+ * The artifact's `mix-blend-mode: exclusion` label trick is RETIRED here, and
+ * the selected fill moves from the free-floating `.pill` sibling onto the
+ * selected tab itself. Three reasons, in order of weight:
+ *
+ *   1. THE A11Y FLOOR. The blend painted both labels `oklch(1 0 0)` (pure
+ *      white) and relied on the compositor to invert it. axe cannot composite,
+ *      so it measured the DECLARED ink against the nearest painted ancestor
+ *      and reported the tabs as critical `color-contrast` failures in BOTH
+ *      themes — measured 1.11:1 (white on `--sf-base`) and 1.12:1 (white on
+ *      the `--text` pill). The contrast floor is not on the ballot (owner
+ *      ruling, 58b71697), and no ink that is legible only after a blend step
+ *      can ever be audited.
+ *   2. THE PILL WAS FIXED-WIDTH. `.pill` was `width: 50%` of the track, but
+ *      the two labels (Streaming / Pitching) are of unequal width — the
+ *      artifact solved that with a measured `offsetLeft`/`offsetWidth`
+ *      script, which D-U40-3 already recorded as un-portable to a string
+ *      renderer. Painting the fill on the tab element makes the selected chip
+ *      fit its own label exactly, which is what the measured script was for.
+ *   3. NOTHING ANIMATED WAS LOST. `.pill`'s `transform` transition never
+ *      played: a subnav switch re-renders the whole Music chassis from a
+ *      string (`#music-xtabs` is not an island and no handler patches it), so
+ *      the track is destroyed and recreated with the new `data-active` and the
+ *      transition has no start value to spring from.
+ *
+ * `data-active` stays on the track — it is the state marker the chassis
+ * contract tests pin, and it stays truthful whether or not CSS reads it. The
+ * `.pill` span stays in the markup (screens/music/view.js is out of this
+ * lane's write scope) and is simply not painted; it carries `aria-hidden`
+ * already, so nothing is announced. Both ink pairs are AA by measurement:
+ * `--text-2` on `--sf-base` = 7.30:1 light / 9.16:1 dark; `--sf-base` on
+ * `--text` = 16.31:1 light / 17.51:1 dark. */
+/* OSB-3 (owner send-back, 2026-08-18) — `.mus-subnav` is view.js's `_subnav()`,
+ * ALWAYS rendered as `.mus-chassis`'s (`.page.mus-chassis`) own first child
+ * (screens/music/view.js:465 — no other call site exists, grepped), never in
+ * plain `.page` block flow the way Content's twin sometimes is. So unlike
+ * `.ctnt-subnav` (20-content.css:61/105, which keeps a real `margin-top` for
+ * its OWN plain-flow case and zeroes it only `.ctnt-chassis > .ctnt-subnav`),
+ * Music's switch row has no case that needs the margin at all — it doubled
+ * `.content`'s own chrome clearance (`02-shell-topbar.css`'s A290 rule, the
+ * contract's `--chrome-h + 22px` rest gap) on every load, 38px measured
+ * chrome-to-switch-row instead of the 22px every sibling screen's own
+ * first-row switch (Content's `.ctnt-subnav`, Explore's `.xseg-wrap`,
+ * Connections' `#vswitch`, Settings' `.sn-rail`, Today's `#kickrow`) already
+ * lands at. Zeroed outright rather than scoped like Content's, since there is
+ * no second case to protect. */
+/* U6.6 · CENTRE-ALIGNED (owner directive 2026-08-23: "…also exist in two
+   completely different placings. One is centered, the other is right aligned.
+   i prefer center aligned."). `.mus-subnav` is a block whose only child is an
+   inline-flex capsule, so it sat hard left in the chassis head. THE ROW is what
+   centres, not the capsule — a `margin: 0 auto` on the capsule would have to
+   fight `.xtabs`'s own `display: inline-flex` shrink-wrap, and this row has no
+   siblings to make room for (Content's toolbar is the one that does; see
+   `.ctnt-tbar .tinrow` in 20-content.css for that route's own answer).
+   `margin-top: 0` is OSB-3's, unchanged and still pinned. */
+.mus-subnav { display: flex; justify-content: center; margin-top: 0; }
+/* MATERIAL MOVED OUT — owner ruling 2026-08-20 item 10. This control was
+   already a member of 96-glass.css's CONTROL PLANE group, so the `background:
+   var(--sf-base)` and `border: 1px solid var(--rule)` that used to sit here
+   were already being overridden (96- sorts after 20-, equal specificity) and
+   were pure dead weight: two descriptions of one surface, one of them a lie a
+   reader could act on. Deleted so the material has exactly one home. */
+.mus-subnav .xtabs {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--r-pill);
+  padding: 3px;
+  isolation: isolate;
+}
+.mus-subnav .xtabs .tab {
+  position: relative;
+  z-index: 2;
+  font-size: var(--fs-body);
+  padding: 6px 22px;
+  cursor: pointer;
+  color: var(--text-2);
+  background: transparent;
+  border-radius: var(--r-pill);
+  font-weight: 550;
+  user-select: none;
+  border: 0;
+  font-family: inherit;
+  line-height: 1.2;
+  transition: color var(--dur-fast) var(--ease-standard),
+              background-color var(--dur-fast) var(--ease-standard);
+}
+.mus-subnav .xtabs .tab:hover { color: var(--text); }
+.mus-subnav .xtabs .tab[aria-selected="true"] {
+  background: var(--text);
+  color: var(--sf-base);
+}
+.mus-subnav .xtabs .tab[aria-selected="true"]:hover { color: var(--sf-base); }
+.mus-subnav .xtabs .tab:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+  border-radius: var(--r-pill);
+}
+/* The retired sliding fill. Kept out of paint rather than out of markup —
+ * see D-W4C-1 note above. */
+.mus-subnav .xtabs .pill { display: none; }
+
+/* ── U6.6 · THE LIQUID INDICATOR, THIS ROUTE'S GEOMETRY ────────────────────
+ * The material for every subnav indicator is 96-glass.css's (one home for the
+ * fill, as owner ruling 2026-08-20 item 10 established for the capsule itself);
+ * what lives here is the box — which is also why the transform channels are
+ * declared in this file and nowhere in 96-glass.css, whose U6.2 section is
+ * pinned transform-free so U6.1's engine owns those channels alone.
+ *
+ * TOP/BOTTOM RATHER THAN `height: 100%`. `#tabs` has no padding, so the shell's
+ * own indicator can take the full height of its container; this trough has a
+ * 3px lip on every side and an indicator at 100% would paint over it. The
+ * engine writes only `width` and `transform`, so insetting the box here cannot
+ * collide with it.
+ *
+ * THE HANDOVER IS GATED ON JS HAVING RUN, exactly as 02-shell-topbar.css's is:
+ * `[data-liquid="on"]` is written by components/liquid-indicator.js in the same
+ * synchronous pass that positions the fill. Until then — and forever if the
+ * module never loads — the selected tab paints its own background (the rule
+ * above, and its U6.2 material) and this screen behaves precisely as it did
+ * before this unit. There is no frame in which the selection is unpainted. */
+.mus-subnav .xtabs .tab-liquid {
+    /* THE FILL. Same split 02-shell-topbar.css makes for the shell's own
+   * indicator (`#tabs .tab-liquid { background: var(--sel) }` lives there, its
+   * rim and sheen in 96-glass.css): the numbered partial owns the fill, the
+   * glass file owns the decoration. The value is the ONE selected treatment the
+   * owner's 2026-08-23 convergence ruled for all four segmented sub-navs — an
+   * OPAQUE tint mixed into the control plane's own rung, never an alpha wash,
+   * because §2's Finder/Safari rule forbids a translucent fill on a translucent
+   * capsule. Byte-identical to the fill the selected tab carries in the no-JS
+   * fallback below, so the handover changes WHERE the fill is, never what it
+   * looks like. */
+  background: color-mix(in oklab, var(--accent) 14%, var(--plane-control));
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 0;
+  border-radius: var(--r-pill);
+  transform-origin: 0 50%;
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.mus-subnav .xtabs[data-liquid="on"] .tab-liquid { opacity: 1; }
+.mus-subnav .xtabs[data-liquid-travel="1"] .tab-liquid { will-change: transform; }
+/* THE HANDOVER, FILL HALF (its ring and sheen are withdrawn in 96-glass.css's
+ * U6.6 section, on the same gate). One extra attribute over the selected-tab
+ * rule above, so the indicator is the only fill on screen. */
+.mus-subnav .xtabs[data-liquid="on"] .tab[aria-selected="true"] { background: transparent; }
+
+.mus-page {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  /* --space-5 -> --space-4 (owner ruling 2026-08-20 item 8): this is the only
+     real inter-panel gutter in the product's multi-pane screens. */
+  gap: var(--wb-gutter);
+  align-items: start;
+  margin-top: var(--space-5);
+}
+/* F-16: the EVIDENCE rail is the shared workbench property; the 400px LEAD
+ * rail is a declared Music exception and stays a literal (08-workbench.css). */
+.mus-page--3 { grid-template-columns: 400px minmax(0, 1fr) var(--wb-rail-w); }
+/* ── WIDE-WIDTH PANE BUDGET — OWNER RULING 2026-08-20 item 8 ────────────────
+   "Screens using the 3-panel layout waste space; tighten inter-panel gutters
+   and outer margins at wide widths so panels use the width."
+
+   WHAT THE AUDIT FOUND, recorded because it narrows the fix. There is no
+   shared 3-panel grid in this tree: Content (`.ctnt-page.view-posts`) and
+   Music (`.mus-page--3`) are the only genuine three-track grids, and Explore
+   (`.xpage`) and Connections (`.cnx-cols`) are two-track main+rail. Three of
+   the four already run at gap 0 with hairline-separated, self-padding panes —
+   there is no gutter left to tighten there. The one real gutter is Music's
+   --space-5, cut a rung below.
+
+   The actual waste is the FIXED TRACK: every one of these grids pins its rail
+   at exactly 340px, so every pixel a 2560px window adds lands in one column
+   while the rail keeps the measure it was given for a 1360px page. Past
+   1600px the fixed tracks are allowed to grow with `clamp()` — a share of the
+   surplus, not all of it — so the surplus is spread across the panes instead
+   of pooling in the middle. Below 1600px nothing changes at all, and every
+   existing narrowing breakpoint still wins by source order.
+   ────────────────────────────────────────────────────────────────────────── */
+@media (min-width: 1600px) {
+  .mus-page { grid-template-columns: clamp(400px, 26vw, 520px) minmax(0, 1fr); }
+  .mus-page--3 {
+    grid-template-columns: clamp(400px, 24vw, 500px) minmax(0, 1fr) var(--wb-rail-w-wide);
+  }
+}
+
+/* ============ 9b. THE PANE-SCROLL CHASSIS (owner defect D7 / A180 / A181) ===
+ * CONTRACT: MUSIC-CATALOG-REFINED.html:55-59 + :82 —
+ *     "Each pane owns its scroll: the page never scrolls as one body."
+ *     body{overflow:hidden;height:100vh}
+ *     #page{display:grid; height:calc(100vh - 111px)}
+ *     #rail{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+ *     .rows{overflow-y:auto; flex:1; min-height:0; overscroll-behavior:contain}
+ *     #detail{overflow-y:auto; overscroll-behavior:contain}
+ *     #rightpane{overflow-y:auto; min-height:0; overscroll-behavior:contain}
+ * ELEVATED-APP.html:2069-2078 states the same law for `.m3` and names
+ * `min-height:0` "THE line. Without it overflow is inert."
+ *
+ * WHY THIS WAS BROKEN THREE TIMES. Every prior attempt put `overflow-y:auto`
+ * on the panes and stopped there. `overflow` on a grid child whose implicit
+ * min-size is `auto` is inert — the child simply grows and the nearest real
+ * scroller (`main#main-content.content`, 00-base.css:1381) swallows the whole
+ * page. The chain that has to be bounded is FOUR deep, and every link needs
+ * BOTH a resolved height and `min-height:0`:
+ *
+ *     main.content (flex:1, overflow-y:auto)   ← already bounded by the shell
+ *       └ .view-wrap                            ← height:100% (rule below)
+ *           └ .page.mus-chassis                 ← height:100%, grid rows auto/1fr
+ *               └ .mus-page                     ← min-height:0, overflow:hidden
+ *                   └ .mus-rail/.mus-detail/.mus-right ← min-height:0 + overflow
+ *
+ * This is the identical shape the CONTENT screen already proved in this tree
+ * (20-content.css:325-368, `.ctnt-chassis[data-panes="1"]`) — same defect,
+ * same four links, verbatim pattern. `.view-wrap` is app.js's route wrapper
+ * (renderer/social/app.js:935), a plain block box with no height of its own;
+ * `:has(> .page.mus-chassis)` scopes the sizing to this route only so no other
+ * screen's single-scroller shape changes.
+ *
+ * `data-panes="1"` is the arming attribute: the sub-1100px breakpoint below
+ * turns it off and hands every pane back to the document scroller, which is
+ * exactly what the contract does at :66-72 (`body{overflow:auto;height:auto}`,
+ * `#rail/#detail/#rightpane{overflow:visible}`). */
+/* 2026-09-24 optimize-16 Scroll K — ONE SCROLL PLANE (owner 1.6 plan).
+ * SUPERSEDES 9b above. "Each pane owns its scroll" gave Music three
+ * independent scrollers side by side (rail rows, detail, facts) inside a
+ * shell scroller switched off with `overflow:clip` on .content/html/body — the
+ * trackpad chained unpredictably, two scrollbars sat next to each other, and
+ * position reset per pane. Now, in the Apple Music idiom:
+ *   · `main.content` is the one plane again (no clip, no pinned `.view-wrap`,
+ *     no fixed-height chassis): the detail and the facts column scroll with
+ *     it, and scroll-keeper owns the position;
+ *   · the catalog RAIL is the one allowed secondary: `position: sticky` in the
+ *     plane with its own bounded height, head/footer pinned, and its ROWS list
+ *     (`.mrl-rows`) the only inner scroller — the release list stays in reach
+ *     while a long release page moves. It is NOT `overscroll-behavior:
+ *     contain`: a contained list with nothing to scroll (7 releases) swallowed
+ *     the wheel and froze the plane under the pointer (the dead-port trap,
+ *     measured live); uncontained, the next gesture reaches the plane.
+ * `.mus-page` must not clip (`overflow` would make it the sticky rail's
+ * scroll container); it aligns its columns to the top so the rail can stick. */
+.page.mus-chassis {
+  display: grid;
+  grid-template-rows: auto auto;
+}
+.mus-chassis[data-panes="1"] .mus-page {
+  min-height: 0;
+  overflow: visible;
+  align-items: start;
+}
+.mus-chassis[data-panes="1"] .mus-rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+  /* Rail Q (2026-09-24 optimize-16): the column is the full chrome height
+     (not its content's), so when it docks its bottom edge meets the
+     sidebar's — widths may differ, edges may not. */
+  height: var(--chrome-col-h);
+  max-height: var(--chrome-col-h);
+}
+.mus-chassis[data-panes="1"] .mus-rail > .mrl {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* A197: the 62vh cap was a workaround for the missing pane bounding. With the
+ * rail bounded (sticky max-height above), the list takes whatever height the
+ * column leaves — contract :119 `.rows{overflow-y:auto; flex:1; min-height:0}`. */
+.mus-chassis[data-panes="1"] .mrl-rows {
+  max-height: none;
+  flex: 1 1 auto;
+}
+.mus-chassis[data-panes="1"] .mus-detail,
+.mus-chassis[data-panes="1"] .mus-right {
+  min-height: 0;
+}
+
+/* The panes' own `padding-bottom: var(--space-8)` trailing gutter is gone
+ * with their scrollbars (Scroll K): `main.content`'s bottom well is back
+ * under the page, as on every other route. */
+
+/* U4.1a LEDGER — THE B151 PLATE LAW, APPLIED TO MUSIC'S TYPED ERROR PANES.
+ *
+ * PRECEDENT (20-content.css:503-504): B151 found that three of Content's five
+ * `.ctnt-pane` nodes computed `rgba(0,0,0,0)` and so read directly on the
+ * drifting gradient field between two PLATED siblings. The ruling was that a
+ * pane is plated on `--sf-raised`, from the token, never by omission.
+ *
+ * Music has the identical shape and the identical hole. The rail is plated
+ * (`.mrl`, :760 — `--sf-raised` + `--rule` + `--radius-region`) and every
+ * settled body in the centre pane is a plated card, but `.mus-detail` and
+ * `.mus-right` themselves carry no fill. That is invisible while the pane is
+ * full of cards, and it is exactly what a TYPED ERROR is not: the absence
+ * envelope (`components/absence.js:266`) has no background of its own, so a
+ * refused release read — `_releaseErrorBody()`, view.js:520 — painted its
+ * statement straight onto the backdrop, floating beside a fully-plated rail.
+ * Wave 2 ruled that a typed error is a SETTLED render that keeps the
+ * three-pane frame; a settled render that alone has no plate contradicts that
+ * ruling visually while the code honours it structurally.
+ *
+ * Scoped by `data-absence`, the state attribute absence.js already stamps, so
+ * this needs no markup change and cannot leak onto the populated/loading
+ * states that share the same `.absence` envelope. `section-error` is the
+ * recoverable typed failure Music renders today; `fatal` rides along because
+ * it is the same class of settled failure and would otherwise be the one state
+ * left unplated the day a pane raises it. Recipe copied from `.mrl`, so the
+ * error plate and the rail plate are the same object. */
+.mus-chassis .mus-detail [data-absence="section-error"],
+.mus-chassis .mus-detail [data-absence="fatal"],
+.mus-chassis .mus-right [data-absence="section-error"],
+.mus-chassis .mus-right [data-absence="fatal"] {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--space-4);
+}
+
+/* Contract :63-66 — the mid breakpoint narrows every column. */
+@media (max-width: 1240px) {
+  .mus-page { grid-template-columns: 320px minmax(0, 1fr); }
+  .mus-page--3 { grid-template-columns: 320px minmax(0, 1fr) 300px; }
+}
+/* Contract :66-72 — below 1100px the page stays TWO columns (`300px
+ * minmax(0,1fr)`) and every pane releases its own scroll back to the document;
+ * the third pane wraps under the centre column (`#rightpane{grid-column:2}`,
+ * :69) rather than beside the rail. The first pass collapsed this breakpoint
+ * to a single column — that followed the port map's paraphrase and contradicted
+ * the drawn artifact, which is the specification (L1). RE-VERIFY FINDING 2. */
+@media (max-width: 1100px) {
+  .mus-page,
+  .mus-page--3 { grid-template-columns: 300px minmax(0, 1fr); }
+  /* The wrap rule, structural so it names no other unit's class: whatever
+   * third pane .mus-page--3 switches on lands in column 2, under the centre
+   * pane, exactly as the artifact draws it. */
+  .mus-page--3 > :nth-child(3) { grid-column: 2; }
+  .mus-rail .mrl-rows { max-height: none; }
+  /* Contract :67-71 — below 1100px the chassis is DISARMED and every pane
+   * releases its scroll back to the document (`body{overflow:auto;height:auto}`,
+   * `#rail/#detail/#rightpane{overflow:visible}`). */
+  /* Scroll K: the plane is already the document scroller at every width;
+   * below 1100px the rail also stops sticking and flows as a block. */
+  .page.mus-chassis { display: block; height: auto; }
+  .mus-chassis[data-panes="1"] .mus-page { overflow: visible; align-items: start; }
+  .mus-chassis[data-panes="1"] .mus-rail { display: block; overflow: visible; position: static; height: auto; max-height: none; }
+  .mus-chassis[data-panes="1"] .mus-detail,
+  .mus-chassis[data-panes="1"] .mus-right {
+    padding-bottom: 0;
+  }
+  .mus-chassis[data-panes="1"] .mrl-rows { flex: 0 1 auto; }
+}
+
+/* ── 2026-09-24 optimize-16 Layout F · PANE BUDGET BY AVAILABLE WIDTH ───────
+ * The breakpoints above read the VIEWPORT, but the chassis only gets what the
+ * sidebar and the Journal pane leave it. Measured at a 1440 window, sidebar
+ * expanded: without Journal the page is 1136px and `400 | 1fr | 340` left the
+ * release detail 364px wide (its service table overflowing); WITH Journal the
+ * page is 756px and the detail column computed to 0px — the chart, header and
+ * service table were gone. These tiers read the chassis's own width instead:
+ *   ≥ 1252px  400 | 1fr | 340 (unchanged — the contract's wide shape)
+ *   ≥ 1112px  320 | 1fr | 300 (the contract's mid shape, now width-aware)
+ *   ≥  716px  300 | 1fr, the facts pane stacked UNDER the detail in column 2;
+ *             the rail keeps the full height, each pane still owns its scroll
+ *   <  716px  one column in the chassis's own scroller (rail, detail, facts)
+ * Detail floor ≈ 460px at the three-column tiers. Gated to > 1100px viewports
+ * so the document-scroll contract below 1100px is untouched. Layout only —
+ * no pane animates its width. */
+.page.mus-chassis { container: mus-chassis / inline-size; }
+@media (min-width: 1101px) {
+  @container mus-chassis (max-width: 1251px) {
+    .mus-page--3 { grid-template-columns: 320px minmax(0, 1fr) 300px; }
+    /* The narrower rail keeps the release title, not its type label. */
+    .mrl-t { flex: 0 1 auto; max-width: 100%; }
+    .mrl-meta { flex: 0 100 auto; }
+  }
+  @container mus-chassis (max-width: 1111px) {
+    .mus-page { grid-template-columns: 300px minmax(0, 1fr); }
+    .mus-page--3 {
+      grid-template-columns: 300px minmax(0, 1fr);
+      /* Scroll K: rows size to their panes (the facts column stacks under the
+       * detail in the plane); the old 3fr/2fr split bounded two scrollers. */
+      grid-template-rows: auto auto;
+    }
+    .mus-page--3 > .mus-rail { grid-row: 1 / span 2; }
+    .mus-page--3 > :nth-child(3) { grid-column: 2; grid-row: 2; }
+  }
+  @container mus-chassis (max-width: 715px) {
+    .mus-chassis[data-panes="1"] .mus-page {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      /* auto rows in a fixed-height scroller were stretched to equal thirds
+         and the panes overlapped; max-content gives each pane its own height. */
+      grid-auto-rows: max-content;
+      align-items: start;
+      /* Scroll K: no `.mus-page` scroller any more — one column flows in the
+       * plane; the rail's list keeps its 40vh cap as the one inner list. */
+    }
+    .mus-chassis[data-panes="1"] .mus-page--3 > .mus-rail,
+    .mus-chassis[data-panes="1"] .mus-page--3 > :nth-child(3) { grid-column: auto; grid-row: auto; }
+    .mus-chassis[data-panes="1"] .mus-rail { display: block; overflow: visible; position: static; height: auto; max-height: none; }
+    .mus-chassis[data-panes="1"] .mrl-rows { max-height: 40vh; }
+  }
+}
+
+/* B069-REFLOW · 400% ZOOM / NARROW LAYOUT VIEWPORT -----------------------
+ * At 400% browser zoom the live gate's 1280px window has a 320px CSS layout
+ * viewport. The ordinary 1100px rule above still reserves a 300px lead rail
+ * beside the detail pane, plus the workbench gap; that leaves the detail
+ * column effectively negative and sends its real Import/Add controls past
+ * the right edge. A two-column workbench is not useful at this physical
+ * width. Stack the same panes in their existing order so every capability
+ * remains present, reachable, and inside the viewport. This is a layout
+ * threshold only; the regular 1100px two-column contract is unchanged above
+ * the narrow zoom range.
+ */
+@media (max-width: 700px) {
+  .mus-page,
+  .mus-page--3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .mus-page--3 > :nth-child(3) { grid-column: auto; }
+  .mus-rail,
+  .mus-detail,
+  .mus-right { width: 100%; min-width: 0; }
+}
+
+.mus-rail { min-width: 0; }
+.mus-detail { min-width: 0; }
+/* The detail pane is the query container for what it holds (§6 "every layout
+ * rule is a container query on main or the pane"): the Catalog report's
+ * ≥ 1500 / ≥ 2200 layouts measure the PANE, not the report's own padded box
+ * (u24 fix round 2026-09-25: at a 2560 window the pane is ~2304px wide but the
+ * report measured ~2190, so the ≥ 2200 layout never engaged). Named, so no
+ * unnamed @container rule inside the pane changes its target. */
+.mus-chassis .mus-detail { container: mus-detail / inline-size; }
+/* The rhythm rule for the section body is unchanged (§0 above); it now sits
+ * inside the centre pane rather than directly under .page. */
+.mus-detail > .mus-body { margin-top: 0; }
+
+/* ---- the rail (2026-09-25 optimize-16 w2a1, u24 · DESIGN-1.6 §5.4 "Rail") --
+ * One opaque source list (never glass: §2.1). Head: "Releases" + Sort, then
+ * the column labels "7 days | all time" under a one-line caption. Rows are
+ * two lines — title + Spotify's own 7-day figure; "Type · year" + all time —
+ * and titles WRAP rather than truncate at the minimum rail width (§5.4).
+ * Below a 280px rail the all-time figure drops (container query on the rail).
+ * Selected: --sf-raised with an inset ring (the list plate itself is
+ * --sf-sunken so the selection reads as a lifted row, in all three themes).
+ * Rows get fill changes only, never a press scale (§3.2). */
+.mus-rail { container: mus-rail / inline-size; }
+.mrl {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--sf-sunken);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.mrl-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--rule-faint);
+}
+.mrl-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.mrl-head-t {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  color: var(--text);
+}
+.mrl-head-t { display: inline-flex; align-items: center; gap: var(--space-1); }
+.mrl-head-t .whyq { font-size: var(--fs-meta); font-weight: 400; }
+.mrl-head-ctl {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+.mrl-head-ctl > * { min-width: 0; }
+/* Both dropdowns fill their track: left edges and widths line up with the head. */
+.mrl-head-ctl > .sa-select-wrap { display: flex; }
+.mrl-head-ctl .sa-dd-btn { flex: 1; width: 100%; max-width: none; justify-content: space-between; }
+.mrl-head .segmented { flex: none; }
+.mrl-head .segmented .seg { padding: var(--space-1) var(--space-3); font-size: var(--fs-meta); }
+/* 1.9 Task 8a: segmented() now draws the K2 kit control; the same fit beside
+   the rail title (never squeezed by it, the rail's small type). */
+.mrl-head .kit-seg { flex: none; }
+.mrl-head .kit-seg-tab { font-size: var(--fs-meta); }
+.mrl-cap { min-width: 0; margin: 0; font-size: var(--fs-meta); line-height: 1.35; color: var(--text-2); }
+
+.mrl-rows {
+  padding: var(--space-2);
+  overflow-y: auto;
+  /* Scroll K: uncontained on purpose — see the Scroll K chassis block. */
+  max-height: 62vh;
+  min-height: 0;
+}
+.mrl-rows:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: -2px; }
+
+.mrl-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2);
+  margin-bottom: 2px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+.mrl-row:hover { background: color-mix(in oklch, var(--text) 6%, transparent); }
+.mrl-row:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: -2px; }
+.mrl-row.is-selected {
+  background: var(--sf-raised);
+  box-shadow: inset 0 0 0 1px var(--rule-strong), var(--elev-1);
+}
+.mrl-row.is-selected:focus-visible { outline-color: var(--accent-ring); }
+
+.mrl-art {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  border: 1px solid var(--rule-faint);
+  background: var(--sf-raised);
+}
+.mrl-art--none,
+.mrl-art--failed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--text-3);
+  /* The same monogram tile the cover grid draws for a release with no art. */
+  background: color-mix(in oklab, var(--accent) 12%, var(--sf-sunken));
+}
+.mrl-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mrl-l1,
+.mrl-l2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+/* Titles never truncate: they wrap, and the figure keeps its column. */
+.mrl-t {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.mrl-fig {
+  flex: none;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: var(--num-feat, "tnum" 1, "lnum" 1);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.mrl-fig--none { color: var(--text-3); font-weight: 500; }
+.mrl-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  /* One meta line: type, year and total. The full text is the row's tooltip. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mrl-all {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.mrl-all--none { font-family: var(--font-sans); }
+.mrl-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+}
+.mrl-pill {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--warn-sf);
+  color: var(--warn-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* The divider: releases below it have no 7-day figure on the report's day. */
+.mrl-div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) var(--space-2) var(--space-2);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+/* "— none on Sep 20": the label ends the hairline, under the figure column. */
+.mrl-div::before { content: ""; flex: 1 1 auto; height: 1px; background: var(--rule); }
+.mrl-row--nofig .mrl-t { color: var(--text-2); }
+
+/* Below a 280px rail the all-time figure drops (§5.4). */
+@container mus-rail (max-width: 279px) {
+  .mrl-all { display: none; }
+}
+
+/* ---- the Catalog report collapses the rail (§5.4 "The rail is collapsed by
+ * default here"). The report's rows ARE the release list; opening a release
+ * replaces the report and the rail comes back with it. */
+.mus-chassis .mus-page:has(> .mus-detail .catr[data-rail="collapsed"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mus-chassis .mus-page:has(> .mus-detail .catr[data-rail="collapsed"]) > .mus-rail { display: none; }
+
+/* ============ 12. PORT-POLISH FIX WAVE (A183-A203) =========================
+ * Every rule below exists because a named Phase-1 finding required markup this
+ * partial had no home for. No rule here restyles a surface that was already
+ * correct.
+ * ========================================================================= */
+
+/* ---- A184: the release dossier inside the pane ---------------------------
+ * `renderReleaseDetailView(vm, ctx, { paneMode: true })` drops the duplicated
+ * `.page-head.rel-head` (cover + h1 + chips) and emits `.rel-actionbar`
+ * instead: the SAME three release controls plus the chip row the ported header
+ * does not restate (ISRC / "Synced N ago"). It is a bar, not a header — no
+ * display face, no title, no cover. `.rel-dossier--pane` also drops the `.page`
+ * wrapper's centring so the dossier fills the centre pane it now lives in. */
+.rel-dossier--pane { max-width: none; margin: 0; }
+/* B222 (POLISH ITER-1, L10) · THE ACTION ROW BECOMES AN ACTION BAR.
+ * Measured before (1440): [Album] [● Synced 11h ago] [+ Add cover]
+ * [+ Import CSV] [🗑 Delete release…] strung across the pane at y=534–560
+ * between two cards, with NO container and no grouping — a neutral ghost, a
+ * FILLED ACCENT primary and a destructive all at h=32, side by side.
+ * DESIGN-STANDARD §2: "One tinted primary per surface. Tint = emphasis
+ * budget" — and this screen already spends its accent on the nav pill, the
+ * rail selection ring, the sparklines and a dozen "add" links, so no control
+ * in this bar qualifies for it. §7: one primary focus per state.
+ * The bar is now one bounded region on the content plane (border, no glass —
+ * §1.2), chips left / actions right, with the destructive isolated behind a
+ * hairline so it cannot be hit on the way to the two constructive controls.
+ * The accent-filled fill is dropped in the markup (release/view.js). */
+.rel-actionbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised-2);
+}
+.rel-actionbar .rel-head-chips { margin: 0; }
+/* B237 (POLISH ITER-1 RESIDUAL, RES-B): the "Synced N ago" stamp used to ride
+ * inside `.rel-head-chips`, indistinguishable from the release-metadata chips
+ * beside it (Album / Released …) — a provenance claim wearing the same pill
+ * as facts that carry no freshness meaning at all. It now has its own slot at
+ * the true right edge of the bar, ahead of the action buttons — the "top-right
+ * of the card" placement the finding asks for. `margin-left: auto` (not the
+ * parent's `space-between`) so the slot still sits at the far right even on a
+ * release with no metadata chips at all (chips left, this group right,
+ * regardless of which side is empty). */
+.rel-actionbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.rel-actionbar .page-head-actions { flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+/* The destructive is separated from the constructive pair, never sized up. */
+.rel-actionbar .page-head-actions .rel-danger-sep {
+  align-self: stretch;
+  width: 1px;
+  background: var(--hairline);
+  margin: 0 var(--space-1);
+}
+
+.mpt-leg-dot { width: 8px; height: 8px; border-radius: var(--r-pill); }
+/* A189: the legend states the denominator its percentages are shares of, so it
+ * cannot be read against the header's decided-only rate. Set in the same
+ * kicker register as the status words, one shade quieter. */
+.mpt-leg-h {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--text-3);
+  align-self: center;
+}
+
+/* ---- A194: one missing-artwork treatment on this screen -----------------
+ * The card's placeholder is now the rail's own `no art` mark rather than a
+ * three-letter monogram tile. Same box, same geometry; the fill states the
+ * absence instead of imitating a cover. */
+.mc-cover--none {
+  font-size: var(--fs-kicker);
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--text-3);
+  background: var(--sf-sunken);
+  border: 1px solid var(--rule-faint);
+}
+
+/* ============ U2.4 · THE DENSE CATALOG LISTING (`compact` mode) ============
+ * The workbench's own compact form (screens/music/catalog-compact.js). It
+ * REPLACES the verbatim legacy Discography releases table the compact branch
+ * used to re-mount (`.disc-head`/`.disc-row`, 20-discography.css) — see that
+ * module's header for the audit finding and the equivalence ledger.
+ *
+ * Same seven-track grid at every row variant (plain / group / member / pick),
+ * so a row can never shift its columns as the mode changes. Theme tokens only. */
+/* WAVE-4 GATE FOLLOW-UP · THE LISTING MAY NOT PUSH ITS PANE SIDEWAYS.
+ *
+ * REPORTED: `.mus-detail` clientW 590 / scrollW 592, painting a horizontal
+ * scrollbar under this list, attributed to these two 1px borders.
+ *
+ * MEASURED, and the attribution does not hold: `* { box-sizing: border-box }`
+ * (00-base.css:22) already puts both borders inside the used width, and this
+ * box renders offsetWidth == the pane's clientWidth exactly. Rendering the
+ * real view in the real chassis and sweeping the pane across 321 widths from
+ * 550px to 630px in 0.25px steps — with the coverage strip, the source-mix
+ * bar, select mode and an expanded group all present — produced ZERO widths at
+ * which the pane scrolls horizontally. The 2px has a cause this pass could not
+ * reproduce; it is not the border arithmetic here.
+ *
+ * What IS real, and is what these two declarations close, is the mechanism by
+ * which this listing COULD push the pane. `.mus-body` is already a flex column
+ * in the pitching scope (22-music-pitch.css), and a flex item's automatic
+ * minimum size is its content's min-content width — for this grid that is the
+ * fixed tracks (320) + the title floor (160) + gaps (72) + row padding (24) +
+ * borders (2) = 578px. In any flex or grid parent, a pane narrower than that
+ * would be pushed sideways by the shortfall rather than the listing clipping
+ * inside its own box. `min-width: 0` is what refuses that, and it costs
+ * nothing in the block-in-block chain the catalog uses today. `max-width: 100%`
+ * states the same intent for the containing-block case.
+ *
+ * Neither line HIDES anything: what happens inside this box is still governed
+ * by its own `overflow: hidden` below, unchanged. */
+.mus-clist {
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+/* WAVE-4 LIVE-QA (bug 2) — ONE DECLARATION IS NOT ONE GRID.
+ *
+ * The head and the rows have always shared this rule, and the block comment
+ * above read that as sharing a grid. They do not: `.mus-clist-head` and every
+ * `.mus-crow` are SEPARATE grid containers (the rows sit inside
+ * `.mus-clist-rows`), so a CONTENT-SIZED track resolves independently in each
+ * one against its own children. The sixth track was `auto`: in the head it
+ * sized to the word "Sources" (46px), in a row to six 16px brand glyphs at a
+ * 3px gap (111px). The `minmax(0, 1fr)` title track then absorbed the
+ * difference in opposite directions — measured live at a 492px pane, head
+ * tracks came out 22/130/88/92/96/46/18 against rows 22/65/88/92/96/111/18,
+ * i.e. every label stood ~65px right of the data it named.
+ *
+ * MECHANISM CHOSEN: make every track except the single `1fr` a FIXED length,
+ * in the one rule both containers already share. A fixed track cannot vary by
+ * container, and the lone `1fr` resolves to `contentWidth - sum(fixed) -
+ * gaps`, which is identical in two containers of identical width — so the two
+ * grids agree by arithmetic rather than by hope. Subgrid was the alternative
+ * and was rejected: `.mus-crow--member` carries a `padding-left` indent, and a
+ * subgrid's own padding is taken out of its FIRST TRACK rather than shifting
+ * the row, which would have squeezed the 22px artwork mark instead of
+ * indenting the member.
+ *
+ * ── WAVE-4 GATE FOLLOW-UP · THE TITLE TRACK IS THE PRODUCT ─────────────────
+ *
+ * The alignment fix above was correct and left the real complaint standing: it
+ * kept the fixed tracks at the widths they had been given when the header's
+ * phantom `auto` was quietly donating 65px to the title, so the title track
+ * resolved to 64px and EVERY release title ellipsised. Measured live in the
+ * real chassis at the pane width the gate uses (`.mus-detail` clientW 590):
+ * tracks 22/64/88/92/96/112/18, 7 of 7 titles truncated. A 64px title column
+ * is not a dense listing; it is a column of "The Ove…".
+ *
+ * The width was recovered from the FIXED tracks, and every new number below is
+ * the widest string that track can actually be asked to hold, measured in the
+ * shipped fonts through the shipped classes (max-content probes, Electron,
+ * light mode). It is never a guess and never a round number chosen for looks:
+ *
+ *   22px  mark      the artwork chip's own fixed size. Unchanged.
+ *   1fr   title     floor 160px; resolves to 172px at a 590px pane (was 64).
+ *   68px  total     widest real total "1,284,367" = 64.81px; head "TOTAL"
+ *                   = 32.79px. `.mus-ctot` gains an ellipsis guard below so a
+ *                   speculative eight-figure total ("12,345,678" = 72.00px)
+ *                   degrades instead of overlapping its neighbour.
+ *   64px  this week widest is the SIGNED pill variant "−180,241" = 61.93px
+ *                   (the percentage variant "−12.3%" is 50.64px and the mono
+ *                   sub-line "−180,241" is 52.81px); head "THIS WEEK" = 59.00px.
+ *   64px  trend     the sparkline is EMITTED at this width — catalog-compact
+ *                   .js's `_spark` steps w:96 -> w:64, which is the narrowest
+ *                   sparkline this renderer already draws, not a new size.
+ *                   Head "TREND" = 32.79px.
+ *   84px  sources   six platform glyphs at 12px on a 2px gap = 82px (was 16px
+ *                   on a 3px gap = 111px). 12px is an existing brand-glyph
+ *                   size in this renderer, so no glyph is drawn at a size the
+ *                   product has not already shipped, and no source is dropped
+ *                   or clipped to buy the width. Head "SOURCES" = 45.90px.
+ *   18px  chevron   the affordance's own fixed size. Unchanged.
+ *
+ * 20 + 28 + 32 + 28 = 108px recovered, all of it into the title.
+ *
+ * WHY THE FLOOR IS `minmax(160px, 1fr)` AND NOT `minmax(0, 1fr)`. A bare 1fr
+ * is what let this happen: the title silently absorbed every future fixed-track
+ * increase until it hit zero. The floor makes that a visible overflow instead
+ * of an invisible collapse. It binds only below a ~570px pane — and below that
+ * the row ALREADY overflowed before this change (the old fixed budget of 428px
+ * needed a 706px pane just to give the title one pixel), so the floor does not
+ * introduce clipping, it changes WHAT clips: the trailing chevron and source
+ * glyphs rather than every title on the screen. `.mus-clist`'s `overflow:
+ * hidden` is what makes either outcome silent, and titles are the column worth
+ * keeping.
+ *
+ * `.mus-csrc` keeps `min-width: 0; overflow: hidden` so a seventh streaming
+ * source clips deterministically instead of re-inflating one container's track
+ * and reopening the alignment bug above.
+ *
+ * Pinned by tests/music-compact-track-sharing.test.js — head and row track
+ * lists must be identical AND free of content-sized tracks, in the browse
+ * rule and in the select-mode 8-track variant alike. */
+.mus-clist-head,
+.mus-crow {
+  display: grid;
+  /* 2026-09-25 optimize-16 w2a1 (u24): 7 days · 7 days before · all time ·
+     a usual week — fixed tracks, the title takes the rest (still no
+     content-sized track, tests/music-compact-track-sharing.test.js). */
+  grid-template-columns: 28px minmax(200px, 1fr) 104px 108px 120px 136px 18px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+.mus-clist-head {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--rule-faint);
+}
+.mus-clist-head > span { white-space: nowrap; min-width: 0; }
+.mus-clist-head-t { display: inline-flex; align-items: center; gap: var(--space-1); }
+.mus-cnum {
+  text-align: right;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.mus-cnum--2 { color: var(--text-2); }
+.mus-cpart { display: block; font-size: var(--fs-meta); color: var(--text-3); }
+.mus-cdash { color: var(--text-3); }
+.mus-clist-head .tar { text-align: right; }
+.mus-clist-rows > * + * { border-top: 1px solid var(--rule-faint); }
+
+/* U4.1a LEDGER — "compact header misalignment + tall first row", diagnosed.
+ *
+ * The header and the rows really do share one seven-track grid, as the block
+ * comment above promises — in BROWSE mode. In SELECT mode `_pickRow()`
+ * (catalog-compact.js:150) prepends a `.mus-cpick` checkbox to the six cells
+ * `_cells()` already emits, so the row hands EIGHT children to a seven-column
+ * grid. Column 8 wrapped onto an implicit second grid row, which is both
+ * reported symptoms at once: every cell reads one column left of its header,
+ * and the row doubles in height because it is now literally two rows.
+ *
+ * `_inertGroupRow()` (catalog-compact.js:156) has no checkbox — an album can't
+ * be grouped again — so in the same mode it hands over SEVEN. The two row kinds
+ * therefore disagreed with each other as well as with the header.
+ *
+ * The fix is one eight-track grid for select mode (the checkbox is 14px, so the
+ * track is 14px), the header emitting its matching leading spacer cell, and the
+ * inert row starting in column 2 rather than growing a decorative empty cell it
+ * would then have to hide from AT. Browse mode is byte-for-byte unchanged. */
+.mus-clist.is-selecting .mus-clist-head,
+.mus-clist.is-selecting .mus-crow {
+  /* Wave-4 bug 2: same eight tracks, same no-content-sized-track law — the
+     leading 14px checkbox slot in front of the browse list, verbatim. */
+  grid-template-columns: 14px 28px minmax(200px, 1fr) 104px 108px 120px 136px 18px;
+}
+.mus-clist.is-selecting .mus-crow--inert > *:first-child { grid-column: 2; }
+
+.mus-crow {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mus-crow:hover { background: var(--sf-sunken); }
+.mus-crow--inert { cursor: default; opacity: 0.55; }
+
+.mus-cmark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  background-size: cover;
+  background-position: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mus-cmark--none {
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  background: var(--sf-sunken);
+  border: 1px solid var(--rule-faint);
+}
+
+.mus-ctitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.mus-ctitle-t {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mus-cmeta {
+  flex-basis: 100%;
+  min-width: 0;
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+/* One line, always: the full breakdown is in the title tooltip and the row's name. */
+.mus-cmeta.mus-cbd { display: flex; gap: var(--space-1); white-space: nowrap; overflow: hidden; }
+.mus-cbd-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mus-cbd-miss { flex: none; }
+.mus-cchev { color: var(--text-3); display: inline-flex; }
+
+.mus-cpick {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-text-small, var(--text-1));
+}
+.mus-crow--pick.is-picked .mus-cpick { border-color: var(--accent); }
+
+/* Select mode's floating bar, in the listing's own grammar (replaces
+ * `.disc-group-bar`, retired with the legacy table). */
+.mus-cgbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--rule);
+  background: var(--sf-sunken);
+}
+.mus-cgbar-k,
+.mus-cgbar-n { font-size: var(--fs-label); color: var(--text-2); }
+.mus-cgbar-type { display: inline-flex; gap: 2px; }
+.mus-cgbar-tb {
+  font: inherit;
+  font-size: var(--fs-label);
+  padding: 3px var(--space-2);
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-sm);
+  background: var(--sf-raised);
+  color: var(--text-2);
+  cursor: pointer;
+}
+.mus-cgbar-tb.is-on { border-color: var(--accent); color: var(--text-1); }
+.mus-cgbar-name {
+  font: inherit;
+  font-size: var(--fs-label);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-sm);
+  background: var(--sf-raised);
+  color: var(--text-1);
+  min-width: 180px;
+}
+.mus-cgbar-err { flex-basis: 100%; font-size: var(--fs-label); color: var(--bad); }
+
+/* The shared catalog toolbar's right cluster (count + sort). Both view modes
+ * render the identical toolbar now, so the count sits with the sort control
+ * rather than inside a section header only one of the two modes had. */
+.mc-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.mc-toolbar-n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp, 11px);
+  color: var(--text-3);
+}
+
+/* ============ U2.4 · THE PITCHING SCOPE SWITCH (owner gate G4) ============
+ * One scope at a time. The rail is `.segmented`'s own geometry; this rule owns
+ * only the stack and the disabled segment's visible reason (absence.js's
+ * `absence-act-why` idiom — the reason is on the surface, never in a `title`
+ * alone). */
+.mus-scope {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.mus-scope-why {
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  max-width: 62ch;
+}
+
+/* U2.4: the third pane's tracklist rows became drill-in links carrying the
+ * retired dossier members card's per-track total and weekly delta. */
+.mrp-tr--link { text-decoration: none; color: inherit; cursor: pointer; }
+.mrp-tr--link:hover { background: var(--sf-sunken); }
+.mrp-tr-v { margin-left: auto; }
+.mrp-tr-d { font-size: var(--fs-meta); }

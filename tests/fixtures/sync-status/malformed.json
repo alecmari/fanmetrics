@@ -1,0 +1,9 @@
+{
+  "_comment": "Wrong types throughout — every field must degrade honestly, never throw, never fabricate freshness.",
+  "connection": 12345,
+  "lastAppliedCursor": { "not": "a string" },
+  "lastSyncAt": "not-a-real-timestamp",
+  "catchUp": "not-an-object",
+  "publishers": "not-an-array",
+  "lastError": ["also", "not", "a", "string"]
+}

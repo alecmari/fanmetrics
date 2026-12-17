@@ -1,0 +1,39 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/aux-rest-program-summary--rest-program-summary-144773ff",
+  "platform": "pandora",
+  "family": "aux-rest-program-summary",
+  "role": null,
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 147,
+    "recordedAtMs": 1786936062472,
+    "recordedAt": "2026-08-17T03:07:42.472Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/program/summary",
+    "urlTemplate": "amp.pandora.com/rest/program/summary",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/home",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 770,
+    "serializedBytes": 123,
+    "recorderTruncated": false
+  },
+  "variant": "rest-program-summary",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "favoriteProgramsCount": 0,
+    "liveProgramsCount": 0,
+    "scheduledProgramsCount": 0,
+    "draftProgramsCount": 0,
+    "editedProgramsCount": 0
+  }
+}

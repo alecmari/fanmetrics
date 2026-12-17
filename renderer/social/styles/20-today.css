@@ -1,0 +1,1175 @@
+/*
+ * 20-today.css — V5 Today (the daily briefing surface, docs/v5-redesign).
+ *
+ * Tokens ONLY — no hardcoded hex/rgb. Signal palette via --accent; radii are
+ * the 6/10/12 trio (--radius-control / --radius-region / --radius-overlay); data values are
+ * Hanken (--font-sans) with tabular-nums at every size (incl. hero numerals),
+ * meta/labels/timestamps are JetBrains Mono (--font-mono), and the ONE narrative
+ * anchor is Fraunces (--font-display). No static card shadows, no hover lift,
+ * no ambient accent rails, static skeletons (no shimmer). Both light and dark
+ * inherit automatically from the theme.js inline token writes — this file never
+ * overrides a token, only consumes var(--…).
+ */
+
+/* `.tdy-sk-grid`/`.tdy-sk-block` retired with the stacked three-section body:
+   the sub-tab skeleton mirrors ONE section (masthead + row list), so the
+   card-grid block geometry no longer has a real layout to stand in for. */
+
+/* The Trace grid reflows by content, not viewport: the 840px measure is
+   constant across 1280/1024, so auto-fill keeps a stable column count at both
+   and only drops columns when the measure itself shrinks on a truly narrow
+   window. No viewport media query is needed (a width-keyed one would wrongly
+   pack MORE columns as the window narrows). */
+
+/* ═════════════════════════════════════════════════════════════════════════
+   U-20 · THE BOARD MECHANIC
+   Ported from TODAY-REFINED.html:238-560 (grid, card chrome, edit chrome,
+   drag treatment, dock, cfg sheet, alarm rail, artist switcher).
+   Every colour, radius, duration and easing reads a manifested token; nothing
+   below declares a value of its own.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* FR-13 · the content-width cap. TODAY-REFINED.html:179-180 verbatim:
+   `#main { padding:22px 30px 96px; } #main .inner { max-width:1180px; margin:0 auto; }`
+   — every board measurement in this file (chartGeom's 520x138 viewBox, the
+   1180px comments at 22-today-w1.css:57/169, the dock's 320px column) is
+   authored assuming this cap. Without it the board stretches to the full
+   shell width on a wide screen: `.wcard`s grow past their authored
+   proportions, and a `.chart{width:100%;height:auto}` fixed-aspect SVG
+   (metric-chart, follower-mix, etc.) grows taller in lockstep — tall enough,
+   at full-viewport widths, to push a widget's legend/tail rows past the
+   `.wbody{overflow:hidden}` boundary and off the rendered card entirely.
+   Verified live: at a 1990px content width the Trends widget's 6-row
+   `.clegend` measured fully below `.wbody`'s clipped bottom edge before this
+   rule existed, and inside it after. */
+/* ── B103 (POLISH ITER-1, L04) · THE CAP BECOMES A COLUMN LADDER ───────────
+   Measured before: `gridTemplateColumns` was `281.5px ×4` and the board box
+   1180px at 1440, 1920 AND 2000; the page margins grew 125/125 → 365/375 →
+   405/415 and `scrollHeight` stayed 2111 at every width. A 2000px window spent
+   820px (41%) on margin and showed no additional content — DESIGN-STANDARD §3
+   ("no orphan max-width caps… wide windows get more content, not more
+   margin"). Elevation past the mockup floor, recorded (FR-P4): the mockup
+   carries the same 1180px cap.
+
+   WHAT DID NOT CHANGE, deliberately: the COLUMN MODULE. Every measurement the
+   paragraph above this one warns about (chartGeom's 520x138 viewBox, the 1180px
+   comments at 22-today-w1.css:57/169) is authored against a ~281.5px column,
+   and widening the column is exactly the failure that clipped the Trends
+   legend. So the page's cap is now a STEPPED LADDER of whole columns and the
+   tracks stay `minmax(0, var(--wcol))` — a wider window buys MORE COLUMNS at
+   the authored width, never wider cards. Each step is N·281.5 + (N−1)·18, so
+   `#kickrow`, `.rail` and the card grid keep one shared edge at every step
+   (§3, "left edges of sibling sections align").
+
+     < 1800   4 columns   1180px    (identical to the pre-lane board)
+     ≥ 1800   6 columns   1779px
+     ≥ 2800   8 columns   2378px    (1.6 W3)
+     ≥ 3400  10 columns   2977px    (1.6 W3)
+
+   THE STEPS ARE EVEN. The board's size grammar is 1x1 / 1x2 / 2x1 / 2x2 / row,
+   so an odd column count strands a column: a first pass allowed 5 and produced
+   a permanently empty third column in edit mode at 1440. 1 / 2 / 4 / 6, and
+   pack.js's colsNow steps down by two.
+
+   `pack.js`'s `colsNow()` mirrors this ladder from the viewport AND clamps it
+   against the board's own measured width, so the dock's 320px column (which no
+   media query can see) still narrows the count, and a media-query/JS
+   disagreement at a boundary self-corrects downward rather than shipping a
+   grid whose track count the packer did not place for. */
+.board-page {
+  display: flex; flex-direction: column; min-width: 0; margin: 0 auto;
+  /* the authored column module and gutter — read by `.board` below and
+     mirrored, with its derivation, in pack.js's COL_IDEAL/COL_GAP */
+  --wcol: 281.5px;
+  --wgap: 18px;
+  max-width: 1180px;
+  /* 1.6 W3 — the Today container: the brief's wide arrangement is a
+     container query on this box (`today`, 22-today-brief.css), so an open
+     Journal/sidebar narrows it honestly. `width: 100%` keeps the box filling
+     its cap now that inline-size containment stops it sizing from content. */
+  width: 100%;
+  container: today / inline-size;
+}
+@media (min-width: 1800px) { .board-page { max-width: 1779px; } }
+/* 1.6 W3 — the ladder grows two more even rungs for a 32" display (owner
+   2026-09-25: wide screens must ADD CONTENT, not bigger boxes). Each cap is
+   still N whole columns at the authored module (8·281.5 + 7·18, 10·281.5 +
+   9·18) and is mirrored by pack.js's colsNow(). These stay VIEWPORT queries
+   on purpose: they are the page's column count, which the packer computes
+   from the same viewport width. The rungs start where the shell's content box
+   can hold the whole cap, so 2560 is unchanged. */
+@media (min-width: 2800px) { .board-page { max-width: 2378px; } }
+@media (min-width: 3400px) { .board-page { max-width: 2977px; } }
+
+#statuspills { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.spill { font-family: var(--font-mono); font-size: var(--fs-stamp); letter-spacing: normal; border: 1px solid var(--rule); border-radius: var(--r-pill);
+  padding: 4px 11px; color: var(--text-2); cursor: pointer; background: var(--sf-raised);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.spill:hover { border-color: var(--text); color: var(--text); }
+.spill .gl { font-size: var(--fs-meta); line-height: 1; }
+/* RES-A (B124(c)): 10px glyph -> the small-text ink. Was 5.53:1 / 6.82:1. */
+.spill.ok .gl { color: var(--accent-text-small); }
+/* B114: border/glyph used raw `--warn` (oklch 64%L light / 80%L dark) against
+   this pill's own `--sf-raised` card surface, measuring under the 3:1
+   non-text minimum. `--warn-ink` is the same hue's text-safe ink (already
+   defined for both modes, see 00-base.css) and reads with real contrast
+   against a neutral card in both themes, same as the pill's own text. */
+.spill.adv { border-color: var(--warn-ink); color: var(--warn-ink); }
+.spill.adv .gl { color: var(--warn-ink); }
+.spill .i { color: var(--text-3); font-size: var(--fs-meta); }
+.spill:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+
+/* ── the alarm rail — OUTSIDE the grid, non-removable ──────────────────────
+   Dormant on a healthy board: it renders a full-width band ONLY for an actual
+   integrity incident, the unplaced-alarm guard, or the ungraded-tier statement.
+   Three EXPLICIT columns. Every child is column-pinned: an auto-placed grid
+   with mixed definite/indefinite rows places the definite ones first and
+   shuffles the copy into the action column. */
+.rail { display: grid; gap: 10px; margin: 0 0 18px; }
+.rail:empty { display: none; margin: 0; }
+.alarm { border-radius: var(--r-md); padding: 12px 15px; display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto; gap: 13px; align-items: center; }
+/* ── B104 (POLISH ITER-1, L04) · THE RAIL'S PROSE IS PROSE ─────────────────
+   Measured before: the explanatory paragraph was JetBrains Mono 10px/16px
+   running the full 1180px rail — x=273→1243, ~152 characters on one line —
+   while its OWN lead sentence one line above was Hanken Grotesk 13.5px. Two
+   faces for two paragraphs of one message, and 2.1× the measure cap.
+   DESIGN-STANDARD §4 ("JetBrains Mono: numerals, provenance stamps, kickers")
+   and §3 ("~72ch cap on prose blocks").
+   The kicker keeps the mono face — that is what §4 reserves it for — and both
+   paragraphs now step the L01 ladder instead of carrying px literals. */
+.alarm .atag { grid-column: 1; font-family: var(--font-mono);
+  font-size: var(--fs-kicker); line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker); letter-spacing: var(--tr-kicker); border-radius: var(--r-pill);
+  padding: 3px 10px; white-space: nowrap; }
+.alarm .acon { grid-column: 2; min-width: 0; }
+.alarm .at { font-family: var(--font-sans); font-size: var(--fs-body);
+  font-weight: 600; line-height: 1.35; letter-spacing: var(--tr-body);
+  max-width: 72ch; }
+.alarm .ad { font-family: var(--font-sans); font-size: var(--fs-body);
+  font-weight: var(--fw-body); letter-spacing: var(--tr-body);
+  line-height: var(--lh-body); color: var(--text-2); margin-top: 4px;
+  max-width: 72ch; }
+.alarm .aact { grid-column: 3; justify-self: end; }
+.alarm.ok { background: var(--sf-raised); border: 1px solid var(--rule-faint); }
+.alarm.ok .atag { background: var(--accent-sf); color: var(--accent-text); }
+.alarm.bad { background: var(--bad-sf); border: 1px solid var(--bad); }
+.alarm.bad .atag { background: var(--bad-sf); color: var(--bad-ink); }
+.alarm.local { background: none; border: 1px dashed var(--rule-strong); }
+.alarm.local .atag { background: var(--sf-raised); color: var(--text-2);
+  border: 1px solid var(--rule-faint); }
+
+/* ── the grid ──────────────────────────────────────────────────────────────
+   C2 · FIXED ROWS. A row is 168px and nothing negotiates with it.
+   `minmax(168px,auto)` let any widget that overran its budget push its whole
+   grid row taller — the mechanism behind every ROW_INFLATION defect: one
+   over-budget card silently re-sized its neighbours. The row is now a hard
+   168px, the card is a hard box, and a template that cannot fill it honestly
+   loses that size in `sizes[]` instead.
+   Column placement is EXPLICIT, computed by pack() — not grid-auto-flow:dense
+   — so empty slots and keyboard row-moves are known quantities rather than
+   whatever the UA decided. */
+.board-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start;
+  transition: grid-template-columns var(--dur-slow) var(--ease); }
+.board-page.editing .board-wrap { grid-template-columns: minmax(0, 1fr) 320px; }
+/* B103: the track is capped at the authored module and the rack is centred in
+   whatever box it is given. In view mode the box IS N whole columns wide (the
+   ladder above), so centring is a no-op and the grid's edges are the page's
+   edges. In EDIT mode the dock takes 338px out of that box and the track cap
+   keeps every card at its authored width instead of squeezing four of them into
+   the remainder — `colsNow()` drops the count to fit. */
+.board { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, var(--wcol, 281.5px)));
+  justify-content: center;
+  grid-auto-rows: 168px; gap: var(--wgap, 18px); align-items: stretch; min-width: 0; }
+
+/* U4.2 LEDGER · ONE EMPTY RHYTHM. This block used to be its own dialect: a
+   DASHED border, CENTRED copy, and the explanation set in 10px MONO. Every one
+   of those three says something the state does not mean.
+
+     • A dashed box is the product's "provisional / not-yet-real" idiom; an
+       empty board is a real, correct, finished state.
+     • Mono at 10px is the FACT face (stamps, values, provenance). Setting a
+       sentence of prose in it makes an explanation look like a debug readout.
+     • Centred copy in a tall card is what produced the measured dead space
+       (~140px on the short board, ~200px on the tall one): the text floats in
+       the middle of a box sized for widgets, so the eye crosses a void to
+       reach two lines of type.
+
+   It now uses the SHARED absence rhythm (components/absence.js + 11-absence
+   .css `.nodata .nt` / `.nm`): body face at the same two rungs, top-aligned,
+   reading-measure copy. Only the ENVELOPE stays local, because a board cell
+   is a board cell — the dashed rule becomes the same quiet hairline every
+   other resting surface uses.
+
+   U6.4 · AND IT SITS ON A PLATE. The rhythm was right and the SURFACE was
+   missing: the envelope drew a hairline and a corner around a box with no
+   fill, so the prose read directly on the animated backdrop — the owner's
+   second named exemplar, and B151's law ("the content plane is a surface,
+   never the backdrop"). The markup now wears the shared `.absence-plate`
+   (11-absence.css), which supplies the `--sf-raised` fill and the same
+   hairline; this rule keeps only the metrics that are local to a board cell.
+   The border/radius are left declared here as well, byte-identical to the
+   shared class's own, so the envelope is never edgeless if a caller drops the
+   class. */
+.board-empty { border: 1px solid var(--rule-faint); border-radius: var(--r-md);
+  background: var(--sf-raised); padding: 28px 24px; text-align: left; }
+
+/* CSS DEFERRAL NOTE (partial edit, css:build not run this pass — see the
+   handoff's own instruction): this rule lives in the SOURCE partial only.
+   `styles.css` (the generated bundle every route actually loads) will not
+   carry it until `npm run build:css` runs; someone must run that build
+   before this reaches a live render.
+
+   `.wparked` — THE AVAILABILITY-GATED BOARD POLICY'S parked strip
+   (board.js §2c, `parkedStripHTML`). It wears the shared `.wcard` chrome
+   (same background/border/radius/padding as every other card — nothing
+   below repeats those) and adds only what is specific to a chip row of
+   unanswered widget names. */
+.wparked .parked-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.wparked .parked-chip { display: inline-flex; align-items: baseline; gap: 5px;
+  font-family: var(--font-body); font-size: 12px; font-weight: 600;
+  line-height: 1.3; color: var(--text-2); background: var(--sf-raised-2);
+  border: 1px solid var(--rule-faint); border-radius: var(--r-pill);
+  padding: 3px 10px; }
+/* Item 2.6 fix — a failed read (`entry.phase === 'error'`) gets its own chip
+   tone, distinct from an ordinary still-loading chip, plus a short escaped
+   reason (`.parked-chip-reason`) so a real failure (e.g. SQLITE_BUSY) is
+   never indistinguishable from "still in flight" once pooled into this strip. */
+.wparked .parked-chip--failed { color: var(--bad);
+  border-color: var(--bad); background: var(--sf-raised-2); }
+.wparked .parked-chip-reason { font-weight: 400; color: var(--text-3); font-size: var(--fs-meta); }
+.wparked .nm { font-family: var(--font-body); font-size: var(--fs-meta); font-weight: 400;
+  line-height: 1.5; color: var(--text-3); max-width: var(--measure-working); }
+
+/* W1 · WIDGET CARD CHROME — three forks (hairline / bare / tinted), ONE
+   GLOBAL SWITCH, never per-widget styling. The fork is set on the board and
+   MIRRORED onto every live tray preview, so the gallery shows each widget in
+   the chrome it will actually land in. */
+/* optimize-16 · U14: padding on the space ladder (was 19/21/20 raw px). */
+.wcard { position: relative; border-radius: var(--r-md); padding: var(--space-4) var(--space-5);
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--sf-raised); border: 1px solid var(--rule-faint); }
+.board[data-chrome="bare"] .wcard,
+.tprev[data-chrome="bare"] .wcard { background: none; border-color: transparent;
+  padding-left: 2px; padding-right: 2px; }
+.board[data-chrome="tinted"] .wcard,
+.tprev[data-chrome="tinted"] .wcard { background: var(--sf-raised-2); border-color: var(--rule); }
+/* Ratified laws, restated as CSS: no static shadow, no hover lift, no accent
+   rail. The only shadow in this block is on the drag clone, which is not a
+   resting state. */
+.wcard:hover { box-shadow: none; transform: none; }
+
+/* 1.9 Plan D, Today Task 1 · THE FRAME IS A KIT TRAY HOLDING ONE RAISED CARD.
+   The `.wcard` section stays as the grid slot, the drag handle's anchor and
+   the identity carrier (`data-wid`, the grid placement and the edit chrome all
+   live on it), so it draws no surface of its own once it holds a tray: the
+   tray is the recessed plane (label and head-right) and its card the raised
+   one. The dock's previews and the drag clone keep the plain `.wcard` chrome
+   above (they hold no tray). The board's three chrome forks now act on the
+   card face. The tray and card padding come down a step so a widget's body
+   keeps close to the room its fixed-height box gave it before. */
+.wcard:has(> .kit-tray) { background: none; border-color: transparent; padding: 0;
+  border-radius: var(--r-tray); }
+.wcard > .kit-tray { flex: 1 1 auto; min-height: 0; padding: var(--tray-pad); }
+.wcard > .kit-tray > .kit-tray__head { min-height: var(--ctl-h-sm); }
+.wcard .kit-tray__body { min-height: 0; flex: 1 1 auto; }
+.wcard .wcardface { display: flex; flex-direction: column; min-height: 0;
+  padding: var(--space-2) var(--space-3); }
+.board[data-chrome="bare"] .wcard .wcardface:not(.kit-card--inv) { background: none; box-shadow: none; }
+.board[data-chrome="tinted"] .wcard .wcardface:not(.kit-card--inv) { background: var(--sf-raised-2); }
+.wcard .wsub { margin-bottom: var(--space-1); }
+.wcard .wfail-face, .wcard .wload { min-width: 0; }
+.wcard .wfail-face .kit-banner { min-width: 0; }
+
+/* Title block and freshness stamp share one baseline row while there is room
+   for both. At 1x1 the card is ~240px of content and the stamp is ~110px of
+   it, which would squeeze a long title into a four-line stack — so the row
+   wraps and the stamp drops to its own line instead. */
+.wcard .whead { display: flex; align-items: baseline; justify-content: space-between;
+  gap: 4px 10px; flex-wrap: wrap; }
+.wcard .whead > div:first-child { flex: 1 1 160px; min-width: 0; }
+/* 2026-09-24 optimize-16 Layout F: the wrap above was sized for a ~110px text
+   stamp. The cluster is only the ⓘ now, so at 1x1 the wrap dropped a lone ⓘ
+   onto its own line and cost the body ~24px — measured cutting the Streams
+   delta pill, the Risers track, the Tasks hint and the Milestones sentence.
+   At 1x1 the head stays one row; the hover-only source hint (the card itself
+   opens the source) leaves the 1x1 head so the ⓘ never has to wrap. */
+.wcard[data-size="1x1"] .whead { flex-wrap: nowrap; }
+.wcard[data-size="1x1"] .whead > div:first-child { flex: 1 1 0; }
+.wcard[data-size="1x1"] .whead .wsrc { display: none; }
+/* The display face for a page title lives only in `pageTitle`; a widget title is a plain label. */
+/* optimize-16 · U14: the title is a QUIET LABEL now (Apple widget anatomy):
+   Hanken semibold, plain case, secondary ink. The figure below it is the hero. */
+.wcard .wtitle { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-body);
+  line-height: var(--lh-label); color: var(--text-2); min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── B102 (POLISH ITER-1, L04) · THE STAMP IS TERTIARY AGAIN ───────────────
+   Measured before: every one of the 14 card stamps computed to JetBrains Mono
+   14px/0.98px uppercase — the same cap height as the 15.5px Fraunces title
+   beside it, so "AS OF 2026-08-18" competed with "Digest" on every card.
+   DESIGN-STANDARD §4 (label ladder: primary → secondary → tertiary, "three
+   levels max"; "hierarchy is a matched set") and §10 (stamp craft is graded on
+   register and consistency).
+
+   ROOT CAUSE, not a size preference: `11-chips.css`'s canonical `.stm` block
+   sets `font-size: 9px`, but the `button.stm` rule two declarations below it
+   sets `font: inherit` — the shorthand RESETS font-size, and it is the more
+   specific selector. Every board stamp is a `<button>` (it carries the ⓘ that
+   opens the method note), so all 14 inherited the card's 14px body step while
+   the handful of `<span>` stamps kept 9px. The board states its own step here
+   rather than editing the shared chips partial, which is another lane's file.
+
+   THE STEP IS THE LADDER'S, NOT THE MOCKUP'S. TODAY-REFINED.html measures 9px;
+   L01's ladder puts the mono FACT floor at `--fs-stamp` (11px) because a stamp
+   carries a date and B301 found 45% of live text under 10px. 11px is a
+   RECORDED ELEVATION over the 9px floor (FR-P4) and still restores the
+   hierarchy: 16px Fraunces title over an 11px mono tertiary, nothing between.
+   Scoped to `.wcard .whead` so the tray preview's head cannot drift from the
+   board's — one head builder, one head register. */
+.wcard .whead .stm {
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  font-weight: var(--fw-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text-3);
+}
+.wcard .whead .stm .stm__i { font-size: inherit; }
+
+/* B121 · the deep-link chip is reveal-on-hover (11-chips.css). A pointer-only
+   reveal is not a rule, it is half of one: the same card is reachable by
+   keyboard and the chip stayed invisible there. One rule, both input modes. */
+.board .wcard:focus-within .wsrc { opacity: .75; }
+
+/* ── B111 (POLISH ITER-1, L04) · ONE PROVENANCE REGISTER PER CARD ──────────
+   Measured before: `team-integrity` printed THREE provenance strings — the head
+   stamp "roster · not a capture", plus the shared absence envelope's own foot
+   row "source not recorded" + "local · not a capture" — on a card whose entire
+   content is one sentence, and it was the only card on the board carrying a
+   second stamp register in a second location. "not a capture" was printed
+   twice. DESIGN-STANDARD §10 (the audit grades stamp PLACEMENT, register and
+   consistency) and §7 (one grammar per surface).
+   On this board the card HEAD is the provenance slot — all 14 cards use it —
+   so the envelope's foot row is suppressed inside a widget card. The one fact
+   the foot carried that the head does not (no source was recorded) is folded
+   into the card's ⓘ reason instead of a second register
+   (widgets/team-integrity.js). Outside the board the footer is untouched. */
+.board .wcard .wbody .absence-foot { display: none; }
+
+/* TYPED ABSENCE IS CENTRED IN ITS BOX — a presentation choice, NOT the fix for
+   B100. B100 (the row span itself) is PARKED, blocked; see the note below.
+
+   What this rule does: an absence sentence that cannot fill its card is centred
+   rather than pinned to the top of a blank field, which removes the "text
+   stranded above a void" reading. What it does NOT do: reclaim a single pixel.
+   The card is still `grid-auto-rows: 168px × span` tall and the blank area is
+   unchanged — centring only MOVES it, splitting one void below the text into
+   two half-voids above and below it.
+
+   MEASUREMENT HAZARD, stated so the next probe is not fooled: a trailing-ink
+   ("ink-bottom") probe reads this rule as a 32% → 15% improvement because half
+   the blank moved above the ink where that probe cannot see it. Measure typed
+   absence with deadTop + deadBot. Live, 1440/1920/2000/dark, all identical:
+   blank 790px of 3096px = 26%, worst card `notify-findings` 2x2 at 354px with
+   96px above and 96px below its ink = 46% fill.
+
+   WHY B100 IS PARKED RATHER THAN BUILT. Its prescribed mechanism is an
+   effective size of {w, h:1} when a widget's data envelope resolves to typed
+   absence, so the packer can refill the freed row. Absence is only knowable
+   from the async FR-7 envelope (`BOARD.wdata`), and the two places that pair it
+   with a size are `handlers.js` (`boardSnapshot` / `rerenderBoard`, which call
+   `pack(BOARD.items, cols)`) and `board.js` (`widgetHTML`, which writes the
+   grid-row span). Neither is writable by this lane, and `pack.js` cannot reach
+   the envelope on its own without breaking the purity contract its own header
+   states. A CSS-only span demotion is not a substitute: it shrinks the card but
+   leaves the vacated cell as a real hole, i.e. it trades in-card blank for an
+   inter-card dead band, which §3 forbids outright. Nor can the row track
+   negotiate — see "C2 · FIXED ROWS" above, where `minmax(168px,auto)` is a
+   ratified defect (ROW_INFLATION), not an available option.
+
+   The remaining worst case is also a WIDTH problem, not a height one: the
+   full-width `row` Digest card holds one sentence at 1180×168 (1779×168 once
+   B103's six-column rung is in). Demoting its width is the same promotion /
+   demotion decision as B116, which is owner-gated. Hand B100 to whichever lane
+   owns `handlers.js` + `board.js`, together with B116 once ruled. */
+/* WAVE-4 LIVE-QA (bug 7) — THE SAME DEFECT U4.2 FIXED ONE LEVEL UP.
+   This rule centred an absence block inside a 168px-tall card, and the U4.2
+   ledger 130 lines above already ruled on exactly that shape for `.board-empty`:
+   "Centred copy in a tall card is what produced the measured dead space … the
+   text floats in the middle of a box sized for widgets, so the eye crosses a
+   void to reach two lines of type." That fix stopped at the empty BOARD and
+   left the empty CARD centred.
+
+   Measured live: the Alerts card's first line of copy began 122px below the
+   card's top edge, and Posts' began at 96px, against the 58px every card with
+   DATA shares (whead + wrule). The two absence cards differ from each other
+   only because their copy is different lengths — which is the tell that
+   centring, not either widget, is the cause.
+
+   Top-aligned, so an absence card starts its sentence on the same line a data
+   card starts its first row, and the two absence cards agree with each other.
+   The flex column stays: it is what keeps `.nodata`'s own block flow intact
+   inside a `flex: 1` body. */
+.board .wcard .wbody:has(> .nodata:only-child),
+.board .wcard .wbody:has(> .absence:only-child) {
+  display: flex; flex-direction: column; justify-content: flex-start;
+}
+
+/* B125 · absence in a display-numeral slot. A bare em-dash set in Fraunces
+   40px/700 gives "not read" the exact visual weight of a value (§10 typed
+   absence; §9 embellishment never in the data plane's legibility path), and
+   two of them side by side read as a pair of near-zeroes. The typed token
+   drops to the label register and lets the reason line under it carry the
+   fact. `.dnum`'s own numeral step (22-today-w1.css) is untouched. */
+
+/* optimize-16 · U14: no divider under the head — a widget is one surface.
+   The node stays (tests and the tray read the anatomy); it is spacing only. */
+.wcard .wrule { border-top: 0; margin: var(--space-3) 0 0; }
+/* The last guard, not the mechanism. Every per-size render budget is sized so
+   the body fits inside the fixed box on its own; this makes overgrowth
+   impossible to SHIP rather than merely unlikely. A clipped widget is a BUG
+   the gate hunts — this line only guarantees the bug cannot distort the rest
+   of the board while it exists. */
+.wcard .wbody { min-width: 0; flex: 1; overflow: hidden; }
+/* B115 FIX-ROUND RESIDUAL, scoped to the one widget that needs it — leaves the
+ * overgrowth guard above at its full strength for every other template.
+ * Top Movers' `.whyq` (ⓘ, inside `.mvn`, 22-today-w3.css) is padded to a
+ * >=24x24 hit box by a `::before` overlay (00-base.css), and `.mvn` itself
+ * was already widened from `overflow:hidden` to `overflow:clip` +
+ * `overflow-clip-margin:8px` there so that overlay isn't clipped by its own
+ * immediate parent. Live verification found a SECOND, tighter clip boundary:
+ * for the first `.mv` row (`.mv:first-of-type` has no top padding), `.mvn`'s
+ * own top edge sits flush against `.wbody`'s top edge (both measured at the
+ * identical y on a fresh rig profile), so the un-augmented `overflow:hidden`
+ * here reasserts the exact same clip a pixel above `.mvn`'s boundary — 0/4
+ * corners of the claimed padded box were reachable via elementFromPoint and
+ * a real click 6px above the glyph did not register (it fell through to
+ * `.wcard[data-src]`'s own click-to-navigate instead). Match the margin here
+ * for this template only, via its stable `data-tpl` (board.js), so no other
+ * widget's overgrowth guard is loosened. */
+.wcard[data-tpl="top-movers"] .wbody { overflow: clip; overflow-clip-margin: 8px; }
+.board-page:not(.editing) .board .wcard[data-src] { cursor: pointer; }
+.board-page:not(.editing) .board .wcard[data-src]:hover .wsrc { opacity: .75; }
+
+/* empty slots — visible only in edit mode; they are real drop targets.
+   2026-09-27 optimize-16 edit-mode: restyled as the mock's faint dashed
+   guide (edit-mode.html `.cellguide`) so every free module in the grid reads
+   as a real, reachable slot while arranging — not just the ones a drag has
+   already opened up. Background drops to transparent (a filled sunken box
+   read as its own card); the dashed rule carries the "this is empty, and you
+   can drop here" statement on its own. */
+.slot { border-radius: var(--r-md); background: transparent;
+  border: 1px dashed var(--rule); opacity: .7;
+  display: flex; align-items: center; justify-content: center; }
+.slot span { font-family: var(--font-sans); font-size: var(--fs-meta); color: var(--text-3); }
+
+/* ── edit chrome on a widget ───────────────────────────────────────────────
+   Every rule is gated on BOTH `.editing` AND `.board`. The tray renders live
+   previews built from the same `.wcard` markup inside the dock, and a preview
+   must never grow a drag handle, a remove button, or the edit gutter — it is a
+   picture of the widget at rest, not an editable instance of it. */
+.wtools { display: none; }
+.board-page.editing .board .wcard { border-color: var(--rule-strong); padding-left: 38px; }
+.board-page.editing .board .wcard:has(> .kit-tray) { padding-left: 0; }
+.board-page.editing .board .wcard > .kit-tray > .kit-tray__head { padding-left: calc(var(--space-8) + var(--space-1)); padding-right: calc(var(--space-8) * 2); }
+.board-page.editing .board .wtools { display: flex; align-items: center; gap: 4px;
+  position: absolute; top: 7px; right: 8px; z-index: 2; }
+/* ── B113 (POLISH ITER-1, L04) · EDIT CHANGES AFFORDANCES, NEVER GEOMETRY ──
+   Measured before: entering edit mode reserved 124px of head width for the
+   ⚙ · SIZE · ✕ cluster, which pushed the stamp onto a second line on every
+   2-column card (head 22px → 44px) and shifted the body down 24px — and at
+   1x1/1x2 the head instead took a 26px top pad, moving the body down again.
+   Both are the same defect: a frequent, reversible mode toggle re-laying-out
+   the content underneath it. DESIGN-STANDARD §6 (spatial consistency; frequent
+   interactions get no added motion) and §7 (one grammar per surface).
+
+   THE SLOT IS RESERVED BY SUBSTITUTION, not by padding. `.wtools` is already an
+   absolute overlay pinned to the card's top-right; in edit mode the head's own
+   right-side cluster (source chip + stamp) yields that exact slot with
+   `visibility: hidden`, so it keeps occupying its space and the head keeps its
+   one-line height and its full measure. The card is already NOT a door in edit
+   mode (board.js drops `data-action="board-src"` and the source chip), so the
+   provenance stamp going quiet while a card is being ARRANGED rather than READ
+   is the same rule applied one element further — recorded elevation.
+   Head height and body top are now byte-identical across the toggle at every
+   size, which is what the rig re-measures. */
+.board-page.editing .board .whead { padding-right: 0; padding-top: 0; }
+/* The reserve is the SAME 124px the old `padding-right` reserved (⚙ · SIZE · ✕
+   plus gaps), so a stamp shorter than the tool row still holds the slot open.
+   At 1x1/1x2 the head already wraps the cluster onto its own line in VIEW mode
+   (see the `.whead` note above), so the reserve keeps edit mode on the same two
+   lines rather than inventing a third. `visibility: hidden` also takes the
+   stamp's ⓘ out of the tab order, which is correct: a card being arranged is
+   not a card being read. */
+/* optimize-16 · U14: the head cluster is now only the ⓘ (and, in view mode,
+   the source chip), so it can be absent — the tools' slot is reserved on the
+   title block instead. The title and subtitle are single ellipsized lines, so
+   the reserve truncates rather than wraps: the head height does not change. */
+.board-page.editing .board .whead .stm-cluster,
+.board-page.editing .board .kit-tray__actions .stm-cluster { display: none; }
+.board-page.editing .board .whead .wtitles { padding-right: calc(var(--space-8) * 2); }
+.board-page.editing .board .wgrab { display: flex; }
+
+/* DRAG DISCOVERABILITY, two affordances because the drag has two initiations.
+   The whole card is draggable after the 250ms hold, so the whole card carries
+   cursor:grab the moment edit mode is on — the desktop replacement for iOS
+   jiggle. The grip is the no-delay target. While a gesture is running the
+   cursor is grabbing WINDOW-WIDE, because the pointer is captured and
+   routinely travels outside the card that picked it up. */
+.board-page.editing .board .wcard { cursor: grab; }
+body.dragging, body.dragging .board .wcard { cursor: grabbing; }
+
+.wgrab { display: none; position: absolute; left: 7px; top: 7px; width: 24px; height: 24px;
+  align-items: center; justify-content: center; border: 1px solid transparent;
+  border-radius: var(--r-sm); background: none; color: var(--text-3);
+  font-size: var(--fs-meta); line-height: 1; touch-action: none; }
+.wgrab:hover { color: var(--text); border-color: var(--rule); background: var(--sf-raised-2); }
+.wgrab svg { display: block; }
+.wgrab:active { cursor: grabbing; }
+.wgrab:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.wtool { all: unset; width: 24px; height: 24px; display: flex; align-items: center;
+  justify-content: center; border: 1px solid var(--rule); border-radius: var(--r-sm);
+  background: var(--sf-raised); color: var(--text-2); font-family: var(--font-mono);
+  font-size: var(--fs-stamp); cursor: pointer;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.wtool:hover { color: var(--text); border-color: var(--text); }
+/* ── B126 (POLISH ITER-1, L08) · THE DESTRUCTIVE CONTROL SIGNALS ON FOCUS TOO
+   MEASURED: on all fourteen card heads the ✕ and the size chip drew as matching
+   24px outlined pills in the same neutral fill (b-data/dock-1440.json:
+   `boardCardsShowDelete: 14`, both sampled at `color oklch(.33 .0117 260)`,
+   `border oklch(.875 .0117 60)`). The hover rule above already answers §5's
+   colour-PLUS-glyph half — the glyph differs (✕ against "2X2"/"ROW") and the
+   hue is the danger hue — but it answered it for the POINTER only, and §5's
+   "never color-only" cuts both ways: a keyboard user arriving on the one
+   irreversible control on the board saw the same accent ring as the size
+   cycle. Focus now carries the same danger hue the pointer does.
+   The undo-versus-inline-confirmation half of B126 is OWNER-GATED and is not
+   decided here; this is the differentiation half only. */
+.wtool.size { width: auto; padding: 0 7px; letter-spacing: normal; }
+.wtool:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+
+/* 2026-09-27 optimize-16 edit-mode: the remove control, a macOS-style badge
+   riding the card's top-left corner (mock: edit-mode.html `.rm`) — a small
+   circle that sits ON the card's border rather than inside its head, so it
+   reads as "detach this" rather than as one tool among a cluster. Shown only
+   in edit mode, same gate as `.wtools`/`.wgrab`. */
+.wbadge-rm { display: none; }
+.board-page.editing .board .wbadge-rm { display: flex; align-items: center; justify-content: center;
+  position: absolute; top: -8px; left: -8px; width: 22px; height: 22px; z-index: 4;
+  border-radius: var(--r-pill); border: 1px solid var(--rule-strong);
+  background: var(--sf-overlay); color: var(--text-2); box-shadow: var(--shadow, var(--elev-2));
+  font-family: var(--font-sans); font-size: 15px; line-height: 1; font-weight: 600;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease); }
+.board-page.editing .board .wbadge-rm:hover,
+.board-page.editing .board .wbadge-rm:focus-visible { color: var(--bad-ink); border-color: var(--bad);
+  background: var(--bad-sf, var(--sf-overlay)); }
+.board-page.editing .board .wbadge-rm:focus-visible { outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off); }
+#dragwrap .wbadge-rm { display: none !important; }
+
+/* keyboard carry state (the GitHub-Projects modal move) */
+.wcard.carry { border-color: var(--accent) !important; box-shadow: inset 0 0 0 1px var(--accent); }
+.wcard.carry .wgrab { color: var(--accent-text); }
+
+/* ── W3 · DRAG TREATMENT ───────────────────────────────────────────────────
+   Atlassian PDND's preview anatomy and its two verbatim motion constants
+   (350ms drop-target highlight, 700ms post-drop flash), with four recorded
+   divergences: the source becomes a DASHED PLACEHOLDER rather than a 0.4
+   ghost (the cell must read as "reserved for the thing in your hand"); no
+   16/8 offset (this clone is a 1:1 lift from the widget's own position, and
+   offsetting would make the card jump on pickup); 1.6deg instead of Trello's
+   4deg EXCEPTION (4deg on a 500px card is visibly crooked); no 280x280
+   preview cap (shrinking would break the drop animation back into the cell). */
+#dragwrap { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none;
+  will-change: transform; }
+#dragwrap .draginner { transform-origin: 50% 50%;
+  transition: transform var(--dur-slow) var(--ease), box-shadow var(--dur-slow) linear; }
+#dragwrap.lift .draginner { transform: scale(1.03) rotate(1.6deg); box-shadow: var(--elev-3); }
+#dragwrap .wcard { pointer-events: none; }
+#dragwrap .wtools, #dragwrap .wgrab { display: none !important; }
+
+/* 2026-09-27 optimize-16 edit-mode: the source cell reads as the LANDING SPOT
+   the whole time a drag is live — a dashed accent outline with the accent
+   tint (mock: edit-mode.html `.landing`), not a neutral placeholder that only
+   goes accent after the drop lands. `.hot`'s post-drop flash keeps its own
+   (identical) accent so the 350ms highlight → 700ms flash sequence W3
+   documents is unchanged; this only moves the accent earlier, to the whole
+   drag, rather than introducing a second colour. */
+.wcard.ghost { background: var(--accent-tint) !important; border: 2px dashed var(--accent) !important;
+  transition: border-color var(--dur-slow) var(--ease), background-color var(--dur-slow) var(--ease); }
+.wcard.ghost > * { visibility: hidden; }
+.wcard.ghost.hot { border-color: var(--accent) !important; background: var(--accent-sf) !important; }
+
+/* post-drop flash — PDND's "where did my card land" answer. One shot,
+   `forwards`; nothing on this board loops and nothing counts up. */
+@keyframes boarddropflash { from { background-color: var(--accent-sf); } to { background-color: transparent; } }
+/* F-20: was `700ms`. The drop flash is the board's "where did my card land"
+   answer — a one-shot chart-scale beat — so it takes --dur-chart (0.6s). */
+.wcard.flash { animation: boarddropflash var(--dur-chart) var(--ease); }
+@keyframes boarddropin { from { opacity: 0; transform: translateY(-10px) scale(.965); }
+  to { opacity: 1; transform: none; } }
+.wcard.dropin { animation: boarddropin var(--dur-slow) var(--ease); }
+
+/* ── the dock — a docked 320px panel, NOT a sheet ─────────────────────────── */
+/* ── B108 (POLISH ITER-1, L08) · THE RAIL ENDS INSIDE THE WINDOW ───────────
+   Measured before: `.dock` rect {y:248, h:804} → bottom 1052 against innerHeight
+   900, so the footer (Reset layout / Done), the bottom border and the tail of
+   the inner scrollbar were all drawn off screen (§3, "nothing critical at the
+   window bottom edge").
+   `calc(100vh - 96px)` assumed the STUCK position (top = --chrome-h). The panel
+   is sticky, so until the board scrolls it sits at its static top — 248px down,
+   under the page header and the alarm rail — and no CSS length can name "where
+   this element currently is". `--dock-avail` is that one measured number,
+   published by handlers.js's `fitDock()` on mount, scroll and resize; the
+   fallback keeps this rule honest if the script never runs.
+   The tray stays the ONLY internal scroller and `.dfoot` stays `flex: none`, so
+   the bottom edge is permanent rather than scrolled away. */
+.dock { border: 1px solid var(--rule); border-radius: var(--r-md);
+  background: var(--sf-raised); min-width: 0; align-self: start;
+  position: sticky; top: var(--chrome-h, 54px);
+  max-height: var(--dock-avail, calc(100dvh - var(--chrome-h, 54px) - var(--space-4))); }
+.dock .dinner { display: flex; flex-direction: column; max-height: inherit; }
+.dock .dhead { flex: none; padding: 16px 18px 12px; border-bottom: 1px solid var(--rule-faint); }
+/* D-U20-FR13-1 (see `.wcard .wtitle` above) — face declared in `22-today-w1.css`. */
+.dock .dttl { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-heading); }
+.dock .dsub { margin-top: var(--space-1); font-family: var(--font-sans); font-size: var(--fs-meta);
+  line-height: var(--lh-meta); color: var(--text-3); }
+/* B127: one line, one register. The board's count is a kicker (mono, §4's own
+   reservation); the tray's counts moved into the search placeholder. */
+/* U14: sentence case, Hanken — no uppercase mono kicker in the editor. */
+.dock .dcount { margin-top: var(--space-2); color: var(--text-2); font-family: var(--font-sans);
+  font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: 500; }
+.dock .dsect { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 600;
+  color: var(--text-2); padding: 0 var(--space-4); margin: var(--space-4) 0 var(--space-2); }
+.dock .dscroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding-bottom: 14px; }
+/* B127 · SEARCH + SCOPE, ONE ROW. Eight `.dcat` chips wrapped to two rows in a
+   320px rail and the header spent 242px before the first tray row; the pop-up
+   button is the Apple analog for a scope filter that outgrew its bar, and it
+   cannot wrap at any dock width. */
+.dock .dqrow { display: flex; gap: var(--space-2); align-items: flex-end;
+  padding: 12px 18px 4px; }
+.dock .dq { flex: 1 1 auto; min-width: 0; font-family: var(--font-sans);
+  font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 400;
+  color: var(--text); background: var(--sf-sunken); border: 1px solid var(--rule);
+  border-radius: var(--r-sm); padding: 6px 10px; }
+.dock .dq::placeholder { color: var(--text-3); }
+.dock .dq:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.dock .dqrow .dq { height: var(--ctl-h); box-sizing: border-box; }
+/* 1.9 Plan D Task 3: the category scope is the kit's combobox (K5), label above. */
+.dock .dqrow .kit-combo { flex: 0 0 auto; max-width: 46%; }
+.dock .dorder { padding: 0 18px; color: var(--text-3); font-family: var(--font-sans);
+  font-size: var(--fs-meta); line-height: var(--lh-meta); }
+
+.tray { list-style: none; padding: 4px 12px 0; display: grid; gap: 8px; margin: 0; }
+.trow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px;
+  padding: 9px 8px 10px; border-radius: var(--r-md); border: 1px solid transparent;
+  touch-action: none; }
+.trow:hover { background: var(--sf-sunken); border-color: var(--rule-faint); }
+/* THE LIVE GALLERY PREVIEW. The stage holds the REAL widget, rendered by the
+   same render() the board calls, over the same read data, laid out at its real
+   default-size pixel width, then scaled. It is inert — pointer-events:none
+   keeps the ROW the drag/click target, and aria-hidden + inert keep the title
+   and one-line description as the accessible name. */
+.trow .tprev { grid-column: 1 / -1; grid-row: 1; max-width: 420px; position: relative;
+  overflow: hidden; border: 1px solid var(--rule); border-radius: var(--r-sm);
+  background: var(--sf-base); margin-bottom: 8px; pointer-events: none; }
+.trow .tstage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+/* B109 (POLISH ITER-1, L08) · THE LEGIBILITY FLOOR.
+   `dock.js#dropSubLegibleText` stamps this class on any leaf inside a tray
+   preview whose RENDERED size (declared px × the tile's transform scale) lands
+   below PREV_GEO.minPx — measured before: 113 leaf text nodes under 8px, the
+   smallest at 2.4px, which is texture, not information (§1.2: a preview is
+   decoration; §9: embellishment never enters the legibility path).
+   `visibility`, not `display`: the picture keeps the widget's real layout. The
+   subtree is `inert`/`aria-hidden`/`pointer-events:none`, so nothing hidden
+   here was ever announced or reachable. */
+.dock .trow .tprev .tprev-illegible { visibility: hidden; }
+/* A flagged element may WRAP one that cleared the floor on its own (the absence
+   widgets' `<p>` carries prose plus a nested span), and `visibility: hidden`
+   inherits. The child is measured independently, so it is restored
+   independently — the floor stays a per-element judgment, not a subtree one. */
+.dock .trow .tprev .tprev-illegible > :not(.tprev-illegible) { visibility: visible; }
+/* A tall widget is CROPPED rather than shrunk into illegibility; the fade says so. */
+.trow .tprev.clipped::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 26px; background: linear-gradient(to bottom, transparent, var(--sf-base)); }
+.trow .tn { grid-column: 1 / -1; grid-row: 2; font-size: var(--fs-body); font-weight: 600; line-height: var(--lh-label); }
+.trow .td { grid-column: 1 / -1; grid-row: 3; font-family: var(--font-sans); font-size: var(--fs-meta);
+  color: var(--text-2); line-height: var(--lh-meta); }
+/* U14 · the size picker + Add, one row under the description. */
+.trow .tctl { grid-column: 1 / -1; grid-row: 4; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--space-2); margin-top: var(--space-2); }
+.trow .tadd { all: unset; flex: none; height: 24px; padding: 0 var(--space-3); display: flex;
+  align-items: center; justify-content: center; border: 1px solid var(--rule);
+  border-radius: var(--r-pill); color: var(--text); background: var(--sf-raised);
+  font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 600; cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
+/* `--accent-border`, not the raw `--accent`: the fill is a surface tone and a
+   1px rule painted with it does not clear the same contrast floor the ink
+   ladder does. It is also what keeps this file's own "no raw --accent as a
+   text colour" gate honest, since `border-color:` ends in the same six
+   characters the gate greps for. */
+.trow .tadd:hover { color: var(--accent-text); border-color: var(--accent-border); }
+.trow .tadd:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+/* A singleton that is already placed KEEPS ITS ROW and loses its "+". The
+   reason is on the button, not implied by its absence. */
+.trow .tadd[disabled] { color: var(--text-3); border-style: dashed; cursor: default; }
+.trow .tadd[disabled]:hover { color: var(--text-3); border-color: var(--rule); }
+.trow.placedrow .tprev { opacity: .55; }
+.trow .tn .tmul { font-style: normal; font-family: var(--font-sans); font-size: var(--fs-meta);
+  font-weight: 400; color: var(--text-3); margin-left: var(--space-1); }
+.trayempty { font-family: var(--font-sans); font-size: var(--fs-label); color: var(--text-3);
+  padding: var(--space-3) var(--space-4); line-height: var(--lh-label); }
+.dock .dstyle { display: flex; gap: 5px; padding: 0 18px; }
+.dock .dstyle button { all: unset; flex: 1; text-align: center; font-family: var(--font-sans);
+  font-size: var(--fs-label); font-weight: 500; color: var(--text-2);
+  border: 1px solid var(--rule); border-radius: var(--r-sm); padding: 6px 0;
+  cursor: pointer; }
+.dock .dstyle button.on { color: var(--text); border-color: var(--text); }
+.dock .dstyle button:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+#undobar { font-family: var(--font-sans); font-size: var(--fs-meta); color: var(--text-2);
+  padding: 9px 18px; border-top: 1px solid var(--rule-faint); display: flex;
+  align-items: center; gap: 10px; }
+/* RES-A (B124(c)): 9px mono action -> the small-text ink. */
+#undobar button { all: unset; color: var(--accent-text-small); cursor: pointer;
+  font-weight: 600; font-size: var(--fs-meta); }
+#undobar button:hover { text-decoration: underline; }
+
+/* ── B9 · the config sheet ─────────────────────────────────────────────────
+   It sits BELOW the ⓘ popover in z-order (95) so a reason popover opened from
+   inside it reads on top. `aria-modal="false"` is deliberate: the board behind
+   it stays live and readable while a knob is being changed. */
+#cfg { position: fixed; z-index: 94; width: 342px; max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--sf-overlay); border: 1px solid var(--rule); border-radius: var(--r-lg);
+  box-shadow: var(--elev-3); padding: 15px 17px 16px; opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease); }
+#cfg.on { opacity: 1; }
+#cfg[hidden] { display: none; }
+#cfg .cfghead { display: flex; align-items: baseline; justify-content: space-between;
+  gap: 10px; padding-bottom: 11px; border-bottom: 1px solid var(--rule-faint); }
+/* D-U20-FR13-1 (see `.wcard .wtitle` above) — face declared in `22-today-w1.css`. */
+#cfg .cfgt { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-heading); line-height: 1.3; min-width: 0; }
+#cfg .cfgk { flex: none; white-space: nowrap; }
+#cfg .cfgrow { margin-top: var(--space-3); }
+#cfg .cfgl { margin-bottom: var(--space-2); }
+
+/* ── B119 (POLISH ITER-1, L08) · THREE REGISTERS, NOT SEVEN ────────────────
+   MEASURED at 1440×900 (b-data/cfg.json + rig/l08-probe.js): SEVEN distinct
+   type specs inside a 342px panel — JetBrains Mono 9/400 caps ×13, mono 10/400
+   caps ×13, mono 14/400 caps ×9, Hanken 14/400 ×5, mono 14/500 caps ×3,
+   Fraunces 15/600 ×1, mono 9/400 ×1 — four of them mono. §4: "three levels max
+   per surface; if a fourth register appears, the hierarchy is wrong."
+
+   The three mono sizes were not three decisions. `11-chips.css:80` sets
+   `button.chp { font: inherit }`, and the `font` SHORTHAND resets `font-size`
+   to the inherited value; at (0,1,1) it outranks `.chp--select`'s (0,1,0)
+   9px, so every PRESSABLE chip in the sheet rendered at the body's 14px while
+   every DISABLED one — a `<span>`, per `chip()`'s inert form — rendered at 9px.
+   That is also the whole of B110: the "32px vs 24px" split was one control
+   class drawn at two font sizes, not two paddings. The declarations below are
+   scoped to `#cfg` (id, (1,2,0)) rather than repaired in `11-chips.css`,
+   because that file is app-wide and every other screen's chips are another
+   lane's measured surface this pass.
+
+   What is left, and it is all of it:
+     1 · Fraunces 15/600 — the sheet's title (`.cfgt`, face in 22-today-w1.css)
+     2 · the L01 mono kicker — section labels, the size stamp, every enum chip
+     3 · the L01 Hanken label — proper nouns (B118) and the footnote
+
+   ── B110 · ONE CHIP HEIGHT, ALWAYS ────────────────────────────────────────
+   Enabled and disabled options now share `--row-compact` (32px) and one
+   padding, so a row does not RE-FLOW the moment an option becomes serviceable.
+   Unavailability is carried by the dashed border, the sunken fill and the ⓘ
+   that `chip()` already refuses to omit — §7's "rows share one grammar
+   (height, type scale, badge placement) per surface", and §5's "never
+   color-only" is satisfied without spending size on it. */
+/* optimize-16 · U14: the sheet speaks sentence-case Hanken like the rest of
+   Customize — the uppercase mono kicker register is retired here. */
+#cfg .cfgl,
+#cfg .cfgk,
+#cfg .cfgc .chp {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  letter-spacing: normal;
+  text-transform: none;
+}
+#cfg .cfgl, #cfg .cfgk { font-weight: 600; color: var(--text-3); }
+#cfg .cfgl::first-letter { }
+#cfg .cfgc .chp {
+  box-sizing: border-box;
+  min-height: var(--row-compact);
+  padding: 0 var(--space-3);
+  align-items: center;
+  font-weight: var(--fw-kicker);
+}
+/* The ⓘ is a control inside a control. It STRETCHES to the chip rather than
+   setting its own `min-height`: a 32px minimum on the child added its own
+   padding on top of the chip's and drew the disabled chips at 34px — the same
+   two-heights-for-one-control-class defect B110 is about, one nesting level
+   down (measured 32 vs 34 on the first fix pass). It also takes the chip's own
+   type step, so the ⓘ is not a fourth register (§4). */
+#cfg .cfgc .chp .whyq {
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-1);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+}
+
+/* ── B118 (POLISH ITER-1, L08) · PROPER NOUNS ARE NOT STAMPS ───────────────
+   MEASURED: the accounts row drew "MRSYNTHMAN · INSTAGRAM" (266px) and twelve
+   more like it in the mono uppercase register. §4 reserves JetBrains Mono for
+   "numerals, provenance stamps, kickers" — an artist's name is none of those,
+   and uppercasing it destroys the capitalisation the owner actually typed.
+   `cfg-sheet.js` stamps `data-knob` on every row precisely so a row can carry
+   its own register; the accounts row takes the Hanken label step, at the SAME
+   32px height as every other chip, so B110's one grammar still holds. */
+#cfg .cfgrow[data-knob="accounts"] .chp {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--tr-label);
+  text-transform: none;
+}
+
+/* ── B118 · THE DISCLOSURE, NOT A NESTED SCROLLER ──────────────────────────
+   `max-height: 186px; overflow-y: auto` is DELETED here. It was the reason the
+   accounts row shipped a second vertical scrollbar inside the sheet's own
+   (measured clientHeight 186 against scrollHeight 232, and 403 before the
+   window), and `cfg-sheet.js`'s `+N more accounts` disclosure now carries the
+   long tail in the open — §7's "progressive disclosure over flat sprawl". The
+   sheet's single internal scroller is `#cfg` itself (B108). */
+#cfg .cfgc { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+#cfg .cfgc .cfgmore {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--row-compact);
+  padding: 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker);
+  letter-spacing: var(--tr-kicker);
+  color: var(--text-2);
+  border: 1px dashed var(--rule);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+#cfg .cfgc .cfgmore:hover { color: var(--text); border-color: var(--text-3); }
+#cfg .cfgc .cfgmore:focus-visible { outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off); }
+
+/* The footnote is PROSE, so it leaves the mono stamp register §4 reserves for
+   numerals and kickers, and it takes the SAME Hanken label step the proper-noun
+   chips take — separated from them by colour (`--text-3`), which is what §4's
+   three-level label ladder asks for, rather than by a fourth size. */
+#cfg .cfgnote { font-family: var(--font-sans); font-size: var(--fs-label);
+  line-height: 1.55; font-weight: var(--fw-label); letter-spacing: var(--tr-label);
+  color: var(--text-3); margin-top: var(--space-4); padding-top: var(--space-3);
+  border-top: 1px solid var(--rule-faint); }
+
+/* ── W1d · the artist switcher — RETIRED (U-90, W4, SD-U03-7) ─────────────
+   The board's own in-body artist switcher is no longer rendered: the island
+   chrome carries the real one (`#wscap` in 02-shell-topbar.css), and drawing a
+   second would duplicate both the control and the ids `#wsbtn`/`#wsmenu`.
+   Its rules (.wsw · .wspill · .wspill--empty · .wspill .wsn · .wsw .av ·
+   #wsmenu · #wsmenu[hidden] · .wsrow and friends · .wssep) are deleted rather
+   than left dead, and NOT because dead CSS is untidy: `20-*` partials
+   concatenate AFTER `02-*`, and the bare `#wsmenu { position; z-index; plate }`
+   rule that lived here beat `.pop`'s own box on ID SPECIFICITY. Left in place
+   it would have silently restyled the CHROME's workspace popover — the one
+   element in the app that still carries that id.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── responsive: the dock becomes a full-width strip below 1100px ──────────
+   Only above 1100px does the editor take a 320px rail off the board's width.
+   Below that the dock stacks and the board keeps its measure — which is
+   exactly the container floor pack.js's colsNow() is written against. */
+@media (max-width: 1100px) {
+  .board-page.editing .board-wrap { grid-template-columns: minmax(0, 1fr); }
+  .dock { position: static; max-height: none; }
+  .dock .dinner { max-height: none; }
+}
+
+/* A20: the reduced-motion accommodation is stated here as well as skipped in
+   JS, because a user can enable it mid-session and the JS guard is only read
+   at the moment a gesture starts. */
+@media (prefers-reduced-motion: reduce) {
+  .board-wrap, #dragwrap .draginner, .wcard.ghost, #cfg { transition: none; }
+  .wcard.flash, .wcard.dropin { animation: none; }
+}
+
+/* CSS DEFERRAL NOTE (partial edit, css:build not run this pass — see the
+   handoff's own instruction): this rule lives in the SOURCE partial only.
+   `styles.css` (the generated bundle every route actually loads) will not
+   carry it until `npm run build:css` runs; someone must run that build
+   before this reaches a live render.
+
+   `.start-here` — COLD-USABILITY SEND-BACK ITEM 1 (view.js's
+   `startHereStripHTML`). One line, the SAME raised-plate grammar as
+   `#kickrow` right above it (`--sf-raised` fill, `--rule-faint` hairline,
+   `--radius-round`) so it reads as a sibling of the header rather than a
+   different material — never `.lg`, for the same structural reason
+   `#kickrow`'s own note gives (`glassScan()` never reaches a node the router
+   rendered into the page body). */
+/* `#sa-start-here` — the strip's permanent, addressable slot (view.js's
+   `startHereSlotHTML`). The strip's verdict can flip at final-settle, and
+   settlement is a leaf patch that never full-renders, so the settle path needs
+   a node that exists in BOTH states to rewrite. `display: contents` means the
+   slot itself draws no box and contributes no flex item: `.start-here` keeps
+   composing against `.board-page`'s column on its own margins, and an empty
+   slot is layout-invisible rather than a zero-height participant. */
+#sa-start-here { display: contents; }
+.start-here { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 16px;
+  background: var(--sf-raised); border: 1px solid var(--rule-faint);
+  border-radius: var(--r-pill); padding: 9px 15px; }
+/* B301's floor (01-tokens.css:96-97): any mono that carries a fact is >=
+   11px, so the step number and the "Start here" kicker take `--fs-stamp`
+   (the floor itself, 11px) rather than a raw sub-11 literal. */
+.start-here .sh-label { font-family: var(--font-mono); font-size: var(--fs-stamp);
+  letter-spacing: var(--tr-stamp); color: var(--text-3); flex: none; }
+.start-here .sh-step { display: inline-flex; align-items: baseline; gap: 6px;
+  font-family: var(--font-body); font-size: var(--fs-label); font-weight: 600; color: var(--text);
+  background: var(--sf-raised-2); border: 1px solid var(--rule-faint); border-radius: var(--r-pill);
+  padding: 4px 11px; cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.start-here .sh-step:hover { border-color: var(--interact); color: var(--interact); }
+.start-here .sh-step:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.start-here .sh-n { font-family: var(--font-mono); font-size: var(--fs-stamp); color: var(--text-3); }
+.start-here .sh-sub { font-family: var(--font-body); font-size: var(--fs-stamp); font-weight: 400; color: var(--text-3); }
+.start-here .sh-sep { color: var(--text-3); font-size: var(--fs-label); }
+
+/* ── D4 · THE TEAMMATE FIRST-RUN CARD (view.js's firstRunTeammateCardHTML) ──
+ * Shown once, only on a genuinely empty workspace (no accounts anywhere, no
+ * capture or import anywhere — a STRONGER condition than `.start-here`'s
+ * "fewer than half live" threshold), and never again once dismissed. Uses
+ * the same `.absence-plate` surface (11-absence.css) every other page-level
+ * plate wears, so it reads as content, not decoration, and needs no new
+ * material tier of its own — only its own internal layout below. */
+.tm-firstrun { display: flex; flex-direction: column; gap: 10px; margin: 0 0 16px; }
+.tm-fr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.tm-fr-title { font-family: var(--font-body); font-size: var(--fs-body); font-weight: 600; color: var(--text); }
+.tm-fr-dismiss {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border: none; background: none; border-radius: var(--r-sm);
+  color: var(--text-3); cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.tm-fr-dismiss:hover { background: var(--bg-3); color: var(--text); }
+.tm-fr-dismiss:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.tm-firstrun > .tm-fr-sub { margin: 0; }
+.tm-fr-steps { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.tm-fr-step {
+  display: flex; align-items: center; gap: 12px; padding: 10px 0;
+  border-top: 1px solid var(--rule-faint);
+}
+.tm-fr-step:first-child { border-top: none; padding-top: 0; }
+.tm-fr-n {
+  flex: none; font-family: var(--font-mono); font-size: var(--fs-stamp); color: var(--text-3);
+  width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--rule-faint); border-radius: 50%;
+}
+.tm-fr-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tm-fr-body strong { font-family: var(--font-body); font-size: var(--fs-label); font-weight: 600; color: var(--text); }
+.tm-fr-step-sub { font-family: var(--font-body); font-size: var(--fs-stamp); font-weight: 400; color: var(--text-3); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   optimize-16 (2026-09-24) — Today briefing pass.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── item 4 · the ONE header status control (view.js `healthPillHTML`) ─────
+   Replaces three uppercase mono pills. Body type, sentence case; the dot
+   carries the worst facet's tone and the words say it too (never colour
+   alone). The three facts are in its popover (`health`, pop-keys.js). */
+.hpill { display: inline-flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-body); font-size: var(--fs-label); font-weight: 500;
+  color: var(--text-2); background: var(--sf-raised-2); border: 1px solid var(--rule-faint);
+  border-radius: var(--r-pill); padding: var(--space-1) var(--space-3); cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.hpill:hover { border-color: var(--text-3); color: var(--text); }
+.hpill:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.hpill .hdot { width: var(--space-2); height: var(--space-2); border-radius: 50%; flex: none;
+  background: var(--text-3); }
+.hpill--ok .hdot { background: var(--good-ink); }
+.hpill--warn { color: var(--warn-ink); border-color: var(--warn-ink); }
+.hpill--warn .hdot { background: var(--warn-ink); }
+
+/* ── item 8 · the lead "What changed" strip (what-changed.js) ─────────────
+   The same raised-plate grammar as `#kickrow` and `.start-here`, so it reads
+   as a sibling of the header, not a new material. Its slot draws no box. */
+#sa-what-changed { display: contents; }
+.wchg { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; margin: 0 0 var(--space-5);
+  background: var(--sf-raised); border: 1px solid var(--rule-faint);
+  border-radius: var(--r-md); padding: var(--space-3) var(--space-4); }
+.wchg-label { font-family: var(--font-body); font-size: var(--fs-label); font-weight: 600; color: var(--text); flex: none; }
+.wchg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); flex: 1 1 auto; min-width: 0; }
+.wchg-item { flex: 1 1 240px; min-width: 0; }
+.wchg-btn { all: unset; box-sizing: border-box; width: 100%; cursor: pointer;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); row-gap: 0;
+  align-items: baseline; padding: var(--space-2) var(--space-3);
+  background: var(--sf-raised-2); border: 1px solid var(--rule-faint); border-radius: var(--r-sm);
+  transition: border-color var(--dur-fast) var(--ease); }
+.wchg-btn:hover { border-color: var(--interact); }
+.wchg-btn:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.wchg-k { grid-column: 1; font-family: var(--font-body); font-size: var(--fs-stamp); color: var(--text-3); }
+.wchg-fig { grid-column: 1; font-family: var(--font-body); font-size: var(--fs-num); font-weight: 700;
+  font-variant-numeric: tabular-nums; color: var(--text); }
+.wchg-fig.up { color: var(--good-ink); }
+.wchg-fig.dn { color: var(--bad-ink); }
+.wchg-what { grid-column: 1; font-family: var(--font-body); font-size: var(--fs-label); font-weight: 600;
+  color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wchg-sub { grid-column: 1; font-family: var(--font-body); font-size: var(--fs-stamp); color: var(--text-3);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wchg-spark { grid-column: 2; grid-row: 1 / span 4; align-self: center; color: var(--text-3); }
+.wchg-spark polyline { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.wchg-none { font-family: var(--font-body); font-size: var(--fs-label); color: var(--text-3); }
+
+/* ── item 8/14 · the Quiet row (board.js §6b `quietRowHTML`) ───────────────
+   One band for every card whose body was only an empty statement. It wears
+   the shared `.wcard` chrome; only the list layout is its own. */
+/* 2026-09-24 optimize-16 Scroll K: no inner scroller — the band is spanned to
+   fit its lines (board.js `quietPerRow`), so the body flows like every card. */
+.wquiet .wbody { overflow: visible; }
+.wquiet .quiet-list { list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-1) var(--space-6); }
+.wquiet .quiet-item { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; }
+.wquiet .quiet-name { flex: none; font-family: var(--font-body); font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+.wquiet .quiet-state { flex: 1 1 auto; min-width: 0; font-family: var(--font-body); font-size: var(--fs-stamp);
+  color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wquiet .quiet-state .nd { white-space: nowrap; }
+
+/* The one door a quiet line may carry (goal-tracker's "New goal"), and the
+   same door on the Goal card's own face. */
+.wcard .gnew { all: unset; cursor: pointer; flex: none; margin-left: var(--space-2);
+  font-family: var(--font-body); font-size: var(--fs-stamp); font-weight: 600; color: var(--interact); }
+.wcard .gnew:hover { text-decoration: underline; }
+.wcard .gnew:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off);
+  border-radius: var(--r-sm); }
+
+/* ── item 11 · Signals: the aged-out count ───────────────────────────────── */
+.wcard .bolder { margin-top: var(--space-1); font-family: var(--font-body); font-size: var(--fs-stamp); color: var(--text-3); }
+
+/* ── item 13 · Trends: the indexed legend change + shared base line ──────── */
+.wcard .cleg .cix { font-style: normal; color: var(--text-3); }
+.wcard svg .gbase { stroke: var(--text-3); }
+
+/* ── item 12 · the new-goal sheet (goal-form.js) ─────────────────────────
+   A small fixed sheet outside the board so a board re-render cannot destroy
+   the form. Opaque `--sf-raised`, not glass: it holds live inputs. The field
+   styles are the shared `.goal-form` family (20-goals.css). */
+.goal-sheet { position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 40;
+  width: min(420px, calc(100vw - var(--space-7))); max-height: calc(100vh - var(--space-8)); overflow: auto;
+  background: var(--sf-raised); border: 1px solid var(--rule); border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg); padding: var(--space-5); }
+.goal-sheet-head { margin-bottom: var(--space-3); }
+.goal-sheet-title { margin: 0; font-family: var(--font-body); font-size: var(--fs-heading); font-weight: 600; color: var(--text); }
+.goal-sheet-sub { margin: var(--space-1) 0 0; font-family: var(--font-body); font-size: var(--fs-stamp); color: var(--text-3); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   optimize-16 · U14 (2026-09-24) · ONE WIDGET ANATOMY + THE GALLERY
+   Apple-widget grammar: a quiet head (kind glyph · plain-case title · ⓘ), one
+   plain sentence under it, then the hero figure and its visual. The per-card
+   "as of" stamp left the head (the board states freshness once, in the
+   kicker); each card's own capture date is a footnote that appears on
+   hover/focus. Tokens only — no raw px spacing or font sizes.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.wcard .wtitles { min-width: 0; }
+.wcard .wtrow { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.wcard .wglyph { flex: none; display: inline-flex; color: var(--text-3); }
+.wcard .wglyph svg { display: block; }
+.wcard .wsub { margin-top: 2px; font-family: var(--font-sans); font-size: var(--fs-meta);
+  line-height: var(--lh-meta); color: var(--text-3); min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The ⓘ — the method note AND this card's own capture date (popover meta). */
+.wcard .winfo { all: unset; flex: none; display: inline-flex; align-items: center;
+  justify-content: center; width: 24px; height: 24px; border-radius: var(--r-pill);
+  color: var(--text-3); font-size: var(--fs-label); cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
+.wcard .winfo:hover { color: var(--text); background: var(--sf-sunken); }
+.wcard .winfo:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+
+/* The freshness footnote: out of flow (the box is a fixed 168px track), in
+   the card's bottom padding, visible only while the card is hovered or holds
+   focus. In edit mode a card is being arranged, not read. */
+.wcard .wfresh { position: absolute; right: var(--space-5); bottom: var(--space-1);
+  font-family: var(--font-sans); font-size: var(--fs-meta); line-height: var(--lh-meta);
+  color: var(--text-3); opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-standard); }
+.board-page:not(.editing) .board .wcard:hover .wfresh,
+.board-page:not(.editing) .board .wcard:focus-within .wfresh { opacity: 1; }
+
+/* Quiet row: each line says what would fill the card. */
+.wquiet .quiet-item { flex-wrap: wrap; row-gap: 0; }
+.wquiet .quiet-hint { flex: 1 0 100%; font-family: var(--font-sans); font-size: var(--fs-meta);
+  line-height: var(--lh-meta); color: var(--text-3); min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Edit mode · clear affordances, no jiggle ───────────────────────────── */
+.board-page.editing .board .wcard { outline: 1px dashed var(--rule-strong); outline-offset: calc(var(--space-1) * -1); }
+.wtool { font-family: var(--font-sans); font-size: var(--fs-meta); font-weight: 600;
+  border-radius: var(--r-pill); }
+.wtool.size { padding: 0 var(--space-2); letter-spacing: 0; }
+.wbadge-rm { font-family: var(--font-sans); }
+
+/* ── The size menu (2026-09-27 optimize-16 edit-mode) ────────────────────────
+   Content for pop-keys.js's `sizemenu:<iid>`, drawn inside the shared `#pop`
+   node. `#pop .pact`'s house style is a single trailing pill (11-popover.css:
+   "at most one, always last"); a menu is several rows in a stack, so this
+   overrides the pill shape to a left-aligned menu row — sentence case, full
+   width, no border — while keeping the same button, the same focus ring and
+   the same delegated `data-action` transport every other popover action
+   uses. */
+#pop .sizemenu-rows { display: flex; flex-direction: column; align-items: stretch;
+  gap: 1px; margin-top: var(--space-2); }
+#pop .sizemenu-rows .pact { display: block; width: 100%; text-align: left;
+  font-family: var(--font-sans); font-size: var(--fs-body); letter-spacing: 0;
+  text-transform: none; border: 0; border-radius: var(--r-sm);
+  padding: 6px 10px; margin-top: 0; background: transparent; color: var(--text); }
+#pop .sizemenu-rows .pact:hover { border-color: transparent; background: var(--sf-raised-2); }
+#pop .sizemenu-sep { border-top: 1px solid var(--rule-faint); margin: var(--space-2) 0; }
+#pop .sizemenu-danger .pact { color: var(--bad-ink); }
+#pop .sizemenu-danger .pact:hover { background: var(--bad-sf, var(--sf-raised-2)); }
+
+/* ── The gallery (Customize) ─────────────────────────────────────────────── */
+.tgroups { padding: var(--space-1) 0 0; }
+.tgroup + .tgroup { margin-top: var(--space-3); }
+.tgroup .tgh { display: flex; align-items: center; gap: var(--space-2); margin: 0;
+  padding: var(--space-2) var(--space-4) var(--space-1); font-family: var(--font-sans);
+  font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+.tgroup .tgi { display: inline-flex; color: var(--text-3); }
+.tgroup .tgn { margin-left: auto; font-weight: 400; color: var(--text-3);
+  font-variant-numeric: tabular-nums; }
+.trow .tsizes { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r-pill);
+  background: var(--sf-sunken); border: 1px solid var(--rule-faint); }
+.trow .tsz { all: unset; min-width: 24px; height: 20px; padding: 0 var(--space-2); display: inline-flex;
+  align-items: center; justify-content: center; border-radius: var(--r-pill);
+  font-family: var(--font-sans); font-size: var(--fs-meta); font-weight: 600; color: var(--text-2);
+  cursor: pointer; transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
+.trow .tsz:hover { color: var(--text); }
+.trow .tsz.on { background: var(--sf-raised); color: var(--text); box-shadow: var(--elev-1); }
+.trow .tsz:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.trow .tsizes--one { background: none; border-color: transparent; }
+.trow .tsz-only { font-family: var(--font-sans); font-size: var(--fs-meta); color: var(--text-3); padding: 0 var(--space-1); }
+
+/* ── Motion · entrance on a fresh navigation only ─────────────────────────
+   `data-enter` is emitted by the full page render alone (board.js), so an
+   in-place board mutation or a settling card never replays it. It animates
+   `opacity` and the independent `translate` property — never `transform`,
+   which FLIP owns — and `backwards` fill leaves nothing behind once it ends. */
+@keyframes wcard-enter { from { opacity: 0; translate: 0 var(--space-2); } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-nav="fresh"] .board > [data-enter] {
+    animation: wcard-enter var(--dur) var(--ease-enter) backwards;
+  }
+}

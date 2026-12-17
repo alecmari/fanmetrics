@@ -1,0 +1,20 @@
+[
+  {
+    "id": "vod-001",
+    "title": "Late Night Chill Session",
+    "url": "https://www.twitch.tv/videos/vod-001",
+    "durationSec": 10800,
+    "viewCount": 3200,
+    "createdAt": "2026-06-09T22:00:00Z",
+    "thumbnailUrl": "https://static-cdn.jtvnw.net/cf_vods/vod-001/thumb.jpg"
+  },
+  {
+    "id": "vod-002",
+    "title": "Ranked Grind Part 1",
+    "url": "https://www.twitch.tv/videos/vod-002",
+    "durationSec": 14400,
+    "viewCount": 1870,
+    "createdAt": "2026-06-08T18:00:00Z",
+    "thumbnailUrl": "https://static-cdn.jtvnw.net/cf_vods/vod-002/thumb.jpg"
+  }
+]

@@ -1,0 +1,687 @@
+/* styles/25-shell-motion.css — Phase 5 LANE C's sole partial.
+ *
+ * Chrome/engagement motion that belongs to layout/activity-panel.js and
+ * layout/shell.js but must NOT live in 00-base.css (that file is LANE A's
+ * exclusive owner this wave). Numbered 25- so it concatenates after the
+ * 20-<screen>.css tier and before 30-artist-modal.css (scripts/build-css.mjs
+ * does a plain lexicographic filename sort — no manifest to register).
+ *
+ * Both rules below reuse EXISTING tokens/keyframes from 00-base.css and
+ * 05-signal.css (--ease-enter, --ease-spring-pop, --dur-slow, `viewin`,
+ * `sig-dot-pulse`) rather than inventing new ones — keyframe names are global
+ * CSS, so referencing one defined in another partial is the established
+ * pattern (e.g. sig-dot-pulse itself is consumed outside 05-signal.css).
+ * Reduce Motion: the universal layer in 00-base.css collapses every
+ * animation to 0.001ms; DESIGN-1.6 §3.4 (unit 1.7, 2026-09-25) turns the
+ * summoned-surface and entrance cases back into 150ms opacity fades in the
+ * "REDUCE MOTION" block at the end of this file.
+ */
+
+/* ── C2 — "In flight (N)" live-dot (MOTION-SPEC:126, activity-panel.js) ──────
+ * A small pulsing dot ahead of the running-section title so the panel reads
+ * as an instrument readout while a scrape is in flight — the same
+ * sig-dot-pulse motif as the sidebar's "N running" pill (shell.js), reusing
+ * its wall-clock phase-sync trick so the 2.4s cycle doesn't restart every
+ * time the panel re-renders on an activity tick. Narrow by design: this
+ * section title only, nothing else in the panel. */
+.activity-section-title--live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.activity-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  /* F-20 DEDUPE: the pulse itself — keyframes, 2.4s period and the wall-clock
+     phase-resume delay — is declared ONCE, in 05-signal.css, and this dot is a
+     second selector on that rule. Only geometry lives here now. */
+}
+/* DESIGN-1.6 §3.3 (2026-09-25): no looping or pulsing motion anywhere. The dot
+   stays as a static "running" mark — see "NO PULSING FLAGS" at the end. */
+
+@keyframes shell-empty-glyph-pop {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── U5.8 — IMMEDIATE CAUSAL RESPONSE (audit §8.8) ─────────────────────────
+ *
+ * §8.8: "press/focus feedback should begin on pointer-down or key-down", i.e.
+ * before activation completes.
+ *
+ * WHY AN ATTRIBUTE AND NOT MORE `:active`. `:active` already covers a mouse
+ * press on the ~200 selectors 26-press-family.css names — that partial is the
+ * recipe and this block does NOT restate its numbers. What `:active` cannot
+ * reach is (a) a KEYBOARD activation, where Enter on a button fires `click`
+ * with no reliable active phase at all, so the only feedback the user gets is
+ * the result, and (b) any control 26- does not name. components/materialize.js
+ * publishes `data-pressing` from ONE delegated pointerdown (capture, passive)
+ * and ONE delegated keydown on `document`, both of which run before `click`,
+ * and both of which survive app.js's wholesale `#app.innerHTML` swap.
+ *
+ * EXTENSION, NOT DUPLICATION: every value below is the --scale-press family's
+ * own token, resolved per motion profile exactly as 26- resolves it (.96 in
+ * every moving profile, 1 in Instant and under Reduce Motion — which therefore
+ * REMOVE the compression rather than speeding it up; DESIGN-1.6 §3.2/§3.4).
+ *
+ * THE RELEASE RUNG IS FIRST ON PURPOSE. `data-pressing="0"` is the releasing
+ * state and carries --dur-press-up / --ease-press-up; `data-pressing="1"` is
+ * the held state and must win while it is set, which it does by being the
+ * later rule at equal specificity. The attribute is then REMOVED once the
+ * return has run — a state that is always present with a falsy value reads as
+ * live in devtools while doing nothing.
+ *
+ * SCOPED AWAY FROM STRUCTURE. 26-'s exclusion list is law here too: this must
+ * never land on a card, a row, a data mark or a scrolling container, because
+ * §1.1 forbids Compression from making a surrounding container bounce.
+ * DESIGN-1.6 §3.2 narrows it further (fix round 2026-09-25): materialize.js
+ * pressKind() marks ONLY button-family controls (a class token containing
+ * "btn", the icon controls below, an unclassed <button>) and glass capsule
+ * items. A row or card rendered AS a <button> (.mrl-row, .disc-row,
+ * .song-card, .pd-k-card[role=button] …) is never marked, so the scale and
+ * brightness below never reach it.
+ */
+/* 1.9 F3: THE press return. This is the one rule that carries the press spring
+ * (--spring-press over --dur-slow); every control's own base transition rides
+ * --ease-standard. `:not(:active)` is the release state stated outright, and
+ * it lifts this rule above the class-level base rules so the spring is what
+ * plays whichever partial the control lives in. The tonal legs are restated at
+ * --dur-fast so a release does not cut a hover colour change. `filter` is
+ * never transitioned (tests/u57 U5.7-6). */
+[data-pressing="0"]:not(:active) {
+  transition: transform var(--dur-slow) var(--spring-press),
+    color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    opacity var(--dur-fast) var(--ease-standard);
+}
+[data-pressing="1"] {
+  transform: scale(var(--scale-press, 1));
+  transition: transform var(--dur-micro) var(--ease-standard);
+}
+/* The icon rung, for the same reason 26- keeps a second scale: a 2.8% squeeze
+ * on a 14px glyph is invisible, so the icon family gets --scale-press-icon.
+ * Matched on the classes 26- already treats as icon controls, so the two
+ * cannot disagree about what an icon button is. */
+.notif-bell-btn[data-pressing="1"],
+.inflight-stop[data-pressing="1"],
+.gscope-chip-clear[data-pressing="1"],
+.cpt-chip-x[data-pressing="1"],
+.lens-close[data-pressing="1"],
+.cmp-saved-chip-del[data-pressing="1"],
+.expl-saved-pin[data-pressing="1"],
+.expl-saved-x[data-pressing="1"],
+.expl-legend-x[data-pressing="1"],
+.lp-x[data-pressing="1"],
+.pc-dismiss[data-pressing="1"],
+.roster-pin[data-pressing="1"],
+.roster-cmp-chip-x[data-pressing="1"],
+.tm-pair-x[data-pressing="1"],
+.tdy-pin[data-pressing="1"],
+.iconbtn[data-pressing="1"],
+.srchbtn[data-pressing="1"] {
+  transform: scale(var(--scale-press-icon, 1));
+}
+
+/* ── DESIGN-1.6 §3.2 PRESS (unit 1.7, 2026-09-25) ────────────────────────────
+ * Pointer-down: scale .96 (icons .92) plus a BRIGHTNESS STEP, both landing
+ * within --dur-press-down (70ms ×profile); release rides --dur-press-up on
+ * --ease-press-up (the press spring; Calm's has no overshoot). The step is a
+ * step: `filter` is never transitioned (tests/u57 U5.7-6).
+ * Under Reduce Motion --scale-press resolves to 1 (00-skins.css), so the
+ * brightness step is the whole press (§3.4). */
+[data-pressing="1"] {
+  filter: brightness(var(--press-brightness, 1.14));
+}
+html[data-mode="light"] [data-pressing="1"] {
+  --press-brightness: 0.93;
+}
+
+/* Contact glow — glass capsule items only. A light pool under the finger
+ * (--press-x/--press-y from materialize.js), 18% white on dark, 35% on light,
+ * fading over the press spring's duration on release. Every capsule button
+ * that carries an absolutely positioned badge is already position:relative;
+ * the rest gain a containing block with no layout effect. */
+.cpill :is(button, [role="button"]) {
+  position: relative;
+}
+.cpill :is(button, [role="button"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(60% 60% at var(--press-x, 50%) var(--press-y, 50%),
+    var(--press-glow, rgb(255 255 255 / 0.18)), transparent);
+}
+html[data-mode="light"] .cpill :is(button, [role="button"])::after {
+  --press-glow: rgb(255 255 255 / 0.35);
+}
+.cpill [data-pressing="0"]::after {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+.cpill [data-pressing="1"]::after {
+  opacity: 1;
+  transition: opacity var(--dur-micro) var(--ease-standard);
+}
+
+/* Structure never bounces (§3.2): sidebar rows, segmented controls, tabs,
+ * menu rows and chart legends report contact through fill alone. Their own
+ * partials still carry a scale on :active (00-base.css .seg button,
+ * 02-shell-topbar.css #tabs .tab, 26-press-family.css); this neutralises it
+ * until unit 3.2 deletes those rules. :is() takes its most specific argument
+ * (the #tabs id), so this wins over every one of them without !important. */
+:root :is(#tabs .tab, .seg button, .seg-btn, .segmented button, .mc-split-seg,
+  .xtabs button, [role="tab"], .menurow,
+  .chart-legend-item, .legend-toggle):active {
+  transform: none;
+}
+/* Every OTHER :active compression is retired too (fix round 2026-09-25).
+ * 05-signal.css scales EVERY `button:active` (plus .chip / .rail-pill /
+ * .fbar-pill), and 26-press-family.css adds its own list — so rows and cards
+ * rendered as buttons (.mrl-row, .disc-row, .song-card, .pd-k-card …) still
+ * bounced under a held pointer even though materialize.js never marks them
+ * (measured in the headless render: .mrl-row at matrix(.96) with no
+ * data-pressing). The press is now owned by ONE signal: an element presses
+ * only while materialize.js has it marked [data-pressing] (buttons and glass
+ * capsule items, §3.2). Anything interactive that is :active WITHOUT the mark
+ * keeps its fill change and never scales. The #tabs .tab argument lends the
+ * whole :is() list id specificity, so this beats every class-level :active
+ * rule in 05-, 11-, 26- and 00-base without !important. */
+:root :is(#tabs .tab, button, [role="button"], a, summary, label, [tabindex],
+  .chip, .rail-pill, .fbar-pill):active:not([data-pressing]) {
+  transform: none;
+}
+
+/* The capsule glyph buttons press with a literal .94 in 02-shell-topbar.css;
+ * under Reduce Motion only the brightness step may remain. */
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.iconbtn, .srchbtn, #wscap .wspill):active {
+    transform: none;
+  }
+}
+
+/* The dropdown menu keeps 12-dropdown.css's own 1px var(--rule) outline when
+ * it is skinned as glass, and an outline on the surface itself is not a layer,
+ * so it did not fade with them: mid-close (and mid Reduce-Motion fade) an
+ * empty outlined box stood where the menu had been (fix-round render). It
+ * fades in proportion now; at rest it is exactly var(--rule) again. */
+.sa-dd-menu.lg[data-mat-fade] {
+  border-color: color-mix(in oklab, var(--rule) calc(var(--mat-o, 1) * 100%), transparent);
+}
+
+/* ── §3.3 NEVER: NO PULSING FLAGS (unit 1.7 fix round, 2026-09-25) ──────────
+ * The two loops the 2026-07-25 ruling (Q-FW-5) left "alive and still open" —
+ * `sig-dot-pulse` on the sidebar's "N running" pill (05-signal.css) and
+ * `cmPulse` on the post drawer's warn dot (00-base.css) — are closed by
+ * DESIGN-1.6 §3.3: "no looping motion, no pulsing flags". Both dots stay as
+ * static marks; their colour already says running / warn. :root lifts each
+ * selector above its owner, so this wins without !important until unit 3.2
+ * deletes the keyframes. Indeterminate progress (spin, boot-slide,
+ * cmProgressIndeterminate) is a system affordance for work of unknown length,
+ * not a flag, and is left alone. The 97-backdrop.css field loops belong to
+ * unit 1.6 (static #ambient). tests/opt-w1a-u17-never.test.js scans every
+ * partial for any other infinite loop.
+ * 1.9 Plan A: the post drawer (and with it the warn dot, cmPulse and
+ * cmProgressIndeterminate) was removed as unreachable, so only the
+ * activity dot is left here. */
+
+:root .activity-live-dot {
+  animation: none;
+}
+
+/* ── §3.2 MENUS OPEN ON SNAPPY — the .sa-dd-menu fallback entrance ──────────
+ * 2026-09-25 w1ai-b: components/dropdown.js now drives every portaled menu
+ * through materialize.js (materializeOpen / the 150ms materializeClose), which
+ * stamps [data-mat], so the second pair of rules below is what applies to
+ * them. The first pair stays only as the fallback for a menu materialize.js
+ * never touched (no rAF, a menu opened in place): the §3.2 materialise in
+ * keyframe form,
+ * replacing 12-dropdown.css's `ddin` (scale .97 + a 5px drop on the bezier
+ * --ease-enter, which the snappy --dur-menu-open would only have stretched):
+ *   · scale .92 → 1 about the trigger edge on the snappy spring (--spring),
+ *     no translate;
+ *   · the surface fades over the micro speed, inside that travel (1.9 F3:
+ *     it was --dur-fast × 0.4; a fraction of a speed is not a speed).
+ * Two animations on two properties, so each keeps its own clock. The moment
+ * materialize.js drives a menu it stamps [data-mat] on it and this rule
+ * stands down (a keyframe would be a second clock against its frames, and an
+ * animation beats inline styles). :root lifts both 12-dropdown.css selectors. */
+:root .sa-select-wrap.sa-dd-open .sa-dd-menu:not([data-mat]),
+:root .sa-dd-menu.is-portaled:not([data-mat]) {
+  transform-origin: top center;
+  animation:
+    sa-mat-grow var(--dur-fast) var(--ease-enter) both,
+    sa-mat-layers var(--dur-micro) var(--ease-fade) both;
+}
+:root .sa-select-wrap.sa-dd-open .sa-dd-menu[data-mat],
+:root .sa-dd-menu.is-portaled[data-mat] {
+  animation: none;
+}
+@keyframes sa-mat-grow { from { transform: scale(var(--mat-scale-from)); } to { transform: none; } }
+@keyframes sa-mat-layers { from { opacity: 0; } to { opacity: 1; } }
+
+/* The palette's scrim dims with the palette's layers. 1.9 F3: a fraction of
+ * a speed is not a speed (it was --dur-slow × 0.4 = 112ms at Standard), so it
+ * runs the fast speed outright. */
+:root .pal-overlay {
+  animation-duration: var(--dur-fast);
+}
+
+/* ── §3.2 TOAST: SMOOTH IN, 150ms OUT (fix round, 2026-09-25) ───────────────
+ * Measured in the headless render: a toast's computed transition-property
+ * was `box-shadow` alone. 96-glass.css gives every `.lg` a
+ * `transition: box-shadow …` shorthand, and as a later partial at equal
+ * specificity it REPLACED 95-toast.css's opacity/transform transitions — so
+ * toasts cut in and out. Restated here with the §3.2 timing and the glass
+ * shadow transition kept: in on the SMOOTH spring (the surface's layers fade
+ * over the fast speed, 1.9 F3), out on the 150ms opacity-led close. Travel
+ * distance and placement stay 95-toast.css's. */
+:root .sa-toast.lg {
+  transition:
+    opacity var(--dur-fast) var(--ease-fade),
+    transform var(--dur-slow) var(--ease-enter),
+    box-shadow var(--dur) var(--ease);
+}
+:root .sa-toast.lg.is-out {
+  transition:
+    opacity var(--dur-fast) var(--ease-exit),
+    transform var(--dur-fast) var(--ease-exit),
+    box-shadow var(--dur) var(--ease);
+}
+
+/* ── §3.4 REDUCE MOTION: 150ms OPACITY FADES EVERYWHERE (fix round) ─────────
+ * The universal layer in 00-base.css collapses every animation and
+ * transition to 0.001ms and pins `opacity:1; transform:none !important` on
+ * .modal, .sa-dd-menu, .toast, .activity-panel, .drawer … — so under Reduce
+ * Motion those surfaces CUT in and out. §3.4 retires the cut: every
+ * translate, scale and morph becomes a 150ms (--dur-rm-fade) opacity fade;
+ * Instant stays 0ms (the token is 0s there).
+ *
+ * WHY A REGISTERED PROPERTY. An !important author declaration beats an
+ * animation, so no keyframe may animate `opacity` on a pinned surface. The
+ * fade therefore animates --sa-rm-o (registered, so it interpolates) and the
+ * surface reads it through `opacity: var(--sa-rm-o) !important`, one
+ * specificity step above the pin. transform stays `none`: nothing moves.
+ * Exits get the same 150ms, so the animationend the modal close waits for
+ * arrives after the fade, not after 0.001ms.
+ *
+ * Surfaces materialize.js drives ([data-mat]) fade in JS (the 'fade' motion
+ * plan): glass ones fade their layers (--mat-o, never pinned); non-glass
+ * ones read --mat-op, which materialize.js writes next to its inline
+ * opacity, because the pin would otherwise beat that inline write. */
+@property --sa-rm-o {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+/* Which way a surface fades (arrival unless it is leaving). Not inherited,
+ * so a closing overlay never flips the direction of what sits inside it. */
+@property --sa-rm-anim {
+  syntax: '<custom-ident>';
+  inherits: false;
+  initial-value: sa-rm-in;
+}
+@keyframes sa-rm-in   { from { --sa-rm-o: 0; } to { --sa-rm-o: 1; } }
+@keyframes sa-rm-out  { from { --sa-rm-o: 1; } to { --sa-rm-o: 0; } }
+/* A child inside a fading parent holds at 1 for the same 150ms, so the pair
+ * fades once (not squared) and its animationend still arrives on time. */
+@keyframes sa-rm-hold { from { --sa-rm-o: 1; } to { --sa-rm-o: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Arrivals the glass pilot never drives: they fade whether it is on or off. */
+  :root :is(
+    .sa-select-wrap.sa-dd-open .sa-dd-menu:not([data-mat]),
+    .sa-dd-menu.is-portaled:not([data-mat]),
+    .drawer, .drawer-backdrop, .pal-overlay,
+    #sa-route.view-enter:not([data-vt-entrance]),
+    [data-nav="fresh"] .empty-state, [data-nav="fresh"] .chart-empty,
+    .am-overlay[data-enter] > .am-backdrop, .dp-scrim, .dp-sheet,
+    .cx-scrim, .cx-sheet,
+    .ask-sheet-layer.is-entering .ask-sheet, .ask-sheet-layer.is-entering .ask-sheet-scrim,
+    .ge-overlay[data-enter] .ge-scrim,
+    .ah-alert-scrim, .cpt-scrim, .ctnt-preview__scrim, .ctnt-preview__fig,
+    .kit-scrim__veil, .kit-sheet, .kit-sheet--bottom, .kit-modal
+  ) {
+    opacity: var(--sa-rm-o) !important;
+    transform: none !important;
+    animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+    animation-duration: var(--dur-fast) !important;
+    animation-timing-function: var(--ease-fade) !important;
+    animation-fill-mode: both !important;
+    animation-iteration-count: 1 !important;
+  }
+  /* Centred surfaces keep their rest transform (a centring translate, not
+   * travel); the opacity-only fade replaces the keyframe that scaled them. */
+  :root :is(
+    .ah-alert
+  ) {
+    opacity: var(--sa-rm-o) !important;
+    animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+    animation-duration: var(--dur-fast) !important;
+    animation-timing-function: var(--ease-fade) !important;
+    animation-fill-mode: both !important;
+    animation-iteration-count: 1 !important;
+  }
+  /* Pilot surfaces (components/glass-pilot-motion.js SURFACES / SCRIMS): with
+   * the pilot on it fades them itself, so these stand down there. The chrome
+   * menus and the pops keep their rest transform: they have no keyframe of
+   * their own to replace, only a cut to turn into a fade. */
+  :root:not([data-glass-pilot="on"]) :is(
+    .modal-overlay, .cz-overlay, .hlp-overlay, .wn-overlay, .evs-overlay,
+    .am-overlay[data-enter] .am-modal, .ge-overlay[data-enter] .ge-sheet,
+    .ctnt-chassis .ctnt-menu.on, .aud-menu__list, .ah-menu, .fc-pop, .cal-pop, .ptc-menu, .ck-keyall__pop
+  ) {
+    opacity: var(--sa-rm-o) !important;
+    transform: none !important;
+    animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+    animation-duration: var(--dur-fast) !important;
+    animation-timing-function: var(--ease-fade) !important;
+    animation-fill-mode: both !important;
+    animation-iteration-count: 1 !important;
+  }
+  :root:not([data-glass-pilot="on"]) :is(
+    #acctmenu, #wsmenu, #notifmenu, .cx-pop, .cx-pop--end
+  ) {
+    opacity: var(--sa-rm-o) !important;
+    animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+    animation-duration: var(--dur-fast) !important;
+    animation-timing-function: var(--ease-fade) !important;
+    animation-fill-mode: both !important;
+    animation-iteration-count: 1 !important;
+  }
+  /* Departures (the .is-closing exits the modal close unmounts on
+   * animationend). The direction rides on a custom property the arrival rule
+   * READS, so the two never fight on specificity (w1ai-b 2026-09-25). */
+  .drawer.is-closing, .drawer-backdrop.is-closing, .modal-overlay.is-closing {
+    --sa-rm-anim: sa-rm-out;
+  }
+  /* The kit sheet, modal and scrim (13-kit-sheet.css, K11). */
+  .kit-sheet.is-closing, .kit-modal.is-closing, .kit-scrim.is-closing .kit-scrim__veil {
+    --sa-rm-anim: sa-rm-out;
+  }
+  /* The kit menu and choice list (13-kit-menu.css, K5): a fade, no scale,
+   * from wherever it is placed. Its close (.is-closing) fades out. */
+  :root :is(.kit-menu, .kit-combo__list.sa-dd-menu.is-portaled:not([data-mat])) {
+    opacity: var(--sa-rm-o) !important;
+    transform: none !important;
+    animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+    animation-duration: var(--dur-fast) !important;
+    animation-timing-function: var(--ease-fade) !important;
+    animation-fill-mode: both !important;
+    animation-iteration-count: 1 !important;
+  }
+  .kit-menu.is-closing {
+    --sa-rm-anim: sa-rm-out;
+  }
+  .kit-menu.is-reopened:not(.is-closing) {
+    --sa-rm-anim: none;
+  }
+  /* The kit source card (13-kit-source-card.css, K6): a fade, no scale,
+   * from wherever the popover engine placed it. Its close fades out. */
+  :root .kit-source-card {
+    opacity: var(--sa-rm-o) !important;
+    transform: none !important;
+    animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+    animation-duration: var(--dur-fast) !important;
+    animation-timing-function: var(--ease-fade) !important;
+    animation-fill-mode: both !important;
+    animation-iteration-count: 1 !important;
+  }
+  .kit-source-card.is-closing {
+    --sa-rm-anim: sa-rm-out;
+  }
+  /* The kit rolling number (13-kit-stat.css, K13): the value swaps, no roll,
+   * and a new leading cell is simply there. */
+  .kit-roll .kit-roll__col {
+    transition: none !important;
+  }
+  .kit-roll :is(.kit-roll__d, .kit-roll__c).is-new {
+    animation: none !important;
+  }
+  /* K9's unknown-total arc (13-kit-progress.css) stops and stands as a
+   * quarter; K21's open capsule (13-kit-capsule.css) fades, no growing. */
+  .kit-ring__svg.is-unknown .kit-ring__arc {
+    animation: none !important;
+  }
+  /* K17's skeleton (13-kit-empty.css) shows at once: no hold, no fade. */
+  .kit-skel {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .kit-capsule__more {
+    transform: none !important;
+    transition-duration: var(--dur-fast) !important;
+  }
+  :root:not([data-glass-pilot="on"]) :is(
+    .modal-overlay .modal, .modal-overlay.is-closing .modal,
+    .cz-modal, .hlp-modal, .wn-modal, .evs-sheet
+  ) {
+    opacity: 1 !important;
+    transform: none !important;
+    animation-name: sa-rm-hold !important;
+    animation-duration: var(--dur-fast) !important;
+    animation-timing-function: var(--ease-fade) !important;
+    animation-fill-mode: both !important;
+    animation-iteration-count: 1 !important;
+  }
+  /* Toasts and the confirm dialog are transition-driven (core/toast.js swaps
+   * .is-in / .is-out and unmounts on transitionend): the move is dropped, the
+   * fade runs --dur-fast both ways, the dialog does not scale or rise. */
+  :root .sa-toast {
+    transform: none !important;
+    transition-property: opacity !important;
+    transition-duration: var(--dur-fast) !important;
+    transition-timing-function: var(--ease-fade) !important;
+  }
+  :root :is(.sa-confirm-backdrop, .sa-confirm-dialog) {
+    transition-property: opacity !important;
+    transition-duration: var(--dur-fast) !important;
+    transition-timing-function: var(--ease-fade) !important;
+  }
+  :root .sa-confirm-dialog { transform: none !important; }
+  /* The About card (05-passport.css) is summoned by a data-motion flip and
+   * placed by left/top, so its rest transform is none: it fades, never grows. */
+  :root :is(.pp-about, .pp-about--sheet) {
+    transform: none !important;
+    transition-property: opacity !important;
+    transition-duration: var(--dur-fast) !important;
+    transition-timing-function: var(--ease-fade) !important;
+  }
+  /* Non-glass surfaces materialize.js drives: the pin must not beat its
+   * inline fade (see above). */
+  :root :is(.modal, .sa-dd-menu, .toast, .activity-panel, .drawer, #pop, .pop)[data-mat]:not(.lg) {
+    opacity: var(--mat-op, 1) !important;
+  }
+}
+
+/* ── 1.9 F3: EVERY SUMMONED SURFACE FADES IN, NEVER CUTS, NEVER TRAVELS ─────
+ * Reduced (html[data-motion="reduced"], "Fades only") is the in-app twin of
+ * macOS Reduce Motion, so it gets the same arrivals. Its block sets
+ * --dur-fast to 120ms and the other speeds to 0.001ms, so an entrance
+ * keyframe that also travels or scales (dp-rise, evs-rise, ah-grow, slideIn,
+ * the menu pops) cannot simply run longer: it is swapped for the
+ * opacity-only sa-rm-in on --dur-fast. Closes keep their fade (sa-rm-out on
+ * the .is-closing exits; the others unmount).
+ *
+ * The glass pilot (components/glass-pilot-motion.js) fades its own SURFACES
+ * and SCRIMS over --dur-fast in these two modes, so only THOSE rules stand
+ * down while it is on; every other surface (the palette, the Ask sheet, the
+ * artist modal's backdrop, the drop and connection sheets…) is covered here
+ * whether the pilot is on or off. tests/r19-b-motion.test.js scans the
+ * partials for every overlay entrance and reads the pilot's lists, so a new
+ * surface, or one moved in or out of the pilot, cannot be missed. */
+/* Arrivals the glass pilot never drives: they fade whether it is on or off. */
+html[data-motion="reduced"] :is(
+  .sa-select-wrap.sa-dd-open .sa-dd-menu:not([data-mat]),
+  .sa-dd-menu.is-portaled:not([data-mat]),
+  .drawer, .drawer-backdrop, .pal-overlay,
+  #sa-route.view-enter:not([data-vt-entrance]),
+  [data-nav="fresh"] .empty-state, [data-nav="fresh"] .chart-empty,
+  .am-overlay[data-enter] > .am-backdrop, .dp-scrim, .dp-sheet,
+  .cx-scrim, .cx-sheet,
+  .ask-sheet-layer.is-entering .ask-sheet, .ask-sheet-layer.is-entering .ask-sheet-scrim,
+  .ge-overlay[data-enter] .ge-scrim,
+  .ah-alert-scrim, .cpt-scrim, .ctnt-preview__scrim, .ctnt-preview__fig,
+  .kit-scrim__veil, .kit-sheet, .kit-sheet--bottom, .kit-modal
+) {
+  opacity: var(--sa-rm-o) !important;
+  transform: none !important;
+  animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+  animation-duration: var(--dur-fast) !important;
+  animation-timing-function: var(--ease-fade) !important;
+  animation-fill-mode: both !important;
+  animation-iteration-count: 1 !important;
+}
+/* Centred surfaces keep their rest transform (a centring translate, not
+ * travel); the opacity-only fade replaces the keyframe that scaled them. */
+html[data-motion="reduced"] :is(
+  .ah-alert
+) {
+  opacity: var(--sa-rm-o) !important;
+  animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+  animation-duration: var(--dur-fast) !important;
+  animation-timing-function: var(--ease-fade) !important;
+  animation-fill-mode: both !important;
+  animation-iteration-count: 1 !important;
+}
+/* Pilot surfaces (components/glass-pilot-motion.js SURFACES / SCRIMS): with
+ * the pilot on it fades them itself, so these stand down there. The chrome
+ * menus and the pops keep their rest transform: they have no keyframe of
+ * their own to replace, only a cut to turn into a fade. */
+html[data-motion="reduced"]:not([data-glass-pilot="on"]) :is(
+  .modal-overlay, .cz-overlay, .hlp-overlay, .wn-overlay, .evs-overlay,
+  .am-overlay[data-enter] .am-modal, .ge-overlay[data-enter] .ge-sheet,
+  .ctnt-chassis .ctnt-menu.on, .aud-menu__list, .ah-menu, .fc-pop, .cal-pop, .ptc-menu, .ck-keyall__pop
+) {
+  opacity: var(--sa-rm-o) !important;
+  transform: none !important;
+  animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+  animation-duration: var(--dur-fast) !important;
+  animation-timing-function: var(--ease-fade) !important;
+  animation-fill-mode: both !important;
+  animation-iteration-count: 1 !important;
+}
+html[data-motion="reduced"]:not([data-glass-pilot="on"]) :is(
+  #acctmenu, #wsmenu, #notifmenu, .cx-pop, .cx-pop--end
+) {
+  opacity: var(--sa-rm-o) !important;
+  animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+  animation-duration: var(--dur-fast) !important;
+  animation-timing-function: var(--ease-fade) !important;
+  animation-fill-mode: both !important;
+  animation-iteration-count: 1 !important;
+}
+/* Departures (the .is-closing exits the modal close unmounts on
+ * animationend). The direction rides on a custom property the arrival rule
+ * READS, so the two never fight on specificity (w1ai-b 2026-09-25). */
+html[data-motion="reduced"] :is(.drawer.is-closing, .drawer-backdrop.is-closing, .modal-overlay.is-closing) {
+  --sa-rm-anim: sa-rm-out;
+}
+/* The kit sheet, modal and scrim (13-kit-sheet.css, K11). */
+html[data-motion="reduced"] :is(.kit-sheet.is-closing, .kit-modal.is-closing, .kit-scrim.is-closing .kit-scrim__veil) {
+  --sa-rm-anim: sa-rm-out;
+}
+/* The kit menu and choice list (13-kit-menu.css, K5). */
+html[data-motion="reduced"] :is(.kit-menu, .kit-combo__list.sa-dd-menu.is-portaled:not([data-mat])) {
+  opacity: var(--sa-rm-o) !important;
+  transform: none !important;
+  animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+  animation-duration: var(--dur-fast) !important;
+  animation-timing-function: var(--ease-fade) !important;
+  animation-fill-mode: both !important;
+  animation-iteration-count: 1 !important;
+}
+html[data-motion="reduced"] .kit-menu.is-closing {
+  --sa-rm-anim: sa-rm-out;
+}
+html[data-motion="reduced"] .kit-menu.is-reopened:not(.is-closing) {
+  --sa-rm-anim: none;
+}
+/* The choice list's chevron turns over --dur-fast, which Fades only keeps:
+ * on Fades only it simply points the new way. (macOS Reduce Motion is the
+ * global kill in 00-base.css.) */
+html[data-motion="reduced"] .kit-combo__chev {
+  transition: none;
+}
+/* The kit source card (13-kit-source-card.css, K6). */
+html[data-motion="reduced"] .kit-source-card {
+  opacity: var(--sa-rm-o) !important;
+  transform: none !important;
+  animation-name: var(--sa-rm-anim, sa-rm-in) !important;
+  animation-duration: var(--dur-fast) !important;
+  animation-timing-function: var(--ease-fade) !important;
+  animation-fill-mode: both !important;
+  animation-iteration-count: 1 !important;
+}
+html[data-motion="reduced"] .kit-source-card.is-closing {
+  --sa-rm-anim: sa-rm-out;
+}
+/* The kit rolling number (13-kit-stat.css, K13): Fades only and Instant swap
+ * the value with no roll. */
+html[data-motion="reduced"] .kit-roll .kit-roll__col,
+html[data-motion="instant"] .kit-roll .kit-roll__col {
+  transition: none !important;
+}
+html[data-motion="reduced"] .kit-roll :is(.kit-roll__d, .kit-roll__c).is-new,
+html[data-motion="instant"] .kit-roll :is(.kit-roll__d, .kit-roll__c).is-new {
+  animation: none !important;
+}
+/* K9's unknown-total arc (13-kit-progress.css): Fades only and Instant stop
+ * it; the quarter stands still. */
+html[data-motion="reduced"] .kit-ring__svg.is-unknown .kit-ring__arc,
+html[data-motion="instant"] .kit-ring__svg.is-unknown .kit-ring__arc {
+  animation: none !important;
+}
+/* K17's skeleton (13-kit-empty.css): Fades only and Instant show it at
+ * once, with no hold and no fade. */
+html[data-motion="reduced"] .kit-skel,
+html[data-motion="instant"] .kit-skel {
+  animation: none !important;
+  opacity: 1 !important;
+}
+/* K21's open capsule (13-kit-capsule.css): Fades only fades it over
+ * --dur-fast and does not grow it. */
+html[data-motion="reduced"] .kit-capsule__more {
+  transform: none !important;
+  transition-duration: var(--dur-fast) !important;
+}
+html[data-motion="reduced"]:not([data-glass-pilot="on"]) :is(
+  .modal-overlay .modal, .modal-overlay.is-closing .modal,
+  .cz-modal, .hlp-modal, .wn-modal, .evs-sheet
+) {
+  opacity: 1 !important;
+  transform: none !important;
+  animation-name: sa-rm-hold !important;
+  animation-duration: var(--dur-fast) !important;
+  animation-timing-function: var(--ease-fade) !important;
+  animation-fill-mode: both !important;
+  animation-iteration-count: 1 !important;
+}
+/* Toasts and the confirm dialog are transition-driven (core/toast.js swaps
+ * .is-in / .is-out and unmounts on transitionend): the move is dropped, the
+ * fade runs --dur-fast both ways, the dialog does not scale or rise. */
+html[data-motion="reduced"] .sa-toast {
+  transform: none !important;
+  transition-property: opacity !important;
+  transition-duration: var(--dur-fast) !important;
+  transition-timing-function: var(--ease-fade) !important;
+}
+html[data-motion="reduced"] :is(.sa-confirm-backdrop, .sa-confirm-dialog) {
+  transition-property: opacity !important;
+  transition-duration: var(--dur-fast) !important;
+  transition-timing-function: var(--ease-fade) !important;
+}
+html[data-motion="reduced"] .sa-confirm-dialog { transform: none !important; }
+html[data-motion="reduced"] :is(.pp-about, .pp-about--sheet) {
+  transform: none !important;
+  transition-property: opacity !important;
+  transition-duration: var(--dur-fast) !important;
+  transition-timing-function: var(--ease-fade) !important;
+}

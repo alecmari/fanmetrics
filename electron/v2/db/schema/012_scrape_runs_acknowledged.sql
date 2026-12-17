@@ -1,0 +1,21 @@
+-- Migration 012: scrape_runs.acknowledged_at — dismissible failed runs.
+--
+-- ADDITIVE ONLY. This file runs exactly once per database (tracked by filename
+-- in schema_migrations) inside its own BEGIN/COMMIT (see migrate.js). Uses
+-- ALTER TABLE which is safe on SQLite when adding nullable columns.
+--
+-- QoL fix: FAILED scrape runs sit in the Activity panel + the sidebar
+-- "N failed 24h" pill for a full 24h with no way to dismiss them. A user who
+-- has SEEN a failure (e.g. "TikTok needs a re-login") can now acknowledge it:
+--
+--   acknowledged_at TEXT (ISO timestamp), NULL = not acknowledged.
+--
+-- Semantics (enforced in the write/read models, not here):
+--   * acknowledging is idempotent — the FIRST acknowledgement timestamp wins;
+--     re-acknowledging an already-acknowledged run is a no-op.
+--   * acknowledged FAILED runs are EXCLUDED from the failedLast24h rollup
+--     (the pill / health-card count calms down) but stay in the activity feed
+--     rendered as a muted "Acknowledged" row — history stays honest.
+--   * pre-existing rows retain NULL (unacknowledged), preserving today's
+--     behavior byte-for-byte until the user dismisses something.
+ALTER TABLE scrape_runs ADD COLUMN acknowledged_at TEXT;

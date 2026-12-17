@@ -1,0 +1,11 @@
+{
+  "_comment": "lastSyncAt is 2h old against NOW_MS (2026-08-03T12:00:00.000Z), well past SYNC_STALE_MS (30min).",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00099",
+  "lastSyncAt": "2026-08-03T10:00:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [
+    { "installationId": "owner:alec:mini", "label": "Mac mini", "lastPublishedAt": "2026-08-03T10:00:00.000Z" }
+  ],
+  "lastError": null
+}

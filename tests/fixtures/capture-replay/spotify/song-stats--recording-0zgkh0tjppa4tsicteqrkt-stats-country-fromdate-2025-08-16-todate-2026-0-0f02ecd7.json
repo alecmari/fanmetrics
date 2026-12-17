@@ -1,0 +1,280 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/song-stats--recording-0zgkh0tjppa4tsicteqrkt-stats-country-fromdate-2025-08-16-todate-2026-0-0f02ecd7",
+  "platform": "spotify",
+  "family": "song-stats",
+  "role": "song-stats",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 862,
+    "recordedAtMs": 1786934951625,
+    "recordedAt": "2026-08-17T02:49:11.625Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/song-stats-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/stats?country=&fromDate=2025-08-16&toDate=2026-08-15",
+    "urlTemplate": "generic.wg.spotify.com/song-stats-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/stats",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/song/1DCoy2HxC0mH80xBcpkVI9/stats?fromDate=2025-08-16&toDate=2026-08-15&metric=streams",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 7595,
+    "serializedBytes": 55087,
+    "recorderTruncated": false
+  },
+  "variant": "recording-1DCoy2HxC0mH80xBcpkVI9-stats--country=&fromDate=2025-08-16&toDate=2026-08-15",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.streams.current_period_timeseries": 365,
+    "$.listeners.current_period_timeseries": 365,
+    "$.streams_per_listener.current_period_timeseries": 365,
+    "$.playlist_adds.current_period_timeseries": 365,
+    "$.saves.current_period_timeseries": 365
+  },
+  "body": {
+    "streams": {
+      "current_period_timeseries": [
+        {
+          "x": "2025-08-16",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-17",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-18",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-19",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-20",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-21",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-22",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-23",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-24",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-25",
+          "y": "0"
+        }
+      ],
+      "current_period_agg": "65036",
+      "previous_period_agg": "0",
+      "period_change": "",
+      "period_change_pct": 0
+    },
+    "listeners": {
+      "current_period_timeseries": [
+        {
+          "x": "2025-08-16",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-17",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-18",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-19",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-20",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-21",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-22",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-23",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-24",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-25",
+          "y": "0"
+        }
+      ],
+      "current_period_agg": "17663",
+      "previous_period_agg": "0",
+      "period_change": "",
+      "period_change_pct": 0
+    },
+    "streams_per_listener": {
+      "current_period_timeseries": [
+        {
+          "x": "2025-08-16",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-17",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-18",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-19",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-20",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-21",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-22",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-23",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-24",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-25",
+          "y": "0"
+        }
+      ],
+      "current_period_agg": "3.6820472173469967",
+      "previous_period_agg": "0.0",
+      "period_change": "",
+      "period_change_pct": 0
+    },
+    "playlist_adds": {
+      "current_period_timeseries": [
+        {
+          "x": "2025-08-16",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-17",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-18",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-19",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-20",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-21",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-22",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-23",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-24",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-25",
+          "y": "0"
+        }
+      ],
+      "current_period_agg": "3201",
+      "previous_period_agg": "0",
+      "period_change": "",
+      "period_change_pct": 0
+    },
+    "saves": {
+      "current_period_timeseries": [
+        {
+          "x": "2025-08-16",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-17",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-18",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-19",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-20",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-21",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-22",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-23",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-24",
+          "y": "0"
+        },
+        {
+          "x": "2025-08-25",
+          "y": "0"
+        }
+      ],
+      "current_period_agg": "1746",
+      "previous_period_agg": "0",
+      "period_change": "",
+      "period_change_pct": 0
+    }
+  }
+}

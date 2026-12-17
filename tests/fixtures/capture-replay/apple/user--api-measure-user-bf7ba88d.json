@@ -1,0 +1,46 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/user--api-measure-user-bf7ba88d",
+  "platform": "apple",
+  "family": "user",
+  "role": "user",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 119,
+    "recordedAtMs": 1786936368517,
+    "recordedAt": "2026-08-17T03:12:48.517Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/user",
+    "urlTemplate": "artists.apple.com/api/measure/user",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1401,
+    "serializedBytes": 295,
+    "recorderTruncated": false
+  },
+  "variant": "api-measure-user",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "userId": "19427303819",
+      "emailAddress": "user-c3c6a59d@example.com",
+      "name": "Sample Org",
+      "firstName": "Sample",
+      "lastName": "Artists",
+      "nickname": null,
+      "sessionId": "[redacted:f9b82f96]",
+      "isU13": null,
+      "acceptedTermsOfService": false
+    },
+    "messages": []
+  }
+}

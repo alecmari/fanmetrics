@@ -1,0 +1,8 @@
+yt-dlp>=2025.1.15
+
+# Install this optional dependency for --provider google-genai:
+google-genai>=1.0.0
+
+# Optional audio experiments:
+# openai-whisper>=20240930
+# shazamio>=0.8.0

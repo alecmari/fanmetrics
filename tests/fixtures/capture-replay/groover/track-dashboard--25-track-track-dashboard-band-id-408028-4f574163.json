@@ -1,0 +1,146 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/track-dashboard--25-track-track-dashboard-band-id-408028-4f574163",
+  "platform": "groover",
+  "family": "track-dashboard",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 403,
+    "recordedAtMs": 1786937679949,
+    "recordedAt": "2026-08-17T03:34:39.949Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/track/track/dashboard/?band_id=408028",
+    "urlTemplate": "groover.co/core/track/track/dashboard/",
+    "pageUrl": "https://groover.co/en/band/dashboard/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2095,
+    "serializedBytes": 7149,
+    "recorderTruncated": false
+  },
+  "variant": "track-track-dashboard--band_id=408028",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$": 23
+  },
+  "body": [
+    {
+      "id": 6657239,
+      "link": "https://www.youtube.com/watch?v=5emEPvHh8kD",
+      "name": "Rise Up and Wander On",
+      "unread_submissions": [],
+      "release_date": "2018-08-07",
+      "ep_link": "https://open.spotify.com/album/YriTSADRsny2oMlssVyurc",
+      "secondary_link": "https://open.spotify.com/track/8kP5VKXcY7axyu1tKb6nfD",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 9193197,
+      "link": "https://www.youtube.com/watch?v=5emEPvHh8kD",
+      "name": "Rise Up and Wander On",
+      "unread_submissions": [],
+      "release_date": "2018-08-07",
+      "ep_link": "https://open.spotify.com/album/YriTSADRsny2oMlssVyurc",
+      "secondary_link": "https://open.spotify.com/track/8kP5VKXcY7axyu1tKb6nfD",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 3435222,
+      "link": "https://www.youtube.com/watch?v=6l1Cuchkpza",
+      "name": "The Quiet Acres",
+      "unread_submissions": [],
+      "release_date": "2014-05-20",
+      "ep_link": "",
+      "secondary_link": "https://open.spotify.com/track/x1gTcLVqG3vokfpKJ1tihV",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 576009,
+      "link": "https://www.youtube.com/watch?v=go6tDrygApu",
+      "name": "Dwell With It",
+      "unread_submissions": [],
+      "release_date": null,
+      "ep_link": "https://open.spotify.com/album/5CqVK717Xq8GFH5y68yYSp",
+      "secondary_link": "https://open.spotify.com/track/9Pt2fWTXso4plAfDKVA0ci",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 9513249,
+      "link": "https://soundcloud.com/sample-artist-a/when-love-is-at-the-wheel?si=a2af044dd27e40fabae19fe31dc55b61&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+      "name": "When Luck Is at the Wheel",
+      "unread_submissions": [],
+      "release_date": null,
+      "ep_link": "https://open.spotify.com/album/zc2Ih9Pbm7qZESMj99XUJL?si=TjB6Df3QQD209DWy6LUjAQ",
+      "secondary_link": "https://open.spotify.com/track/hSfgookijE9vtIgoqwPgJf",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 303605,
+      "link": "https://youtu.be/HEaLftTJa2X",
+      "name": "Gilded Hour",
+      "unread_submissions": [],
+      "release_date": null,
+      "ep_link": "",
+      "secondary_link": "https://open.spotify.com/track/nR6Y73AR85xoZ3HBL4njXz?si=d67806f3192f4c04",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 326961,
+      "link": "https://soundcloud.com/sample-artist-a/3-let-it-rain",
+      "name": "Let It Ring",
+      "unread_submissions": [],
+      "release_date": null,
+      "ep_link": "",
+      "secondary_link": "https://open.spotify.com/track/Sfomb0CF1RgFBTJrreGELf?si=bea0b146eee14352",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 1952788,
+      "link": "https://soundcloud.com/sample-artist-a/silent-night",
+      "name": "Silver Night",
+      "unread_submissions": [],
+      "release_date": "2022-11-04",
+      "ep_link": "https://open.spotify.com/album/bhX7MSqQPjjI6cVJEtpRIz",
+      "secondary_link": "https://open.spotify.com/track/Bs7oqL2eXtp31RjbcC2Sez",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 626473,
+      "link": "https://www.youtube.com/watch?v=aXtiRmOAK77",
+      "name": "Go Sing It on the Hilltop",
+      "unread_submissions": [],
+      "release_date": null,
+      "ep_link": "https://open.spotify.com/album/bhX7MSqQPjjI6cVJEtpRIz",
+      "secondary_link": "https://open.spotify.com/track/RJvWalHgYoRRtCwHjEm0S3",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 764351,
+      "link": "https://soundcloud.com/sample-artist-a/children-go-where-i-send-thee",
+      "name": "Children Go Where I Lead Them",
+      "unread_submissions": [],
+      "release_date": "2022-12-04",
+      "ep_link": "",
+      "secondary_link": "https://open.spotify.com/track/2K1bia1Ci4PicWYJzU8WF4",
+      "upsells": [],
+      "is_boosted": null
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-v1-permissions--v1-track-credits-view-permissions-artist-uri-spotify-artist-5vwbadudh8ryktypdkpx-38a1b7d7",
+  "platform": "spotify",
+  "family": "aux-v1-permissions",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 773,
+    "recordedAtMs": 1786934924858,
+    "recordedAt": "2026-08-17T02:48:44.858Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/v1/track-credits-view/permissions?track_uri=spotify%3Atrack%3A1DCoy2HxC0mH80xBcpkVI9&artist_uri=spotify%3Aartist%3AdlcBTt8hKFL2r8D17YJlBf",
+    "urlTemplate": "generic.wg.spotify.com/v1/track-credits-view/permissions",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/song/1DCoy2HxC0mH80xBcpkVI9/stats",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 170,
+    "serializedBytes": 150,
+    "recorderTruncated": false
+  },
+  "variant": "v1-track-credits-view-permissions--artist_uri=spotify:artist:dlcBTt8hKFL2r8D17YJlBf&track_uri=spotify:track:1DCoy2HxC0mH80xBcpkVI9",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "canEdit": true,
+    "userClassification": "USER_CLASSIFICATION_ARTIST",
+    "advancedAccessDeniedReason": "ADVANCED_ACCESS_DENIED_REASON_INSUFFICIENT_LISTENERS"
+  }
+}

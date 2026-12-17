@@ -1,0 +1,111 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/regions--measure-locations-regions-c072a0da",
+  "platform": "apple",
+  "family": "regions",
+  "role": "regions",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 214,
+    "recordedAtMs": 1786936387714,
+    "recordedAt": "2026-08-17T03:13:07.714Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/locations/regions?",
+    "urlTemplate": "artists.apple.com/api/measure/locations/regions",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/trends?period=ltd&sortKey=total&sortOrder=desc",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1562,
+    "serializedBytes": 1365,
+    "recorderTruncated": false
+  },
+  "variant": "measure-locations-regions",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": [
+    {
+      "id": "1",
+      "name": "Africa",
+      "geoType": "CONTINENT",
+      "latitude": 2.178346540190147,
+      "longitude": 17.314049170811085,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "continentCode": "AF"
+    },
+    {
+      "id": "2",
+      "name": "Antarctica",
+      "geoType": "CONTINENT",
+      "latitude": -56.347652277777776,
+      "longitude": 29.60872091666667,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "continentCode": "AN"
+    },
+    {
+      "id": "4",
+      "name": "Asia",
+      "geoType": "CONTINENT",
+      "latitude": 24.30822769520786,
+      "longitude": 79.21158819911867,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "continentCode": "AS"
+    },
+    {
+      "id": "5",
+      "name": "Europe",
+      "geoType": "CONTINENT",
+      "latitude": 48.84748872267231,
+      "longitude": 13.778347930448362,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "continentCode": "EU"
+    },
+    {
+      "id": "6",
+      "name": "North America",
+      "geoType": "CONTINENT",
+      "latitude": 19.835613093936654,
+      "longitude": -71.01947792137835,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "continentCode": "NA"
+    },
+    {
+      "id": "3",
+      "name": "Oceania",
+      "geoType": "CONTINENT",
+      "latitude": -10.02551666833106,
+      "longitude": 42.77168573879698,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "continentCode": "OC"
+    },
+    {
+      "id": "7",
+      "name": "South America",
+      "geoType": "CONTINENT",
+      "latitude": -13.891595819329789,
+      "longitude": -63.05908117803077,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "continentCode": "SA"
+    }
+  ]
+}

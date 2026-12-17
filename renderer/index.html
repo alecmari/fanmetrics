@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data: sa-cover:; media-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>Fanmetrics</title>
+  <style>
+    /* Match Electron's BrowserWindow backgroundColor (electron/main.js, out of
+     * scope for this unit) so pre-CSS frames don't flash white. #0d1117 is a
+     * near-black neutral slate — already a close approximation of the V5
+     * Signal substrate's dark --bg (theme.js: oklch(12% low-chroma H)), so it
+     * is kept in lockstep with the Electron value rather than drifted here.
+     * The font stack below leads with the V5 canon body face (--font-sans,
+     * 01-fonts.css/theme.js) so a slow css-loader.js load still renders in
+     * the right family the instant the web font itself finishes; this is a
+     * fallback declaration only — see css-loader.js for the load/failure
+     * path this style covers pre-paint and while CSS is unreachable.
+     *
+     * F-30c · THE SUBSTRATE IS DECLARED ON `html` ONLY, and that is the fix.
+     * This rule used to name `html, body`, so BODY carried its own opaque dark
+     * background and near-white ink. css-loader.js — which runs a few lines
+     * below, reads the saved theme and repaints for a LIGHT boot — can only
+     * reach `document.documentElement`: it runs inside <head>, before <body>
+     * exists, so there is no body element for it to correct. The result was
+     * that a light-theme launch painted css-loader's warm paper onto html and
+     * then covered it with body's leftover #0d1117 and #e6edf3 text until the
+     * stylesheet resolved.
+     *
+     * Body now sets no background and no colour at all, so html's shows
+     * through and html's ink inherits — one surface, one writer, and
+     * css-loader's override actually reaches the pixels. */
+    html { background: #0d1117; color: #e6edf3; }
+    html, body { margin: 0; height: 100%; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  </style>
+  <link id="social-stylesheet" rel="stylesheet" href="social/styles.css">
+  <script src="css-loader.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

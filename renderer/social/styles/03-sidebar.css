@@ -1,0 +1,971 @@
+/* renderer/social/styles/03-sidebar.css
+ * U16 (2026-09-24 optimize-16) — ONE-STEP NAVIGATION: THE SIDEBAR.
+ *
+ * OWNER (2026-09-24): "the 2 step navigation (main nav, and sub nav) can be
+ * kind of annoying … come up with a better/more intuitive way". The centred
+ * tab island is retired; every destination is one click away in a macOS
+ * source-list sidebar (layout/shell.js SIDEBAR_TREE).
+ *
+ * GEOMETRY. The slim title bar (#chrome, 02-shell-topbar.css) still spans the
+ * window; the sidebar is fixed below it on the left, and the routed body
+ * yields its width through ONE padding on `.shell-body`. Nothing in any
+ * screen's own grid changes — the workbench panes simply receive a narrower
+ * box, exactly as they do from a narrower window.
+ *
+ * COLLAPSE (toggle, ⌘\, or automatically below 1100px). `--sb-w` is the one
+ * width everything reads. The rows re-lay once (a discrete change, never a
+ * per-frame layout animation); the MOTION is the glass plate's clip, which
+ * interpolates on the compositor, while the content plane rides a transform
+ * (layout/sidebar-rail.js). Rail Q (2026-09-24 optimize-16): at REST the plate
+ * is exactly the sidebar's width — a collapsed rail pays for a 64px lens, not
+ * a 224px one clipped down (the area budget reads the box, and the GPU filters
+ * the box). Only for the travel (html[data-rail-moving]) is it laid out at the
+ * open width and clipped, so the material never re-measures mid-travel.
+ * Reduced motion and the Instant profile (every --dur-* at 0) snap.
+ *
+ * THE COLLAPSED RAIL is written ONCE, as a container query on #sidebar — the
+ * same rules serve the persisted preference (html[data-rail="collapsed"],
+ * profile.js applyProfile, painted before the first frame) and the narrow
+ * window, because both do nothing but set `--sb-w` to the rail width.
+ *
+ * Loads after 02-shell-topbar.css, so `#sidebar`-scoped rules below re-seat
+ * the chrome's `#tabs` pills as vertical rows without touching the shared
+ * selection rules (`#tabs .tab[aria-current]`, the liquid handover) that 02
+ * and 96-glass own.
+ */
+
+:root {
+  /* w1d (2026-09-25 optimize-16) — DESIGN-1.6 §2.2 (macOS 27 geometry).
+     Open width 256px, resizable 220–320 (layout/sidebar-rail.js writes the
+     live value to <html> as an inline --sb-w-open). The collapsed state is
+     the ICON RAIL (owner override of §2.2's full hide: "collapse down to just
+     the icons so you can navigate using icons rather than words"). */
+  --sb-w-open: 256px;
+  /* 2026-09-27 optimize-16 rail-revert: ONE continuous full-height rail
+     (owner — the cut-short rail "straight up looks worse": a separate
+     lavender block above a differently-surfaced rail below, oversized
+     avatar). #sidebar is top:0 again in every state (--sb-frame-top below),
+     so the traffic lights sit ON the rail — fixed by GEOMETRY instead: real
+     78pt at every Text size, calc()'d by --app-zoom (main writes it,
+     electron/app-menu.js) the same way the lights' own TL_X does, so the
+     ~54pt-wide lights (TL_X 12 either side) are centred with 12pt clear on
+     both sides regardless of zoom. */
+  --sb-w-rail: calc(80px / var(--app-zoom, 1)); /* 2026-09-27: measured lights ~59.5pt wide at x 10 → 10pt margins */
+  --sb-w: var(--sb-w-open);
+  /* Edge to edge: the sidebar starts at the window's left edge. */
+  --sb-x: 0px;
+  /* 2026-09-27 optimize-16 rail-revert: back to 0 in every state — ONE
+     continuous rail, lights and all, "today" and collapsed alike. */
+  --sb-frame-top: 0px;
+  /* The top strip the traffic lights and the toggle share (y = 35 centreline
+     at --chrome-top 16 + --pill-h 38 / 2). The rows start below it. */
+  --sb-top: 62px;
+  /* Where the artist switcher's bottom edge sits (the artist menu drops 6px
+     below it, §2.8). --sb-ws-h is the switcher row's own height. */
+  --sb-ws-h: 40px;
+  --sb-ws-bottom: calc(var(--sb-top) + var(--sb-ws-h));
+  /* The page itself starts at 76px (§2.5: at rest no text sits in the band). */
+  --chrome-inset-top: calc(var(--chrome-h) + 22px);
+  --chrome-inset-bottom: var(--space-5);
+  --chrome-col-h: calc(100vh - var(--chrome-inset-top) - var(--chrome-inset-bottom));
+  /* The selected row's fill (§2.2): accent at 16%, the liquid indicator's too. */
+  --sb-sel: color-mix(in oklab, var(--accent) 16%, transparent);
+  --sb-hover: color-mix(in oklab, var(--text) 7%, transparent);
+}
+/* 2026-09-27 optimize-16 rail-revert: only --sb-w moves; the frame's top
+   stays 0 (one continuous rail, see --sb-frame-top above). */
+html[data-rail="collapsed"] {
+  --sb-w: var(--sb-w-rail);
+}
+/* winbtn-17 (2026-10-12) — OWNER: on the collapsed rail the three native
+   traffic lights (~59.5pt, cannot be resized) were squeezed inside the top of
+   the 64px floating glass slab (glass-pilot.js), almost filling its width,
+   with the avatar right under them. "Re-fit around them": as in Finder/Notes
+   on macOS 26, the lights get clear space — the slab starts BELOW the chrome
+   band (capsules end at --chrome-top + --pill-h = 54px; lights centre y 35),
+   and the rows start one --space-2 inside it. The open sidebar is unchanged:
+   the lights sit inside the slab's top-left, with room to spare. */
+:root {
+  --sb-slab-top-rail: calc(var(--chrome-top) + var(--pill-h) + var(--space-1));
+}
+html[data-glass-pilot="on"][data-rail="collapsed"] {
+  --sb-slab-top: var(--sb-slab-top-rail);
+  --sb-top: calc(var(--sb-slab-top-rail) + var(--space-2));
+}
+@media (max-width: 1099px) {
+  :root {
+    --sb-w: var(--sb-w-rail);
+  }
+  html[data-glass-pilot="on"] {
+    --sb-slab-top: var(--sb-slab-top-rail);
+    --sb-top: calc(var(--sb-slab-top-rail) + var(--space-2));
+  }
+  /* Auto-collapsed: the preference cannot take effect here, so its control
+     steps out rather than toggling something the reader cannot see. */
+  #sbtogglecap { display: none; }
+}
+
+/* ── The toggle, grouped with Back/Forward in ONE glass capsule ────────────
+   2026-09-27 optimize-16 rail-titlebar: OWNER — the toggle used to be a bare
+   glyph floating on the chrome (no glass), while Back/Forward sat in their
+   own capsule right beside it: two different materials for one visual group.
+   It is now the FIRST child inside `#histcap`'s own `.lg__content` (shell.js)
+   — same `.cpill lg` material, radius and height as Back/Forward, same
+   hover/pressed states via the shared `.iconbtn` rules (02-shell-topbar.css),
+   centred on the same y=35 line because it is laid out by the same capsule.
+   No new glass surface: histcap already carries `data-glass`, so the budget
+   and no-content-glass gates are unaffected — this only adds a button and a
+   hairline to an EXISTING chrome capsule. */
+#sbtogglecap {
+  display: inline-flex;
+  align-items: center;
+}
+/* §2.1: the sidebar toggle glyph is never a filled state — its expanded
+   state is the sidebar itself, not its own button fill. */
+#histcap #sbtoggle,
+#histcap #sbtoggle[aria-expanded="true"] {
+  color: var(--text-2);
+  background: transparent;
+  border-color: transparent;
+}
+#histcap #sbtoggle:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+}
+/* The macOS Finder/Notes hairline between [sidebar] and [‹ ›]. */
+#histcap #histsep {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  margin: 0 1px;
+  background: var(--rule-faint);
+}
+/* The leading group starts clear of the traffic lights (open: also clear of
+   the sidebar's own width) — the toggle now travels inside histcap itself,
+   so it no longer needs its own reserve beyond the lights. */
+#chrome > .cx-l {
+  padding-left: max(0px, calc(max(var(--sb-w) + 14px, var(--titlebar-safe) + 10px) - var(--chrome-x)));
+}
+
+/* ── The frame ─────────────────────────────────────────────────────────── */
+#sidebar {
+  position: fixed;
+  /* 2026-09-27 optimize-16 rail-revert: 0 in every state — see
+     --sb-frame-top above. */
+  top: var(--sb-frame-top);
+  bottom: 0;
+  left: 0;
+  width: var(--sb-w);
+  pointer-events: auto;
+  container: sb / inline-size;
+}
+.app--sidebar > .shell-body {
+  padding-left: var(--sb-w);
+}
+.app--sidebar > .tb-subbar-wrap {
+  margin-left: var(--sb-w);
+}
+
+/* The material. At rest, the live width; radius 0 (the window corner clips
+   it). The trailing hairlines per theme and the frost are 96-glass.css's. */
+#sidebar .sb-plate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--sb-w);
+  border-radius: 0;
+  pointer-events: none;
+  /* Its own stacking context under the rows (.sb-body z 1); z-index on a
+     positioned box is not a backdrop root. */
+  z-index: 0;
+}
+/* During the rail travel: laid out at the OPEN width, clipped to the live
+   one (sidebar-rail.js drives the clip on the freshly painted plate). */
+html[data-rail-moving] #sidebar .sb-plate {
+  width: var(--sb-w-open);
+  clip-path: inset(0 calc(var(--sb-w-open) - var(--sb-w)) 0 0);
+  transition: clip-path var(--dur-slow) var(--ease-standard);
+}
+/* A drag on the resize handle is 1:1 — no transition anywhere while it runs. */
+html[data-sb-resizing],
+html[data-sb-resizing] * { cursor: col-resize !important; user-select: none; }
+
+/* The rows. Unclipped, so the collapsed rail's flyouts can leave it. */
+#sidebar .sb-body {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--sb-top) var(--space-2) var(--space-3);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+#sidebar .sb-body::-webkit-scrollbar { display: none; }
+
+/* The resize handle: the trailing edge, 9px wide by full height (§7 hit
+   areas), invisible until hovered or focused. */
+#sidebar .sb-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -5px;
+  width: 9px;
+  z-index: 3;
+  cursor: col-resize;
+  outline: none;
+}
+#sidebar .sb-resize::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 1px;
+  background: transparent;
+  transition: background var(--dur-fast) var(--ease);
+}
+#sidebar .sb-resize:hover::after,
+html[data-sb-resizing] #sidebar .sb-resize::after { background: var(--rule-strong); }
+#sidebar .sb-resize:focus-visible::after {
+  left: 3px;
+  width: var(--focus-w);
+  background: var(--accent-ring, var(--accent));
+}
+
+/* ── The workspace switcher (top row) ──────────────────────────────────── */
+#sidebar #wscap .wspill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: var(--sb-ws-h);
+  padding: 0 var(--space-2);
+  border-radius: var(--r-sm);
+}
+#sidebar #wscap .wsname {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  text-align: left;
+}
+/* FU-BOOT rev1 (xss-a-r1-4): an artist name is captured or synced text, so a
+   right-to-left name never reorders what sits around it. */
+.wsname,
+.menurow[data-action="select-artist"] strong {
+  unicode-bidi: isolate;
+}
+#sidebar #wsmenu {
+  left: 10px;
+  top: calc(var(--sb-ws-bottom) + 6px);
+  min-width: 248px;
+}
+
+/* ── r18-tlrow (2026-10-26): THE SWITCHER IN THE TOP STRIP (macOS, open) ──
+   OWNER: the artist switcher moves up out of the sidebar's first row into the
+   top strip, beside the traffic lights, as a compact toolbar item (Finder /
+   Mail put their leading toolbar item there). The nav rows then start at
+   --sb-top, in the space the switcher used to take.
+
+   GEOMETRY, in the lights' own terms (electron/app-menu.js, unchanged):
+     · the lights span window points x 12 → 71.5 at EVERY Text size (TL_X is
+       not zoomed), so the switcher starts 14pt clear of them: 86pt, written
+       as calc(86px / --app-zoom) the same way --sb-w-rail frames them;
+     · their centreline is round(35 × zoom) points = 35 CSS px at every Text
+       size (trafficLightPositionFor), which is also the toolbar capsules'
+       centre (--chrome-top 16 + --pill-h 38 / 2). The switcher is centred on
+       it.
+   The hover/pressed pill is the button's own box and the focus ring is drawn
+   INSIDE it, so neither can reach back over the lights' frame.
+
+   SCOPE. macOS only (html[data-platform="mac"], renderer/css-loader.js) —
+   Windows has no lights and keeps the row. Open sidebar only: written as the
+   complement of the collapsed rail's container query below, so the persisted
+   rail AND the <1100px auto-collapse both keep today's rail layout untouched.
+   The Settings sidebar and the Welcome / first-run screens carry no #wscap.
+   Full screen: no full-screen signal reaches the renderer (the menu's
+   togglefullscreen role is native-only), so the switcher stays at 86pt there.
+
+   POSITION: fixed. #sidebar (itself fixed at the window's 0,0, and a size
+   container, so it is the containing block either way) — never .sb-body, so
+   a scrolled sidebar never carries the switcher out of the strip. The strip
+   around it keeps whatever drag behaviour it has today; only the switcher is
+   no-drag. */
+:root {
+  --sb-ws-strip-x: calc(86px / var(--app-zoom, 1));
+  --sb-ws-strip-h: 30px;
+  /* The lights' centreline (TL_CENTRE 35, kept on the zoomed line by main). */
+  --sb-ws-strip-cy: 35px;
+}
+@container sb (min-width: 101px) {
+  html[data-platform="mac"] #sidebar #wscap {
+    position: fixed;
+    top: calc(var(--sb-ws-strip-cy) - var(--sb-ws-strip-h) / 2);
+    left: var(--sb-ws-strip-x);
+    z-index: 2;
+    display: flex;
+    width: auto;
+    max-width: calc(var(--sb-w) - var(--sb-ws-strip-x) - var(--space-3));
+    -webkit-app-region: no-drag;
+  }
+  html[data-platform="mac"] #sidebar #wscap .wspill {
+    width: auto;
+    max-width: 100%;
+    height: var(--sb-ws-strip-h);
+    gap: 6px;
+    padding: 0 var(--space-2) 0 4px;
+    border-radius: var(--r-pill);
+  }
+  /* The name reads in the rows' own face (--fs-body, 500) and shortens with
+     an ellipsis; the button's aria-label carries the whole name. */
+  html[data-platform="mac"] #sidebar #wscap .wsname {
+    flex: 0 1 auto;
+    font-size: var(--fs-body);
+    font-weight: 500;
+  }
+  html[data-platform="mac"] #sidebar #wscap .wspill:focus-visible {
+    outline-offset: calc(var(--focus-w) * -1);
+  }
+  /* The artist menu still drops 6px below the switcher, left-aligned with it,
+     at its own minimum width rather than the compact switcher's. Positioned
+     from the SAME tokens, not through 96-glass.css's anchor: a fixed #wscap's
+     containing block is the viewport, which makes it an unacceptable anchor
+     for a menu laid out in #sidebar (measured live: the anchored menu fell to
+     the window's bottom edge). Both boxes are fixed, and #sidebar sits at the
+     window's 0,0, so the coordinates are the window's. */
+  html[data-platform="mac"]:not([data-rail="collapsed"]) #sidebar #wsmenu {
+    --sb-ws-bottom: calc(var(--sb-ws-strip-cy) + var(--sb-ws-strip-h) / 2);
+    position: fixed;
+    top: calc(var(--sb-ws-bottom) + 6px);
+    left: var(--sb-ws-strip-x);
+    right: auto;
+    min-width: 248px;
+  }
+}
+
+/* ── Rows ──────────────────────────────────────────────────────────────── */
+#sidebar #tabs {
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--space-1) / 2);
+}
+#sidebar .sb-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-1) / 2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule-faint);
+}
+#sidebar .tab {
+  appearance: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: calc(32px + var(--hit-x));
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  /* §2.2: label --text at weight 500 in EVERY state, so a row never changes
+     width when it is selected, held or hovered. */
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  /* §3.2: sidebar rows get fill changes only, never the press bounce. */
+  transition: background var(--dur-fast) var(--ease);
+}
+#sidebar .tab:active { transform: none; }
+#sidebar .tab:hover { background: var(--sb-hover); }
+#sidebar .tab:focus-visible {
+  outline: var(--focus-w) solid var(--accent-ring, var(--interact));
+  outline-offset: calc(var(--focus-w) * -1);
+}
+/* macOS 27 coloured icons: every row's glyph wears the accent. */
+#sidebar .sb-ic {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  color: var(--accent-text, var(--accent));
+}
+#sidebar .sb-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The selected row: an accent-tinted fill at constant weight (§2.2). With
+   the liquid engine live, the travelling indicator IS this fill; without it,
+   the row paints it itself. */
+#sidebar .tab[aria-current="page"] {
+  color: var(--text);
+  background: var(--sb-sel);
+  font-weight: 500;
+}
+#sidebar #tabs[data-liquid="on"] .tab[aria-current="page"],
+#sidebar #tabs[data-liquid-travel="1"] .tab[aria-current="page"] {
+  color: var(--text);
+  background: transparent;
+}
+/* The parent of the current child reads as "open here" through its label
+   alone — weight never shifts. */
+#sidebar .tab[data-holds="1"] { color: var(--text); font-weight: 500; }
+
+/* The neutral count capsule (Connections: captures to do). Hidden at 0 by
+   the markup; never a status colour. */
+#sidebar .sb-count {
+  margin-left: auto;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: color-mix(in oklab, var(--text) 9%, transparent);
+  color: var(--text-2);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* The reader's one line, where the writer-only rows would have been. */
+#sidebar .sb-note {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  white-space: normal;
+}
+/* The org line (§5.1 item 4): "{org} · You're the admin" / "· Viewer". */
+#sidebar .sb-org {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: var(--space-2) var(--space-3) 0;
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#sidebar .sb-org .org-chip { flex: none; margin-right: var(--space-2); }
+/* w1d fix round (2026-09-25): the ROLE is the informative half, so it keeps
+   its full width and the org name is what shortens (the <p>'s title carries
+   the whole line). The live 256px sidebar used to clip "You're the ad…". */
+#sidebar .sb-org-role { flex: none; }
+#sidebar .sb-org-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+/* Music's modes: always drawn, indented under their parent. */
+#sidebar .sb-sub {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-1) / 2);
+}
+#sidebar .tab--sub {
+  min-height: calc(28px + var(--hit-x));
+  padding-left: calc(var(--space-3) + var(--space-5));
+  font-size: var(--fs-label);
+}
+#sidebar .tab--sub .sb-ic { color: var(--text-3); }
+#sidebar .tab--sub[aria-current="page"] .sb-ic { color: var(--accent-text, var(--accent)); }
+
+/* The footer is not the liquid engine's list, so its one current row paints
+   its own selection, with the same token pair. */
+#sidebar .sb-foot .tab[aria-current="page"] {
+  color: var(--text);
+  background: var(--sb-sel);
+  font-weight: 500;
+}
+
+/* ── The middle zone: "Up next" / "Pinned" (2026-09-27 optimize-16
+   sidebar-zones) ─────────────────────────────────────────────────────────
+   Sits between the primary nav and the footer; each section (and the whole
+   zone) is simply absent from the markup when it has no content, so no
+   empty-header state exists to style. Font sizes reuse the same tokens the
+   rest of the sidebar scales with under Text size, so these rows grow with
+   it too. */
+#sidebar .sb-mid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  margin: var(--space-1) 0;
+  border-top: 1px solid var(--rule-faint);
+  border-bottom: 1px solid var(--rule-faint);
+}
+#sidebar .sb-zone { display: flex; flex-direction: column; gap: calc(var(--space-1) / 2); }
+#sidebar .sb-zonehead {
+  margin: 0;
+  padding: var(--space-1) var(--space-3) 0;
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  /* 2026-09-27 optimize-16: sentence case (owner: no ALL CAPS; Codex-style grey heads) */
+  text-transform: none;
+}
+#sidebar .sb-zonerow.tab { min-height: calc(36px + var(--hit-x)); }
+#sidebar .sb-zonecover {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  color: var(--text-3);
+}
+#sidebar .sb-zonecover img,
+#sidebar .sb-zonecover :is(.catgr-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  font-size: var(--fs-stamp);
+}
+#sidebar .sb-zonetext {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0;
+  line-height: 1.25;
+}
+#sidebar .sb-zonetext .sb-label { font-size: var(--fs-label); }
+#sidebar .sb-zonemeta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-3);
+  font-size: var(--fs-stamp);
+  white-space: nowrap;
+}
+#sidebar .sb-zonemore {
+  color: var(--text-3);
+  font-weight: 500;
+  min-height: 28px;
+}
+
+/* The capture-badge row (Connections' replacement for writers): same shape
+   as any other footer row, with the SAME neutral count capsule Connections
+   used to carry inline. */
+#sidebar .sb-capturebadge { font-weight: 500; }
+/* 1.9 Task 21: some captures to do are urgent (closing window, required,
+   overdue): the capsule takes the "needs you" amber, in the open sidebar and
+   in the rail alike. Not colour alone: the row's glyph turns to the clock and
+   its name says how many need you (layout/shell.js). */
+#sidebar .sb-capturebadge--needs .sb-count {
+  background: var(--warn-sf);
+  color: var(--warn-ink);
+}
+
+/* ── The liquid indicator, on the y axis ───────────────────────────────── */
+#sidebar #tabs .tab-liquid {
+  left: 0;
+  right: 0;
+  top: 0;
+  width: auto;
+  height: 0;
+  border-radius: var(--r-sm);
+  background: var(--sb-sel);
+  /* the engine writes translateY + scaleY from the row's top edge */
+  transform-origin: 0 0;
+}
+
+/* ── The toolbar title (§2.2) ───────────────────────────────────────────
+   "A title fades into the toolbar only once the page's large title has
+   scrolled under the band": at rest it is transparent (and inert), and it
+   crossfades in with html[data-scrolled="1"] (layout/scroll-engine.js). */
+/* SHARED-F4: the title is the first thing in the top bar to give way. It is
+   transparent until the page scrolls, so the room it holds reads as empty:
+   its flex-shrink (1000 against the scope bar's 1) makes it shrink to nothing
+   before the scope bar's range tabs scroll in their own box
+   (13-shell-scope.css). Its leading space is an inline ::before, not padding,
+   so it can shrink all the way. Cut, it ends in one ellipsis over the whole
+   line ("Releases › Cooler Th…"), and the shell gives it a tip with the full
+   title (app.js _syncTitleTip). */
+#chrome .tb-title {
+  display: block;
+  flex: 0 1000 auto;
+  min-width: 0;
+  max-width: 36vw;
+  padding: 0;
+  overflow: hidden;
+  font-size: var(--fs-body);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+#chrome .tb-title::before {
+  content: "";
+  display: inline-block;
+  width: var(--space-2);
+}
+html[data-scrolled="1"] #chrome .tb-title { opacity: 1; }
+/* A cut title takes the pointer while it shows, so its tip can open. */
+html[data-scrolled="1"] #chrome .tb-title[data-tip] { pointer-events: auto; }
+#chrome .tb-title-parent { color: var(--text-3); font-weight: 500; }
+#chrome .tb-title-sep { margin: 0 var(--space-1); color: var(--text-3); }
+#chrome .tb-title-leaf {
+  color: var(--text);
+  font-weight: 600;
+}
+/* Live-look fix (2026-11-17): with a parent the crumb is a row, so the cut
+   falls only at the end of the leaf ("Releases › Cooler Th…"); the parent
+   and the separator never shrink. */
+#chrome .tb-title:has(.tb-title-parent) { display: flex; align-items: baseline; }
+#chrome .tb-title:has(.tb-title-parent) .tb-title-parent,
+#chrome .tb-title:has(.tb-title-parent) .tb-title-sep { flex: none; }
+#chrome .tb-title:has(.tb-title-parent) .tb-title-leaf { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Music's in-body Streaming|Pitching|Playlists xtabs row and Explore's seat
+   row were the in-page second copies this display:none rule used to hide
+   while the sidebar was open. 2026-09-27 optimize-16 nav: both are RETIRED
+   from their screens' own render functions (screens/music/view.js, screens/
+   explore/view.js) — Releases/Pitching/Playlists and Audience/Reports are
+   now sidebar-only doors, so there is no second copy left to ever hide. */
+
+/* Content's Posts · Table · Calendar are view modes of one list now that the
+   sidebar owns navigation (screens/content/filters.js renderViewTabs): a
+   glyph beside each word, Finder-style. The glyph inherits the tab's ink. */
+.ctnt-tbar .xtabs .tab .ctnt-vt-ic {
+  margin-right: var(--space-1);
+  vertical-align: -0.15em;
+}
+
+/* ── Settings in the one sidebar ───────────────────────────────────────────
+   Rail Q (2026-09-24 optimize-16) — OWNER: "it's always one side tab, never
+   two." While Settings is open the sidebar's list IS Settings' section list
+   (screens/settings/rail.js renderSettingsSidebar): a "‹ Settings" back row,
+   then four captioned groups. Only the selected row is filled (the liquid
+   indicator / --sel); hover is the same faint transient tint as every row. */
+#sidebar .sb-sethead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+}
+#sidebar .sb-sethead .sb-back {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+#sidebar .sb-sethead .sb-back .sb-ic { color: var(--text-2); }
+#sidebar .sb-sgroup {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-1) / 2);
+}
+#sidebar .sb-sgroup + .sb-sgroup { margin-top: var(--space-3); }
+#sidebar .sb-glabel {
+  padding: var(--space-1) var(--space-3);
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+#sidebar .tab .sn-badge {
+  margin-left: auto;
+  color: var(--text-2);
+  font-size: var(--fs-label);
+}
+/* ── The collapsed rail ────────────────────────────────────────────────────
+   Rail Q (2026-09-24 optimize-16) — OWNER: "collapsible down to just the icons
+   so you can navigate using icons rather than words". Every destination is an
+   icon: the seven sections, Roster and Settings, the artist switcher, and
+   Music's three modes in a flyout (hover, or keyboard focus on the Music icon;
+   Escape shuts it and returns focus — sidebar-rail.js). Every icon carries its
+   name (aria-label) and shows it on hover AND keyboard focus in the house
+   tooltip's material (00-base.css .chart-tooltip: surface, hairline, shadow).
+   Tooltips sit in the gutter to the right of the rail, never over another
+   icon, and take no pointer events. */
+@container sb (max-width: 100px) {
+  #sidebar .sb-body {
+    overflow: visible;
+    align-items: center;
+  }
+  #sidebar #wscap .caret { display: none; }
+  #sidebar #wscap { width: 100%; }
+  #sidebar #wscap .wspill {
+    position: relative;
+    justify-content: center;
+  }
+  /* 2026-09-27 optimize-16 rail-revert (owner: the 36px avatar read as
+     oversized against the reverted continuous rail) — 32px, still heavier
+     than the topbar's small circle but no longer dominant. */
+  /* winbtn-17: 28px — sized to the 64px slab (18px either side) now that
+     it no longer competes with the lights for the slab's top. */
+  #sidebar #wscap .wsav {
+    width: 28px;
+    height: 28px;
+    font-size: var(--fs-kicker);
+  }
+  #sidebar #tabs,
+  #sidebar .sb-foot { width: 100%; }
+  /* The BUTTON is the real hit target — >=44px square, centred in the ~78pt
+     rail column (owner: "hit targets >=44px square"). The visual fill (the
+     selected/hover pill) moves to `.sb-ic` below, sized proportional to the
+     24px glyph rather than stretching to the full button. */
+  #sidebar .tab {
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0 auto;
+    background: transparent;
+  }
+  /* The row's own fill (labelled-list rules, above: hover, aria-current,
+     data-holds) is REPLACED here, not layered — the rail's fill lives on the
+     24px glyph's chip instead (below), proportional to the icon rather than
+     stretched across the 44px hit target. Same specificity as each rule it
+     answers, later in source, so the cascade — not !important — is what wins
+     (keeps the flyout's OWN current-row fill, which stays on `.tab`, intact). */
+  #sidebar .tab:hover,
+  #sidebar .tab[aria-current="page"],
+  #sidebar .tab[data-holds="1"] {
+    background: transparent;
+  }
+  /* The 24px glyph (up from 20px in the labelled list — owner: "make it feel
+     less empty") sits in its own square chip: the SELECTED/HOVER fill lives
+     here, proportional to the icon, not stretched across the 44px hit area. */
+  #sidebar .tab .sb-ic {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--r-sm);
+    transition: background var(--dur-fast) var(--ease);
+  }
+  #sidebar .tab:hover .sb-ic { background: var(--sb-hover); }
+  #sidebar .tab[aria-current="page"] .sb-ic,
+  #sidebar .tab[data-holds="1"] .sb-ic {
+    background: var(--sb-sel);
+  }
+  #sidebar #tabs[data-liquid="on"] .tab[aria-current="page"] .sb-ic,
+  #sidebar #tabs[data-liquid-travel="1"] .tab[aria-current="page"] .sb-ic {
+    background: transparent;
+  }
+  /* Rows that are not real destinations here (the flyout's own list, Music's
+     parent icon carries selection differently below) keep their natural
+     size — only the top-level rail buttons get the 44px hit target. */
+  #sidebar .sb-sub .tab {
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+  #sidebar .sb-sub .tab .sb-ic { width: 20px; height: 20px; }
+  /* The label becomes the row's hover/focus tooltip. opacity, never
+     display:none, so it stays in the accessibility tree. The artist's name
+     does the same for the switcher (its button is named by aria-label). */
+  #sidebar .sb-label,
+  #sidebar #wscap .wsname {
+    position: absolute;
+    left: calc(100% + var(--space-3));
+    top: 50%;
+    z-index: 3;
+    flex: none;
+    width: auto;
+    max-width: 240px;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    background: var(--sf-raised);
+    color: var(--text);
+    box-shadow: var(--shadow-lg);
+    font-size: var(--fs-label);
+    font-weight: 520;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+  #sidebar .tab:hover .sb-label,
+  #sidebar .tab:focus-visible .sb-label,
+  #sidebar #wscap .wspill:hover .wsname,
+  #sidebar #wscap .wspill:focus-visible .wsname { opacity: 1; }
+  /* The open switcher menu is its own label. */
+  #sidebar #wscap .wspill[aria-expanded="true"] .wsname { opacity: 0; }
+
+  /* Music's modes: a flyout on hover/focus. The parent's own label is only
+     VISUALLY hidden (the flyout is captioned with the same word). The flyout
+     is hidden with opacity (never display/visibility), so its rows stay
+     focusable by ↓ from the Music icon and stay in the accessibility tree;
+     its material is glass tier 2 (96-glass.css), switched on only while open
+     so a shut flyout costs no backdrop pass. */
+  #sidebar .sb-group { position: relative; width: 100%; }
+  #sidebar .sb-group > .tab .sb-label {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #sidebar .sb-sub {
+    position: absolute;
+    left: calc(100% + var(--space-2));
+    top: 0;
+    z-index: 4;
+    min-width: 168px;
+    padding: var(--space-1);
+    border: 1px solid var(--plane-transient-rule);
+    border-radius: var(--r-md);
+    background: var(--plane-transient);
+    background: color-mix(in oklab, var(--plane-transient) calc(clamp(0%, (var(--g-a-chrome) + var(--g-overlay-a-lift)) * 100%, 100%)), transparent);
+    box-shadow: var(--elev-3);
+    opacity: 0;
+    transform: translateX(calc(var(--space-1) * -1));
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+  /* the hover bridge across the gap, so the flyout survives the pointer's trip */
+  #sidebar .sb-sub::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: var(--space-3);
+  }
+  #sidebar .sb-sub::after {
+    content: attr(aria-label);
+    order: -1;
+    padding: var(--space-1) var(--space-2);
+    color: var(--text-3);
+    font-size: var(--fs-meta);
+  }
+  #sidebar .sb-group:hover > .sb-sub,
+  #sidebar .sb-group:focus-within > .sb-sub {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    -webkit-backdrop-filter: var(--g2-filter);
+            backdrop-filter: var(--g2-filter);
+  }
+  /* Escape shut it (sidebar-rail.js); it stays shut until the pointer leaves
+     or focus re-enters the flyout. */
+  #sidebar .sb-group[data-flyout-shut] > .sb-sub {
+    opacity: 0;
+    pointer-events: none;
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+  }
+  /* The flyout's rows read as a list, label beside glyph. */
+  #sidebar .sb-sub .tab {
+    justify-content: flex-start;
+    padding: var(--space-1) var(--space-2);
+  }
+  #sidebar .sb-sub .sb-label {
+    position: static;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: inherit;
+    transform: none;
+    opacity: 1;
+  }
+  /* A child is current: the Music icon carries the selection in the rail (so
+     "you are here" is visible with the flyout shut), and the child carries it
+     inside the flyout. */
+  #sidebar #tabs:has(.tab--sub[aria-current="page"]) .tab-liquid { opacity: 0; }
+  /* Fill lives on `.sb-ic` (above); this rule is only the label ink now. */
+  #sidebar .tab[data-holds="1"] {
+    color: var(--text);
+  }
+  #sidebar .tab[data-holds="1"] .sb-ic,
+  #sidebar .sb-sub .tab[aria-current="page"] .sb-ic { color: var(--accent-text, var(--accent)); }
+  #sidebar .sb-sub .tab[aria-current="page"] {
+    color: var(--text);
+    background: var(--sb-sel);
+  }
+  /* Settings' list as icons: the group captions become hairline dividers
+     (visually hidden, still the group's name), the legend ⓘ steps out (its
+     text popover needs the open sidebar), and a section's badge is a small
+     mark on its icon — the tooltip names the section. */
+  #sidebar .sb-sethead { justify-content: center; }
+  #sidebar .sb-sgroup { width: 100%; }
+  #sidebar .sb-sgroup + .sb-sgroup {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--rule-faint);
+  }
+  #sidebar .sb-glabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* 2026-09-27 optimize-16 rail-titlebar: the button is 44px but the icon
+     chip it wraps is 24px, centred (a 10px margin all round) — pinned to the
+     BUTTON's own corner, just outside the chip, so the badge never overlaps
+     the glyph or its selected/hover fill. */
+  #sidebar .tab .sn-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    margin: 0;
+    font-size: var(--fs-stamp);
+    line-height: 1;
+    pointer-events: none;
+  }
+  #sidebar .tab .sn-badge .sn-bcount { display: none; }
+  /* w1d: the reader note and the org line need words; in the rail they step
+     out (the avatar menu still states role and org). The resize handle is an
+     open-sidebar control. The Connections count becomes a small capsule on
+     the icon's corner — the tooltip and the accessible name carry the words. */
+  #sidebar .sb-note,
+  #sidebar .sb-org,
+  #sidebar .sb-resize { display: none; }
+  #sidebar .sb-count {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    /* opaque, with a ring in the rail's own ground, so the glyph under it
+       never shows through the numeral */
+    background: color-mix(in oklab, var(--text) 16%, var(--sf-base));
+    color: var(--text);
+    box-shadow: 0 0 0 2px var(--sf-base);
+    font-size: var(--fs-stamp);
+    line-height: 16px;
+  }
+  /* Matte keeps the geometry; only the material goes. */
+  html[data-glass="off"] #sidebar .sb-sub { background: var(--plane-transient); }
+  /* 2026-09-27 optimize-16 sidebar-zones: "Up next"/"Pinned" are rich,
+     multi-line rows (covers, status text, section headers) with no icon-rail
+     form of their own — the whole zone steps out, same as the org line and
+     reader note above. */
+  #sidebar .sb-mid { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar .sb-plate,
+  #sidebar .sb-label,
+  #sidebar #wscap .wsname,
+  #sidebar .sb-sub { transition: none; }
+}

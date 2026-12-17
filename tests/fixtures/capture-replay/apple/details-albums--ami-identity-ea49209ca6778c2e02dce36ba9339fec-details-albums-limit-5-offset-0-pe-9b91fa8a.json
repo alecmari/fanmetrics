@@ -1,0 +1,147 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/details-albums--ami-identity-ea49209ca6778c2e02dce36ba9339fec-details-albums-limit-5-offset-0-pe-9b91fa8a",
+  "platform": "apple",
+  "family": "details-albums",
+  "role": "details-albums",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 332,
+    "recordedAtMs": 1786936489125,
+    "recordedAt": "2026-08-17T03:14:49.125Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/catalog/ami:identity:ea49209ca6778c2e02dce36ba9339fec/details/albums?offset=0&limit=5&sortKey=album_sales&sortOrder=desc&period=ltd",
+    "urlTemplate": "artists.apple.com/api/measure/catalog/ami:identity:ea49209ca6778c2e02dce36ba9339fec/details/albums",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/your-music?period=ltd",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2250,
+    "serializedBytes": 3336,
+    "recorderTruncated": false
+  },
+  "variant": "ami:identity:ea49209ca6778c2e02dce36ba9339fec-details-albums--limit=5&offset=0&period=ltd&sortKey=album_sales&sortOrder=desc",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "total": 6,
+      "offset": 0,
+      "limit": 5,
+      "results": [
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "The Daydreamer - EP",
+          "release": "2025-02-28T00:00:00Z",
+          "playlistName": "The Daydreamer - EP",
+          "playlistId": 2949482412,
+          "artwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#171921",
+          "traits": [
+            "STANDARD"
+          ],
+          "adamId": "2949482412",
+          "hash": "e55a8d18bb8771e3181be93babbe48ff",
+          "releaseDate": "2025-02-28T00:00:00Z",
+          "listenersKpiType": "daily_average",
+          "appleMusicLink": "https://geo.music.apple.com/album/2949482412",
+          "amiId": "ami:release:9531e61bd35d5ee5f2838b7ea1825d6a",
+          "album_sales": 8
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "Amber Signal - Single",
+          "release": "2025-09-19T00:00:00Z",
+          "playlistName": "Amber Signal - Single",
+          "playlistId": 4166992990,
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music211/v4/91/49/47/914947ee-f5f2-98de-6d75-d54037f461aa/779181158648.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#000000",
+          "traits": [
+            "STANDARD"
+          ],
+          "adamId": "4166992990",
+          "hash": "0f6ac723ec3d3a9fdcb88c8f6522a8f4",
+          "releaseDate": "2025-09-19T00:00:00Z",
+          "listenersKpiType": "daily_average",
+          "appleMusicLink": "https://geo.music.apple.com/album/4166992990",
+          "amiId": "ami:release:0719c4b7d2a9602f5be65823fe36a31a",
+          "album_sales": 3
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "Paper Lanterns - Single",
+          "release": "2025-12-05T00:00:00Z",
+          "playlistName": "Paper Lanterns - Single",
+          "playlistId": 2342742008,
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#3882CA",
+          "traits": [
+            "STANDARD"
+          ],
+          "adamId": "2342742008",
+          "hash": "2db65bd2d159b8b5aae87047590c9d15",
+          "releaseDate": "2025-12-05T00:00:00Z",
+          "listenersKpiType": "daily_average",
+          "appleMusicLink": "https://geo.music.apple.com/album/2342742008",
+          "amiId": "ami:release:5e3fb09af50cb965fe9a30b8426131b7",
+          "album_sales": 2
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "Come Around Again - Single",
+          "release": "2026-02-27T00:00:00Z",
+          "playlistName": "Come Around Again - Single",
+          "playlistId": 2685235143,
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/09/d5/d7/09d5d78d-c1f9-cd38-5fdc-da6261cb2657/849458406652.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#E1D9D8",
+          "traits": [
+            "STANDARD"
+          ],
+          "adamId": "2685235143",
+          "hash": "995bd2efe4eac75d6038548598670582",
+          "releaseDate": "2026-02-27T00:00:00Z",
+          "listenersKpiType": "daily_average",
+          "appleMusicLink": "https://geo.music.apple.com/album/2685235143",
+          "amiId": "ami:release:83397bed62885160a9bcbb33df50cc33",
+          "album_sales": 1
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "PLAYLIST",
+          "storefronts": [],
+          "name": "Middle of Nowhere - Single",
+          "release": "2026-01-16T00:00:00Z",
+          "playlistName": "Middle of Nowhere - Single",
+          "playlistId": 8721797631,
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/44/d1/ea/44d1ea9c-f922-4752-846e-649eda35179d/753898844015.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#181C22",
+          "traits": [
+            "STANDARD"
+          ],
+          "adamId": "8721797631",
+          "hash": "774a64bbe7ddef46de87000d9d75c3e5",
+          "releaseDate": "2026-01-16T00:00:00Z",
+          "listenersKpiType": "daily_average",
+          "appleMusicLink": "https://geo.music.apple.com/album/8721797631",
+          "amiId": "ami:release:dc3a1704299e5ecc3cc97f59954e777e",
+          "album_sales": 0
+        }
+      ]
+    },
+    "messages": []
+  }
+}

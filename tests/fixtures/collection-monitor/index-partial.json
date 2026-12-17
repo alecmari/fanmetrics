@@ -1,0 +1,14 @@
+{
+  "_comment": "One valid run, one row with nothing sanitizable (dropped) -- projection gaps -> partial.",
+  "runs": [
+    {
+      "commandId": "cmd-010",
+      "lifecycle": "success",
+      "placedAt": "2026-08-03T09:00:00.000Z",
+      "platform": "soundcloud",
+      "accountLabel": "Green Door Artists",
+      "error": { "errorClass": null }
+    },
+    {}
+  ]
+}

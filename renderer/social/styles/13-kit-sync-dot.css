@@ -1,0 +1,111 @@
+/* 13-kit-sync-dot.css — K18, the sync dot (1.9 Plan B, Task 16;
+   components/kit/sync-dot.js; mockups/1.9/design-direction.src.html ".dot").
+
+   One 10 px mark (--sync-d) per tone, its SHAPE the tone, its colour only a
+   second signal:
+     ok        filled dot, --good
+     sending   ring with its top half filled, --accent (the mockup's send)
+     held      pause mark: two bars, --warn
+     offline   hollow dot struck through, --text-3
+     bad       filled triangle, --bad: the only red
+   Calm: no keyframes, no loop (tests/r19-kit-sync-dot.test.js); a change of
+   tone is a colour fade over --dur. The count sits beside the mark in
+   tabular figures at the 12 px floor, --text-2.
+
+   Placement is the caller's: layout/shell.js puts it on the avatar
+   (21-status-safety.css, #acctbtn .kit-sync) and in the account menu row.
+
+   Tokens only. */
+
+.kit-sync {
+  --sync-d: calc(var(--space-2) + var(--space-1) / 2);
+  display: inline-flex;
+  align-items: center;
+  /* The mark and its count read as two things: one step of the scale (8 px),
+     the same for every tone. */
+  gap: var(--space-2);
+  flex: none;
+  vertical-align: middle;
+}
+
+.kit-sync__mark {
+  position: relative;
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--sync-d);
+  block-size: var(--sync-d);
+  transition: background-color var(--dur) var(--ease-standard), border-color var(--dur) var(--ease-standard);
+}
+
+.kit-sync-shape--dot {
+  border-radius: 50%;
+  background: var(--good);
+}
+
+.kit-sync-shape--half {
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: linear-gradient(to bottom, var(--accent) 0 50%, transparent 50%);
+}
+
+.kit-sync-shape--pause {
+  background: none;
+}
+
+/* Two bars, each a pill (round ends, like the icon set's round caps). */
+.kit-sync-shape--pause::before,
+.kit-sync-shape--pause::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: 34%;
+  border-radius: var(--r-pill);
+  background: var(--warn);
+  transition: background-color var(--dur) var(--ease-standard);
+}
+
+.kit-sync-shape--pause::before { inset-inline-start: 0; }
+.kit-sync-shape--pause::after { inset-inline-end: 0; }
+
+.kit-sync-shape--slash {
+  border-radius: 50%;
+  border: 1.5px solid var(--text-3);
+}
+
+.kit-sync-shape--slash::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: -1.5px;
+  inline-size: calc(100% + 3px);
+  block-size: 1.5px;
+  margin-block-start: -0.75px;
+  border-radius: var(--r-pill);
+  background: var(--text-3);
+  transform: rotate(-45deg);
+}
+
+.kit-sync--bad .kit-sync-shape--triangle {
+  background: var(--bad);
+  clip-path: polygon(50% 4%, 100% 96%, 0 96%);
+}
+
+.kit-sync__n {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-label);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+
+/* The kit page: the dot and its words. */
+.kit-sync-spec {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--text);
+}

@@ -1,0 +1,104 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/time-series--targets-1-type-artist-period-ltd-gran-m-features-default-8a531ff8",
+  "platform": "apple",
+  "family": "time-series",
+  "role": "time-series",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 234,
+    "recordedAtMs": 1786936390050,
+    "recordedAt": "2026-08-17T03:13:10.050Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/stats/time_series?period=ltd&granularity=m&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+    "urlTemplate": "artists.apple.com/api/measure/stats/time_series",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/trends?period=ltd&sortKey=total&sortOrder=desc&measure=plays&zoom=m&groupBy=song&annotationsVisible=true&rows=all",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1952,
+    "serializedBytes": 12751,
+    "recorderTruncated": false
+  },
+  "variant": "targets-1--type-artist--period-ltd--gran-m--features-default",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.timeSeries.results[0].values": 135
+  },
+  "body": {
+    "timeSeries": {
+      "startDate": "2015-06-30T00:00:00Z",
+      "endDate": "2026-08-15T23:59:59Z",
+      "results": [
+        {
+          "values": [
+            {
+              "periodStart": "2015-06-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-07-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-08-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-09-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-10-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-11-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2015-12-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2016-01-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2016-02-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2016-03-01T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays"
+          }
+        }
+      ]
+    }
+  }
+}

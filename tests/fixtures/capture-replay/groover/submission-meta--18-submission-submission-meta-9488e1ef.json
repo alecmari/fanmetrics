@@ -1,0 +1,37 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/submission-meta--18-submission-submission-meta-9488e1ef",
+  "platform": "groover",
+  "family": "submission-meta",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 180,
+    "recordedAtMs": 1786937646643,
+    "recordedAt": "2026-08-17T03:34:06.643Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/submission/submission/meta/",
+    "urlTemplate": "groover.co/core/submission/submission/meta/",
+    "pageUrl": "https://groover.co/en/?next=/en/band/dashboard/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 404,
+    "serializedBytes": 38,
+    "recorderTruncated": false
+  },
+  "variant": "submission-submission-meta",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "answered": 103,
+    "sent": 0,
+    "refused": 15
+  }
+}

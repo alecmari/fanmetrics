@@ -1,0 +1,78 @@
+/* styles/20-export.css — Data screen's Export pill partial.
+ *
+ * V5 rewrite (OVERNIGHT-SHELL-REDESIGN unit 7, TASK 7-EXPORT). File name kept
+ * for git-history continuity (originally ported from the 3.5 mockup's export
+ * blocks, then moved under screens/data/export/ when Export retired as its
+ * own route — see screens/data/sections/export.js).
+ *
+ * ZERO hardcoded hex — every color is a theme var or an oklch()/color-mix()
+ * over one. Radii are the four ratified tokens (--radius-control / -region /
+ * -overlay / -round) only — no legacy aliases (--radius-xs/-sm/--radius/-lg/
+ * -md/-pill) as new consumers here. `.report-doc`/`.rep-card`/`.rep-kpi`/
+ * `.rep-funnel` are BOUNDED REGIONS (one border, --radius-region, no shadow —
+ * not `.card` shells): they sit in normal document flow, never floating, so
+ * per THEME §6 they carry no elevation shadow (`.report-doc` previously had a
+ * static `--shadow-lg` — removed). `.recent-exports-list` is the Data-screen
+ * LEDGER register (hairline `--hairline` row separators, `--row-ledger`
+ * height, no per-row card border/shadow, mono timestamp) — see
+ * `.recent-export-row` below. At most ONE Fraunces anchor (`.rep-cover-title`,
+ * the report's own artist/title masthead) — `.rep-card-title` (every section
+ * heading inside the doc) stays Hanken; `report-template.js`'s literal print
+ * stylesheet mirrors this exactly so the in-app preview and the exported
+ * file/PDF stay WYSIWYG.
+ *
+ * Shared primitives (.page, .card, .btn/.primary/.btn-block, .segmented/.seg,
+ * .toggle/.knob, .cbx/.box, .sa-select, .chart-empty, .page-title, .card-title,
+ * .delta, .num, .muted, .row-flex/.gap8) live in 00-base.css; this partial
+ * owns only the export-specific classes. Owned solely by the export section
+ * so parallel Data-section partials never collide here.
+ */
+
+/* radio (export Layout group — not in 00-base) */
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  font-size: var(--fs-body);
+  color: var(--text);
+  cursor: pointer;
+}
+.radio .rdot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.8px solid var(--rule-strong);
+  position: relative;
+  flex: 0 0 auto;
+  transition: border-color var(--dur-fast);
+}
+.radio.on .rdot { border-color: var(--accent); }
+.radio.on .rdot::after {
+  content: "";
+  position: absolute;
+  inset: 3.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* recent exports list — the view emits .recent-exports-list / .recent-export-row
+ * / .recent-export-label (the older .recent-row/.recent-name names were dead).
+ * Each row is a clickable <button data-action="export-open-recent">.
+ *
+ * LEDGER register (Data-screen row ladder): hairline row separators
+ * (--hairline), --row-ledger height, no per-row card border/radius/shadow —
+ * a list of exact provenance records, not a stack of cards. The label stays
+ * Hanken; the timestamp (.recent-export-time) is JetBrains Mono + tabular
+ * nums as an exact value. */
+
+.rep-dot { flex-shrink: 0; }
+
+.rep-post { display: flex; align-items: flex-start; gap: var(--space-3); }
+.rep-bar-val { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* A-27: .tar (text-align:right) is the single utility in 00-base.css — the
+ * duplicate that lived here is removed (one home for the utility). */
+
+/* ============ SPREADSHEET PREVIEW ============ */
+

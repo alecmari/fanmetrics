@@ -1,0 +1,19 @@
+{
+  "_comment": "Account name and platform label contain XSS attempt strings. Adapter must echo them verbatim (unescaped) per contract; the VIEW test asserts they come out escaped in rendered markup.",
+  "supported": true,
+  "accounts": [
+    {
+      "id": "acct-<img src=x onerror=alert(1)>",
+      "name": "<script>alert('xss-name')</script>",
+      "platforms": [
+        {
+          "key": "acct-1:evil\"><script>alert('xss-key')</script>",
+          "platform": "instagram",
+          "label": "<b>bold label</b> & \"quoted\" 'stuff'",
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "selection": []
+}

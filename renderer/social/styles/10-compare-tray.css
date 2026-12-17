@@ -1,0 +1,241 @@
+/* styles/10-compare-tray.css — the COMPARE verb's Compare Tray (W-INT-4,
+ * docs/v5-redesign/INTERACTION-SPEC.md Section 2 VERB 3, Section 7).
+ *
+ * .cpt-tray is a shell-level, viewport-bottom-docked bar (renders as a
+ * sibling of .app, not inside <main> — see app.js's compareTrayHtml() mount
+ * comment). Namespace is `cpt-*`, distinct from the pre-existing `cmp-*`
+ * (Explore's cross-post/hashtag-cohort Compare SCREEN, 20-compare.css) and
+ * the legacy bare `.compare-*` (00-base.css) — three different things that
+ * all happen to share the English word "compare". Tokens only.
+ *
+ * GUARD: never write the two-character sequence star-slash inside a comment
+ * body (CSS comment-poisoning kills every rule after the comment).
+ */
+
+.cpt-tray {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%);
+  z-index: 20;
+  max-width: min(920px, calc(100vw - var(--space-6) * 2));
+  border-radius: var(--r-md);
+  min-width: 0;
+}
+/* `.lg` declares `position: relative` in the shared material layer. The tray
+ * is intentionally viewport-docked, so the compound selector preserves its
+ * fixed containing block while still giving the lens and rim one host. */
+.cpt-tray.lg { position: fixed; }
+.cpt-tray > .lg__content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: inherit;
+}
+
+.cpt-tray-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cpt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: 3px var(--space-2);
+  max-width: 180px;
+}
+.cpt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.cpt-chip-label {
+  font-size: var(--fs-meta);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cpt-chip-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 50%;
+}
+.cpt-chip-x:hover { color: var(--text); background: color-mix(in oklch, var(--text) 10%, transparent); }
+
+.cpt-tray-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--rule);
+}
+.cpt-tray-count { white-space: nowrap; }
+
+/* W-INTERACT-FIX-2 (send-back Bug 3): a dimming backdrop behind the expanded
+ * panel. Before this fix .cpt-expanded had NO visual separation from the
+ * page content behind it (same --surface background every ordinary card
+ * already uses, no scrim) — live QA's screenshot showed it reading as an
+ * unstyled/overlapping card stack sitting directly on top of still-visible,
+ * still-interactive-looking page chrome. z-index sits BELOW the tray
+ * (z-index:20, unchanged) so the tray strip itself stays visually on top of
+ * its own scrim, and ABOVE ordinary page content (z-index:1 or unset) —
+ * same tier relationship .modal-overlay (z-index:900, 00-base.css) has to
+ * ordinary content, just scoped to the tray's own lower z-index budget since
+ * this is a docked panel, not a page-blocking modal (spec: "a bottom Compare
+ * Tray renders them as parallel small-multiples" — it stays anchored to the
+ * tray, not centered full-screen). Click-outside-to-dismiss is wired via the
+ * SAME 'compare-toggle' verb the tray's own Hide button dispatches — see
+ * app.js's backdrop-dismiss guard (the [data-modal-stop] check on
+ * .cpt-expanded below) for why a click INSIDE the panel never bubbles out
+ * and closes it. */
+.cpt-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  background: color-mix(in oklch, var(--scrim) 64%, transparent);
+  animation: fadeIn var(--dur) ease;
+}
+
+/* The expanded parallel small-multiples panel — sits ABOVE the tray (docked
+ * bottom, so the panel opens upward), never inline with the tray itself.
+ *
+ * W-INTERACT-FIX-2 (send-back Bug 3, the overlap half of the finding): the
+ * `bottom` offset used to be a hardcoded `56px` guess at the tray's own
+ * height — measured (Playwright bbox) at 46px for a SINGLE-row tray (the
+ * guess already overshot by 10px) and 72px once MAX_PINS=4's chips wrap to a
+ * SECOND row on a narrower viewport (`.cpt-tray-chips` has `flex-wrap:wrap`,
+ * `.cpt-chip` caps at 180px — four chips + the "N / 4 · Hide · Clear"
+ * actions cluster comfortably wrap below ~1100px). At 56px the panel's
+ * bottom edge sat ABOVE the 2-row tray's TOP edge by 16px — a real, visible
+ * overlap, not a rounding error. Rather than measuring the tray's live
+ * height in JS (this component renders to a string, no DOM access — see the
+ * module header comment: "no DOM, no fetch"), the offset is now the
+ * MEASURED worst case (2 rows, the max MAX_PINS=4 chips can ever wrap to)
+ * plus a small safety margin, so a 1-row tray just gets a little extra
+ * breathing room above it (cosmetic, harmless) while a 2-row tray NEVER
+ * overlaps (the actual bug). If a future change alters chip sizing/MAX_PINS,
+ * re-measure via the same Playwright bbox method and update this comment. */
+.cpt-expanded {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-4) + 84px);
+  transform: translateX(-50%);
+  z-index: 19;
+  max-width: min(1040px, calc(100vw - var(--space-6) * 2));
+  max-height: 60vh;
+  border-radius: var(--r-md);
+  min-width: 0;
+  overflow: hidden;
+}
+.cpt-expanded.lg { position: fixed; }
+/* The overlay is a stable material shell. The inner element, rather than the
+ * host that carries the refractive layers, is the one and only scroll region. */
+.cpt-expanded > .lg__content {
+  display: block;
+  height: auto;
+  max-height: 60vh;
+  min-width: 0;
+  padding: 6px;
+  border-radius: inherit;
+  --r-outer: var(--r-md); --pad: 6px;
+}
+.cpt-expanded__scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: calc(60vh - 12px);
+  overflow-y: auto;
+  padding: var(--space-4);
+  border-radius: var(--r-inner);
+}
+/* The scroll body is a scroll region, not a nesting context: its cards sit
+   inside --space-4 of its own padding, so the 6px context above must not
+   leak into them through inheritance. */
+.cpt-expanded__scroll > * { --r-outer: initial; --pad: initial; }
+
+.cpt-group-label {
+  letter-spacing: normal;
+  margin-bottom: var(--space-2);
+}
+
+/* Same-base honesty rail, rendered: each base group is its OWN grid — never
+ * one shared row spanning two bases (the no-blend law made visual). */
+.cpt-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-3);
+}
+
+.cpt-panel {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: var(--space-3);
+  background: var(--sf-raised-2);
+}
+.cpt-panel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.cpt-panel-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cpt-panel-sub { margin-left: auto; white-space: nowrap; }
+
+.cpt-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) 0;
+}
+.cpt-stat-value { font-family: var(--font-mono); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
+.cpt-stat-null { font-size: 14px; font-weight: 400; }
+
+/* Pin affordance — quiet by default, revealed on hover/focus (Discoverability
+ * Plan §4.1: "on hover/focus only, low-contrast until pointed at"). */
+.pin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 4px;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+.pin-btn.pinned { opacity: 1; color: var(--accent); }
+:hover > .pin-btn,
+.pin-btn:focus-visible {
+  opacity: 1;
+}
+.pin-btn:hover { color: var(--accent); border-color: var(--rule); }
+
+/* Reduced-motion is handled by the universal `*, ::before, ::after` block in
+ * 00-base.css §6.4 (transition-duration: 0.001ms) — no per-component block
+ * needed here (grep that file before ever adding a second standalone
+ * @media (prefers-reduced-motion: reduce) query to any partial). */

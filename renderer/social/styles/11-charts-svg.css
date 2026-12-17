@@ -1,0 +1,315 @@
+/*
+ * 11-charts-svg.css — the inline-SVG chart primitives' one stylesheet.
+ *
+ * Unit U-13 (overnight renderer port, W0-B). Emitters: components/charts-svg.js
+ * only. Register S6: inline SVG chart primitives, no libraries.
+ *
+ * PREFIX BAND. `11-` sits ABOVE the existing shared kit (`10-*`, which includes
+ * `10-charts.css` — the OTHER, older chart family this file deliberately does
+ * not touch) and BELOW `12-dropdown.css` and every `20-*` screen partial, so a
+ * screen can always override a primitive without the primitive having to know
+ * about the screen. The bundle is a plain lexicographic concatenation of the
+ * partials, so the filename IS the cascade position.
+ *
+ * CLASS NAMESPACE. Every selector here is `.sx*`. The prefix was counted against
+ * the whole built bundle before it was taken: zero existing declarations, zero
+ * existing emitters. `.cx` and its siblings are U-03's RESERVED shell hooks and
+ * are deliberately not reused for anything here.
+ *
+ * W9 — DEVICE-PIXEL SPACE. The drawing carries explicit `width` and `height`
+ * that match its own `viewBox`, so one SVG user unit is one CSS pixel and every
+ * snapped half-pixel coordinate lands on a real device pixel at 1x and at 2x.
+ * NOTHING IN THIS FILE MAY SET `width: 100%` ON A CHART SVG. A percentage width
+ * re-scales the drawing by a non-integer factor and every crisp edge the JS
+ * snapped becomes a two-row seam again. A caller that needs a wider chart asks
+ * for a wider chart in pixels; it does not stretch a narrow one.
+ *
+ * A9 — NEVER PUT GLASS OVER A CHART CANVAS. Charts live on Z5, opaque, always.
+ * `.sx-canvas` therefore declares no glass class, no `backdrop-filter` and no
+ * translucent surface, and it isolates so an ancestor's blend cannot reach in.
+ *
+ * H-7 — the gap band and the carried-forward dash are SHAPE and POSITION, not a
+ * new palette. The gap band borrows the warn token at the artifact's own low
+ * alpha; the dash carries the series' own colour.
+ *
+ * NO SHIMMER, NO IDLE MOTION. There is not one keyframe or animation
+ * declaration in this file. A chart that moves while nobody asked it to is
+ * motion carrying no information.
+ *
+ * No hardcoded hex or rgb values -- tokens only. No literal asterisk-slash
+ * inside comment prose (it terminates the comment early and can poison every
+ * rule after it in the generated bundle; there is a guard test for this).
+ */
+
+/* -- the envelope ---------------------------------------------------------- */
+
+.sx {
+  display: block;
+  margin: 0;
+  min-width: 0;
+}
+
+/* The spark form is inline: it sits beside a printed figure in a table cell or a
+ * rail row, so it must not force a line box of its own. */
+.sx.sx--spark {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 0;
+}
+
+/* -- the canvas (Z5, opaque, unstretched) ---------------------------------- */
+
+.sx-canvas {
+  position: relative;
+  z-index: 5;
+  isolation: isolate;
+  display: block;
+  min-width: 0;
+  backdrop-filter: none;
+}
+
+.sx-canvas svg {
+  display: block;
+  overflow: visible;
+  max-width: 100%;
+}
+
+/* -- the series ------------------------------------------------------------ */
+
+.sx-line {
+  vector-effect: non-scaling-stroke;
+}
+
+/* H-2 -- a carried-forward span is LAST KNOWN VALUE, NOT MEASURED THAT DAY. The
+ * dash is the whole point: a forward-filled stretch must never be able to read
+ * as a fresh reading. The JS also writes `stroke-dasharray` as a presentation
+ * attribute, so the distinction survives even with this stylesheet missing. */
+.sx-line--carried {
+  stroke-dasharray: 4 3;
+}
+
+.sx-area {
+  opacity: 0.1;
+}
+
+/* H-4 -- the capture-gap band. The line is BROKEN behind this band, never drawn
+ * through it. The band marks where a capture is absent; it does not fill in. */
+.sx-gap {
+  fill: var(--warn);
+  opacity: 0.1;
+}
+
+.sx-slice {
+  stroke: none;
+}
+
+/* The alt-persona hatch: a HINT of a hatch, not a texture. Legible enough to say
+ * "same platform, second persona", quiet enough that the slice still reads as
+ * its platform's colour. */
+.sx-hatch {
+  fill: var(--sf-raised);
+  opacity: 0.5;
+}
+
+/* -- the legend, capped at six rows ---------------------------------------- */
+
+.sx-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sx-leg-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font: 400 12px/1 var(--font-body);
+  color: var(--text-2);
+}
+
+/* The donut legend is a COLUMN of rows: each row carries a value and a share, so
+ * it cannot wrap sensibly as an inline chip the way a line legend does. */
+.sx-leg--donut {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+}
+
+.sx-leg--donut .sx-leg-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 2px var(--space-2);
+  width: 100%;
+  align-items: baseline;
+}
+
+.sx-sw {
+  flex: none;
+  display: block;
+  width: 14px;
+  height: 2px;
+  border-radius: var(--r-pill);
+}
+
+.sx-leg--donut .sx-sw {
+  grid-column: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-sm);
+}
+
+.sx-sw--alt {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--sf-raised) 0 1.5px,
+    transparent 1.5px 4px
+  );
+}
+
+.sx-sw--gap {
+  height: 8px;
+  border-radius: var(--r-sm);
+  background: var(--warn);
+  opacity: 0.5;
+}
+
+.sx-leg-n {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sx-leg-v {
+  grid-column: 3;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-stamp);
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.sx-leg-d {
+  grid-column: 2 / -1;
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+
+/* The overflow line. It states how many rows are not listed and where they are;
+ * it is never a decorative "and more". */
+.sx-resid {
+  margin: var(--space-2) 0 0;
+  font: 400 12px/1.45 var(--font-body);
+  color: var(--text-3);
+}
+
+/* -- the bar track: B5, made structurally impossible to overlap ------------- */
+
+/*
+ * A4/B5 -- THE OVERLAP FIX, AND ITS GENERAL FORM. The track label used to be an
+ * absolutely-positioned caption pinned over the bar, which meant its pixels and
+ * the bar's pixels competed for the same strip. A label may not be positioned
+ * over a drawing, so the track is a two-column GRID: a fixed left gutter that
+ * holds the label, and the bar's own column beside it. Overlap is not avoided
+ * here, it is made structurally impossible.
+ *
+ * The gutter width arrives as `--sx-gutter` from the emitter, so the one number
+ * lives in the module that documents it rather than in two places that drift.
+ */
+.sx-trk {
+  display: grid;
+  grid-template-columns: var(--sx-gutter, 58px) minmax(0, 1fr);
+  gap: 2px var(--space-2);
+  align-items: center;
+}
+
+.sx-trk-row {
+  display: contents;
+}
+
+.sx-trk-l {
+  grid-column: 1;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sx-trk-b {
+  grid-column: 2;
+  display: block;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: color-mix(in oklab, var(--text) 9%, transparent);
+  overflow: hidden;
+}
+
+/* A row whose value the zero baseline cannot encode -- absent, or negative --
+ * draws NO bar. The empty track stays, so the absence is visible rather than
+ * silently collapsed out of the layout. */
+.sx-bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+}
+
+.sx-trk-note {
+  grid-column: 2;
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  line-height: 1.3;
+}
+
+/* -- the exact-record path (H-11) ------------------------------------------ */
+
+/*
+ * Every chart in this module emits this table and points at it with
+ * `aria-describedby`. By default it is `sr-only` (the pre-existing global
+ * utility, reused rather than redeclared) and the rules below only apply when a
+ * caller asks for the VISIBLE form -- the "table route" to the exact numbers.
+ */
+.sx-rec:not(.sr-only) {
+  width: 100%;
+  margin-top: var(--space-3);
+  border-collapse: collapse;
+  font: 400 12px/1.4 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+
+.sx-rec:not(.sr-only) caption {
+  text-align: left;
+  padding-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+
+.sx-rec:not(.sr-only) th,
+.sx-rec:not(.sr-only) td {
+  padding: 4px var(--space-2) 4px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--rule-faint);
+}
+
+.sx-rec:not(.sr-only) td {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.sx-rec:not(.sr-only) tbody tr:last-child th,
+.sx-rec:not(.sr-only) tbody tr:last-child td {
+  border-bottom: none;
+}

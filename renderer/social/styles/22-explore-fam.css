@@ -1,0 +1,604 @@
+/* 22-explore-fam.css — U-51: Explore ▸ families A (growth, outliers,
+ * cross-platform). Contract: EXPLORE-REFINED.html cGrowth :616, cOutliers
+ * :671, cCross :741.
+ *
+ * `22-` sorts after `20-explore.css` (the chassis, U-50) and before `96-glass`
+ * / `97-backdrop`, per 02-PORT-MAP.md §5.2 — the chassis always cascades first
+ * and the finish systems always win last.
+ *
+ * NAMESPACE `xf-*` (explore FAMILY). The artifact's own class names — `.panel`
+ * `.cap` `.val` `.num` `.art` `.fill` `.strip` `.axis` `.lane` `.match` — are
+ * far too generic to claim in a shared bundle and several already mean other
+ * things in this tree, so each is prefixed. This is the same posture U-50 took
+ * for `.tab` / `.pill` (VOCABULARY-MANIFEST §2): a per-screen geometry name is
+ * claimed, a generic word is not.
+ *
+ * TOKENS ONLY — zero hardcoded hex/rgb/named colors; every color is a var() or
+ * a color-mix() over vars, so both theme ladders are free. Radii are the four
+ * ratified tokens only (--radius-control / -region / -overlay / -round); no
+ * legacy alias is reintroduced. Per-platform paint arrives as the inline
+ * custom properties `--dotc` / `--barc`, written by the view from
+ * components/platform.js's `platformPaintVar()` — a token, never a literal.
+ *
+ * Reduced motion: handled by the universal block in 00-base.css. This partial
+ * declares no keyframes and no entrance animation — the artifact's `.anim`
+ * `--i` stagger is deliberately NOT ported here, because W-MOTION owns entrance
+ * choreography and a second, screen-local stagger would fight it.
+ */
+
+/* ── shared family furniture ─────────────────────────────────────────────── */
+
+/* B250 (POLISH iter-1, P0 — DESIGN-STANDARD §4 "faces" + "hierarchy is a
+ * matched set", §7 "one primary focus per state", §9 "the Fraunces display
+ * voice is the identity").
+ *
+ * D-U51-7 IS SUPERSEDED. It read "no second Fraunces anchor on this screen"
+ * and paid for it with a headline that was Hanken Grotesk 21px / weight 400 /
+ * tracking normal — i.e. the screen's PRIMARY SENTENCE differed from body copy
+ * by 7.5px of size and nothing else, one axis of the matched set moving alone.
+ * FR-P9's DESIGN-STANDARD is the binding rubric now and §4 is unambiguous:
+ * Fraunces IS the display/headline face. The one-anchor rule was a
+ * transplant-era budget, not a rule in that document; check 6 of
+ * tests/v5-design-gate.test.js derives its count from `styles/20-explore.css`
+ * alone and that file still declares exactly one anchor (`.xq-text`, the live
+ * question) — the gate is unchanged, the pre-standard COMMENT was the stale
+ * part. The question sentence and the answer sentence are one reading pair and
+ * they now speak in one voice.
+ *
+ * The step is L01's TITLE step, consumed whole — face + size + leading +
+ * weight + tracking together, never hand-tuned. RECORDED ELEVATION/DELTA: the
+ * mockup floor authors 26px/700 (EXPLORE-REFINED.html:118); the landed token
+ * ladder has no 26px step (40 / 22 / 16), and §4's "scale steps from the token
+ * ladder" plus L01's "no fresh px literal after this lane" outrank the literal.
+ * 22px Fraunces 600 reads LARGER in voice than 21px Hanken 400 while staying
+ * on the ladder. */
+.xf-headline {
+  font-family: var(--font-sans);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  color: var(--text);
+  /* B277 (POLISH iter-1 fix pass) — the answer is an <h2> now (it was a bare
+   * <div>, so `querySelectorAll('h1,h2,h3')` returned ZERO on Investigations
+   * while Audience already started at h2). The UA heading margins are reset
+   * here so promoting the tag changes the document outline and nothing else;
+   * h2 matches `.xa-head` so both segments' primary sentences sit at one
+   * level. */
+  margin: 0 0 var(--space-2);
+  /* B252 — the data plane below went fluid to 1500px; the answer SENTENCE is
+   * prose and keeps its own readable measure (§3). */
+  max-width: var(--measure-working);
+}
+.xf-hl { color: var(--accent-text); }
+
+/* B250 — dropped one step so the headline/subline pair is a real ladder rather
+ * than 21/13.5 of the same face at the same weight. L01's LABEL step. */
+.xf-subline {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--tr-label);
+  color: var(--text-2);
+  margin: 0 0 var(--space-5);
+  max-width: var(--measure-working);
+}
+
+/* ── S9 · U3 · THE ANSWER REGISTER (E-2) ──────────────────────────────────
+ *
+ * `.xf-headline` above is the sentence; this is the FIGURE that sits under it,
+ * emitted by screens/explore/answer-register.js for every settled
+ * investigation. It replaces the per-family accent word that used to live
+ * inside the headline (`.xf-hl`): the sentence carries the voice, the figure
+ * carries the accent, and the two together are one register every family now
+ * reaches through one function.
+ *
+ * NO SECOND DISPLAY ANCHOR. This is the mono NUMBER step, not a Fraunces step —
+ * `.xf-headline` remains the only `--font-display` declaration a family body
+ * can reach, which is what keeps "one anchor per screen" true by construction.
+ */
+.xf-figure {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  max-width: var(--measure-working);
+}
+.xf-figure-n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-value);
+  line-height: var(--lh-value);
+  font-weight: var(--fw-value);
+  letter-spacing: var(--tr-value);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+.xf-figure-u {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--tr-label);
+  color: var(--text-2);
+}
+
+/* E-7 — an unanswerable question keeps the register and gains its reason. The
+ * reason reads as prose, not as an error: the amber/red vocabulary is for
+ * things that went wrong, and "the captures cannot answer this" did not go
+ * wrong. Only the leading rule marks it as a qualification. */
+.xf-subline--why {
+  border-left: 2px solid var(--rule-strong);
+  padding-left: var(--space-3);
+  color: var(--text-2);
+}
+
+/* ── S9 · U3 · release lift ───────────────────────────────────────────────── */
+
+.xf-liftchart { margin-top: var(--space-3); }
+
+.xf-lift-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+.xf-lift-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* The verdict clause is a sentence, not a number — it must be allowed to
+   * grow rather than clip (the 132px-delta-clip lesson, §3 repair 2). */
+  min-width: 0;
+}
+.xf-lift-k {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  letter-spacing: var(--tr-meta);
+  color: var(--text-3);
+}
+.xf-lift-v {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-label);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+/* A typed absence inside a value slot reads as a stated fact, never as a
+ * number that failed to arrive. */
+.xf-lift-na { color: var(--text-3); font-style: italic; }
+
+.xf-panel {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  padding: var(--space-4);
+}
+
+.xf-phead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: var(--space-2);
+}
+
+/* B275 (POLISH iter-1, P2 — §3 "alignment carries meaning"). Growth's header
+ * carries a SECOND kicker naming the sparkline column below it. Flex
+ * space-between pushed that label to the header's far-right edge (161px right
+ * of the 120px sparkline track it names, x816 vs x655 at 1440).
+ *
+ * `.xf-grow-grid` (growth.js) is the ONE place the five-track template is
+ * declared; the header and the row list are `subgrid` children of it, so
+ * their columns are the SAME computed tracks, not two independent copies of
+ * the same literal that can silently drift (an earlier version of this fix
+ * gave the header its own copy of the template — with no content in the
+ * trailing `auto` columns those tracks collapsed to 0 and the `1fr` column
+ * absorbed the space, landing the label even further off than before).
+ * Scoped to this modifier/wrapper — the other four families' single-kicker
+ * `.xf-phead` stays the plain flex row untouched. */
+.xf-grow-grid {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 120px auto auto;
+  column-gap: var(--space-3);
+}
+.xf-phead--dual {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+.xf-phead--dual .xf-kicker:first-child { grid-column: 1 / 3; }
+.xf-phead--dual .xf-kicker:last-child { grid-column: 3 / 4; text-align: left; }
+
+.xf-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+
+.xf-note,
+.xf-excl {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: 1.6;
+  color: var(--text-3);
+  margin: var(--space-3) 0 0;
+}
+
+/* An exclusion is a STATEMENT about the record, not a warning about a failure —
+ * it gets the quiet rule treatment, not an alarm color. */
+.xf-excl {
+  border-top: 1px dashed var(--rule-strong);
+  padding-top: var(--space-2);
+}
+
+/* ── A1 · GROWTH (EXPLORE-REFINED.html:616) ──────────────────────────────── */
+
+/* B275 — `.xf-grow-list` and each `.xf-grow-row` are subgrid children of
+ * `.xf-grow-grid` too (see the comment on `.xf-phead--dual` above), so the
+ * list itself carries no independent column template — it exists to stack
+ * rows vertically, one grid row per release. */
+.xf-grow-list {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.xf-grow-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  column-gap: var(--space-3);
+  /* Horizontal padding moved OFF the row (it used to inset row content
+   * `var(--space-2)` further than the header, which shared no such inset —
+   * the root cause of the header/row column drift). Both now start flush
+   * with the panel's own padding. */
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.xf-grow-row:last-child { border-bottom: 0; }
+
+/* The share-of-largest-gain bar. Geometry only — `--w` is a 0..1 fraction the
+ * view computed through geomPct(), so it can never be NaN.
+ *
+ * B258 (POLISH iter-1, P1 — §2 "one tinted primary per surface" / §8 "mark
+ * chosen deliberately"). This used to size against the FULL `.xf-grow-row`
+ * (all five grid tracks), so a 100% row painted the tint clear across the
+ * sparkline and the num/badge cells — reading as a hover/selection highlight
+ * with an invisible terminus, and on shorter rows the terminus landed mid-
+ * sparkline, colliding with a second data mark. `grid-column: 1 / 3` gives an
+ * absolutely-positioned grid item its containing block from the named grid
+ * area (art + title tracks only), so the bar's own track now ends exactly
+ * where the sparkline column starts — never past it. */
+.xf-vbar {
+  position: absolute;
+  grid-column: 1 / 3;
+  grid-row: 1;
+  inset: 0 auto 0 0;
+  width: calc(var(--w, 0) * 100%);
+  background: var(--accent-tint);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  pointer-events: none;
+}
+
+.xf-art {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule-strong);
+  /* F-3: `.xf-art` doubles as the <img> tag once a cover resolves (art() in
+   * families/growth.js) — object-fit keeps a non-square cover from stretching
+   * to fill the 34×34 plate, matching the Music rail's `.mrl-art` (rail.js). */
+  object-fit: cover;
+}
+
+.xf-ttl-wrap { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.xf-ttl {
+  font-size: var(--fs-body);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* B274 (POLISH iter-1, P2 — §4 register discipline / §10 grammar
+ * consistency). `row.type` rides in verbatim from the store's own casing
+ * ("album" next to "Single" in one list). This line is already the mono
+ * kicker register everywhere else in the row (`.xf-numsub` two cells over is
+ * the same face at the same uppercase+tracking treatment) — normalising
+ * through CSS means every field it lists (type, date, lifetime) speaks in
+ * one case with no per-field store-casing check in the renderer. */
+.xf-sub {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xf-spark { position: relative; display: block; line-height: 0; }
+.xf-spark .spark { display: block; max-width: 100%; height: auto; }
+
+.xf-num-wrap { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.xf-num { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--text); }
+.xf-numsub {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+
+.xf-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+/* The two badge tones. `new` is the "no percent, typed reason" chip — used for
+ * BOTH the NO PRIOR TOTAL and (S6, owner ruling 10.6d) the RELEASED IN WINDOW
+ * cases. Neither is a warning and neither must read as one: both are a
+ * statement that a ratio has no honest denominator (a zero prior total, or a
+ * prior period too young to be comparable), so both take the neutral outline,
+ * not the amber fill. */
+.xf-badge.new    { color: var(--text-2); border-color: var(--rule); background: var(--sf-raised-2); }
+/* S6 / design law B-2 (delta-framing: equal, not amplified, visual weight).
+ * B260 previously split growth into three tiers — `.surge` (>=30%, double
+ * arrow, font-weight:600, a darker fill) and `.flat` (<10%, outline) either
+ * side of `.rise` — specifically so a bigger percent would read as a LOUDER
+ * badge. That is the amplification B-2 forbids, and it is exactly what made
+ * the "September" release's arithmetically-real-but-meaningless +500.2% shout
+ * the loudest badge on the screen. `.rise` is now the ONLY grown tone: every
+ * row that has a percent gets the same fill, the same weight, and the same
+ * single ▲ glyph, regardless of magnitude — the number itself already states
+ * the magnitude honestly. */
+.xf-badge.rise   { color: var(--good-ink); background: color-mix(in oklab, var(--good) 7%, transparent); }
+
+/* ── A2 · OUTLIERS (EXPLORE-REFINED.html:671) ────────────────────────────── */
+
+.xf-lanes { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-2); }
+
+.xf-lane {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.xf-who { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+.xf-at { font-size: var(--fs-meta); color: var(--text-2); }
+.xf-medlab {
+  flex: 1 0 100%;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+}
+
+.xf-strip {
+  position: relative;
+  display: block;
+  height: 26px;
+  border-radius: var(--r-sm);
+  background: var(--sf-raised-2);
+}
+.xf-axis {
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+/* The ×1 reference the lane is read against (the artifact's `.med`). Its left
+ * offset is written by dotX(1, dir) — see D-U51-9 — so it always sits where a
+ * ratio of exactly 1 sits, in both directions. */
+.xf-med {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--rule);
+}
+
+/* The dot is a REAL button: keyboard-reachable and Enter/Space-activatable with
+ * no extra plumbing (the artifact's tabindex+role span had neither in this
+ * renderer). Pinning is state, so `.pinned` survives the re-render. */
+.xf-dot {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  margin: -5.5px 0 0 -5.5px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--dotc, var(--text-3));
+  cursor: pointer;
+}
+.xf-dot.pinned { box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 45%, transparent); }
+.xf-dot:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* D-U51-3 — the hover readout. The delegated dispatcher carries click/input/
+ * change only, so the artifact's mouseover-driven `showDot()` becomes a
+ * CSS-revealed child. Same information, same trigger, no event plumbing. */
+.xf-dot-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: none;
+  width: max-content;
+  max-width: 240px;
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--sf-overlay, var(--sf-raised));
+  box-shadow: var(--elev-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: 1.5;
+  color: var(--text-2);
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+}
+.xf-dot:hover .xf-dot-tip,
+.xf-dot:focus-visible .xf-dot-tip { display: block; }
+
+.xf-laxis { position: relative; height: 16px; margin: var(--space-2) 0 0 192px; }
+.xf-ticks { position: absolute; inset: 0; display: block; }
+.xf-ticks > span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+}
+
+/* B270 — the plate is reserved for a PINNED readout. The default hint (no pin
+ * yet) is the same uncontained mono affordance the Audience map's hover hint
+ * uses, so this screen stops carrying two containers for one instruction. */
+.xf-tip {
+  margin-top: var(--space-3);
+  min-height: 20px;
+}
+.xf-tip.pinned {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-sm);
+  background: var(--sf-raised-2);
+  min-height: 34px;
+}
+.xf-tip-hint {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+.xf-tip-row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.xf-tip-cap { flex: 1 1 220px; min-width: 0; font-size: var(--fs-meta); color: var(--text-2); }
+.xf-tip-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.xf-tip-x {
+  padding: 1px 6px;
+  border-radius: var(--r-pill);
+  background: color-mix(in oklab, var(--good) 12%, transparent);
+  color: var(--good-ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+}
+.xf-tip-x.dn { background: color-mix(in oklab, var(--warn) 12%, transparent); color: var(--warn-ink); }
+
+/* ── A3 · CROSS-PLATFORM (EXPLORE-REFINED.html:741) ──────────────────────── */
+
+.xf-matches { display: flex; flex-direction: column; }
+
+.xf-match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.xf-match:last-child { border-bottom: 0; }
+
+.xf-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule-strong);
+}
+
+/* B266 (L11) — the designed never-stored plate. Neutral (§5: an absence bucket
+ * is never the danger hue), one mono glyph centred, no text: the WORD for this
+ * state is carried by `aria-label`/`title` because the plate is 44px and a
+ * phrase inside it would be unreadable — the visible signal is that the tile is
+ * deliberately marked rather than blank. Shared recipe with `.xf-art--*`. */
+.xf-thumb--none,
+.xf-art--none,
+.xf-art--failed,
+.xf-art--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  color: var(--text-3);
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule-strong);
+  cursor: help;
+}
+.xf-thumb--none { font-size: 15px; }
+.xf-art--none, .xf-art--failed { font-size: var(--fs-body); }
+/* In flight claims nothing at all — no glyph, no word, one flat neutral tile.
+ * A terminal plate and a loading plate must never render as each other (§10). */
+.xf-art--loading { background: var(--sf-raised-2); cursor: default; }
+
+.xf-match-id { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.xf-cap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-body);
+  color: var(--text);
+  min-width: 0;
+}
+.xf-when { font-family: var(--font-mono); font-size: var(--fs-stamp); color: var(--text-3); }
+
+/* B263 (POLISH iter-1) — the per-row exclusion note used to be a full
+ * sentence (`.xf-excl-in`, now unused), repeated verbatim on every row that
+ * had one. It is a single inline row of ⓘ glyphs now — the same reason is
+ * still reachable per row (accessible name + popover), and the sentence
+ * itself lives once at the panel foot (`missingSummaryNote` → `.xf-excl`). */
+.xf-excl-row { display: flex; flex-direction: row; align-items: center; gap: 4px; margin-top: 2px; }
+
+.xf-bars { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.xf-mbar { display: grid; grid-template-columns: 15px minmax(0, 1fr) 62px; align-items: center; gap: 7px; }
+.xf-trk { display: block; height: 8px; border-radius: var(--r-pill); background: var(--sf-raised-2); overflow: hidden; }
+.xf-fill { display: block; height: 100%; border-radius: var(--r-pill); background: var(--barc, var(--text-3)); }
+.xf-mv {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-2);
+}
+
+/* ── narrow ──────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .xf-grow-row { grid-template-columns: 34px minmax(0, 1fr) auto auto; }
+  .xf-spark { display: none; }
+  .xf-lane { grid-template-columns: minmax(0, 1fr); }
+  .xf-laxis { margin-left: 0; }
+  .xf-match { grid-template-columns: minmax(0, 1fr); }
+  .xf-bars { grid-column: 1 / -1; }
+}

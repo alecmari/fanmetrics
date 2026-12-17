@@ -1,0 +1,40 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "submithub/sockjs-info--sockjs-info-t-1786938266989-51b2a838",
+  "platform": "submithub",
+  "family": "sockjs-info",
+  "role": null,
+  "source": {
+    "session": "sh-walkthrough-1",
+    "eventIndex": 5,
+    "recordedAtMs": 1786938267032,
+    "recordedAt": "2026-08-17T03:44:27.032Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://www.submithub.com/sockjs/info?t=1786938266989",
+    "urlTemplate": "www.submithub.com/sockjs/info",
+    "pageUrl": "https://www.submithub.com/submissions",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 114,
+    "serializedBytes": 78,
+    "recorderTruncated": false
+  },
+  "variant": "sockjs-info--t=1786938266989",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "websocket": true,
+    "origins": [
+      "*:*"
+    ],
+    "cookie_needed": false,
+    "entropy": 372025118
+  }
+}

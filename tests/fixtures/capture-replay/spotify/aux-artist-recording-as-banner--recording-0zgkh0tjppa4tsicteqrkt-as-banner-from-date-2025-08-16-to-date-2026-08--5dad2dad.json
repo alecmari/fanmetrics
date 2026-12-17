@@ -1,0 +1,36 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-artist-recording-as-banner--recording-0zgkh0tjppa4tsicteqrkt-as-banner-from-date-2025-08-16-to-date-2026-08--5dad2dad",
+  "platform": "spotify",
+  "family": "aux-artist-recording-as-banner",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 861,
+    "recordedAtMs": 1786934951576,
+    "recordedAt": "2026-08-17T02:49:11.576Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/song-stats-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/as-banner?from_date=2025-08-16&to_date=2026-08-15",
+    "urlTemplate": "generic.wg.spotify.com/song-stats-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/as-banner",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/song/1DCoy2HxC0mH80xBcpkVI9/stats?fromDate=2025-08-16&toDate=2026-08-15&metric=streams",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 126,
+    "serializedBytes": 72,
+    "recorderTruncated": false
+  },
+  "variant": "recording-1DCoy2HxC0mH80xBcpkVI9-as-banner--from_date=2025-08-16&to_date=2026-08-15",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "requestId": "986d2dff-7cac-453b-a132-0db04ab50c9e",
+    "show_banner": false
+  }
+}

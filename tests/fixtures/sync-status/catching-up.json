@@ -1,0 +1,15 @@
+{
+  "_comment": "Catch-up in progress: retrievedCount advancing, appliedThroughCursor behind lastAppliedCursor's implied target.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00100",
+  "lastSyncAt": "2026-08-03T11:59:30.000Z",
+  "catchUp": {
+    "active": true,
+    "retrievedCount": 37,
+    "appliedThroughCursor": "cur_00080"
+  },
+  "publishers": [
+    { "installationId": "owner:alec:mini", "label": "Mac mini", "lastPublishedAt": "2026-08-03T11:59:00.000Z" }
+  ],
+  "lastError": null
+}

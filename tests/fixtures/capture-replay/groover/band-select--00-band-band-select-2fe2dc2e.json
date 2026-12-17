@@ -1,0 +1,33 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/band-select--00-band-band-select-2fe2dc2e",
+  "platform": "groover",
+  "family": "band-select",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 179,
+    "recordedAtMs": 1786937646615,
+    "recordedAt": "2026-08-17T03:34:06.615Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/band/band/select/",
+    "urlTemplate": "groover.co/core/band/band/select/",
+    "pageUrl": "https://groover.co/en/?next=/en/band/dashboard/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 373,
+    "serializedBytes": 2,
+    "recorderTruncated": false
+  },
+  "variant": "band-band-select",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {}
+}

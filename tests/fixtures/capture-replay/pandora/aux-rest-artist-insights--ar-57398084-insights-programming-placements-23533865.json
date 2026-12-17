@@ -1,0 +1,33 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/aux-rest-artist-insights--ar-57398084-insights-programming-placements-23533865",
+  "platform": "pandora",
+  "family": "aux-rest-artist-insights",
+  "role": null,
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 179,
+    "recordedAtMs": 1786936068602,
+    "recordedAt": "2026-08-17T03:07:48.602Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/artist/AR:57398084/insights/programming-placements",
+    "urlTemplate": "amp.pandora.com/rest/artist/AR:57398084/insights/programming-placements",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/insights",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 713,
+    "serializedBytes": 2,
+    "recorderTruncated": false
+  },
+  "variant": "AR:57398084-insights-programming-placements",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": []
+}

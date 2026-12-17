@@ -1,0 +1,8 @@
+{
+  "_comment": "Queued command, no platform/account label reported yet -- honest 'unknown platform' rendering.",
+  "run": {
+    "commandId": "cmd-400",
+    "lifecycle": "queued",
+    "placedAt": "2026-08-03T11:59:00.000Z"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "_comment": "Backend interface is supported and returned a well-formed but empty accounts array.",
+  "supported": true,
+  "accounts": [],
+  "selection": []
+}

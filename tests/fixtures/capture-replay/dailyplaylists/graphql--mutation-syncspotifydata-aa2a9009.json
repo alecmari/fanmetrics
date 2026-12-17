@@ -1,0 +1,60 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "dailyplaylists/graphql--mutation-syncspotifydata-aa2a9009",
+  "platform": "dailyplaylists",
+  "family": "graphql",
+  "role": null,
+  "source": {
+    "session": "dp-walkthrough-1",
+    "eventIndex": 87,
+    "recordedAtMs": 1786938046840,
+    "recordedAt": "2026-08-17T03:40:46.840Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.dailyplaylists.com/graphql",
+    "urlTemplate": "api.dailyplaylists.com/graphql",
+    "pageUrl": "https://dailyplaylists.com/dashboard/",
+    "postDataSummary": {
+      "bytes": 62,
+      "form": "json",
+      "shape": {
+        "query": "\n    mutation {\n      syncSpotifyData\n    }\n  "
+      }
+    },
+    "postDataReconstructed": "{\"query\":\"\\n    mutation {\\n      syncSpotifyData\\n    }\\n  \"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 542,
+    "serializedBytes": 242,
+    "recorderTruncated": false
+  },
+  "variant": "mutation-syncSpotifyData",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "errors": [
+      {
+        "message": "Could not refresh spotify api token: Bad Request 0sampleuser0000000000000",
+        "locations": [
+          {
+            "line": 3,
+            "column": 7
+          }
+        ],
+        "path": [
+          "syncSpotifyData"
+        ],
+        "extensions": {
+          "code": "INTERNAL_SERVER_ERROR"
+        }
+      }
+    ],
+    "data": {
+      "syncSpotifyData": null
+    }
+  }
+}

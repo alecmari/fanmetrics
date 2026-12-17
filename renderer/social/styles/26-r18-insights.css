@@ -1,0 +1,224 @@
+/* 26-r18-insights.css — release-18 "insights" unit (2026-10-26).
+ *
+ * Four data-presentation pieces from the owner's research guide ("Data"):
+ *   · .ins-headline     the finding-first chart headline (the bare title
+ *                       becomes the small kicker above it)
+ *   · .ins-updated /
+ *     .ins-stale        "Updated 5 min ago" and the quiet stale marker a card
+ *                       wears while it re-reads (last numbers stay on screen);
+ *                       .ins-updated-line is the same words under an Audience
+ *                       section, the release momentum card and the post page
+ *   · .ins-trends       the calm 90-day vs 365-day trend rows (no red/green)
+ *   · .ins-cap          the typical-range capsule (Weather's ten-day bars)
+ *
+ * Rules kept: UI face only (Hanken, --font-sans) so no screen gains a second
+ * serif; every text size is a token at or above 12px; colours are tokens; no
+ * looping animation; radii are 0, 50% or a radius token.
+ */
+
+/* ── finding-first headline ─────────────────────────────────────────────── */
+.ins-headline {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-heading);
+  letter-spacing: var(--tr-heading);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  /* A finding WRAPS: truncating it could cut off the very figure it exists to
+     state. Balanced so a two-line finding does not leave one orphan word. */
+  text-wrap: balance;
+}
+/* Today's 2x2 card: at most two lines. metric-chart.js headlineCut() gives the
+   plot back exactly that height, so the legend and table never move. */
+.wbody > .ins-headline {
+  margin-bottom: var(--space-1);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+/* The release page's finding sits over the momentum chart at full panel width. */
+.rp-finding { white-space: normal; }
+
+/* Audience: with a finding, the section's h2 is drawn as the small kicker. */
+.aud-sec--finding .aud-sec__titles { flex-wrap: wrap; }
+.aud-sec--finding .aud-sec__t {
+  font-size: var(--fs-kicker);
+  line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker);
+  letter-spacing: var(--tr-kicker);
+  color: var(--text-2);
+}
+.aud-sec--finding .aud-sec__finding {
+  flex-basis: 100%;
+  order: 2;
+  margin: var(--space-1) 0 0;
+}
+.aud-sec--finding .aud-sec__shared { order: 3; }
+
+/* Content post page: with a finding, "Since it was posted" is drawn as the
+   small kicker in the head row and the finding sits under it, over the chart. */
+.ctnt-sec.ctnt-since--finding .ctnt-since__hd h3 {
+  font-size: var(--fs-kicker);
+  line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker);
+  letter-spacing: var(--tr-kicker);
+  color: var(--text-2);
+}
+.ctnt-since__finding { margin: var(--space-1) 0 var(--space-3); }
+
+/* ── freshness: "Updated 2 days ago" + the stale marker ─────────────────── */
+/* Today: the footnote keeps the standing hover/focus-only ruling
+   (20-today.css). While it shows, it takes the pointer, so the exact-time
+   tooltip on "Updated 2 days ago" can be reached (the base rule's
+   pointer-events:none would swallow it). */
+.board-page:not(.editing) .board .wcard:hover .wfresh:has(.ins-updated) { pointer-events: auto; }
+.ins-updated { font-variant-numeric: tabular-nums; }
+
+/* Outside the board (Audience sections, the release momentum card, the post
+   page): one quiet meta line under the numbers, at rest. */
+.ins-updated-line {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-3);
+}
+.ins-updated-line .ins-updated[title] { cursor: help; }
+.aud-sec__updated { margin-top: var(--space-3); }
+.rp-updated { margin-top: var(--space-2); }
+.ctnt-updated { margin-top: var(--space-2); text-align: right; }
+
+.ins-stale { position: relative; }
+/* In the card head's mark slot (board.js staleMarkHTML), in flow: it never
+   sits over the body's figures. */
+.ins-stale-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-3);
+}
+.ins-stale-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+/* ── long trends ────────────────────────────────────────────────────────── */
+.ins-trends {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-faint);
+}
+.ins-trends__k {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-kicker);
+  line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker);
+  color: var(--text-2);
+}
+.ins-trends__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.ins-trend {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: baseline;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+/* One ink for every direction: the arrow's SHAPE carries it, never red/green. */
+.ins-trend__arrow { color: var(--text-2); font-weight: 600; text-align: center; }
+.ins-trend__tip {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-2);
+}
+.ins-trends__more {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-3);
+}
+
+/* ── typical-range capsule ──────────────────────────────────────────────── */
+.ins-cap { display: inline-flex; align-items: center; gap: var(--space-2); vertical-align: middle; }
+.ins-cap--row { display: flex; justify-content: flex-end; margin-top: 3px; }
+.ins-cap__track {
+  position: relative;
+  display: inline-block;
+  width: 56px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+}
+.ins-cap--detail .ins-cap__track { width: 96px; }
+.ins-cap__range {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  border-radius: var(--r-pill);
+  background: var(--text-3);
+  opacity: .45;
+}
+.ins-cap__med {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--text-2);
+}
+.ins-cap__dot {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 1.5px var(--sf-raised);
+}
+/* Past the end of the track: drawn at the end, hollow, the real figure in the tooltip. */
+.ins-cap__dot--past { background: var(--sf-raised); border: 1.5px solid var(--text); }
+.ins-cap__w {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-2);
+}
+/* Under a week old: still collecting views — the dot is faded and ringed, so
+   it never reads like a settled post (the words say so too). */
+.ins-cap--young .ins-cap__dot { opacity: .5; box-shadow: 0 0 0 1.5px var(--sf-raised), 0 0 0 2.5px var(--text-3); }
+/* Row capsule: its words show while the ROW has keyboard focus (the row is the
+   table's one tab stop), as a small label under the track. */
+.ins-cap--row { position: relative; }
+.ins-cap__w--focus {
+  display: none;
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  z-index: 2;
+  white-space: nowrap;
+  padding: 0 var(--space-1);
+  border-radius: var(--r-sm);
+  background: var(--sf-raised);
+  box-shadow: 0 0 0 1px var(--rule-faint);
+}
+tr:focus-visible .ins-cap__w--focus { display: inline-block; }
+.ins-cap:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); border-radius: var(--r-sm); }

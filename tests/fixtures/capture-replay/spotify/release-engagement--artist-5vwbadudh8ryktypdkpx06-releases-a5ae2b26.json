@@ -1,0 +1,57 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/release-engagement--artist-5vwbadudh8ryktypdkpx06-releases-a5ae2b26",
+  "platform": "spotify",
+  "family": "release-engagement",
+  "role": "release-engagement",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1207,
+    "recordedAtMs": 1786935027903,
+    "recordedAt": "2026-08-17T02:50:27.903Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/fanatic-release-engagement/v2/artist/dlcBTt8hKFL2r8D17YJlBf/releases?",
+    "urlTemplate": "generic.wg.spotify.com/fanatic-release-engagement/v2/artist/dlcBTt8hKFL2r8D17YJlBf/releases",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/release-engagement",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 373,
+    "serializedBytes": 626,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-releases",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "artistId": "dlcBTt8hKFL2r8D17YJlBf",
+    "releases": [
+      {
+        "albumId": "BwB8FUzQ9UY02pKIvAtjbS",
+        "albumName": "September",
+        "releaseDate": "2026-05-08",
+        "imageUri": "https://i.scdn.co/image/ab67616d00001e0270e88de4e3870a4e5749cac1",
+        "isDisabled": false,
+        "hasSplitRights": false,
+        "releaseType": "SINGLE",
+        "canonicalUri": "spotify:album:BwB8FUzQ9UY02pKIvAtjbS"
+      },
+      {
+        "albumId": "z3ybwcy5BfwWAuX8gq1TBQ",
+        "albumName": "Come Around Again",
+        "releaseDate": "2026-02-27",
+        "imageUri": "https://i.scdn.co/image/ab67616d00001e02ca4f5294685f53bc19b218f9",
+        "isDisabled": false,
+        "hasSplitRights": false,
+        "releaseType": "SINGLE",
+        "canonicalUri": "spotify:album:z3ybwcy5BfwWAuX8gq1TBQ"
+      }
+    ]
+  }
+}

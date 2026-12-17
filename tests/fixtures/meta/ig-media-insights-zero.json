@@ -1,0 +1,14 @@
+{
+  "data": [
+    {
+      "id": "17854360000003333/insights/views/lifetime",
+      "name": "views",
+      "period": "lifetime",
+      "values": [
+        { "value": 0, "end_time": "2026-05-21T07:00:00+0000" }
+      ],
+      "title": "Views",
+      "description": "The number of times your post has been seen"
+    }
+  ]
+}

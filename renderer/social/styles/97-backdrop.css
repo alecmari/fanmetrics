@@ -1,0 +1,141 @@
+/* 97-backdrop.css — the substrate under everything: the STATIC ambient wash.
+ * JS: components/ambient.js (the wells) and components/backdrop.js (the root
+ * attributes and the --bd-h1/c1 org wells the ambient falls back to).
+ *
+ * 2026-09-27 optimize-16 w2c (owner decision #57, "the background is
+ * completely still"): the retired animated #field — its four characters,
+ * mesh, bands, curtains, blobs, caustics, ~30 infinite keyframe loops on
+ * 36–120px blurred layers, the Still / page-visibility / reduced-motion
+ * clamps and the Midnight floor — is DELETED. backdrop.js stopped mounting
+ * #field in 1.6 (w1d), so none of it painted; it only cost style matching.
+ * What remains is §2.3's static wash, whose look is unchanged. Nothing in
+ * this file animates except the ambient's subject crossfade (opacity, glide).
+ */
+
+/* ==========================================================================
+   A · THE AMBIENT SUBSTRATE #ambient — DESIGN-1.6 §2.3
+   (2026-09-25 optimize-16 w1d, unit 1.6). JS: components/ambient.js.
+
+   The animated #field above is RETIRED: backdrop.js no longer mounts it, so
+   §1–15 paint nothing (unit 3.2 deletes them). #ambient replaces it: a STATIC
+   wash of two wells under everything. The window (the content plane, opaque
+   --sf-base) hides it except under the sidebar and in the toolbar band, so
+   colour reaches the eye only through chrome glass. The only animation is the
+   subject crossfade: two layers, opacity only, on the slow speed (the fast
+   speed under Reduce Motion, none on Instant).
+
+   Paint (§2.3): two wells at 0% 0% and 0% 100%, BOTH hue h1 (one dominant
+   material under the sidebar), 38vw × 62vh, alpha .95 / .90, joined by a
+   sidebar-width column of the same well so the ground under the sidebar
+   changes by ≤3% lightness top to bottom; toolbar-band wells at 52% 0% (h2,
+   .30 in Dusk and Midnight, .45 in Daylight) and 100% 0% (h1, .45); over
+   --sf-base, with grain .03. Chroma = min(src, .14) × k per theme; an
+   inactive window takes chroma × .6 over 240ms.
+   The ambient never encodes data.
+   ========================================================================== */
+
+@property --amb-win-k { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+html { --amb-l: 86%; --amb-k: .55; --amb-band-a: .45; }
+html[data-mode="dark"] { --amb-l: 40%; --amb-k: .85; --amb-band-a: .30; }
+html[data-mode="dark"][data-tone="midnight"] { --amb-l: 24%; --amb-k: .75; }
+
+/* body is transparent once the ambient exists, so the z -1 layer shows. */
+html:has(> body > #ambient) body { background: transparent; }
+
+#ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  contain: strict;
+  background: var(--sf-base);
+  --amb-win-k: 1;
+  transition: --amb-win-k var(--dur-slow) var(--ease-standard); /* §2.3: the slow speed (1.9 F3) */
+}
+html[data-window="inactive"] #ambient { --amb-win-k: .6; }
+
+#ambient > .amb-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+  --amb-hh1: var(--amb-h1, var(--bd-h1));
+  --amb-hh2: var(--amb-h2, var(--bd-h2));
+  --amb-cc1: calc(min(var(--amb-c1-src, var(--bd-c1)), .14) * var(--amb-k) * var(--amb-win-k));
+  --amb-cc2: calc(min(var(--amb-c2-src, var(--bd-c2)), .14) * var(--amb-k) * var(--amb-win-k));
+  background:
+    radial-gradient(38vw 62vh at 0% 0%,   oklch(var(--amb-l) var(--amb-cc1) var(--amb-hh1) / .95), transparent 72%),
+    radial-gradient(38vw 62vh at 0% 100%, oklch(var(--amb-l) var(--amb-cc1) var(--amb-hh1) / .90), transparent 72%),
+    radial-gradient(44vw 26vh at 52% 0%,  oklch(var(--amb-l) var(--amb-cc2) var(--amb-hh2) / var(--amb-band-a)), transparent 72%),
+    radial-gradient(40vw 26vh at 100% 0%, oklch(var(--amb-l) var(--amb-cc1) var(--amb-hh1) / .45), transparent 72%),
+    linear-gradient(90deg,
+      oklch(var(--amb-l) var(--amb-cc1) var(--amb-hh1) / .90) 0,
+      oklch(var(--amb-l) var(--amb-cc1) var(--amb-hh1) / .90) calc(var(--sb-w, 256px) + var(--sb-x, 0px) + 16px),
+      transparent calc(var(--sb-w, 256px) + var(--sb-x, 0px) + 22vw));
+}
+#ambient > .amb-layer[data-on] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  #ambient > .amb-layer { transition-duration: var(--dur-fast); } /* 1.9 F3: the one speed Reduce Motion keeps */
+  #ambient { transition: none; }
+}
+html[data-motion="instant"] #ambient > .amb-layer,
+html[data-motion="instant"] #ambient { transition: none; }
+
+/* Grain .03 — stops the wide wash banding on a projector. Settings ›
+   Advanced › Materials › Grain: Off still removes it (data-grain="0"). */
+#ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .03;
+  mix-blend-mode: overlay;
+  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-grain="0"] #ambient::after { display: none; }
+
+/* THE WINDOW. The content plane is the window: opaque --sf-base, except a
+   76px toolbar band at the top where the ambient extends under the capsules
+   (at rest no text sits there — content starts at 76px). The gradient is on
+   the scroller's own box, so it stays put while the content scrolls. */
+#main-content {
+  background: linear-gradient(180deg,
+    transparent 0,
+    color-mix(in oklab, var(--sf-base) 35%, transparent) 30px,
+    color-mix(in oklab, var(--sf-base) 82%, transparent) 56px,
+    var(--sf-base) 76px);
+}
+
+/* HARD OFF (§2.3): print, export, Present, Increase Contrast (any source)
+   and forced colours. Present is keyed on the stage itself
+   (html:has(.mm-stage) — the meeting layer sets no root attribute; the
+   html[data-present] hook stays for when it does). The wash (both layers and
+   the grain) is removed; the
+   host stays as the plain --sf-base ground, because <body> is transparent
+   and the root's own boot colour is not theme-tracked. Print and forced
+   colours drop the host too (paper / Canvas is the ground). Reduce Transparency keeps the ambient but
+   removes the toolbar band (the window goes fully opaque). */
+@media print { #ambient { display: none !important; } }
+html[data-export] #ambient > .amb-layer,
+html[data-present] #ambient > .amb-layer,
+html:has(.mm-stage) #ambient > .amb-layer,
+html:has(.mm-stage) #ambient::after,
+html[data-ic="1"] #ambient > .amb-layer,
+html[data-export] #ambient::after,
+html[data-present] #ambient::after,
+html[data-ic="1"] #ambient::after { display: none; }
+@media (prefers-contrast: more) {
+  #ambient > .amb-layer, #ambient::after { display: none; }
+}
+/* Forced colours (§2.3, §2.6): #ambient display:none — the host too, not
+   only its layers; the page ground becomes the system Canvas. */
+@media (forced-colors: active) {
+  #ambient { display: none !important; }
+  html:has(> body > #ambient) body { background: Canvas; }
+}
+html[data-glass="off"] #main-content,
+html[data-ic="1"] #main-content { background: var(--sf-base); }
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  #main-content { background: var(--sf-base); }
+}

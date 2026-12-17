@@ -1,0 +1,43 @@
+/*
+ * 07-page-anatomy.css — shared page anatomy (1.7, docs/v5-redesign/SCREEN-ANATOMY-17.md).
+ * Mirrors Status (.sta-head / .sta-card / .sta-chip). Tokens only.
+ */
+.pa-wrap { max-width: 1440px; margin: 0 auto; padding: var(--space-7) var(--space-6) var(--space-8); }
+
+.pa-head { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-6); }
+.pa-head__text { min-width: 0; flex: 1 1 auto; }
+.pa-kicker { font: 500 var(--fs-label)/1.3 var(--font-sans); color: var(--text-3); margin-bottom: var(--space-1); }
+.pa-title { margin: 0; font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); color: var(--text); }
+.pa-head__actions { margin-left: auto; flex: none; display: flex; align-items: center; gap: var(--space-3); }
+
+.pa-meta, .pa-panel__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.pa-meta { margin-top: var(--space-3); }
+.pa-meta__end { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+
+.pa-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--r-pill); background: var(--bg-2); color: var(--text-2); font: 500 var(--fs-label)/1 var(--font-sans); white-space: nowrap; }
+.pa-chip__v { color: var(--text); }
+.pa-chip--warn { background: var(--warn-sf); color: var(--warn-ink); }
+.pa-chip--warn .pa-chip__v { color: inherit; }
+.pa-chip--bad { background: var(--bad-sf); color: var(--bad-ink); }
+.pa-chip--bad .pa-chip__v { color: inherit; }
+.pa-chip--good { background: var(--good-sf); color: var(--good-ink); }
+.pa-chip--good .pa-chip__v { color: inherit; }
+
+.pa-panel { background: var(--sf-raised); border: 1px solid var(--rule); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: var(--card-pad-y) var(--card-pad-x); min-width: 0; display: flex; flex-direction: column; }
+.pa-panel + .pa-panel { margin-top: var(--space-5); }
+.pa-panel__head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.pa-panel__title { margin: 0; font: 600 var(--fs-heading)/1.2 var(--font-sans); color: var(--text); }
+.pa-panel__control { display: flex; align-items: center; gap: var(--space-2); }
+.pa-panel__meta { margin-left: auto; flex-wrap: nowrap; justify-content: flex-end; }
+.pa-panel__control { margin-left: auto; }
+.pa-panel__meta + .pa-panel__control { margin-left: 0; }
+.pa-panel__body { min-width: 0; flex: 1 1 auto; }
+.pa-foot { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--fs-label)/1.4 var(--font-sans); color: var(--text-3); }
+.pa-foot__t { min-width: 0; }
+
+/* equal-height two-column panel grid; a lone last child spans the row */
+.pa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: stretch; }
+.pa-grid > .pa-panel + .pa-panel { margin-top: 0; }
+.pa-grid > .pa-panel:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pa-grid + .pa-panel, .pa-panel + .pa-grid, .pa-grid + .pa-grid { margin-top: var(--space-5); }
+@media (max-width: 760px) { .pa-grid { grid-template-columns: minmax(0, 1fr); } }

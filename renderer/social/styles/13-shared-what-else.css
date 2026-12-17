@@ -1,0 +1,110 @@
+/* 13-shared-what-else.css — the "What else happened" sheet (1.9 Plan D,
+   Group 0, Task 7b; overlays/what-else/index.js).
+
+   LAYOUT ONLY, on tokens. The sheet, the trays, the empty state, the source
+   trigger and the button are the kit's. Here: the head line (the range, in
+   mono, and the clamp note), one tray per group with its quiet base-rate
+   line, each line's day beside its words, and the owner's own words set
+   apart as a quote with an inset rule. No raw colour, time or curve. */
+
+.we-sheet,
+.we-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.we-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.we-range {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text);
+}
+
+/* SHARED-F I-2: whose sheet this is, when not the active artist's. */
+.we-artist {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text);
+}
+
+.we-note,
+.we-rate,
+.we-held {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-3);
+}
+
+.we-rate {
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.we-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.we-item {
+  display: grid;
+  grid-template-columns: minmax(calc(var(--space-8) * 2), max-content) minmax(0, 1fr);
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  align-items: baseline;
+  padding: 0 var(--space-2);
+}
+
+.we-day {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.we-line {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+}
+
+/* The owner's words: under the line, never inside it. */
+.we-quote {
+  grid-column: 2;
+  margin: 0;
+  padding-left: var(--space-2);
+  border-left: calc(var(--space-1) / 2) solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.we-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}

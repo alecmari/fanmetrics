@@ -1,0 +1,43 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "dailyplaylists/graphql--query-getfeaturebasetoken-39e383be",
+  "platform": "dailyplaylists",
+  "family": "graphql",
+  "role": null,
+  "source": {
+    "session": "dp-walkthrough-1",
+    "eventIndex": 105,
+    "recordedAtMs": 1786938047029,
+    "recordedAt": "2026-08-17T03:40:47.029Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.dailyplaylists.com/graphql",
+    "urlTemplate": "api.dailyplaylists.com/graphql",
+    "pageUrl": "https://dailyplaylists.com/dashboard/",
+    "postDataSummary": {
+      "bytes": 63,
+      "form": "json",
+      "shape": {
+        "query": "\n    query {\n      getFeaturebaseToken\n    }\n  "
+      }
+    },
+    "postDataReconstructed": "{\"query\":\"\\n    query {\\n      getFeaturebaseToken\\n    }\\n  \"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 569,
+    "serializedBytes": 268,
+    "recorderTruncated": false
+  },
+  "variant": "query-getFeaturebaseToken",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "getFeaturebaseToken": "[redacted:f2464dc3]"
+    }
+  }
+}

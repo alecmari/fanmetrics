@@ -1,0 +1,111 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/insights-filter--insights-filter-ami-identity-ea49209ca6778c2e02dce36ba9339fec-highlight-4-locale-bc520205",
+  "platform": "apple",
+  "family": "insights-filter",
+  "role": "insights-filter",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 355,
+    "recordedAtMs": 1786936500176,
+    "recordedAt": "2026-08-17T03:15:00.176Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/insights/filter/ami:identity:ea49209ca6778c2e02dce36ba9339fec?platform=WEB&highlight=4&period=ltd&locale=en-US&songId=2677178824",
+    "urlTemplate": "artists.apple.com/api/measure/insights/filter/ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/your-music/song/2677178824?period=ltd&sortKey=plays&sortOrder=desc&sortKey=plays&sortOrder=desc",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2028,
+    "serializedBytes": 2649,
+    "recorderTruncated": false
+  },
+  "variant": "insights-filter-ami:identity:ea49209ca6778c2e02dce36ba9339fec--highlight=4&locale=en-US&period=ltd&platform=WEB&songId=2677178824",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "insights": [
+        {
+          "insightId": "VXpPK8oAaLy8AhgUz",
+          "insightType": "TM1A_MILESTONES_CUMULATIVE",
+          "dataSet": "SONG",
+          "insightText": "<strong>Paper Lanterns</strong> hit <strong>5,000</strong> all-time plays in <strong>the U.S.</strong>.",
+          "insightTextForCard": "5K plays in the U.S.",
+          "insightTextForShare": "by @@artist@@ has 5K plays in the U.S.",
+          "localizedTimestamp": "May 10, 2026",
+          "link": "/a/artist/4437276847/trends?period=ltd&sortKey=total&sortOrder=desc&feature=plays&targetType=artist&targetId=4437276847&viewBy=song&rows=2677178824&territory=USA",
+          "linkForShare": "https://music.apple.com/album/s/2342742008?i=2677178824&app=music&itscg=10002&itsct=mus_4437276847&ct=VXpPK8oAaLy8AhgUz&at=FAHnAKLl9&ls=1",
+          "cardColor": "#3882CA",
+          "artistName": "Sample Artist B",
+          "songName": "Paper Lanterns",
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+          "query": {
+            "artistId": 4437276847,
+            "ageRange": "AGGREGATED",
+            "gender": "AGGREGATED",
+            "geoType": "COUNTRY",
+            "geoId": 6252001,
+            "geoISO2Country": "US",
+            "granularity": "D",
+            "geoMetadata": {
+              "latitude": 39.26967988320458,
+              "longitude": -90.77746048848283,
+              "name": "United States",
+              "areaName": null,
+              "geoType": "COUNTRY",
+              "isoCodeCountry": "USA",
+              "isoCodeContinent": "NA",
+              "id": 6252001
+            },
+            "isoCodeCountry": "USA",
+            "feature": "PLAYS"
+          }
+        },
+        {
+          "insightId": "jHV2Q0wEt5IORCgBd",
+          "insightType": "TM1A_MILESTONES_CUMULATIVE",
+          "dataSet": "SONG",
+          "insightText": "<strong>Paper Lanterns</strong> hit <strong>10</strong> all-time Shazam Count in <strong>the U.S.</strong>.",
+          "insightTextForCard": "10 Shazam Count in the U.S.",
+          "insightTextForShare": "by @@artist@@ has 10 Shazam Count in the U.S.",
+          "localizedTimestamp": "January 25, 2026",
+          "link": "/a/artist/4437276847/trends?period=ltd&sortKey=total&sortOrder=desc&feature=tags&targetType=artist&targetId=4437276847&viewBy=song&rows=2677178824&territory=USA",
+          "linkForShare": "https://music.apple.com/album/s/2342742008?i=2677178824&app=music&itscg=10002&itsct=mus_4437276847&ct=jHV2Q0wEt5IORCgBd&at=FAHnAKLl9&ls=1",
+          "cardColor": "#3882CA",
+          "artistName": "Sample Artist B",
+          "songName": "Paper Lanterns",
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+          "query": {
+            "artistId": 4437276847,
+            "ageRange": "AGGREGATED",
+            "gender": "AGGREGATED",
+            "geoType": "COUNTRY",
+            "geoId": 6252001,
+            "geoISO2Country": "US",
+            "granularity": "D",
+            "geoMetadata": {
+              "latitude": 39.26967988320458,
+              "longitude": -90.77746048848283,
+              "name": "United States",
+              "areaName": null,
+              "geoType": "COUNTRY",
+              "isoCodeCountry": "USA",
+              "isoCodeContinent": "NA",
+              "id": 6252001
+            },
+            "isoCodeCountry": "USA",
+            "feature": "TAGS"
+          }
+        }
+      ]
+    },
+    "messages": []
+  }
+}

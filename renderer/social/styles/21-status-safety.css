@@ -1,0 +1,34 @@
+/* 21-status-safety.css — 1.8.3 safety-net screens: the team sync dot, the Status
+   warning cards' two-button column, and Settings › Advanced › Sync details.
+   Named 21- on purpose: build-css.mjs concatenates partials in plain sort()
+   order, and "20-status-safety.css" would sort BEFORE "20-status.css" ('-' < '.'),
+   letting the base .sta-* rules override it. Tokens only; calm: colour changes
+   only, no keyframes, no pulses. */
+
+/* 1.8.3 — the team sync dot (topbar avatar badge + account menu row). Since
+   1.9 (Plan B Task 16) the dot itself is K18 (13-kit-sync-dot.css: one shape
+   per tone, calm, no keyframes); this file only places it. On the avatar it
+   sits on a small raised plate at the bottom-right corner, so every shape
+   reads against the avatar. */
+#acctbtn { position: relative; }
+#acctbtn .kit-sync { position: absolute; right: -2px; bottom: -2px; padding: 2px; border-radius: 50%; background: var(--sf-raised); pointer-events: none; }
+#acctmenu .acct-safety { display: flex; align-items: center; gap: var(--space-2); width: 100%; padding: var(--space-2) var(--space-3);
+  border: 0; border-radius: var(--r-md); background: transparent; color: var(--text); font: 500 var(--fs-label)/1.3 var(--font-sans); text-align: left; cursor: pointer; }
+#acctmenu .acct-safety:hover { background: var(--bg-2); }
+#acctmenu .acct-safety:focus-visible { outline: 2px solid var(--interact); outline-offset: 2px; }
+#acctmenu .acct-safety-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+#acctmenu .acct-safety-sub { color: var(--text-2); font-size: var(--fs-meta); }
+#acctmenu .acct-safety-go { color: var(--text-2); font-size: var(--fs-meta); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .kit-sync__mark { transition: none; } }
+
+/* 1.8.3 — safety cards reuse .sta-notice; only the two-button action column is new. */
+.sta-fix.sta-sf-two { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+.sta-notice[data-safety="1"] .sta-nline { color: var(--text-2); }
+
+/* 1.8.3 — Settings › Advanced › Sync details */
+.sn-sd-errs { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-1); font: 400 var(--fs-meta)/1.4 var(--font-sans); color: var(--text-2); }
+.sn-sd-errs time { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--text-3); margin-right: var(--space-1); }
+.sn-sd-send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.sn-sd-send .sn-txtf { flex: 1 1 220px; min-width: 0; }
+.sn-sd-result { margin: var(--space-2) 0 0; font: 500 var(--fs-meta)/1.4 var(--font-sans); color: var(--text-2); }
+.sn-sd-val { margin-right: var(--space-2); color: var(--text-2); font: 400 var(--fs-meta)/1.4 var(--font-sans); }

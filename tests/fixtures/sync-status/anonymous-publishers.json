@@ -1,0 +1,12 @@
+{
+  "_comment": "Finding 2 repro (a): two publishers, neither carries an installationId. Both must render unattributed (installationId: null) and must NEVER support an 'up-to-date' completeness claim — expected state is 'partial'.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00042",
+  "lastSyncAt": "2026-08-03T11:55:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [
+    { "label": "Mac mini", "lastPublishedAt": "2026-08-03T11:50:00.000Z" },
+    { "label": "MacBook Pro", "lastPublishedAt": "2026-08-03T11:40:00.000Z" }
+  ],
+  "lastError": null
+}

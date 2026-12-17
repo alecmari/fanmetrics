@@ -1,0 +1,117 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/hydrate--web-hydrate-titlesetalbum-3b5a6133",
+  "platform": "amazon",
+  "family": "hydrate",
+  "role": "hydrate",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 112,
+    "recordedAtMs": 1786935851749,
+    "recordedAt": "2026-08-17T03:04:11.749Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://catalog.artists.amazon.com/V1/web/hydrate/titleSetAlbum",
+    "urlTemplate": "catalog.artists.amazon.com/V1/web/hydrate/titleSetAlbum",
+    "pageUrl": "https://artists.amazon.com/reports/overview",
+    "postDataSummary": {
+      "bytes": 41,
+      "form": "json",
+      "shape": {
+        "asins": [
+          "B0U3CAZIMJ"
+        ],
+        "locale": "en_US"
+      }
+    },
+    "postDataReconstructed": "{\"asins\":[\"B0U3CAZIMJ\"],\"locale\":\"en_US\"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1896,
+    "serializedBytes": 1365,
+    "recorderTruncated": false
+  },
+  "variant": "web-hydrate-titleSetAlbum",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "B0U3CAZIMJ": {
+        "artistAsins": [
+          "B0N4SQTC4G"
+        ],
+        "asin": "B0U3CAZIMJ",
+        "globalAsin": "B0FLUV9VQY",
+        "images": {
+          "artExtraLarge": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX1440_SY1440_.jpg",
+          "artLarge": "https://m.media-amazon.com/images/I/U8Dj7GTpHhI.jpg",
+          "artMedium": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX250_SY250_.jpg",
+          "artSmall": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX100_SY100_.jpg"
+        },
+        "localOriginalReleaseDate": "2025-02-28",
+        "title": "The Daydreamer",
+        "tracks": [
+          {
+            "album": "B0FLUV9VQY",
+            "artistAsins": [
+              "B0N4SQTC4G"
+            ],
+            "asin": "B0DNKNRCPB",
+            "globalAsin": "B0DNKNRCPB",
+            "localOriginalReleaseDate": "2025-02-28",
+            "title": "The Daydreamer",
+            "trackNumber": 1
+          },
+          {
+            "album": "B0FLUV9VQY",
+            "artistAsins": [
+              "B0N4SQTC4G"
+            ],
+            "asin": "B0DNKLRFQG",
+            "globalAsin": "B0DNKLRFQG",
+            "title": "Marlow",
+            "trackNumber": 2
+          },
+          {
+            "album": "B0FLUV9VQY",
+            "artistAsins": [
+              "B0N4SQTC4G"
+            ],
+            "asin": "B0KP1DA34X",
+            "globalAsin": "B0KP1DA34X",
+            "localOriginalReleaseDate": "2025-02-28",
+            "title": "Rooms I Outgrew",
+            "trackNumber": 3
+          },
+          {
+            "album": "B0FLUV9VQY",
+            "artistAsins": [
+              "B0N4SQTC4G"
+            ],
+            "asin": "B0EARRT2C6",
+            "globalAsin": "B0EARRT2C6",
+            "localOriginalReleaseDate": "2025-02-28",
+            "title": "Watch the Clock",
+            "trackNumber": 4
+          },
+          {
+            "album": "B0FLUV9VQY",
+            "artistAsins": [
+              "B0N4SQTC4G"
+            ],
+            "asin": "B0VAYS4KQT",
+            "globalAsin": "B0VAYS4KQT",
+            "localOriginalReleaseDate": "2025-01-08",
+            "title": "Pantomime",
+            "trackNumber": 5
+          }
+        ]
+      }
+    },
+    "failedAsins": []
+  }
+}

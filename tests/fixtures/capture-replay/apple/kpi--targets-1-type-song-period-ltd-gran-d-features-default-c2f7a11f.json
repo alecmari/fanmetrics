@@ -1,0 +1,39 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/kpi--targets-1-type-song-period-ltd-gran-d-features-default-c2f7a11f",
+  "platform": "apple",
+  "family": "kpi",
+  "role": "kpi",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 353,
+    "recordedAtMs": 1786936499944,
+    "recordedAt": "2026-08-17T03:14:59.944Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=d&targets=%5B%7B%22targetId%22%3A%222677178824%22%2C%22targetType%22%3A%22song%22%2C%22feature%22%3A%22plays%22%2C%22breakout%22%3A%22playlist%22%2C%22limit%22%3A%226%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+    "urlTemplate": "artists.apple.com/api/measure/stats/kpi",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/your-music/song/2677178824?period=ltd&sortKey=plays&sortOrder=desc&sortKey=plays&sortOrder=desc",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1258,
+    "serializedBytes": 90,
+    "recorderTruncated": false
+  },
+  "variant": "targets-1--type-song--period-ltd--gran-d--features-default",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "kpi": {
+      "startDate": "2015-06-30T00:00:00Z",
+      "endDate": "2026-08-15T23:59:59Z",
+      "results": []
+    }
+  }
+}

@@ -1,0 +1,1033 @@
+/* styles/20-release-detail.css — Release detail screen partial (3.5 rewire).
+ *
+ * Ported from the 3.5 mockup (docs/redesign-reference/3.5-wireframe/views/
+ * releaseDetail.js + views2/views4.css) for the ARTIST-LEVEL release page.
+ * Mockup var names were rewritten to the theme.js token vocabulary per
+ * REWIRE-ARCHITECTURE's fixed map:
+ *   --card→--card-bg, --muted→--text-2, --muted2→--text-3, --divider→--border,
+ *   --shadow→--card-shadow, --shadow-hover→--shadow-hover, --green→--good,
+ *   --red→--bad, --accent-soft→--accent-tint, --accent→--accent.
+ * ZERO hardcoded hex — every color is a theme var or a color-mix of one.
+ *
+ * Most of this screen's structure is SHARED and already lives in the frozen
+ * 00-base.css: .page, .card, .card-pad-lg, .card-title, .card-sub, .page-head,
+ * .page-title, .page-sub, .page-head-actions, .scard-row/.scard/.scard-label/
+ * .scard-value/.scard-delta/.scard-delta-empty/.scard-spark, .rel-head, .rel-mid,
+ * .hist-head/.hist-row, .rel-table-card, .dtable (+ th/td + .total-row), .delta/
+ * .delta-muted, .chart-empty, .chart-legend/.legend-item, .row-flex/.gap10/.gap16,
+ * .num/.tar/.muted, .empty-cta, .btn/.btn.primary, .back-link (defined in
+ * 20-post-detail.css and reused). This partial owns ONLY the release-detail
+ * specifics that the base doesn't ship, so parallel screen partials never collide.
+ *
+ * DECISIONS embodied here:
+ *  - The chart carries a toolbar: date-range pills (reusing the trends .rail-pill
+ *    primitive) + a clickable per-platform legend toggle (.legend-toggle). These
+ *    supersede the original Q24 "no range control" decision (the user asked for a
+ *    range filter + per-platform on/off).
+ *  - The "Total streams" summary card gets a REAL streams sparkline (Q25); the
+ *    other cards are sparkless and use the .scard-spark-empty spacer below so the
+ *    row stays height-aligned. The spark itself reuses the shared .scard-spark /
+ *    .spark primitives from 00-base.css.
+ *
+ * V5 UNIT 3 (docs/v5-redesign/OVERNIGHT-SHELL-REDESIGN, TASK 3-RELEASE): the
+ * dossier's own pageHeader chrome (back-link) is dropped — the topbar+subbar
+ * own the route title and the Catalog/Pitching/Release pills now. The former
+ * top-level `.card`s (streams/history, per-platform table + signals + per-
+ * service insights, promo attribution, placements) are regrouped under FOUR
+ * flat section()s (components/section-grammar.js) per THEME §6's containment
+ * law — a section is a title + hairline, never a floating box; the bounded
+ * `.card` regions that remain inside them are the genuinely independently-
+ * interactive objects (the chart's own controls, the history card's own range
+ * pills, each linked-post row). `.rel-obj-title` (added below) keeps every
+ * one of those inner object titles on Hanken — `.card-title` alone renders in
+ * Fraunces (00-base.css), and this screen's ONE authored Fraunces anchor is
+ * the h1.page-title release name.
+ */
+
+/* V5 (Unit 3, GROUND-TRUTH-DIGEST §2.7): "static objects never lift on hover."
+ * The summary KPI cards are static display objects (no click affordance), so
+ * the pre-V5 mockup's hover-lift (translateY + elevated shadow, added here on
+ * TOP of the shared base .scard:hover in 00-base.css) is removed outright —
+ * not repointed, deleted. .scard itself still carries the base app-wide
+ * hover-lift (00-base.css:5136, out of this task's scope — a shared class used
+ * by other screens too), so this page neutralizes it locally, scoped to the
+ * .rel-dossier wrapper only, rather than editing the shared class. */
+.rel-dossier .scard:hover {
+  transform: none;
+  box-shadow: inset 2px 0 0 var(--interact), var(--card-shadow);
+}
+
+/* V5: object title. HISTORY — this class was originally a Fraunces DEMOTION:
+ * the shared `.card-title` (00-base.css) rendered in --font-display, so every
+ * per-card object title on this dossier ("By platform", "Weekly history",
+ * "Signals by meaning", …) had to be re-declared Hanken here and win the
+ * cascade on load order. `.rel-obj-title` is added ALONGSIDE `.card-title`
+ * (never removed — other code/tests key off it) at every such call site in
+ * release/view.js.
+ * THEME §2.5 "Object title 14–16/650". (rel-obj-title / -sm here.) */
+
+/* Spacer that keeps sparkless summary cards the same height as the "Total
+ * streams" card (which carries .scard-spark). Mirrors the height of the
+ * sparkline block (34px svg + the 10px top margin baked into .scard-spark). */
+.scard-spark-empty { height: 34px; margin-top: 10px; }
+
+/* §2 hero scard: when every optional KPI is hidden and only "Total streams"
+ * survives, it spans the row (the auto-fit grid already gives a lone child the
+ * full width) and reads bigger — a hero value + delta + a wide spark — instead of
+ * a lonely quarter-width card. The wider spark SVG comes from the view (w:460). */
+.scard-row-hero { grid-template-columns: 1fr; }
+.scard-hero { padding: var(--space-5) var(--space-6); }
+.scard-hero .scard-value { font-size: 30px; }
+.scard-hero .scard-spark { width: 100%; }
+.scard-hero .scard-spark .spark { width: 100%; height: 44px; }
+
+/* Per-platform name + total cell weighting in the stream table (mockup gives the
+ * platform name medium weight and the Total streams column semibold). */
+.rel-plat-name { font-weight: 500; color: var(--text); }
+.rel-total-cell { font-weight: 600; }
+
+/* Weekly-history week label weight (mockup: medium-weight week, semibold value;
+ * the value already uses .num). */
+.hist-week { font-weight: 500; color: var(--text); }
+
+/* §3 layout: weekly-history row cap. The body scrolls past ~8 rows (max-height +
+ * overflow-y:auto) with a sticky header inside the scroll; the "All N weeks"
+ * footer toggle (.hist-expand) lifts the cap via .hist-expanded. ~8 rows ≈ 38px
+ * each + the sticky header ≈ 320px. The scroll container carries
+ * data-scroll-preserve so its position survives the shared re-render. */
+/* 2026-09-24 optimize-16 Scroll K: no inner scroller. The collapsed card
+ * renders only the newest HISTORY_CAP weeks (release/view.js) and flows into
+ * the page's one scroll plane; "All N weeks" renders the rest. */
+.hist-body .hist-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card-bg);
+}
+.hist-expand {
+  margin-top: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  cursor: pointer;
+  padding: var(--space-1) 0;
+}
+.hist-expand:hover { text-decoration: underline; }
+/* BUILD 1: independent range pills inside the Weekly history card. Reuse the
+ * same .rel-chart-ranges / .rail-pill treatment from the chart header. */
+.hist-card .rel-chart-ranges { margin-bottom: 10px; }
+
+/* Forward-fill honesty: a STALE weekly-history row (measured === false) carried
+ * prior values forward with no new capture. It is muted so an unchanged carried
+ * total never reads as fresh growth, and tagged with a small "carried forward"
+ * chip + a per-row signed delta (so a flat week visibly reads "+0"). Tokens only
+ * (--text-2 / --text-3 / --good / --bad / --bg-2) — no hardcoded colors. */
+.hist-row .hist-vals { display: inline-flex; align-items: baseline; gap: 10px; }
+.hist-total { font-weight: 600; color: var(--text); }
+.hist-delta { font-size: var(--fs-meta); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hist-delta.pos { color: var(--good); }
+.hist-delta.neg { color: var(--bad); }
+.hist-row.hist-stale .hist-week { color: var(--text-2); font-weight: 400; }
+.hist-row.hist-stale .hist-total { color: var(--text-3); font-weight: 400; }
+.hist-row.hist-stale .hist-delta { color: var(--text-3); }
+.hist-stale-tag {
+  margin-left: var(--space-2);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: 1px 6px;
+  vertical-align: middle;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* Forward-fill honesty footnote under the streams chart: explains the dashed
+ * carried-forward segments + measured-only markers. Muted, small, with an inline
+ * dashed swatch so the legend reads at a glance. */
+.rel-chart-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 0;
+  font-size: var(--fs-label);
+  line-height: 1.45;
+  color: var(--text-3);
+}
+.rel-chart-note-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-2);
+  box-shadow: 0 0 0 1.5px var(--sf-raised);
+  flex: 0 0 auto;
+}
+
+/* §3 layout: combined empty card replacing the chart + history pair when there's
+ * neither a series nor weekly history yet. Full-width, compact, single honest
+ * message — no two stacked "nothing yet" cards. */
+.rel-combined-empty .chart-empty { margin-top: 10px; }
+
+/* TOTAL row accent treatment (mockup views4.css .total-row td: accent-soft
+ * background + rounded outer cells). The base .total-row only bolds + adds a top
+ * border; the release page paints the accent-tint highlight on top, scoped to
+ * .rel-table so it doesn't affect other .dtable consumers. */
+.rel-table .total-row td {
+  background: var(--accent-tint);
+  border-bottom: none;
+}
+.rel-table .total-row td:first-child { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+.rel-table .total-row td:last-child { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.rel-table .total-row .rel-total-label { font-weight: 700; color: var(--text); }
+
+/* "Streams over time by platform" chart toolbar (three independent controls):
+ * BUILD 1 — the header now has two sub-rows:
+ *   .rel-chart-head-top:   title + "Data through" muted sub-line (BUILD 2)
+ *   .rel-chart-head-controls: trend controls + range pills + PLATFORM LEGEND
+ * The legend is moved from the bottom of the card to here so platform toggles
+ * require no scrolling. The head wraps on narrow widths. */
+.rel-chart-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: 10px;
+}
+.rel-chart-head-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.rel-chart-head-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* BUILD 2: "Data through Jun 9, 2026" muted provenance label in the chart header. */
+.chart-data-through {
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  font-weight: 400;
+}
+.rel-chart-ranges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Clickable legend toggle (per-platform show/hide). Restyles the shared
+ * .legend-item (00-base.css) into a button: no native button chrome, a hover
+ * affordance, and a dim/strike treatment for a hidden line (mirrors the trends
+ * legend hidden state). Scoped under .chart-legend so other legends are
+ * unaffected. */
+.chart-legend .legend-toggle {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: var(--r-sm);
+  font: inherit;
+  color: var(--text-2);
+  transition: background var(--dur-fast) var(--ease-standard), opacity var(--dur-fast) var(--ease-standard);
+}
+.chart-legend .legend-toggle:hover { background: var(--accent-tint); color: var(--text); }
+.chart-legend .legend-toggle.legend-off { opacity: 0.45; }
+.chart-legend .legend-toggle.legend-off span:last-child { text-decoration: line-through; }
+
+/* Empty-cell placeholder ("—") for uncaptured metrics: muted + normal weight so
+ * it reads as "no data" rather than competing with real figures. The explicit
+ * weight also stops the TOTAL row's bold (.total-row td: 700) and the Total
+ * streams column's semibold (.rel-total-cell: 600) from thickening the dash. */
+.rel-table .cell-empty,
+.rel-table .total-row .cell-empty,
+.rel-table .total-row .delta-muted { color: var(--text-3); font-weight: 400; }
+
+/* ============================================================================
+ * Phase E — viz-fidelity pass
+ * Trend abs/indexed toggle + activity overlay, discovery stacked bars, signals-
+ * by-meaning grid, demographics small-multiples, geography world map. All colors
+ * are theme vars or oklch (brand/source hues); zero raw hex. Transitions ≤300ms.
+ * ========================================================================== */
+
+/* Small shared section heading (reused by discovery / meaning / demo / geo).
+ * S-3: Aligned to the house .card-title pattern (00-base.css: 14px 600 --text)
+ * so future theme/typography changes track together. Retains the top margin that
+ * separates it from the preceding section — visually unchanged but now consistent
+ * with .card-title's weight/size/color triple. */
+
+/* ===== Trend chart with abs/indexed toggle + activity overlay =====
+ * B-05: the streams-over-time chart is now the canonical lineChart() primitive
+ * (two SVGs — an absolute group + an indexed group — wrapped in .abs / .idx).
+ * The card's data-mode shows exactly one (a pure CSS opacity swap, no re-render).
+ * A-23: the .seg control overrides are SCOPED to .rel-chart-head so the global
+ * base .seg.on (neutral lifted) is left intact for other screens. The bespoke
+ * data-viz fade durations route to --dur-slow (was a raw 0.25s; §6 motion). */
+.trend-controls-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.trend-controls { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.rel-chart-head .seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--bg-2); border: 1px solid var(--rule); border-radius: var(--r-sm); }
+.rel-chart-head .seg button { border: none; background: none; color: var(--text-3); padding: 5px 11px; border-radius: var(--r-sm); cursor: pointer; font-size: var(--fs-label); font-weight: 700; }
+.rel-chart-head .seg button.on { background: var(--accent); color: var(--accent-ink); }
+.ov-toggle { display: inline-flex; align-items: center; gap: 7px; font-size: var(--fs-label); color: var(--text-2); cursor: pointer; padding: 5px 10px; border: 1px solid var(--rule); border-radius: var(--r-sm); background: var(--sf-raised); font-weight: 600; }
+.ov-toggle.on { color: var(--accent-tint-ink); border-color: var(--accent); background: var(--accent-tint); }
+.ov-toggle .ov-sw { width: 14px; height: 14px; border-radius: var(--r-sm); border: 1.5px solid var(--rule-strong); display: inline-flex; align-items: center; justify-content: center; }
+.ov-toggle.on .ov-sw { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+
+/* HONEST GAP token bridge — REMOVE once the kit hoists this declaration.
+ * BUG (found by reading the rendered PNG, not the markup): chart-trace.js emits
+ * the hatch `<pattern>` inside a `<defs>` that is a SIBLING of the
+ * `<g class="honest-gap">` groups, but 10-charts.css declares the
+ * `--gap-hatch-*` family ON `.honest-gap`. Custom properties inherit DOWN, so
+ * inside `<defs>` they are invalid — `fill="var(--gap-hatch-bg)"` falls back to
+ * SVG's initial fill, BLACK, and the Honest Gap renders as a solid black slab
+ * that obliterates the data it is supposed to qualify. Declaring the family on
+ * an ancestor of BOTH the plot svg and the cadence-rail svg makes it resolve.
+ * Values are copied VERBATIM from 10-charts.css `.honest-gap` so there is no
+ * visual delta once that declaration is hoisted to a chart root (or to :root by
+ * the token owner, which the kit's own TOKEN NOTE already asks for) — at which
+ * point this whole block deletes with no other change. Every other adopting
+ * surface (Timeline, Explore, Audience) has the same latent bug. */
+.trend-card {
+  --gap-hatch-bg: color-mix(in oklch, var(--bg-3) 55%, transparent);
+  --gap-hatch-color: color-mix(in oklch, var(--text-3) 34%, transparent);
+  --gap-hatch-ink: var(--text-3);
+  --gap-hatch-size: 6px;
+  --gap-hatch-angle: 45deg;
+}
+
+/* ONE SPINE wrapper (THE TRACE): the plot and the Capture Cadence Rail are two
+ * members of one spine, so they share a wrapper carrying data-chart-spine.
+ * Layout-inert on purpose — the rail owns its own top spacing (10-charts.css)
+ * and the wrapper must not change the plot's measured width, or the rail's
+ * x-geometry would stop matching the chart's. */
+.rel-trend-spine { display: block; }
+
+/* abs/indexed opacity swap on the two lineChart() SVGs. The hidden group is
+ * pointer-events:none so its .chart-hit tooltip targets don't fire. */
+.trend-charts { position: relative; }
+.trend-charts .abs, .trend-charts .idx { transition: opacity var(--dur-slow) var(--ease-standard); }
+.trend-charts .idx { position: absolute; inset: 0; }
+.trend-card[data-mode="indexed"] .trend-charts .abs { opacity: 0; pointer-events: none; }
+.trend-card[data-mode="absolute"] .trend-charts .idx { opacity: 0; pointer-events: none; }
+
+/* Activity overlay = lineChart() milestone markers (vertical dashed lines +
+ * −12° labels, §8.7). The data-overlay attr fades the whole milestone layer; the
+ * markers are only emitted when the VM carries overlay items. */
+.trend-charts .chart-milestone, .trend-charts .chart-milestone-label { transition: opacity var(--dur-slow) var(--ease-standard); }
+.trend-card:not([data-overlay="on"]) .chart-milestone,
+.trend-card:not([data-overlay="on"]) .chart-milestone-label { opacity: 0; pointer-events: none; }
+
+/* ===== Discovery stacked bars =====
+ * Bars are the canonical stackedBar() primitive (styled in 10-charts.css). This
+ * partial owns only the per-platform row chrome: the label line + the legend
+ * below. The old hand-rolled .stack / .stack > span block (with the A-16
+ * near-black oklch(18% 0 0) inline labels) is removed — the primitive handles
+ * the track, segment gaps, inline labels, and .chart-hit tooltips. */
+
+/* Availability note (shared by discovery + audience cards). */
+
+/* ===== Signals by meaning =====
+ * Now .card.card-pad-lg — margin-top provided by page section spacing. */
+.rel-signals-section { margin-top: 0; }
+.meaning-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.mean { border: 1px solid var(--card-border); border-radius: var(--r-lg); background: var(--card-bg); overflow: hidden; }
+.mean .mh { padding: 13px 15px; border-bottom: 1px solid var(--rule); }
+.mean .mh .nm { font-weight: 700; font-size: var(--fs-body); display: flex; align-items: center; gap: var(--space-2); }
+.mean .mh .nm svg { width: 15px; height: 15px; color: var(--accent); }
+.mean .mh .df { font-size: var(--fs-meta); color: var(--text-3); margin-top: 3px; }
+.mean .mb { padding: 5px 15px 12px; }
+.mrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--rule); }
+.mrow:last-child { border-bottom: none; }
+.mrow .meta { min-width: 0; flex: 1; }
+.mrow .meta .k { font-size: var(--fs-label); font-weight: 600; }
+.mrow .meta .d { font-size: var(--fs-meta); color: var(--text-3); }
+/* §1 mono retreat: inline meaning-grid data value → Hanken (--font-sans) with
+ * tabular-nums (not mono; not Fraunces — 14px inline data, not a hero numeral). */
+.mrow .v { margin-left: auto; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; text-align: right; white-space: nowrap; }
+.mrow .v.good { color: var(--good); }
+.mrow .v.bad { color: var(--bad); }
+.mrow .v small { display: block; font-size: var(--fs-meta); font-weight: 600; color: var(--text-3); font-family: inherit; }
+
+/* ===== Per-platform signal cards (legacy .sig-grid — retained for fallback) ===== */
+
+.sig { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--r-lg); padding: 12px 14px; }
+
+/* §1 mono retreat: legacy signal-card value → Hanken + tabular-nums. */
+
+/* ===== Demographics card (platform-switcher redesign) ===== */
+/* Single card (no more empty-platform cards). Freed space = taller bars. */
+
+/* Platform tab switcher — segmented .seg control, scoped to .demo-card so it
+ * doesn't bleed into other .seg consumers. Mirrors .rel-chart-head .seg sizing. */
+
+/* Single-source label (when only one platform provides data — no clickable switcher). */
+
+/* Age-axis caption ("0-50% scale"): the bar widths are TRUE percentages on this
+ * labeled axis, so the scale must stay visible next to the section title. */
+
+/* Age distribution = hBarChart(); taller bars (barH:13 in JS). The enlarged
+ * .age-row-lg wrapper gives the chart a bit more breathing room vertically. */
+
+/* Audience segments stacked bar (Monthly active / Previously active / Programmed).
+ * Shares the .glegend / .glegend-item / .glegend-sw classes with the gender block.
+ * .seg-pct is the percentage label inside a legend item — rendered in a slightly
+ * lighter tone so the bucket name reads first. */
+
+/* "Not provided" footnote — replaces the big empty platform cards. One muted
+ * line under the demographics card. */
+
+/* ===== Geography world map ===== */
+/* §2+§4: when vm.geo is null the geo section is hidden entirely; only this one
+ * compact hint line renders (13px, --text-3, no card chrome). */
+/* Geo null hint: now inside a .card.card-pad-lg, so no outer margin needed. */
+
+/* release-geo-section is now .card.card-pad-lg — margin-top removed (the page
+ * section rhythm is provided by the .page children gap). */
+
+/* §3.5: geo section heading carries provenance source glyphs inline. */
+
+/* A-30/D-35: .geo-toolbar/.geo-chip removed — dead control. */
+
+/* Map + side-panel layout. Fade-in on first paint so the map doesn't pop in. */
+@keyframes geo-layout-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.geo-layout {
+  display: grid;
+  grid-template-columns: minmax(380px, 1fr) 286px;
+  gap: 0;
+}
+/* Entrances play on a fresh navigation only (the charts' own gate,
+   10-charts.css) — an in-place re-render (a hover, a range pick) used to
+   replay them and flicker the whole panel. */
+[data-nav="fresh"] .geo-layout { animation: geo-layout-enter var(--dur-slow) var(--ease-enter) both; }
+@media (max-width: 900px) { .geo-layout { grid-template-columns: 1fr; } }
+
+/* Map container: slight inner depth via a box-shadow. No hard alpha — use
+ * --border and --bg-2 tokens. */
+
+/* geo-stage: imperative JS handles transform directly for 60fps; no CSS transition. */
+.geo-stage { transform-origin: 0 0; }
+/* width 100% + height auto keeps the 760x388 aspect; max-height clamps tall
+ * frames and preserveAspectRatio="meet" letterboxes INSIDE the svg (the bands
+ * read as ocean via the container bg). */
+.geo-svg { display: block; width: 100%; height: auto; max-height: 430px; cursor: grab; }
+.geo-svg:active { cursor: grabbing; }
+
+/* ── Country paths ── */
+/* Base fill: neutral land. Transitions on fill + opacity for hover brightness.
+ * A-15: --geo-1..4 are accent-derived tokens (theme.js). */
+.geo-svg path {
+  fill: var(--bg-3);
+  stroke: var(--rule);
+  stroke-width: 0.4;
+  vector-effect: non-scaling-stroke;
+  transition:
+    fill var(--dur-slow) var(--ease-standard),
+    opacity var(--dur) var(--ease-standard);
+}
+.geo-svg path.geo-1 { fill: var(--geo-1); }
+.geo-svg path.geo-2 { fill: var(--geo-2); }
+.geo-svg path.geo-3 { fill: var(--geo-3); }
+.geo-svg path.geo-4 { fill: var(--geo-4); }
+/* Clickable countries: pointer cursor + clean bg stroke separating countries
+ * from each other. Hover state brightens via opacity (works for all theme modes
+ * without knowing the underlying fill hue). */
+.geo-svg path[data-has="1"] {
+  cursor: pointer;
+  stroke: var(--bg);
+  stroke-width: 0.6;
+}
+.geo-svg path[data-has="1"]:hover { opacity: 0.78; }
+/* Selected country: accent ink stroke, slightly thicker for clear affordance. */
+.geo-svg path.sel {
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  opacity: 1;
+}
+
+/* ── Zoom / overlay controls ── */
+
+/* ── Choropleth density legend (bottom-left) ── */
+
+.geo-scale .ramp i.geo-1 { background: var(--geo-1); }
+.geo-scale .ramp i.geo-2 { background: var(--geo-2); }
+.geo-scale .ramp i.geo-3 { background: var(--geo-3); }
+.geo-scale .ramp i.geo-4 { background: var(--geo-4); }
+
+/* ── City pins (geo-map-interactions.js appends <circle> to .geo-stage) ──
+ * Pins are supplementary — de-emphasized relative to the choropleth so they
+ * don't visually compete. Hollow ring style: accent stroke, very low fill
+ * opacity. Sized smaller (max r=6) so they read as point markers, not blobs.
+ * Scale-in entry animation so they feel polished when the city data loads.
+ * pointer-events: none keeps the choropleth click-through intact. */
+@keyframes geo-pin-enter {
+  /* Opacity only: animating the SVG `r` re-rasterised every drop-shadowed
+     pin on every frame (2026-09-24 audit). */
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.geo-svg .geo-pins circle.geo-pin {
+  fill: var(--accent);
+  fill-opacity: 0.55;
+  stroke: var(--sf-raised);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  /* Surface-colored ring + a soft accent halo keep pins legible on BOTH deep
+   * choropleth fills and pale land — the user flagged the old faint hollow
+   * rings as washing out against colored countries. */
+  filter: drop-shadow(0 0 2px color-mix(in oklch, var(--accent) 55%, transparent));
+}
+[data-nav="fresh"] .geo-svg .geo-pins circle.geo-pin {
+  /* Each pin fades in after the map itself — slight stagger makes the set
+   * feel organic rather than all popping at once. The animation-delay is set
+   * inline on each circle by geo-map-interactions.js. */
+  animation: geo-pin-enter var(--dur-slow) var(--ease-enter) both;
+}
+
+/* ── Side panel ── */
+.geo-side {
+  border: 1px solid var(--rule);
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  background: var(--card-bg);
+  padding: 14px 15px;
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+  max-height: 430px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.geo-side::-webkit-scrollbar { width: 4px; }
+.geo-side::-webkit-scrollbar-track { background: transparent; }
+.geo-side::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: var(--r-sm); }
+/* Search input at top of side panel. */
+
+/* Country bars in side panel: entry animation + hover state so clicking is clear. */
+@keyframes geo-bar-enter {
+  from { opacity: 0; transform: translateX(-4px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.countrybar {
+  margin-bottom: 9px;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  padding: 3px 4px;
+  margin-left: -4px; margin-right: -4px;
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+[data-nav="fresh"] .countrybar { animation: geo-bar-enter var(--dur-slow) var(--ease-enter) both; }
+.countrybar:hover { background: var(--accent-tint); }
+.countrybar .cl { display: flex; justify-content: space-between; font-size: var(--fs-meta); margin-bottom: 3px; gap: 6px; }
+.countrybar .cl > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.countrybar .cl .cv { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text-2); flex-shrink: 0; display: flex; align-items: center; gap: var(--space-1); }
+.countrybar .ct { height: 6px; background: var(--bg-3); border-radius: var(--r-pill); overflow: hidden; }
+.countrybar .ct > span {
+  display: block; height: 100%;
+  background: var(--accent);
+  border-radius: var(--r-pill);
+}
+/* The fill grows from the left on a fresh navigation — transform, not width,
+   so the growth is composited instead of re-laying the row out every frame. */
+[data-nav="fresh"] .countrybar .ct > span { transform-origin: left; animation: geo-bar-fill var(--dur-chart) var(--ease-standard) both; }
+@keyframes geo-bar-fill {
+  from { transform: scaleX(0); }
+  /* to: the element's own untransformed box — its inline width is the value. */
+}
+
+.citybar .cl { display: flex; justify-content: space-between; font-size: var(--fs-meta); margin-bottom: 3px; gap: 6px; }
+.citybar .cl > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* §1 mono retreat: city listener count → Hanken + tabular-nums. */
+.citybar .cl .cv { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text-2); flex-shrink: 0; }
+
+/* ── Hover tooltip label (floated above the map on country hover) ──
+ * Positioned absolutely inside .geo-map; shown/hidden via JS. Follows the
+ * app's existing chart-tooltip pattern: --surface bg + --border, no raw hex.
+ * Never rendered when geo is null (honest empty). */
+.geo-hover-label {
+  position: absolute;
+  bottom: 42px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-sm);
+  padding: 5px 10px;
+  font-size: var(--fs-label); font-weight: 600; color: var(--text);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 4;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+  opacity: 0;
+  box-shadow: 0 2px 8px color-mix(in oklch, var(--rule) 40%, transparent);
+}
+.geo-hover-label.visible { opacity: 1; }
+.geo-hover-label .gh-country { font-weight: 700; }
+.geo-hover-label .gh-listeners { color: var(--text-2); margin-left: 6px; font-weight: 400; }
+
+/* Geo footnote: plain sentences, smaller than avail-note. */
+
+/* Soft hint above the ranked country list. */
+
+/* "All N countries / Show fewer" expander under the capped country list. */
+
+/* ===== V-3: Release-detail header chips ===== */
+/* Chip row under the release title in the .rel-head. Reuses the shared .chip
+ * and .chip.sm primitives from 00-base.css. The .dot variant adds the synced
+ * status dot (matching the mockup's chip.dot::before). */
+.rel-head-chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 6px 0 8px; }
+.chip.dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 0 3px oklch(from var(--good) l c h / 0.18);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ===== ONE-CARD-RHYTHM additions =====
+ * Per the design spec:
+ * 1. card-title-row: title + optional right-aligned metadata (source glyphs/tag),
+ *    used by sections that formerly used ad-hoc .sec-head-simple / .card-head.
+ * 2. card-desc: one-line muted description below the title row (optional).
+ * 3. .meaning-grid-in-card: inner spacing reset for the meaning-grid when it
+ *    sits inside a card-pad-lg container.
+ * All sections now use .card.card-pad-lg chrome. */
+
+.card-title.flush + .card-desc,
+.sec-head-simple + .card-desc {
+  /* Was -6px — it pulled the description up into the display-serif title's
+   * descenders ("Signals by meaning" overlap, user screenshot). */
+  margin-top: 3px;
+  margin-bottom: 10px;
+}
+/* One-line muted description under the card title. */
+.card-desc {
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  margin-bottom: var(--space-2);
+}
+/* Meaning-grid inside a card-pad-lg: remove the top margin since the card
+ * chrome's padding provides the gap (the old .rel-signals-section provided
+ * margin-top via .sec-head-simple's margin). */
+.meaning-grid-in-card { margin-top: var(--space-2); }
+
+/* Geo section: the heading inside card-pad-lg uses the .sec-head-simple voice
+ * for the inline source-glyph styling, but the card chrome provides the vertical
+ * separation — remove the old stand-alone margin-top from .sec-head-simple when
+ * it appears as the first child of a .card. */
+.card > .sec-head-simple:first-child,
+.card-pad-lg > .sec-head-simple:first-child { margin-top: 0; }
+
+/* Geo title row inside the card. */
+
+/* ===== Section spacing: all the new card sections share the 18px top gap =====
+ * .rel-signals-section, .release-geo-section, and .placements-card follow the
+ * table card → they each need margin-top to match the existing .rel-table-card
+ * rhythm. .rel-disc-demo-row is the layout container so it takes the gap. */
+
+.rel-signals-section,
+.release-geo-section,
+.placements-card  { margin-top: 18px; }
+
+/* ===== V-6 redesign: Discovery + Demographics two-column zone =====
+ * Side-by-side at ≥1100px, stacks below. Each panel is already a .card, so
+ * this container is just a layout shell (no chrome of its own). */
+
+/* Backward-compat alias (old rel-audience-row still wired to tests). */
+
+/* ===== Discovery card inside the two-column zone =====
+ * .discovery-section is now a .card.card-pad-lg — remove its old free-float
+ * top-margin so the zone's gap provides the vertical rhythm. */
+
+/* ===== Demographics card inside the two-column zone =====
+ * .demo-section is now .card.card-pad-lg — the inner .demo-card no longer
+ * needs its own border/bg chrome, since the outer card provides it. Reset the
+ * inner card chrome to transparent so only ONE border-radius frame renders. */
+
+/* Remove the .dh header's own bottom margin since the card title row is gone. */
+
+/* ===== Placements list (V5: the BODY of the "Playlist & station placements"
+ * flat section() — title/description moved to the section head, so this is
+ * no longer its own .card.card-pad-lg; flex-column keeps the pitch link
+ * pinned below the scroll). */
+.placements-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2026-09-24 optimize-16 Scroll K: the placements list FLOWS into the page's
+ * one scroll plane. It was a 360px inner scroller (mask fade, thin custom
+ * scrollbar, its own tab stop) holding ~1,800px of rows — a second scrollbar
+ * inside the release page. No left/right padding: it sits directly in the
+ * flat section body. */
+.placements-scroll {
+  padding: 0;
+  flex: 1;
+}
+
+/* Pitch link pinned below the scroll, never scrolled away. */
+.placements-pitch-link {
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--rule);
+  font-size: var(--fs-label);
+  flex-shrink: 0;
+  margin-top: var(--space-1);
+}
+
+/* Placement row: 4-column grid (glyph · name+pill · curator · followers).
+ * .pl keeps its existing flex row for legacy compat; .pl-grid extends to a CSS
+ * grid override. Hover lifts the row with a tinted bg. */
+.placements-card .pl {
+  display: grid;
+  grid-template-columns: 20px minmax(0,2fr) minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+.placements-card .pl:last-child { border-bottom: none; }
+.placements-card .pl:hover { background: var(--accent-tint); margin: 0 -6px; padding: var(--space-2) var(--space-2); }
+
+/* Col 1: platform glyph container (centred in its 20px cell). */
+.placements-card .pl-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.placements-card .pl-glyph svg { width: 18px; height: 18px; }
+
+/* Col 2: playlist name + status pill (name truncates, pill stays inline). */
+.placements-card .pl-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.placements-card .pl .nm {
+  font-weight: 600;
+  font-size: var(--fs-label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+/* Col 3: curator name, muted, truncates. */
+.placements-card .pl-curator {
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.placements-card .pl-curator-empty { /* empty placeholder — keeps the grid column */ }
+
+/* Col 4: follower count — right-aligned, tabular-nums, bold count + muted unit. */
+.placements-card .pl .r {
+  text-align: right;
+  flex-shrink: 0;
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+/* §1 mono retreat: placement follower count → Hanken + tabular-nums. */
+.placements-card .pl .r .f { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-weight: 700; font-size: var(--fs-meta); }
+.placements-card .pl .r .d { font-size: var(--fs-meta); color: var(--text-3); }
+
+/* status-pill tones (placement-specific: acc/rej/pen map to good/bad/warn).
+ * A-22: SCOPED to .placements-card so the base .status-pill (00-base.css:
+ * 11px/500/capitalize/radius-pill) is NOT redefined for other consumers. This
+ * is the uppercase-700 variant the audit allows as a scoped modifier. */
+.placements-card .status-pill { font-size: var(--fs-kicker); font-weight: 700; padding: 1px 8px; border-radius: var(--r-pill); letter-spacing: normal; white-space: nowrap; flex-shrink: 0; }
+/* OE-U3: text routed through -ink (was: raw --good/--bad/--warn as text on
+   their own tint — below AA in light mode). Tints tuned per-token after a
+   live-Electron check against this card's real --surface substrate in BOTH
+   modes: .acc/.pen dropped 14%->12% (dark mode's good-ink/warn-ink measured
+   4.49/4.54:1 at 14%, a hair below/at AA; 12% clears 4.89-4.94:1). .rej uses
+   8% not 14% — dark mode's --bad-ink needs the OPPOSITE direction (a HIGHER
+   tint share to stay legible; 14% measured 3.78:1, 8% clears 4.69:1). */
+.placements-card .status-pill.acc { color: var(--good-ink); background: color-mix(in oklch, var(--good) 12%, transparent); }
+.placements-card .status-pill.rej { color: var(--bad-ink); background: color-mix(in oklch, var(--bad) 8%, transparent); }
+.placements-card .status-pill.pen { color: var(--warn-ink); background: color-mix(in oklch, var(--warn) 12%, transparent); }
+
+/* .demo-section inside the .rel-audience-row (legacy compat). */
+
+/* Responsive: when the geo layout collapses to one column (U3 set this at 900px
+ * in the .geo-layout block per R2-12), the map + side-panel border radii must
+ * switch from side-by-side (left/right rounded) to stacked (top/bottom rounded).
+ * Bumped 720→900px to match U3's column-collapse breakpoint so the rounded-corner
+ * state never lags the layout (the 721–900px gap U3 flagged). */
+@media (max-width: 900px) {
+  
+  .geo-side { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+}
+
+/* ============ ALBUM/EP GROUP — member breakdown ============
+ * "Songs on this Album/EP" card rendered above the chart on group pages.
+ * Rows drill into each member's own release page. Theme tokens only. */
+.rel-members-head,
+.rel-member-row {
+  display: grid;
+  grid-template-columns: 28px minmax(180px, 2fr) 1fr 1fr 24px;
+  align-items: center;
+  gap: var(--space-3);
+}
+.rel-members-head {
+  padding: 8px 0 10px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--text-2);
+  font-size: var(--fs-label);
+  font-weight: 500;
+}
+.rel-member-row {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.rel-member-row:last-child { border-bottom: none; }
+.rel-member-row:hover {
+  background: var(--bg-2);
+  border-radius: var(--r-sm);
+  margin: 0 -10px;
+  padding: 11px 10px;
+}
+.rel-member-num {
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.rel-member-title { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rel-member-chev { color: var(--text-3); }
+
+/* ── Spotify per-release insights (migration 018) ──────────────────────────────
+ * Three additive, data-gated cards (playlists / source-of-streams / engagement).
+ * They reuse the shared .card.card-pad-lg chrome + .card-title-row head so they
+ * sit in the same card rhythm as the placements/signals sections above. */
+.rel-insights-card { margin-top: 18px; }
+/* (a) Per-song playlists list. Each row: name + optional meta line on the left,
+ * streams count right-aligned. Mirrors the placements list spacing. */
+.ins-pl-list { display: flex; flex-direction: column; }
+.ins-pl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--rule);
+}
+.ins-pl-row:last-child { border-bottom: none; }
+.ins-pl-main { min-width: 0; }
+.ins-pl-name {
+  display: block;
+  font-weight: 600;
+  font-size: var(--fs-body);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ins-pl-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+.ins-pl-dot { color: var(--text-3); }
+.ins-pl-curator { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ins-pl-r { text-align: right; white-space: nowrap; flex-shrink: 0; }
+.ins-pl-streams {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: var(--fs-body);
+  color: var(--text-2);
+}
+
+/* (b) Source-of-streams bars wrapper (hBarChart renders the honest 0–100 bars). */
+.ins-sources { margin-top: var(--space-1); }
+
+/* (c) Release engagement sentence. The numbers are emphasized; the line reads as
+ * a single honest stat callout. */
+.rel-engage-card .ins-eng-line {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.ins-eng-num {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.ins-eng-pct { font-weight: 600; color: var(--accent); }
+
+/* ── Discography overview: audience-change stat group (28-day listener counts) ──
+ * Reactivated / New active / New listeners — honest COUNTS (pct is null, so NO
+ * percentage bars). Rendered as a compact stat grid below the gender/age block. */
+
+/* ============ ATTRIBUTION v1 — release-detail section (ATTRIBUTION-SPEC §5.3) ============ */
+.attr-section { display: flex; flex-direction: column; gap: 14px; }
+.attr-marker-row { display: flex; flex-direction: column; gap: var(--space-2); }
+.attr-marker-label {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.attr-marker-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-body);
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--dur), box-shadow var(--dur);
+}
+.attr-marker-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+.attr-marker-hint { max-width: 640px; }
+.attr-gate-empty { margin-top: var(--space-1); }
+
+.attr-readout {
+  font-size: var(--fs-body);
+  color: var(--text-2);
+  line-height: 1.5;
+  padding: 10px 12px;
+  background: var(--bg-2);
+  border-radius: var(--r-sm);
+}
+
+.attr-linked-list { display: flex; flex-direction: column; gap: var(--space-2); }
+.attr-linked-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+}
+.attr-linked-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.attr-linked-snippet {
+  font-size: var(--fs-body);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.attr-linked-date { font-size: var(--fs-meta); }
+.attr-linked-remove { flex: 0 0 auto; }
+
+/* ── B220 (POLISH ITER-1, L10) · THE COMPACT ABSENCE BAND ────────────────────
+   Two dossier sections rendered their empty state as a full-size blank card
+   field: `.chart-empty` is 180px tall by design (it is the CHART primitive's
+   tile, sized to stand in for a chart), and the dossier was borrowing it for a
+   one-sentence text absence. Measured at 1440: "Linked promo posts" left
+   y≈440–645 blank with one centred line at y=536; at 2100 "Playlist & station
+   placements" left y≈575–770 blank with its sentence centred at y=675 and the
+   related action detached 115px below it.
+   DESIGN-STANDARD §7: "Empty states are designed, honest, and compact … never
+   a full-size blank card field (A110 class)" — and §3: no dead bands.
+   This band is the dossier's own absence object: a bounded region on the
+   content plane (never glass — §1.2), one kicker + one sentence carrying BOTH
+   the absence and its reason, and the next action inline on the same row when
+   there is one. No centred vertical fill, no fixed height. `.chart-empty`
+   itself is untouched: it belongs to the shared chart primitives. */
+.rel-absence-band {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised-2);
+  margin-top: var(--space-3);
+}
+.rel-absence-k {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.rel-absence-s {
+  flex: 1 1 22ch;
+  min-width: 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--text-2);
+  max-width: 72ch;
+}
+/* The action rides the band's own baseline rather than a pinned footer.
+   NOTE (POLISH ITER-1, L10 one-shot pass): a clip sweep reports sw=122 vs
+   cw=120 on this action. It is NOT a clip — measured live, the button's border
+   box and its own text Range both measure 119.703125px, i.e. the box is
+   exactly the text, and every sizing candidate (nowrap / inline-flex /
+   max-content / +2px padding) holds the delta at exactly 2. The 2px is the
+   "→" glyph's ink extending past its advance width, with overflow:visible, so
+   nothing is cut. Left as-is deliberately rather than papered over. */
+.rel-absence-band > .btn-accent-text { flex: 0 0 auto; }
+/* ── B223 (POLISH ITER-1, L10) · THE DUPLICATED TABLE'S DISCLOSURE ───────────
+   See release/view.js for the measurement. The summary row is a control, not
+   a heading: it reads at the label register and states what OPENING it buys,
+   so the collapsed state is honest about what is inside (§7 — "long tails
+   collapse behind disclosures, with their totals on the summary line"). */
+.rel-table-disclosure { margin-top: var(--space-3); }
+.rel-table-summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  cursor: pointer;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised-2);
+  list-style: none;
+}
+.rel-table-summary::-webkit-details-marker { display: none; }
+.rel-table-summary::before {
+  content: '›';
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+.rel-table-disclosure[open] > .rel-table-summary::before { transform: rotate(90deg); }
+.rel-table-summary:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.rel-table-summary-k { font-size: var(--fs-body); font-weight: 600; color: var(--text); }
+.rel-table-summary-s { font-size: var(--fs-label); color: var(--text-3); min-width: 0; }
+.rel-table-disclosure[open] > .rel-table-card,
+.rel-table-disclosure[open] > .card { margin-top: var(--space-3); }
+@media (prefers-reduced-motion: reduce) {
+  .rel-table-summary::before { transition: none; }
+}

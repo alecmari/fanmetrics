@@ -1,0 +1,70 @@
+{
+  "note": "R17: SHA-256 per table of the rows one full replay import writes (tests/helpers/capture-replay-run.js rowDigests: canonical row order, the named SKIP_COLUMNS exceptions, stream_imports kept with its id left out and payload_json without quality). Generated on f3d23da7 before any import edit; the 15a754cc import module gives the same digests. submithub+dom is the SubmitHub full run with the synthetic DOM results of tests/r19-c-save-parts.test.js. Same digests in America/Chicago, Asia/Tokyo and Pacific/Honolulu. 1.9 integration: release_metric_points for amazon, apple, pandora and spotify now include Plan E's payload_json dataThrough, dataThroughBasis and readAt; nothing else changed.",
+  "generatedOn": "f3d23da7",
+  "digests": {
+    "amazon": {
+      "audience_sources": "7c4487a164dc0eeec4eb8fc6d49c7c7ad3563babd04085f1b0bf966f3c414ae1",
+      "connection_freshness": "f780a7232a1e50fc4afaefcb350a15ffce107a849bfedd00316348621781aecb",
+      "daily_snapshots": "800f2d98744bceb872ddae0e9d9daaddc4fc8cf3cf38c4d506c4297d02b5f831",
+      "release_metric_points": "36cff7735e4a961a18914d3411c4a13790f811b706b2dc4ce02ed2833b3fa875",
+      "releases": "9e891750635892e803ceb9308583f1c2878f134a64acca0baed01c0474f7517c",
+      "stream_imports": "d5996e6d7c370a0599da34f495a83f59969efbe72ff17d2637dac4645ca6934c"
+    },
+    "apple": {
+      "audience_geo": "5e0efff7537acb13d264297068fbb8b85743e1dbfe3f9f7af1f5424e775165d0",
+      "catalog_album_stats": "1085f5c42b62cfa8f6e2c6a88ff179e972de53efd3e79a41e1cd06896ec3c4f4",
+      "connection_freshness": "7da0b11f9d71ee97c5203fb59ef27ba480deefa4a83a959dd27224b66b4796c8",
+      "daily_snapshots": "1db339086a565598088aa4c5ffb9d50822ed9c8b651ba7db608b0c78829f6a47",
+      "platform_milestones": "1e6ac48ef83132593d90c966e1d886969bc3563bfdd5102833c45f2557ace01a",
+      "release_geo": "ec5fbf298fb86c0ff2d345af16dd68261a5a6d2d99ec30c13b4aa3205bc073e5",
+      "release_metric_points": "3654d70edf3771b540064050d3b29562676ac013721663e3f11ab501d0c28823",
+      "releases": "81068622446029807c321fc7331bb23acfc143e9b72203fd63d320c9067a0be3",
+      "shazam_counts": "40640430f230a7c9aca28c179281776a3de50adca242a8c872f2f14916a7ac93",
+      "stream_imports": "d58e562796ab841c368c5b63b039cca3541ebed342a4692eb79a26f900abf409"
+    },
+    "dailyplaylists": {
+      "connection_freshness": "df2ce9985f5bb1e9ab0243585aa7cd77ffcbe41cd371b703163ea92967a7a29c",
+      "pitch_submissions": "0e6d985d8f28bb96d1c868f6d8943348aafa9e39f822e13c3289d3b74bc17680",
+      "playlist_follower_snapshots": "80f67621d36c7158cd7479b91d98f79530020f1132fb3a2c2dc41f43992c4754",
+      "stream_imports": "1fd8e1f6e991b1b6dcb6fcd55c19435f678f0aca71269f2c92c1740793949a91"
+    },
+    "groover": {
+      "connection_freshness": "70acef21d6f0a0ba16f1b1f276ec7dc7cb33e8dfb2c9d49e5faa711235a9497f",
+      "pitch_band_stats": "d62317605999729e9be58487ac598022deee0c07f4270811bae7448fc926d4bd",
+      "pitch_status_events": "a186b2637268ef57048dfe4601a7ba420533fac1ac196233e7b417b3e84d2bfa",
+      "pitch_submissions": "15c8f1f25ef85ea76c9d6c7c4b51523f0c72378780770a80aea2a626874db5a6",
+      "stream_imports": "78dd6a90799490fc05440952cccfa21cfb41da3692e18bc916239dc2167f4363"
+    },
+    "pandora": {
+      "account_window_stats": "488faaab6f14c06ae3429c065ed8d2ce447578d759346dc98cc12680fe42bd1e",
+      "audience_geo": "bcc44e0b020fca7ab6ef592c6396e7873ee11c0f042a64c4dae4740603606d6d",
+      "connection_freshness": "c8bbde87541244e4bca5f004cf0fea0188d8ae36ca394a8b34152a2cb1dc4b79",
+      "daily_snapshots": "3b3decf3fb2ed51b2fbde566478716cca253142a3a95504a033b420db0d91d29",
+      "release_metric_points": "eae99c480f105d1caa20bf7ea626eef2d1f213b6c1c380a85d4e635797145110",
+      "release_sources": "f11cd565e5042bdbed38bdaeb785c3029e190489940cfa5b2fc8cfcf2f2867bb",
+      "releases": "6ff6a65413bc189dd716d8daf9cd57caa83bc2a6dac29e8aa806f7a86002343b",
+      "stream_imports": "2b8eec00dcc2bd94fa6f9f4c463483e5d7278bf2a9a34429dc34075e1b60437b"
+    },
+    "spotify": {
+      "account_window_stats": "65711e40b292900461ac2a74131687c886ac7fcc1510093705973f42cb2d2a17",
+      "audience_age_gender": "75f70997351a79159a5959a512157d19404964fc281d7cb498b0b49503f3526f",
+      "audience_demographics": "56e0136a463af712aa48f83e61590f73e0fc60b6063603d6b8e1abd71cac7ba0",
+      "audience_geo": "9e2b0252a176596c3eb6b60b721d44541e3659a84c90ec0ba53104bb10983a75",
+      "connection_freshness": "9067293f8154c3324497d2dbcb8f390742ba16fbf6b383b09b9fd284916197e1",
+      "daily_snapshots": "385939bfb63f5c44da0dc34bf39bb42628a86fd69fb12608b5de4d6481fe8f44",
+      "release_geo": "961f3bd858334804def28c7b278ca94194ca845ecbcc95c44bf4fa78585a3322",
+      "release_insights": "a68e4304b281ea22b8f5236e802e96e5ee0199ad96e1da389a97b3b6bab98cbd",
+      "release_metric_points": "bcf7af6fec4577ae97733f4c1686359d8353baee0db05b5f1c6ef928778dd3ab",
+      "release_window_stats": "a6994ef6a6be868e56dba44edb7e6f6e0f6e3dd84db242e8ee2feecf0f30669b",
+      "releases": "6d947ce77e1ac09f943815eae428f3cb01bfda485b03356f412f3238e5d40a4f",
+      "stream_imports": "7f24032dee73557e5c9922d8363b2d9fcb9c946c3c33d9cbddec6d2f9c092b92"
+    },
+    "submithub": {},
+    "submithub+dom": {
+      "connection_freshness": "5310ab11032031d742068767d35d7e2fdc0b1ef5ad8aadaade3bb2d91ba33bb0",
+      "pitch_song_stats": "852fb29cc14106a7a7818240c73dcd0529d3bbdf91b9dbb3ee182529b0a8d7cf",
+      "pitch_submissions": "33a3cad8b7c6855edabb6815f83da209b4b2b25a1c993c3b57419557ed06c8c9",
+      "stream_imports": "fd2bad88e1183f534d17c38446c30f0f7ac337d6d3c550711e6b4cdeecb1b97d"
+    }
+  }
+}

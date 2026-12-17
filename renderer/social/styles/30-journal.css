@@ -1,0 +1,735 @@
+/* renderer/social/styles/30-journal.css
+ * The Journal Inspector dock (`.jr-*`) — DESIGN-1.6 §5.11 / §1.7, unit 1.4
+ * (optimize-16 w1a 2026-09-25). Everything this file styles is authored by
+ * screens/journal/view.js and nothing else.
+ *
+ * THE BOX. A right Inspector, 380px (`--jr-w`), resizable 320–520 from its
+ * leading edge through components/pane-split.js (paneEdgeParts, w1ai-b),
+ * full height of `.shell-body`, flush to the window's right edge with one
+ * hairline on its leading side. Three widths, one element:
+ *   ≥ 1600px   PUSHES the content: a flex sibling of <main> that compresses it.
+ *   901–1599   OVERLAYS the content's right edge (the content keeps its width
+ *              and stays fully interactive; the dock is still complementary).
+ *   ≤ 900px    the covering SHEET (a dialog) — core/overlay-modality.js
+ *              mirrors this one breakpoint as a live matchMedia listener.
+ * The window-width tiers are media queries on purpose: whether the Inspector
+ * may take width from the content is a window decision (§5.11 "pushes content
+ * at ≥1600 and overlays below"), not a container one.
+ *
+ * THE MATERIAL. Opaque `--sf-overlay` (§2.1: "Never glass: … the Journal dock
+ * body"). No lens, no rim, no glass classes.
+ *
+ * TYPE. Hanken (--font-sans) throughout; numerals are dates only. 12px is the
+ * floor (§4.8), body 13px. No Fraunces, no uppercase, no tracked kickers.
+ *
+ * MOTION. Fill and colour changes on hover/press over --dur-hover; the check
+ * circle fills with --spring-snappy-dur. Nothing slides or bounces: the dock
+ * is re-rendered as a string, so an entrance animation would replay on every
+ * render. Reduce Motion drops the remaining transitions.
+ *
+ * TOKENS ONLY — no raw hex; radii from the token set.
+ */
+
+/* ══════════════════════════════════════════════════════════════════════
+   THE DOCK
+   ══════════════════════════════════════════════════════════════════════ */
+.jr-panel {
+  --jr-w: 380px;
+  --jr-pad: var(--space-4);
+  /* One hairline ink for capsules that reads on the overlay in all three
+     themes (--rule sits too close to --sf-overlay in Dusk). */
+  --jr-hair: color-mix(in oklab, var(--text) 18%, transparent);
+  --jr-well: color-mix(in oklab, var(--text) 4%, var(--sf-overlay));
+  flex: 0 0 380px;
+  flex-basis: var(--jr-w);
+  width: var(--jr-w);
+  max-width: 90vw;
+  min-width: 0;
+  min-height: 0;
+  /* The containing block of the leading-edge divider (the overlay and sheet
+     tiers below position the dock themselves). */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--sf-overlay);
+  box-shadow: inset 1px 0 0 var(--rule);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+/* 901–1599: overlay the content's trailing edge instead of taking its width. */
+@media (min-width: 901px) and (max-width: 1599.98px) {
+  .shell-body:has(> .jr-panel) {
+    position: relative;
+  }
+  .jr-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    box-shadow: inset 1px 0 0 var(--rule), var(--elev-3);
+  }
+}
+
+/* The leading-edge divider (pane-split.js paneEdgeParts; §5.11 "resizable
+   320–520"). The dock already draws its hairline (the inset box-shadow), so
+   the divider paints nothing of its own: it is the 9px hit area laid over
+   that line, INSIDE the dock (which clips), with the col-resize cursor and
+   the keyboard ring. Dragging is 1:1 with no easing (§3.2 "Splitter"). */
+.jr-panel > .psplit__divider--edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  z-index: 3;
+  background: transparent;
+}
+.jr-panel > .psplit__divider--edge::before { inset: 0 -8px 0 0; }
+.jr-panel[data-dragging="1"] {
+  cursor: col-resize;
+  user-select: none;
+}
+.jr-panel[data-dragging="1"] > :not(.psplit__divider) { pointer-events: none; }
+
+/* ── Head ─────────────────────────────────────────────────────────────── */
+.jr-head {
+  flex: 0 0 auto;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--jr-pad);
+  border-bottom: 1px solid var(--rule);
+}
+.jr-head-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+}
+/* `width: fit-content` + `margin-right: auto` keeps the heading left and the
+   controls hard right while the focus ring traces only the word. */
+.jr-title {
+  flex: 0 1 auto;
+  width: fit-content;
+  margin: 0 auto 0 0;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  line-height: 1.3;
+  color: var(--text);
+}
+.jr-title:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--accent-ring, var(--interact));
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--r-sm);
+}
+.jr-where {
+  margin: 2px 0 0;
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.jr-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+  color: var(--text);
+  font: 500 var(--fs-label)/1 var(--font-sans);
+  cursor: pointer;
+  transition: background-color var(--dur-fast);
+}
+.jr-new:hover { background: color-mix(in oklab, var(--text) 11%, transparent); }
+.jr-new:active { background: color-mix(in oklab, var(--text) 15%, transparent); }
+.jr-new svg { color: var(--accent-text, var(--accent)); }
+.jr-close { width: 28px; height: 28px; }
+
+/* ── Body ─────────────────────────────────────────────────────────────── */
+.jr-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-3) var(--jr-pad) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.jr-foot {
+  margin: 0;
+  font-size: var(--fs-label);
+  line-height: 1.45;
+  color: var(--text-3);
+}
+/* Screen-reader-only text. */
+.jr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* A write the store refused says so in one line, in the dock. */
+.jr-notice {
+  margin: 0;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  color: var(--bad);
+}
+.jr-panel .btn.xs {
+  height: 24px;
+  font-size: var(--fs-label);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SEGMENTED CONTROL — Note | Task, and All | Notes | Tasks.
+   Fill change only (§3.2: segmented controls get no press bounce).
+   ══════════════════════════════════════════════════════════════════════ */
+.jr-seg {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px;
+  gap: 2px;
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+}
+.jr-seg-btn {
+  min-width: 56px;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  font: 500 var(--fs-label)/1 var(--font-sans);
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.jr-seg-btn:hover { color: var(--text); }
+.jr-seg-btn.on {
+  background: var(--sf-raised-2);
+  color: var(--text);
+  box-shadow: 0 0 0 0.5px var(--rule-strong), var(--elev-1);
+}
+.jr-seg-btn:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--accent-ring, var(--interact));
+  outline-offset: -2px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   COMPOSER
+   ══════════════════════════════════════════════════════════════════════ */
+.jr-composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--r-md);
+  background: var(--jr-well);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.jr-input {
+  resize: vertical;
+  min-height: 76px;
+  font-family: var(--font-sans);
+  font-size: var(--pp-row, 13px);
+  line-height: 1.5;
+  background: var(--sf-overlay);
+}
+.jr-about {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  container: jr-about / inline-size;
+}
+/* Artist · Release▾ · Post▾ · Date on ONE line: the artist name and the two
+   menus give up width (and ellipsize) before the row would wrap; the Date
+   chip never shrinks. */
+.jr-about-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+/* Who gives up width: the CHOSEN menu first (its label can be a long title
+   or caption), then the artist name. An unchosen menu ("Release", "Post")
+   and Date keep their whole word. The minimums still fit on one line at the
+   narrowest dock (320px). */
+.jr-about-chips > .jr-pick { flex: 0 0 auto; }
+.jr-about-chips > .jr-pick--menu.on { flex-shrink: 6; min-width: 64px; max-width: 176px; }
+.jr-about-chips > .jr-pick--artist { min-width: 56px; max-width: 128px; }
+@container jr-about (max-width: 300px) {
+  .jr-about-chips > .jr-pick--artist { flex-shrink: 1; }
+}
+.jr-pick-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jr-about-label {
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+/* A scope choice: a quiet capsule, accent-tinted when chosen (accent is for
+   selection only, §4.8). Also the Release and filter menus. */
+.jr-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+  box-shadow: inset 0 0 0 1px var(--jr-hair);
+  color: var(--text-2);
+  font: 500 var(--fs-label)/1 var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.jr-pick:hover { color: var(--text); background: color-mix(in oklab, var(--text) 9%, transparent); }
+.jr-pick.on {
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent);
+  color: var(--text);
+}
+.jr-pick:focus-visible,
+.jr-pick:focus-within {
+  outline: var(--focus-w, 2px) solid var(--accent-ring, var(--interact));
+  outline-offset: 1px;
+}
+.jr-pick--menu {
+  padding: 0 24px 0 0;
+  max-width: 200px;
+}
+.jr-pick-select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 0 0 10px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  /* Size the menu to the chosen label, not its longest option. */
+  field-sizing: content;
+}
+.jr-pick-chev {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 0;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.jr-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.jr-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-label);
+  color: var(--text-2);
+}
+.jr-date {
+  width: auto;
+  height: 28px;
+  padding: 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums lining-nums;
+  background: var(--sf-overlay);
+}
+.jr-composer-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   FILTERS
+   ══════════════════════════════════════════════════════════════════════ */
+.jr-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.jr-filter-scope {
+  flex: 0 1 164px;
+  width: 164px;
+  max-width: 164px;
+}
+.jr-filter-scope .jr-pick-select { width: 100%; field-sizing: fixed; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   LIST — groups of rows separated by hairlines, never a stack of cards.
+   ══════════════════════════════════════════════════════════════════════ */
+.jr-group {
+  display: flex;
+  flex-direction: column;
+}
+.jr-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.jr-count {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--text-3);
+}
+.jr-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.jr-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+}
+.jr-item + .jr-item {
+  border-top: 1px solid var(--rule-faint, var(--hairline));
+}
+.jr-item.is-editing {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+.jr-item-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* Plain text, as written: line breaks kept, long words wrapped. */
+.jr-item-body {
+  margin: 0;
+  font-size: var(--pp-row, 13px);
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.jr-item.is-done .jr-item-body { color: var(--text-2); }
+/* Facts in a column that wraps on its own; actions in a fixed column at the
+   right of the FIRST fact line, so a long scope chip never pushes them onto
+   an empty line of their own. */
+.jr-item-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-2);
+  min-width: 0;
+}
+.jr-item-foot > .jr-confirm-row {
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin-top: var(--space-1);
+}
+.jr-item-meta {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  min-width: 0;
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.jr-time,
+.jr-meta-text {
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--text-3);
+}
+
+/* Due: words carry the meaning, the dot only repeats it (§7: colour is never
+   the only signal). */
+.jr-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--text-2);
+}
+.jr-due--overdue { color: var(--warn); font-weight: 500; }
+.jr-due--today { color: var(--text); font-weight: 500; }
+.jr-due--today .jr-dot { color: var(--accent); }
+.jr-dot { flex: 0 0 auto; }
+
+/* The done circle — a 24px hit area around a 20px glyph. */
+.jr-check {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -2px 0 0 -2px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: color var(--dur-fast);
+}
+.jr-check:hover { color: var(--text-2); }
+.jr-check[aria-checked="true"],
+.jr-item.is-done .jr-check { color: var(--accent); }
+.jr-check-glyph { transition: transform var(--dur) var(--ease-standard); }
+.jr-check:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--accent-ring, var(--interact));
+  outline-offset: 0;
+}
+
+/* Row actions: revealed on hover AND on keyboard focus (§7), never hidden
+   from a screen reader. */
+.jr-item-actions,
+.jr-confirm-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+/* In the row's last line, at its right end: always holding its room, so the
+   reveal moves nothing and never covers a word. The negative block margin
+   keeps the 26px targets from making the line taller than its text. */
+.jr-item-actions {
+  grid-column: 2;
+  margin: -5px -4px -5px 0;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+.jr-item:hover .jr-item-actions,
+.jr-item:focus-within .jr-item-actions { opacity: 1; }
+.jr-act {
+  width: 26px;
+  height: 26px;
+  color: var(--text-3);
+}
+.jr-act[aria-pressed="true"] { color: var(--accent-text, var(--accent)); }
+.jr-confirm {
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  margin-right: var(--space-1);
+}
+.jr-danger { color: var(--bad); }
+
+/* Scope labels are labels, not accent spend: hairline capsule, muted ink. */
+.jr-scope,
+.jr-chip {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1px var(--jr-hair);
+  background: transparent;
+  font: 500 var(--fs-label)/1 var(--font-sans);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jr-chip {
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.jr-chip:hover { background: color-mix(in oklab, var(--text) 7%, transparent); color: var(--text); }
+.jr-chip:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--accent-ring, var(--interact));
+  outline-offset: var(--focus-ring-offset-tight);
+}
+.jr-chip-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The thing this entry pointed at is gone: said with form (dashed) and words
+   ("A removed release"). */
+.jr-scope--missing {
+  box-shadow: none;
+  border: 1px dashed var(--rule-strong);
+}
+
+/* Done disclosure. */
+.jr-disclose {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.jr-disclose-chev {
+  line-height: 0;
+  color: var(--text-3);
+  transition: transform var(--dur) var(--ease-standard);
+}
+.jr-disclose[aria-expanded="true"] .jr-disclose-chev { transform: rotate(90deg); }
+.jr-disclose:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--accent-ring, var(--interact));
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+.jr-group--done .jr-group-head { border-bottom-color: transparent; }
+.jr-group--done .jr-list { border-top: 1px solid var(--rule); }
+
+/* Empty and no-results: one line, one action. */
+.jr-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+.jr-empty-text {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--pp-row, 13px);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* Reduce Motion: the two transforms (check glyph, disclosure chevron) jump;
+   fills and colours are not movement and stay. */
+@media (prefers-reduced-motion: reduce) {
+  .jr-check-glyph,
+  .jr-disclose-chev { transition: none; }
+}
+
+/* Increase Contrast: hairlines go to --rule-strong (§7). */
+@media (prefers-contrast: more) {
+  .jr-panel { box-shadow: inset 1px 0 0 var(--rule-strong); }
+  .jr-head,
+  .jr-group-head { border-color: var(--rule-strong); }
+  .jr-scope,
+  .jr-chip,
+  .jr-pick { box-shadow: inset 0 0 0 1px var(--rule-strong); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   B2d · THE SHEET'S SCRIM (2026-08-25, live-QA send-back).
+   `.jr-backdrop` (screens/journal/view.js) is emitted on EVERY render and
+   paints on none of them until the covering breakpoint says so. JS owns the
+   MEANING, CSS owns the BOX — which is what makes the scrim survive a window
+   dragged across 900px (core/overlay-modality.js re-stamps ARIA without
+   re-rendering). At dock and overlay widths the element has no box, takes no
+   space and hit-tests to nothing: the main window stays fully interactive.
+   ══════════════════════════════════════════════════════════════════════ */
+.jr-backdrop { display: none; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   SHEET — below 900px the dock has no room, so it becomes a full-width
+   covering sheet below the toolbar, and a dialog (U3.4 / audit F-38).
+   THIS MEDIA QUERY IS THE BREAKPOINT'S ONE DECLARATION;
+   core/overlay-modality.js mirrors the same `(max-width: 900px)` predicate.
+   The doubled class `.jr-panel.jr-panel` (0,2,0) keeps the sheet geometry
+   ahead of any single-class rule, whichever file sorts last.
+   STACK: `#chrome` is z-index 60; `.activity-backdrop/.activity-panel` are
+   190/200; the palette is 950; anchored menus 300. The scrim and sheet take
+   210/220 — above Activity, below a menu summoned from inside the sheet.
+   ══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .jr-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 210;
+    background: var(--scrim);
+  }
+  /* The sheet's opaque ground sits on the scrim, under the sheet's footprint,
+     so the page never reads through; the toolbar band keeps the plain dim. */
+  .jr-backdrop::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: var(--topbar-h);
+    background: var(--bg);
+  }
+  /* A full-width sheet has no edge to drag. */
+  .jr-panel > .psplit__divider--edge { display: none; }
+  .jr-panel.jr-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: var(--topbar-h);
+    z-index: 220;
+    width: auto;
+    flex-basis: auto;
+    max-width: none;
+    border-radius: var(--r-md) var(--r-md) 0 0;
+    box-shadow: var(--elev-3);
+  }
+  /* Full-bleed is not full-measure: reading width stays at the measure. */
+  .jr-body > * {
+    max-width: var(--measure-working);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   B2c · aria-modal HAS TO BE TRUE, NOT JUST DECLARED.
+   At sheet width the modality engine stamps `aria-modal="true"`; this rule
+   reads that attribute back so a mouse cannot operate the body the sheet
+   covers. Keyed on the engine's own output: no second predicate to drift.
+   Only `main` is blocked; the scrim above covers the chrome, and a click on
+   it closes the sheet, so nobody is trapped.
+   ══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .shell-body:has(> .jr-panel[aria-modal="true"]) > main {
+    pointer-events: none;
+  }
+}

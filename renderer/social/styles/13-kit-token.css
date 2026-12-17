@@ -1,0 +1,333 @@
+/* 13-kit-token.css — K3, the chip and token (1.9 Plan B, Task 8b;
+   components/kit/token.js; mockups/1.9/design-direction.src.html `.chip`,
+   `.chip.sel`, `.chip .x`, `.chip.warn`, `.chip.in`).
+
+   A pill --ctl-h-sm tall on the sunken plane with a faint 1px inset edge,
+   quiet ink (--text-2), the 12px label at the label weight. Selected is the
+   accent tint with its own edge and the tint's ink (--accent-tint-ink).
+   The tones (warn, good, bad) are their surface and ink with no edge; the
+   label's words carry the meaning, the colour repeats it.
+
+   States, each for the pseudo-class and the kit page's forcing class, and
+   only on a token you can press (a <button>; a <span> fact has none):
+   · hover (.is-hover): a tone step. A 6% wash of the ink over the plane,
+     the ink goes to --text and the 1px inset edge steps to --rule-strong
+     (the K1 plain button's answer: an inset ring is an edge, not a shadow;
+     it is what makes hover read in the dark theme); a selected token
+     deepens its tint to --accent-tint-2;
+   · pressed (.is-pressed, :active, or [data-pressing="1"]): one step past
+     hover, a 12% wash on the same --rule-strong edge. No scale and no press brightness
+     filter (25-shell-motion.css gives every [data-pressing="1"] both): a
+     token reports contact by its tone, like the segmented pill;
+   · focus (.is-focus): a 2px ring (reads --interact) at a 2px offset, on the token, or on
+     a removable token's label part and its remove button separately. Each
+     restates its own transition (button:focus-visible in 00-base would
+     replace it).
+   A removable token is a plain wrapper; its label part and its remove button
+   are the controls, and hovering or pressing the label part steps the whole
+   pill (:has). The remove glyph is quieter (opacity .6) until its own hover. Its button
+   is a 24px hit area (--space-6, WCAG 2.5.8) holding a drawn 16px circle
+   (::before): the wash and the focus ring follow the drawn circle, so the
+   ring stays inside the token's height and clear of the label.
+
+   The arrival (.kit-token--in, only when a caller asks): one small pop over
+   --dur-slow on --ease-enter, no overshoot, once. Fades only and Reduce
+   Motion get a fade over --dur-fast instead (no scale); Instant gets none.
+   Tokens only (tests/r19-kit-token.test.js). */
+
+.kit-token {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--space-1) * 1.25);
+  max-width: 100%;
+  height: var(--ctl-h-sm);
+  margin: 0;
+  padding: 0 calc(var(--space-1) * 2.25);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+  box-shadow: inset 0 0 0 1px var(--rule-faint);
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.kit-token__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+button.kit-token {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── tones: surface and ink, no edge ───────────────────────────────────── */
+.kit-token--warn {
+  background: var(--warn-sf);
+  box-shadow: none;
+  color: var(--warn-ink);
+}
+
+.kit-token--good {
+  background: var(--good-sf);
+  box-shadow: none;
+  color: var(--good-ink);
+}
+
+.kit-token--bad {
+  background: var(--bad-sf);
+  box-shadow: none;
+  color: var(--bad-ink);
+}
+
+/* ── selected: the accent ──────────────────────────────────────────────── */
+/* Ruling R59: the ink on the accent tint is --accent-tint-ink, at rest, on
+   hover and pressed (on --accent-tint and --accent-tint-2), and so is the
+   selected remove glyph (it draws in currentColor). Not --accent-text: that
+   token is solved by theme.js against the neutral substrate, not against a
+   tint, and 00-base.css keeps accent ink on an accent tint a separate
+   geometry; --accent-tint-ink is the one token swept for text on every tint
+   alpha in use at every hue. The mockup's accent-coloured light ink is
+   given up until a solved token for it exists (an owner call). */
+.kit-token--sel {
+  background: var(--accent-tint);
+  box-shadow: inset 0 0 0 1px var(--accent-tint-2);
+  color: var(--accent-tint-ink);
+}
+
+/* ── hover: a tone step, on a token you can press ─────────────────────── */
+button.kit-token:not(:disabled):hover,
+button.kit-token.is-hover,
+.kit-token--removable:has(> button.kit-token__main:hover),
+.kit-token--removable.is-hover:has(> button.kit-token__main) {
+  background: color-mix(in oklab, var(--text) 6%, var(--sf-sunken));
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  color: var(--text);
+}
+
+button.kit-token.kit-token--sel:not(:disabled):hover,
+button.kit-token.kit-token--sel.is-hover,
+.kit-token--sel.kit-token--removable:has(> button.kit-token__main:hover),
+.kit-token--sel.kit-token--removable.is-hover:has(> button.kit-token__main) {
+  background: var(--accent-tint-2);
+  box-shadow: inset 0 0 0 1px var(--accent-tint-2);
+  color: var(--accent-tint-ink);
+}
+
+/* ── pressed: one step past hover ──────────────────────────────────────── */
+button.kit-token:is(:active, [data-pressing="1"], .is-pressed),
+.kit-token--removable:has(> button.kit-token__main:is(:active, [data-pressing="1"])),
+.kit-token--removable.is-pressed:has(> button.kit-token__main) {
+  background: color-mix(in oklab, var(--text) 12%, var(--sf-sunken));
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  color: var(--text);
+}
+
+button.kit-token.kit-token--sel:is(:active, [data-pressing="1"], .is-pressed),
+.kit-token--sel.kit-token--removable:has(> button.kit-token__main:is(:active, [data-pressing="1"])),
+.kit-token--sel.kit-token--removable.is-pressed:has(> button.kit-token__main) {
+  background: var(--accent-tint-2);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent);
+  color: var(--accent-tint-ink);
+}
+
+/* A toned token you can press keeps its surface and ink: hover draws an edge
+   in its own ink, pressed a stronger one. */
+button.kit-token:is(.kit-token--warn, .kit-token--good, .kit-token--bad):not(.kit-token--sel):is(:not(:disabled):hover, .is-hover),
+.kit-token--removable:is(.kit-token--warn, .kit-token--good, .kit-token--bad):not(.kit-token--sel):has(> button.kit-token__main:hover) {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 30%, transparent);
+}
+
+button.kit-token:is(.kit-token--warn, .kit-token--good, .kit-token--bad):not(.kit-token--sel):is(:active, [data-pressing="1"], .is-pressed),
+.kit-token--removable:is(.kit-token--warn, .kit-token--good, .kit-token--bad):not(.kit-token--sel):has(> button.kit-token__main:is(:active, [data-pressing="1"])) {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 50%, transparent);
+}
+
+button.kit-token.kit-token--warn:not(.kit-token--sel):is(:hover, .is-hover, :active, [data-pressing="1"], .is-pressed),
+.kit-token--removable.kit-token--warn:not(.kit-token--sel):has(> button.kit-token__main:is(:hover, :active)) {
+  background: var(--warn-sf);
+  color: var(--warn-ink);
+}
+
+button.kit-token.kit-token--good:not(.kit-token--sel):is(:hover, .is-hover, :active, [data-pressing="1"], .is-pressed),
+.kit-token--removable.kit-token--good:not(.kit-token--sel):has(> button.kit-token__main:is(:hover, :active)) {
+  background: var(--good-sf);
+  color: var(--good-ink);
+}
+
+button.kit-token.kit-token--bad:not(.kit-token--sel):is(:hover, .is-hover, :active, [data-pressing="1"], .is-pressed),
+.kit-token--removable.kit-token--bad:not(.kit-token--sel):has(> button.kit-token__main:is(:hover, :active)) {
+  background: var(--bad-sf);
+  color: var(--bad-ink);
+}
+
+/* Structure never bounces: no scale, no press brightness step (0,2,0 beats
+   25-shell-motion.css's [data-pressing="1"] at 0,1,0). */
+:is(.kit-token, .kit-token__main, .kit-token__x):is(:active, [data-pressing="1"], .is-pressed) {
+  transform: none;
+  filter: none;
+}
+
+/* ── a removable token: the label part and the remove button ──────────── */
+.kit-token--removable {
+  gap: 0;
+  padding: 0 calc(var(--space-1) / 4) 0 0;
+}
+
+.kit-token__main {
+  display: inline-flex;
+  min-width: 0;
+  height: 100%;
+  align-items: center;
+  margin: 0;
+  padding: 0 var(--space-1) 0 calc(var(--space-1) * 2.25);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+button.kit-token__main { cursor: pointer; }
+
+.kit-token__x {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  position: relative;
+  width: var(--space-6);
+  height: var(--space-6);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: inherit;
+  opacity: .6;
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+/* The drawn circle: 16px inside the 24px hit area. It carries the wash and
+   the focus ring. */
+.kit-token__x::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-1);
+  border-radius: var(--r-pill);
+  background: transparent;
+  pointer-events: none;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    outline-offset var(--dur-fast) var(--ease-standard);
+}
+
+.kit-token__x > .kit-token__glyph { position: relative; }
+
+.kit-token__glyph {
+  display: block;
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+.kit-token__x:not(:disabled):hover,
+.kit-token__x.is-hover {
+  opacity: 1;
+}
+
+.kit-token__x:not(:disabled):hover::before,
+.kit-token__x.is-hover::before {
+  background: color-mix(in oklab, currentColor 12%, transparent);
+}
+
+.kit-token__x:is(:active, [data-pressing="1"], .is-pressed) {
+  opacity: 1;
+}
+
+.kit-token__x:is(:active, [data-pressing="1"], .is-pressed)::before {
+  background: color-mix(in oklab, currentColor 20%, transparent);
+}
+
+/* ── focus: 2px ring (--interact), 2px offset, on each button ───────────────── */
+:is(.kit-token, .kit-token__main):focus-visible,
+:is(.kit-token, .kit-token__main).is-focus,
+.kit-token__x:focus-visible::before,
+.kit-token__x.is-focus::before {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+.kit-token__x.is-focus,
+.kit-token__x:focus-visible {
+  opacity: 1;
+}
+
+/* button:focus-visible in 00-base sets a transition of its own; each part
+   restates its own (0,2,0 beats 0,1,1). */
+.kit-token:focus-visible {
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    outline-offset var(--dur-fast) var(--ease-standard);
+}
+
+.kit-token__main:focus-visible {
+  transition: color var(--dur-fast) var(--ease-standard),
+    outline-offset var(--dur-fast) var(--ease-standard);
+}
+
+/* The remove button's ring is on its drawn circle, not on its hit area. */
+.kit-token__x:focus-visible {
+  outline: none;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+/* ── the arrival, only when asked ──────────────────────────────────────── */
+.kit-token--in {
+  animation: kit-token-in var(--dur-slow) var(--ease-enter) both;
+}
+
+@keyframes kit-token-in {
+  from { transform: scale(.8); opacity: 0; }
+}
+
+@keyframes kit-token-fade {
+  from { opacity: 0; }
+}
+
+html[data-motion="reduced"] .kit-token--in {
+  animation: kit-token-fade var(--dur-fast) var(--ease-fade) both;
+}
+
+html[data-motion="instant"] .kit-token--in {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-token--in {
+    animation: kit-token-fade var(--dur-fast) var(--ease-fade);
+  }
+}
+
+/* ── the kit page's specimen row ───────────────────────────────────────── */
+/* --space-3 between tokens, so two focus rings (2px offset + 2px each)
+   never touch. */
+.kit-token-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}

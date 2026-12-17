@@ -1,0 +1,77 @@
+/*
+ * 24-vf-catlist.css — VISUAL-FIRST-17 for the Releases List mode
+ * (screens/music/catalog-compact.js) and the catalog momentum cards
+ * (screens/music/catalog-cards.js). Layout around components/service-viz.js
+ * only; tokens only; 12px floor.
+ */
+
+/* ── List row: thin by-service bar + service logos under the title ───────── */
+.mus-cmeta.mus-cvf {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mus-cvf .mus-cvf-bar { flex: 0 0 96px; width: 96px; }
+.mus-cvf .sv-bar-track { height: 6px; }
+.mus-cvf .sv-cov { flex: none; gap: var(--space-2); }
+
+/* ── Card: hero gain, one quiet total, bar + legend ──────────────────────── */
+.vfc-foot { align-items: baseline; }
+.vfc-gain {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.vfc-gain .delta,
+.vfc-gain .delta-muted {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.vfc-unit { font-size: var(--fs-label); font-weight: 400; color: var(--text-2); }
+.mc-card-total.vfc-total {
+  font-family: var(--font-num);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.vfc-total .gx-total-k { color: var(--text-3); font-weight: 400; }
+.vfc-why { font-size: var(--fs-label); color: var(--text-3); }
+.vfc-by { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+
+/* ── List row: logos keyed to their bar segment by a paint-colour tick ───── */
+/* The tick is transparent where a service has no segment, so every logo sits on
+   the same baseline whether or not it is keyed. */
+.mus-cvf .mus-cvk {
+  display: inline-flex;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--sv-c, transparent);
+  border-radius: 1px;
+}
+.mus-cvf .mus-cvk--none { border-bottom-color: transparent; }
+/* Left out: dimmed, plus a dashed ring so it stays visible on any surface in
+   both themes (no grayscale: that turned a dark logo into a smudge on dark). */
+.mus-cvf .sv-logo--dim {
+  opacity: 0.6;
+  filter: none;
+  outline: 1px dashed var(--text-3);
+  outline-offset: 1px;
+}
+/* Lagging but counted: a quiet solid ring. */
+.mus-cvf .sv-logo--stale { box-shadow: 0 0 0 1px var(--sf-raised), 0 0 0 2px var(--text-3); }
+/* The n/m count is secondary: quiet. */
+.mus-cvf .sv-cov-n,
+.mus-cvf .sv-cov-n--part { color: var(--text-3); font-weight: 400; }
+.mus-cgain { display: inline; }
+
+/* Equal-height rows whether or not a row has a by-service line. */
+.mus-clist[data-lines] .mus-crow { box-sizing: border-box; min-height: 88px; }
+
+/* ── Card: legend carries the left-out services; no second logo row ─────── */
+.vfc-by .sv-legend { gap: var(--space-1) var(--space-3); }

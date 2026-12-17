@@ -1,0 +1,447 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/profile--v2-profile-5vwbadudh8ryktypdkpx06-application-s4a-fields-artisturi-autobiography-365cdce3",
+  "platform": "spotify",
+  "family": "profile",
+  "role": "profile",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 433,
+    "recordedAtMs": 1786934852114,
+    "recordedAt": "2026-08-17T02:47:32.114Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/artist-identity-view/v2/profile/dlcBTt8hKFL2r8D17YJlBf?fields=artistUri,autobiography,avatar,biography,concertsMetadata,countdownPage,fallbackHeader,gallery,header,isRegistered,isVerifiedV2,merchInventory,mergedUserUri,monthlyListeners,name,newRelease,pinnedItem,playlists,relatedArtists,releases,topTracks,isEditable,fanFunding&application=s4a&imgSize=large",
+    "urlTemplate": "generic.wg.spotify.com/artist-identity-view/v2/profile/dlcBTt8hKFL2r8D17YJlBf",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/home",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 3319,
+    "serializedBytes": 10705,
+    "recorderTruncated": false
+  },
+  "variant": "v2-profile-dlcBTt8hKFL2r8D17YJlBf--application=s4a&fields=artistUri,autobiography,avatar,biography,concertsMetadata,countdownPage,fallbackHeader,gallery,header,isRegistered,isVerifiedV2,merchInventory,mergedUserUri,monthlyListeners,name,newRelease,pinnedItem,playlists,relatedArtists,releases,topTracks,isEditable,fanFunding&imgSize=large",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.relatedArtists.artists": 20
+  },
+  "body": {
+    "name": "Sample Artist B",
+    "artistUri": "spotify:artist:dlcBTt8hKFL2r8D17YJlBf",
+    "isVerified": true,
+    "isRegistered": true,
+    "isVerifiedV2": false,
+    "isEditable": true,
+    "autobiography": {
+      "body": "[redacted:e36f6d4b]",
+      "links": {
+        "twitter": "https://example.com/twitter/7eaf899a",
+        "facebook": "https://example.com/facebook/8fca93ec",
+        "instagram": "https://example.com/instagram/601f7a8e"
+      }
+    },
+    "gallery": {
+      "total": 1,
+      "images": [
+        {
+          "originalId": "ab6761671b7ae8444046dd21ceb633cb",
+          "image": {
+            "size": "LARGE",
+            "uri": "https://i.scdn.co/image/ab6761670000ecd4596fef4aa7d14e444ce6dc1d",
+            "width": 640,
+            "height": 640
+          }
+        }
+      ],
+      "gallerySource": "S4A"
+    },
+    "header": {
+      "size": "LARGE",
+      "uri": "https://i.scdn.co/image/ab6761860000101678a86dce2dff48df0518f5e8",
+      "width": 2660,
+      "height": 1140
+    },
+    "avatar": {
+      "size": "LARGE",
+      "uri": "https://i.scdn.co/image/ab6761610000e5ebafda72bca08bd7035bb320e6",
+      "width": 640,
+      "height": 640
+    },
+    "concertsMetadata": {
+      "concertsCount": 1,
+      "lastConcertDate": "2026-09-12T12:00:00-0500",
+      "startConcertDate": "2026-09-12T12:00:00-0500"
+    },
+    "monthlyListeners": 1947,
+    "globalChartPosition": 0,
+    "topTracks": [
+      {
+        "trackUri": "spotify:track:OrkcgpNhy2bRMl66uR4UdQ",
+        "name": "September",
+        "playCount": 17464,
+        "artwork": {
+          "size": "SMALL",
+          "uri": "https://i.scdn.co/image/ab67616d00004851300499f73b1756d6f78bbfed",
+          "width": 64,
+          "height": 64
+        }
+      },
+      {
+        "trackUri": "spotify:track:1DCoy2HxC0mH80xBcpkVI9",
+        "name": "Paper Lanterns",
+        "playCount": 65037,
+        "artwork": {
+          "size": "SMALL",
+          "uri": "https://i.scdn.co/image/ab67616d00004851a8d4c5f8a01f920372872839",
+          "width": 64,
+          "height": 64
+        }
+      },
+      {
+        "trackUri": "spotify:track:EPICc9cWZIw76kGraQjHMI",
+        "name": "The Daydreamer",
+        "playCount": 9838,
+        "artwork": {
+          "size": "SMALL",
+          "uri": "https://i.scdn.co/image/ab67616d000048511d74d0b4deaa8e2636de5b1a",
+          "width": 64,
+          "height": 64
+        }
+      },
+      {
+        "trackUri": "spotify:track:3iwULgBrEep0YDiCnzhTEf",
+        "name": "Watch the Clock",
+        "playCount": 9740,
+        "artwork": {
+          "size": "SMALL",
+          "uri": "https://i.scdn.co/image/ab67616d000048511d74d0b4deaa8e2636de5b1a",
+          "width": 64,
+          "height": 64
+        }
+      },
+      {
+        "trackUri": "spotify:track:lc2BhxBCwVGwqpyGCU88hf",
+        "name": "Middle of Nowhere",
+        "playCount": 61005,
+        "artwork": {
+          "size": "SMALL",
+          "uri": "https://i.scdn.co/image/ab67616d00004851d20ecb2fcdf32499f4292620",
+          "width": 64,
+          "height": 64
+        }
+      },
+      {
+        "trackUri": "spotify:track:CII3ru044YF9nC1uE2UIoD",
+        "name": "Come Around Again",
+        "playCount": 21911,
+        "artwork": {
+          "size": "SMALL",
+          "uri": "https://i.scdn.co/image/ab67616d00004851412e569ba8c9899d17e5b6b8",
+          "width": 64,
+          "height": 64
+        }
+      },
+      {
+        "trackUri": "spotify:track:zO2oSh9OdwBDXILRSQGhBJ",
+        "name": "Rooms I Outgrew",
+        "playCount": 23824,
+        "artwork": {
+          "size": "SMALL",
+          "uri": "https://i.scdn.co/image/ab67616d000048511d74d0b4deaa8e2636de5b1a",
+          "width": 64,
+          "height": 64
+        }
+      },
+      {
+        "trackUri": "spotify:track:ge5eSFOBZycvViaWSYyQ6A",
+        "name": "Pantomime",
+        "playCount": 20898,
+        "artwork": {
+          "size": "SMALL",
+          "uri": "https://i.scdn.co/image/ab67616d00004851f101865f4521b7395e4a10a7",
+          "width": 64,
+          "height": 64
+        }
+      },
+      {
+        "trackUri": "spotify:track:Xg73rO7H4x1MZLNNMMLXV9",
+        "name": "Marlow",
+        "playCount": 32552,
+        "artwork": {
+          "size": "SMALL",
+          "uri": "https://i.scdn.co/image/ab67616d00004851edd6472c71c592d379ac14ed",
+          "width": 64,
+          "height": 64
+        }
+      },
+      {
+        "trackUri": "spotify:track:jWXyFuAQefhAsjkHPsqffK",
+        "name": "Amber Signal",
+        "playCount": 20792,
+        "artwork": {
+          "size": "SMALL",
+          "uri": "https://i.scdn.co/image/ab67616d00004851dd79d4a5b38392ed5c8431a2",
+          "width": 64,
+          "height": 64
+        }
+      }
+    ],
+    "releases": {
+      "albums": {
+        "releases": [],
+        "totalCount": 0
+      },
+      "singles": {
+        "releases": [
+          {
+            "uri": "spotify:album:BwB8FUzQ9UY02pKIvAtjbS",
+            "name": "September",
+            "trackCount": 1,
+            "day": 8,
+            "month": 5,
+            "year": 2026,
+            "artwork": {
+              "size": "DEFAULT",
+              "uri": "https://i.scdn.co/image/ab67616d00001e0270e88de4e3870a4e5749cac1",
+              "width": 300,
+              "height": 300
+            }
+          },
+          {
+            "uri": "spotify:album:z3ybwcy5BfwWAuX8gq1TBQ",
+            "name": "Come Around Again",
+            "trackCount": 1,
+            "day": 27,
+            "month": 2,
+            "year": 2026,
+            "artwork": {
+              "size": "DEFAULT",
+              "uri": "https://i.scdn.co/image/ab67616d00001e02ca4f5294685f53bc19b218f9",
+              "width": 300,
+              "height": 300
+            }
+          },
+          {
+            "uri": "spotify:album:f76jVnuvw32BpfePDz29PU",
+            "name": "Middle of Nowhere",
+            "trackCount": 1,
+            "day": 16,
+            "month": 1,
+            "year": 2026,
+            "artwork": {
+              "size": "DEFAULT",
+              "uri": "https://i.scdn.co/image/ab67616d00001e02777d79a538e85be2533b3019",
+              "width": 300,
+              "height": 300
+            }
+          },
+          {
+            "uri": "spotify:album:hxNbNidoVJP3Ub2XEQxz4z",
+            "name": "Paper Lanterns",
+            "trackCount": 1,
+            "day": 5,
+            "month": 12,
+            "year": 2025,
+            "artwork": {
+              "size": "DEFAULT",
+              "uri": "https://i.scdn.co/image/ab67616d00001e02aec1827037ab8e2a9c604ca3",
+              "width": 300,
+              "height": 300
+            }
+          },
+          {
+            "uri": "spotify:album:bIES4vEYGEPWsEoQ5IoCNt",
+            "name": "Amber Signal",
+            "trackCount": 1,
+            "day": 19,
+            "month": 9,
+            "year": 2025,
+            "artwork": {
+              "size": "DEFAULT",
+              "uri": "https://i.scdn.co/image/ab67616d00001e028362f49daeb3c358ad4027dc",
+              "width": 300,
+              "height": 300
+            }
+          },
+          {
+            "uri": "spotify:album:DwUfW97OMhGqUtUEhAXbhI",
+            "name": "The Daydreamer",
+            "trackCount": 5,
+            "day": 28,
+            "month": 2,
+            "year": 2025,
+            "artwork": {
+              "size": "DEFAULT",
+              "uri": "https://i.scdn.co/image/ab67616d00001e02f9a55ec890a46fa5b5727778",
+              "width": 300,
+              "height": 300
+            }
+          },
+          {
+            "uri": "spotify:album:9Y63I6YH6bmXWWbiOrVUUs",
+            "name": "Pantomime",
+            "trackCount": 1,
+            "day": 8,
+            "month": 1,
+            "year": 2025,
+            "artwork": {
+              "size": "DEFAULT",
+              "uri": "https://i.scdn.co/image/ab67616d00001e023ec2070ee021b066185c69f1",
+              "width": 300,
+              "height": 300
+            }
+          },
+          {
+            "uri": "spotify:album:WXLte628Wm5jRJJf4EtKxw",
+            "name": "Marlow",
+            "trackCount": 1,
+            "day": 4,
+            "month": 12,
+            "year": 2024,
+            "artwork": {
+              "size": "DEFAULT",
+              "uri": "https://i.scdn.co/image/ab67616d00001e027c9927b089a527d83c3a9d79",
+              "width": 300,
+              "height": 300
+            }
+          }
+        ],
+        "totalCount": 8
+      },
+      "compilations": {
+        "releases": [],
+        "totalCount": 0
+      },
+      "appearsOn": {
+        "releases": [],
+        "totalCount": 0
+      }
+    },
+    "newRelease": {
+      "uri": "spotify:album:BwB8FUzQ9UY02pKIvAtjbS",
+      "name": "September",
+      "trackCount": 1,
+      "day": 8,
+      "month": 5,
+      "year": 2026,
+      "artwork": {
+        "size": "DEFAULT",
+        "uri": "https://i.scdn.co/image/ab67616d00001e0270e88de4e3870a4e5749cac1",
+        "width": 300,
+        "height": 300
+      }
+    },
+    "relatedArtists": {
+      "artists": [
+        {
+          "uri": "spotify:artist:dlcBTt8hKFL2r8D17YJlBf",
+          "name": "Sample Artist B",
+          "image": {
+            "size": "DEFAULT",
+            "uri": "https://i.scdn.co/image/ab67616100005174bf1484ccb247c905e144bde1",
+            "width": 320,
+            "height": 320
+          }
+        },
+        {
+          "uri": "spotify:artist:MIE9jGrJDLaokhUN1d2WrH",
+          "name": "Ben Calder",
+          "image": {
+            "size": "DEFAULT",
+            "uri": "https://i.scdn.co/image/ab676161000051749d007a4d29ea14688a533757",
+            "width": 320,
+            "height": 320
+          }
+        },
+        {
+          "uri": "spotify:artist:1HD1twuBhRhKHXLSp4WDV3",
+          "name": "The Wicks",
+          "image": {
+            "size": "DEFAULT",
+            "uri": "https://i.scdn.co/image/ab676161000051740bbc0a91e9b075a279464e1b",
+            "width": 320,
+            "height": 320
+          }
+        },
+        {
+          "uri": "spotify:artist:huloDaVgOpaOsgZAs6UyqY",
+          "name": "Arlo Hayes",
+          "image": {
+            "size": "DEFAULT",
+            "uri": "https://i.scdn.co/image/ab67616100005174c6f2bb63387e99dc4bd2e3c1",
+            "width": 320,
+            "height": 320
+          }
+        },
+        {
+          "uri": "spotify:artist:TWJUUEdDRy6AM0Q2J0OTtH",
+          "name": "Enzo Carrel",
+          "image": {
+            "size": "DEFAULT",
+            "uri": "https://i.scdn.co/image/ab67616100005174d06407ebbd69d7eeef0c8e1f",
+            "width": 320,
+            "height": 320
+          }
+        },
+        {
+          "uri": "spotify:artist:gBpFcAgBGBum4vISXjd6FD",
+          "name": "Just Corduroy",
+          "image": {
+            "size": "DEFAULT",
+            "uri": "https://i.scdn.co/image/ab67616100005174749834b7749874c69735463a",
+            "width": 320,
+            "height": 320
+          }
+        },
+        {
+          "uri": "spotify:artist:mtFkSP9JK8IrbXkLnbPffK",
+          "name": "Palomo",
+          "image": {
+            "size": "DEFAULT",
+            "uri": "https://i.scdn.co/image/ab67616100005174dc0abb558294fb67adc5adf8",
+            "width": 320,
+            "height": 320
+          }
+        },
+        {
+          "uri": "spotify:artist:ZgHgHFbxqplPNrqfvl9u0z",
+          "name": "Sam Bartlett",
+          "image": {
+            "size": "DEFAULT",
+            "uri": "https://i.scdn.co/image/ab676161000051748b337f342cbe9d755479722f",
+            "width": 320,
+            "height": 320
+          }
+        },
+        {
+          "uri": "spotify:artist:NNKps5C20n8svI5ngDum9A",
+          "name": "Jon Kessler",
+          "image": {
+            "size": "DEFAULT",
+            "uri": "https://i.scdn.co/image/ab6761610000517453ea04f43bd05ae2a560669d",
+            "width": 320,
+            "height": 320
+          }
+        },
+        {
+          "uri": "spotify:artist:Khuc8qsSEeJqJsEY2WS7a6",
+          "name": "Schematics",
+          "image": {
+            "size": "DEFAULT",
+            "uri": "https://i.scdn.co/image/ab67616100005174f91f641866647767eb7b1344",
+            "width": 320,
+            "height": 320
+          }
+        }
+      ]
+    },
+    "avatarSource": "S4A_ASSET",
+    "headerSource": "S4A_ASSET"
+  }
+}

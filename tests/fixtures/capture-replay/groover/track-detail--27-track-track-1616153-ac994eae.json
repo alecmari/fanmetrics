@@ -1,0 +1,81 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/track-detail--27-track-track-1616153-ac994eae",
+  "platform": "groover",
+  "family": "track-detail",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 635,
+    "recordedAtMs": 1786937698800,
+    "recordedAt": "2026-08-17T03:34:58.800Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/track/track/1616153/",
+    "urlTemplate": "groover.co/core/track/track/{n}/",
+    "pageUrl": "https://groover.co/en/band/homepage/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1190,
+    "serializedBytes": 1282,
+    "recorderTruncated": false
+  },
+  "variant": "track-track-1616153",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "id": 1616153,
+    "name": "Pantomime",
+    "release_date": "2025-01-08",
+    "latest_draft_date": "2025-06-03T18:10:15.407881Z",
+    "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+    "event": "",
+    "secondary_link": "https://open.spotify.com/track/ge5eSFOBZycvViaWSYyQ6A",
+    "tags": {
+      "identity": {
+        "artist_kind": [],
+        "subgenre": [],
+        "lyrics_lang": [
+          649
+        ],
+        "mood": [],
+        "format": [],
+        "track_age": [
+          637
+        ]
+      }
+    },
+    "in_previous_campaign": true,
+    "upsells": [],
+    "link": "https://www.youtube.com/watch?v=K1G2nlrVXEG",
+    "track_file": null,
+    "is_exclu": false,
+    "is_demo": false,
+    "is_boosted": null,
+    "is_archived": false,
+    "is_public": false,
+    "date_created": "2025-01-31T17:28:18.085632Z",
+    "extra_pictures": [],
+    "album_cover": null,
+    "album_link": null,
+    "ep_link": "",
+    "files_update_timestamp": "2025-06-03T18:10:12.954102Z",
+    "groover_score": 0.0002596054163715392,
+    "deleted": false,
+    "press_release": null,
+    "created_from_profile": false,
+    "generated_from": "draft",
+    "lyrics": "",
+    "copy_of": null,
+    "identity_tags": [
+      649,
+      637
+    ]
+  }
+}

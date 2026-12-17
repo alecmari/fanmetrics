@@ -1,0 +1,33 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/track-milestones--tracks-tr-134260073-milestones-198d9464",
+  "platform": "pandora",
+  "family": "track-milestones",
+  "role": "track-milestones",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 246,
+    "recordedAtMs": 1786936102758,
+    "recordedAt": "2026-08-17T03:08:22.758Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/artists/AR:57398084/catalog/tracks/TR:134260073/milestones",
+    "urlTemplate": "amp.pandora.com/rest/artists/AR:57398084/catalog/tracks/TR:134260073/milestones",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/catalog/TR:134260073/details",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 713,
+    "serializedBytes": 2,
+    "recorderTruncated": false
+  },
+  "variant": "tracks-TR:134260073-milestones",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": []
+}

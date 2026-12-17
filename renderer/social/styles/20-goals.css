@@ -1,0 +1,80 @@
+/* 20-goals.css — Dashboard Goals card-rail section (§2 flagship).
+ *
+ * Bar + pace marker (owner-confirmed, BUILD-PLAN §1 — not a ring). Tokens only,
+ * zero hardcoded hex; semantic status colors (--good/--warn), NEVER --accent on a
+ * status fill (--accent is interactive-only: the left-stripe signature + the
+ * View-items link + focus rings). Reduced-motion is handled by the universal
+ * block in 00-base.css — no per-component block here. Built to spec; visual
+ * elevation (density, bolder layout, motion) is Fable's pass.
+ */
+
+/* Status chip — icon + text (never color-only). .badge base owns bg/ink. */
+
+.goal-archive {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard);
+}
+.goal-archive:hover { color: var(--text); background: var(--bg-2); }
+
+/* ── new-goal inline form ────────────────────────────────────────────────── */
+.goal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  background: var(--bg-2);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-md);
+}
+.goal-field { display: flex; flex-direction: column; gap: var(--space-1); }
+.goal-field-label { color: var(--text-2); }
+.goal-field-opt { color: var(--text-3); font-weight: 400; }
+.goal-input {
+  height: calc(var(--ctl-h) + var(--hit-x)); /* release-18 controls: the --ctl-h form rung */
+  padding: 0 var(--space-3);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+}
+.goal-input.num { font-variant-numeric: tabular-nums; }
+/* Focus ring comes from the global input/select/textarea:focus-visible rule in
+   00-base.css — no local override needed. */
+.goal-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+/* Soft-block / capturability notes (amber, informational — not an error). */
+.goal-form-warn {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-meta);
+  color: var(--text);
+  background: color-mix(in oklch, var(--warn-static) 15%, transparent);
+  border-radius: var(--r-sm);
+}
+/* Validation error (real failure → --bad tint + ink). */
+.goal-form-error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-meta);
+  color: var(--bad-ink);
+  background: color-mix(in oklch, var(--bad) 15%, transparent);
+  border-radius: var(--r-sm);
+}

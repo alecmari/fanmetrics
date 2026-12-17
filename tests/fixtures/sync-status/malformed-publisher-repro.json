@@ -1,0 +1,9 @@
+{
+  "_comment": "Finding 3 repro: a malformed publisher entry (42, not a plain object) previously got silently erased by .map(...).filter(Boolean), leaving publishers effectively empty and letting the otherwise-fine connection/lastSyncAt classify 'up-to-date'. A malformed publisher entry is MALFORMED EVIDENCE for the whole envelope, not something to drop — expected state is 'unavailable'.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00099",
+  "lastSyncAt": "2026-08-03T11:55:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [42],
+  "lastError": null
+}

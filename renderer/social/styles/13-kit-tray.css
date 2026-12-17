@@ -1,0 +1,110 @@
+/* 13-kit-tray.css — K16, the tray and the card (1.9 Plan B, Task 6;
+   components/kit/tray.js; mockups/1.9/design-direction.src.html "nested
+   surfaces").
+
+   Two planes, no shadow doing the work of depth. The tray is the recessed
+   plane and carries the label; the card is the raised plane inside it and
+   carries the content. Radii nest: --r-tray outside, --r-card inside,
+   --tray-pad between them (20 − 6 = 14, tests/r19-b-tokens.test.js). The card
+   keeps a hairline inset ring (an edge, not a lift). The inverse card is the
+   other theme's plane: the one loud surface, at most one per tray.
+
+   Neither surface is interactive, so there is no hover, pressed or focus
+   state to force. Colour changes follow the theme at --dur-slow and never
+   overshoot. Tokens only (tests/r19-kit-tray.test.js). */
+
+.kit-tray {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--tray-pad);
+  border-radius: var(--r-tray);
+  background: var(--sf-sunken);
+  transition: background-color var(--dur-slow) var(--ease-standard);
+}
+
+/* The head: label on the left, actions on the right, on the tray plane. Its
+   height and left inset match the mockup's 30px head and 10px label inset. */
+.kit-tray__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: calc(var(--ctl-h-sm) + var(--space-1));
+  padding: 0 var(--space-2) calc(var(--space-1) / 2) calc(var(--space-2) + var(--space-1) / 2);
+}
+
+.kit-tray__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+  color: var(--text-3);
+}
+
+.kit-tray__actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+
+.kit-tray__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--tray-pad);
+  min-width: 0;
+}
+
+.kit-tray__body > .kit-card { flex: 1 1 auto; }
+
+.kit-card {
+  position: relative;
+  min-width: 0;
+  padding: calc(var(--space-3) + var(--space-1) / 2);
+  border-radius: var(--r-card);
+  background: var(--sf-raised);
+  box-shadow: inset 0 0 0 1px var(--rule-faint);
+  color: var(--text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  transition: background-color var(--dur-slow) var(--ease-standard);
+}
+
+/* The other theme's plane: ink in light, paper in dark. No ring; the plane
+   itself is the edge. Muted text inside it reads --inv-text-2. */
+.kit-card--inv {
+  background: var(--inv);
+  box-shadow: none;
+  color: var(--inv-text);
+  --text: var(--inv-text);
+  --text-2: var(--inv-text-2);
+  --text-3: var(--inv-text-2);
+}
+
+/* ── the kit's visually hidden words ───────────────────────────────────── */
+
+/* .kit-vh is the kit's one visually hidden class (the same rule as .pp-vh in
+   05-passport.css): words a reader hears that the face already shows. It
+   lives here, in the kit's base partial, so a window that loads the kit
+   without the passport or base partials still hides them. */
+.kit-vh {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

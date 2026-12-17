@@ -1,0 +1,1498 @@
+/* 20-explore.css — the Explore screen (S2-X1, DESIGN-SPEC §4.3; TASK 6-MAIN,
+ * docs/v5-redesign/OVERNIGHT-SHELL-REDESIGN/KICKOFF.md unit 6).
+ *
+ * S9 U7 (fossil sweep, docs/v5-redesign/S9-EXPLORE-REDESIGN.md §3 item 6 /
+ * §5 U12): the whole pre-S9 "builder rail + overlay canvas" vocabulary this
+ * file's header used to describe — `.expl-rail`/`.expl-canvas`/`.expl-shelf`/
+ * `.expl-toolbar`/`.expl-masthead`/`.expl-eyebrow*`/`.expl-legend*`/
+ * `.expl-metric-*`/`.expl-corr-*`/`.expl-starter*`/`.expl-saved-*`/
+ * `.expl-pill(s)`/`.expl-plat-chip*`/`.expl-scope-note`/`.expl-pop-link`/
+ * `.expl-audience-moved-*` and their neighbours (~540 lines) — is DELETED.
+ * S9 U1 (excision) had already deleted the JS that emitted them
+ * (compare-view.js/hub.js/series-model.js/compare-handlers.js); the CSS was
+ * left behind because those files sat outside the four whole-file CSS
+ * fossils U1 retired by name (20-trends/20-compare/10-compare-tray/
+ * 20-dashboard). A selector-vs-emitter census (every class token in every
+ * screens/explore/** and screens/** file, comments excluded from counting as
+ * emitters) confirmed zero live callers for the whole block; the ported
+ * chassis below (U-50) and the family/audience/compare segments are this
+ * screen's entire surviving surface.
+ *
+ * Tokens ONLY — zero hardcoded hex/rgb/named colors (every color is
+ * var(--…) or color-mix() over vars, both themes free). Radii are the four
+ * ratified tokens (--radius-control / -region / -overlay / -round) only.
+ *
+ * Namespace: every class is `expl-*` (chassis) or the screen's per-family
+ * `xf-*` (§3 item 6 — the ⓘ-prefix idiom for these is consolidated
+ * separately, see screens/explore/pop-keys.js and the family pop-key
+ * helpers; the FULL five-namespace class-prefix rename (xe-/xa-/xf-/xt-/xg-
+ * -> one xp- prefix) that §3 item 6 also names is DELIBERATELY NOT done in
+ * this pass — see U7's own report for the churn/risk rationale).
+ *
+ * Reduced-motion: handled by the universal block in 00-base.css — no
+ * per-component block needed here (this screen has no bespoke transitions
+ * beyond the shared .chip/.seg/.btn ones already covered there).
+ */
+
+/* OWNER RULING 10.6a (2026-08-27) — the chassis is a ROW: the segment rail
+ * (`.xseg-wrap`) on the left edge, the active segment's body (`.expl-main`)
+ * beside it.
+ *
+ * OWNER AMENDMENT (2026-08-27, "keep always center left aligned") — the rail
+ * no longer lives IN this flex row's cross axis at all: `.xseg-wrap` is now a
+ * zero-visual spacer that only reserves its own horizontal track (§1 below),
+ * and the actual glass capsule is a `position: fixed` descendant anchored to
+ * the viewport, independent of whatever height this row resolves to. So
+ * `align-items: stretch` (the flex default) is no longer load-bearing FOR THE
+ * RAIL — it stays declared because `.expl-main` still needs it: the
+ * Investigations bounded-pane column (§6 below,
+ * `.expl-chassis[data-explore-seg="investigations"]`) sets a real
+ * `height: 100%` on the chassis, and `.expl-main`'s own two-row grid (A225)
+ * needs the row's stretch behaviour to receive that as a real number rather
+ * than shrink-to-content. */
+/* 2026-09-24 optimize-16 (U5 item 52) — THE CHASSIS IS A COLUMN AGAIN: a
+ * compact horizontal seat row, then the active segment's body. The vertical
+ * rail (ruling 10.6a, history above and in git) sat beside the app's own left
+ * icon rail and read as a second copy of it; the question bar is now the
+ * first large thing on the page. */
+.expl-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.expl-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+
+/* ═════════════════════════════════════════════════════════════════════════
+ * U-50 · THE PORTED EXPLORE CHASSIS
+ *
+ * Contract: EXPLORE-REFINED.html:243-246 (the segment control), :54-93 (the
+ * question bar, the family menu, the chip popover, the scope row), :96-101
+ * (the canvas + evidence-rail grid).
+ *
+ * TOKENS ONLY. Zero hardcoded hex/rgb/named colour, zero literal duration,
+ * zero literal easing — every value is a manifested custom property or a
+ * color-mix over one, so both theme ladders and the owner's accent follow for
+ * free. The artifact's raw values translate as:
+ *   var(--blue)     -> var(--accent)          var(--ink)      -> var(--text)
+ *   var(--muted)    -> var(--text-2)          var(--faint)    -> var(--text-3)
+ *   --surface (art) -> var(--sf-raised)       var(--surface2) -> var(--sf-raised-2)
+ *   var(--hairline) -> var(--rule)            var(--hairline2)-> var(--rule-faint)
+ *   var(--amber)    -> var(--warn)            var(--disp)     -> var(--font-display)
+ *   var(--mono)     -> var(--font-mono)
+ * and the four radii resolved through the legacy quad (--radius-control /
+ * -region / -overlay / -round), which U-01 §1.2 bridged onto --r-sm/-md/-lg/
+ * -pill value-preserving. 1.9 F1 retired the quad: this partial now reads
+ * --r-sm/-md/-lg/-pill directly (same values), and the radii gate accepts
+ * those names.
+ * The two literal transitions (.25s spring / .14s) become --dur-slow/--dur-fast
+ * on --ease, the ONE motion ladder.
+ *
+ * NAME NOTE. The artifact's `.tab` / `.pill` / `#page` / `#canvas` are NOT
+ * taken: `.tab` is a RESERVED U-03 chrome hook (manifest §2/§3) and the rest
+ * are far too generic to claim tree-wide. Everything below is `xseg-*`,
+ * `xq-*`, `xscope*`, `xpage`, `xcanvas*`, `xrail`, `xaud` — all counted as
+ * ZERO existing declarations and ZERO existing emitters before they were
+ * taken.
+ * ═════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1 · THE SEGMENT RAIL (owner ruling 10.6a, 2026-08-27; amended same day) ─
+ *
+ * SUPERSEDED 2026-09-24 (optimize-16, U5 item 52): the seats are a compact
+ * HORIZONTAL row above the body again, icon-only as amendment (a) ruled; the
+ * vertical geometry and the viewport-fixed home described below are history.
+ *
+ * docs/handoffs/HANDOFF-INTERNAL-ALPHA-20260827.md §10.6a: the four-segment
+ * control (Investigations · Compare · Audience · Report) used to be its own
+ * horizontal row (§2.1, ported at U-50/grown at U-2/U-5/U-10) sitting ABOVE
+ * the question bar and every segment body. The ruling retired the row for a
+ * vertical glass icon rail on the screen's own left edge, mirroring the
+ * SETTINGS rail's idiom (screens/settings/rail.js, `.sn-rail`/`.sn-item`,
+ * 20-settings.css) — a stationary Z2 navigation card beside a working pane.
+ *
+ * TWO SAME-DAY AMENDMENTS THEN LANDED ON TOP OF IT, BOTH FROM LIVE
+ * SCREENSHOTS OF THE RAIL THAT SHIPPED:
+ *
+ *   (a) ICON-ONLY ("just icons, no need for text… slim and short") — the
+ *       label span question-bar.js used to emit is gone (see that file's own
+ *       amendment note); `.xseg-tab` below is a fixed 32px icon square, not
+ *       an auto-sized icon+label column, and the old `.xseg-label` rule and
+ *       its narrow-rail media queries are deleted with it — there is no width
+ *       or height at which a label could paint any more.
+ *
+ *   (b) ONE FIXED HOME ("position constantly moves… keep always center left
+ *       aligned") — 10.6a's own geometry (this comment's history, kept only
+ *       in git blame now) gave the rail a DIFFERENT layout box per segment:
+ *       Investigations stretched it to the bounded-pane's full height and
+ *       centred it there; Compare/Audience/Report left it `sticky` inside
+ *       each segment's own (variable-height, independently scrolling)
+ *       content column. Four different boxes produced four different
+ *       resolved positions, and a short segment's box could be shorter than
+ *       the centred content, which is what let the rail bleed past its own
+ *       pane's top edge in the owner's screenshot. That entire per-segment
+ *       machinery — the investigations-only override, the `sticky`/
+ *       `align-self` swap other segments used — is gone. There is exactly
+ *       ONE rule for where the visible capsule sits, with no
+ *       `[data-explore-seg="…"]` anywhere in it, below.
+ *
+ * question-bar.js's `renderSegments()` markup keeps the same node names —
+ * `.xseg-wrap`/`.xcap`/`.xseg`/`.xseg-tab`/`.xseg-pill`, the disabled-seat
+ * contract, `role="group"`/`aria-pressed` — only what each one PAINTS AS
+ * changed here. */
+.expl-chassis .xseg-wrap {
+  /* optimize-16 (U5 item 52): a real, compact row on the canvas's own 34px
+   * left guide — no longer a spacer beside a viewport-fixed capsule. */
+  flex: none;
+  display: flex;
+  padding: var(--space-2) 34px 0;
+}
+
+/* The capsule sits in normal flow now. The descendant-plus-child selector
+ * (0,3,0) outranks 96-glass.css's bare `.lg { position: relative }` anyway;
+ * it is restated so nothing reads this as the old fixed home. */
+.expl-chassis .xseg-wrap > .xcap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* MATERIAL — owner ruling 2026-08-20 item 10 ("segmented sub-navs are nav
+   elements and carry the liquid-glass material; unify them so nav reads as
+   one system"), UNCHANGED by either amendment above: the rail is still
+   navigation and the fill/border are still supplied by the CONTROL PLANE
+   group in 96-glass.css via the shared `.xcap`/`.lg`/`.lg--chrome`/
+   `data-glass` markup (question-bar.js — unedited by this pass), the same md
+   chrome tier the topbar pills and the Settings rail already carry. The
+   RADIUS deliberately stays `--radius-round`: on a slim, tall column this
+   reads as a rounded (stadium-shaped) card rather than a wide pill — the
+   same token, the same "no 16px card corner" intent, a different aspect
+   ratio. */
+.expl-chassis .xseg {
+  position: relative;
+  display: grid;
+  /* optimize-16 (U5 item 52): the four seats lay out left-to-right again. */
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-radius: var(--r-pill);
+  padding: 3px;
+  isolation: isolate;
+}
+
+.expl-chassis .xseg-tab {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* ICON-ONLY (amendment (a) above) — a fixed 32px square instead of 10.6a's
+   * auto-sized icon+label column. 32px is not a fresh measure: it is
+   * `.icon-btn`'s own established icon-only hit target (00-base.css), reused
+   * rather than inventing a new size for this one rail. */
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.expl-chassis .xseg-ic { flex: none; }
+
+/* U6.6 · THE SELECTED INK CONVERGES, because the fill under it did.
+ * This pair was `--accent-ink` on a full-strength `--accent` pill — the "solid"
+ * of the owner's two screenshot styles. The 2026-08-23 convergence puts all
+ * four segmented sub-navs on ONE selected treatment, the tinted opaque plate
+ * U6.2 already gave Music's and Content's (see `.xseg-pill`'s fill below), and
+ * `--accent-ink` is derived against the FULL accent — it is not the measured
+ * pair over a 14% tint of it. `--text` is the ink the two `.xtabs` families'
+ * selected labels already take, and 96-glass.css's own note on why it is
+ * `--text` rather than `--accent-tint-ink` (a mode flip can strand the inline
+ * one) applies here unchanged.
+ *
+ * IT IS ALSO WHAT MAKES THE TRAVEL SAFE. Mid-travel the fill has left the
+ * incoming segment's box, so its label stands on bare capsule for a few frames.
+ * `#tabs` needs a dedicated `[data-liquid-travel="1"]` ink rule for exactly
+ * that (02-shell-topbar.css) because its selected pair is `--sel-ink` on
+ * `--sel`. Here — and in both `.xtabs` families, whose selected ink is already
+ * `--text` — the selected ink and the hover ink are the SAME token, so there is
+ * no transient pair to correct and no such rule in this unit. */
+.expl-chassis .xseg-tab.on,
+.expl-chassis .xseg-tab.on:hover { color: var(--text); }
+.expl-chassis .xseg-tab:hover { color: var(--text); }
+
+.expl-chassis .xseg-tab:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* S9 · U2 — Compare and Report are PRESENT-and-disabled seats (§2.1: "not
+ * hidden"), the same seat idiom `.cnxb .seg button.off` already owns
+ * (20-connections.css) for a lane with nothing behind it: `aria-disabled`
+ * (never native `disabled`) keeps the seat keyboard-reachable so its `title`
+ * reason is announced, it carries no `data-action` at all (question-bar.js
+ * never emits one), so a click resolves to no handler — dead-click-proof by
+ * construction, not by a guard that could bit-rot. The dashed outline is the
+ * app's own "here, and not available" mark (`.chp.off`, 11-chips.css); an
+ * outline rather than a border keeps the tab's box and its neighbours'
+ * spacing byte-identical to an enabled seat. */
+/* S9 · U5 (live-QA 5) — THE DASHED OUTLINE IS GONE.
+ *
+ * A dashed rule inside a control's own box is this app's DROP-TARGET mark, and
+ * on a segmented row whose enabled-but-unselected seats carry no border at all
+ * the disabled seat read as the one thing you were being invited to drop
+ * something onto — the opposite of what it means. Unavailability is now said
+ * the way the rest of the app says it (`.cmp-chip.is-disabled`,
+ * `.expl-metric-row.disabled`, the picker's own capped rows): dimmed ink,
+ * reduced opacity, `cursor: default`, and NO added geometry — so the seat
+ * keeps a box identical to its neighbours' and simply recedes.
+ *
+ * The REASON is unaffected and still carried: `renderSegments` puts it in a
+ * `.sr-only` node the seat's `aria-describedby` points at, plus a `title` for
+ * a pointer hover. Dimming is the visual half of a statement whose text half
+ * was never in the outline. */
+.expl-chassis .xseg-tab.off,
+.expl-chassis .xseg-tab.off:hover {
+  color: var(--text-3);
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* The sliding pill. `movePill()` measured offsetWidth/offsetLeft and wrote a
+ * px transform; the port drives it from `data-seg-index` on the container, so
+ * the same motion runs with no DOM read (D-U50-1). The 1fr grid rows are what
+ * make a 100%-of-one-row translate exact.
+ *
+ * S9 · U2 — FOUR SEATS. The fallback divisor is 4 (Investigations · Compare ·
+ * Audience · Report, families.js's `SEGMENTS`), matching `data-seg-count="4"`
+ * the render emits. The pill can only ever sit under an ENABLED seat
+ * (question-bar.js's `a-seg` dispatch refuses a disabled target), but its
+ * geometry still has to divide the rail into the same four rows every tab
+ * occupies, disabled or not — a 2-row pill under a 4-tab rail would drift.
+ *
+ * 10.6a — the FIXED inset moved from the vertical pair (`top`/`bottom`) to the
+ * horizontal one (`left`/`right`): the rail's WIDTH is now the small, fixed
+ * dimension a slim icon rail keeps constant, and its HEIGHT is what the
+ * four-way division and the travel operate on. */
+.expl-chassis .xseg-pill {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 4);
+  /* U6.6 · THE FILL CONVERGES on the ONE selected treatment (owner directive
+   * 2026-08-23) — the same opaque tint the two `.xtabs` families' selected
+   * segments carry, mixed into the control plane's own rung. It was
+   * `var(--accent)` at full strength, which was the loudest of the two
+   * vocabularies the screenshots showed. §2's Finder/Safari rule is why the
+   * tint is mixed to opacity rather than layered as an alpha: this pill now
+   * sits on a translucent capsule, and a translucent fill on it would be two
+   * veils over one backdrop. The ring and the contact term that go with the
+   * treatment are 96-glass.css's, beside U6.2's own. */
+  background: color-mix(in oklab, var(--accent) 14%, var(--plane-control));
+  border-radius: var(--r-pill);
+  /* The shared liquid engine owns every transform frame. A CSS transition
+   * here would interpolate each rAF write a second time, adding lag and a
+   * visible hitch on this short four-segment hop; Music's engine consumer is
+   * intentionally transition-free for the same reason. */
+}
+
+/* THE NO-JS FALLBACK, and it is now explicitly that. Under
+ * `[data-liquid="on"]` components/liquid-indicator.js writes `transform`
+ * INLINE, which outranks this rule at every width, so the two can never both be
+ * the last word — but leaving the declarative travel standing is what keeps the
+ * selection painted in the right place when the module has not loaded (or never
+ * loads), exactly as 02-shell-topbar.css keeps `#tabs`'s pre-U6.1 selected
+ * background standing for the same reason.
+ *
+ * 10.6a — `translateY`, not `translateX`: the rail stacks its four seats
+ * top-to-bottom now, so the fallback hop travels down the column instead of
+ * across the row. Everything else about the mechanism (D-U50-1's no-DOM-read
+ * CSS-only fallback, the per-index selector shape) is unchanged. */
+.expl-chassis .xseg[data-seg-index="1"] .xseg-pill { transform: translateX(100%); }
+.expl-chassis .xseg[data-seg-index="2"] .xseg-pill { transform: translateX(200%); }
+.expl-chassis .xseg[data-seg-index="3"] .xseg-pill { transform: translateX(300%); }
+
+/* ── U6.6 · THE PILL BECOMES THE ENGINE'S INDICATOR ────────────────────────
+ * Owner directive 2026-08-23: the segmented sub-navs are navigation, they carry
+ * the liquid-glass material, and they all travel the same way. U6.2 already
+ * named `.xseg-pill` "the segment family's own liquid indicator" and gave it
+ * the same material as `.tab-liquid`; U6.6 registers it AS the indicator
+ * (screens/explore/question-bar.js passes `indicatorClass: 'xseg-pill'`), so
+ * the element, its class, its `aria-hidden` and its U6.2 sheen are all
+ * unchanged and only the writer of its transform moves.
+ *
+ * TWO GEOMETRY TERMS HAVE TO YIELD, AND ONLY TWO. The engine measures each
+ * segment's edges RELATIVE TO THE CONTAINER'S OWN LEADING EDGE and then
+ * translates the indicator by that offset from ITS own leading edge — so an
+ * indicator that is already inset by the trough's 3px lip would be drawn 3px
+ * too far along, every frame. 10.6a's `axis: 'y'` makes the LEADING edge the
+ * TOP one (components/liquid-indicator.js `edgesOf()`), so `top: 0` — not
+ * `left: 0` — hands the offset entirely to the engine; `left`/`right` stay
+ * the fixed 3px lip from the fallback above, since the engine on this axis
+ * never touches them. `height` is written inline by the engine too, but the
+ * fallback's `calc((100% - 6px) / 4)` is what paints before the first sync,
+ * so it stays. The radius, the z-index and the fill are untouched: they are
+ * the same in both modes. */
+.expl-chassis .xseg[data-liquid="on"] .xseg-pill {
+  left: 0;
+  transform-origin: 0 0;
+}
+.expl-chassis .xseg[data-liquid-travel="1"] .xseg-pill { will-change: transform; }
+
+/* ── 2 · the question bar (EXPLORE-REFINED.html:54-63) ───────────────────── */
+
+/* B254 (POLISH iter-1, DESIGN-STANDARD §3 "alignment carries meaning" + "no
+ * dead bands") — this wrap used to be a FULL-BLEED near-white slab (w=1372 at
+ * 1440, w=1932 at 2000, h=121) with an 860px capsule floating centred inside
+ * it, i.e. ~256px/side at 1440 and ~536px/side at 2000 of blank second white
+ * plate that carried nothing. The mockup has no band at all
+ * (EXPLORE-REFINED.html:55 — `#qbar{max-width:860px;margin:0 auto}` on the
+ * page field, no wrapper surface), and §1's plane law makes a second opaque
+ * plate under a control group a plane invention, not a separation device.
+ * The band is dropped: the capsule sits on the backdrop like the mockup's.
+ * Investigations is a BOUNDED-PANE chassis (see §6 below) — the canvas does
+ * not scroll under this row — so no scrim ramp is needed in its place.
+ *
+ * The horizontal padding is now the canvas's own (34px, matching `.xcanvas`
+ * below) so the question, the scope row and the ANSWER the question produces
+ * share one left edge instead of the three competing edges the finding
+ * measured (capsule x=290, canvas-inner x=105 at 1440 — 185px of drift). */
+/* Top pad --space-4 -> --space-2 as part of the item-4 headroom cut above. The
+   34px horizontal padding is load-bearing (it is what gives the question, the
+   scope row and the answer ONE left edge) and is unchanged. */
+.expl-chassis .xq-wrap {
+  background: transparent;
+  border-bottom: 0;
+  padding: var(--space-2) 34px var(--space-3);
+}
+
+/* B254 — left-aligned to the canvas edge, not centred in the page. The 860px
+ * measure is kept: the question is PROSE (§3 "text measures stay readable"),
+ * unlike the data planes below it. */
+.expl-chassis .xq-bar {
+  position: relative;
+  max-width: 860px;
+  margin: 0;
+}
+
+/* The whole field is the menu's click target (EXPLORE-REFINED.html:412's
+ * `#qfield[data-action="toggle-menu"]`), so it carries the pointer — the word
+ * chips, the ⓘ and the caret inside it are their own controls and set their
+ * own cursor. */
+.expl-chassis .xq-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 13px 18px;
+  background: var(--sf-raised);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.expl-chassis .xq-field:hover { border-color: var(--rule-strong); }
+
+.expl-chassis .xq-bar.open .xq-field {
+  border-color: var(--text);
+  box-shadow: var(--elev-2);
+}
+
+.expl-chassis .xq-spark { color: var(--accent); flex: none; }
+
+.expl-chassis .xq-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.expl-chassis .xq-caret {
+  position: relative;
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.expl-chassis .xq-caret:hover { color: var(--text); }
+.expl-chassis .xq-bar.open .xq-caret { transform: rotate(180deg); }
+
+.expl-chassis .xq-caret:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* POLISH ITER-1 · lane L15 (B265): dom-sweep measured this trigger at 17x23px
+ * — under the 24x24 hit-target floor on both Investigations and the ~50
+ * instances on cross-platform. Invisible padded hit box, painted glyph and
+ * its existing 4px/6px padding unchanged (see 00-base.css's L15 block for the
+ * same pattern applied to the shared component classes). */
+.expl-chassis .xq-caret::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
+/* The editable word is U-12's `.chp--word`; the slot groups the word with its
+ * own caret so a wrapped sentence never breaks between them. It is NOT the
+ * popover's anchor — `#chippop` is a sibling of the field in the artifact
+ * (:415-416) and is one here too, so a click on a disabled option row cannot
+ * bubble into the field's `toggle-menu`. */
+.expl-chassis .xq-slot { display: inline-block; }
+
+.expl-chassis .xq-dim { color: var(--accent-text); }
+
+.expl-chassis .xq-word-absent {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0 3px;
+}
+
+/* ── 3 · the chip popover (EXPLORE-REFINED.html:67-75) ───────────────────── */
+
+/* Anchored to `.xq-bar` (the artifact's `#qbar`), 7px below the field —
+ * `chipPop()`'s own `top = r.bottom - bar.top + 7`. Its `left` is the chip's
+ * measured x; a string renderer cannot measure, so the popover opens at the
+ * field's left edge (D-U50-1). */
+.expl-chassis .xq-chippop {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 7px);
+  left: 0;
+  min-width: 190px;
+  max-width: 320px;
+  background: var(--sf-overlay);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  box-shadow: var(--elev-3);
+  overflow: hidden;
+  padding: var(--space-1);
+}
+
+.expl-chassis .xq-chippop-list {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+}
+
+/* The one reason every row in an all-disabled list shares (§4 D-07), stated
+ * once with its own ⓘ instead of left to be inferred from N identical notes. */
+.expl-chassis .xq-popfoot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  padding: 6px 9px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+
+/* ── 4 · the family menu (EXPLORE-REFINED.html:76-88) ────────────────────── */
+
+/* S9 · U2 — GLASS. `background`/`border`/`box-shadow` used to be stated here
+ * directly; they are now supplied by the `.lg lg--overlay` material
+ * question-bar.js adds to this element (the same Z3 popover tier every other
+ * dropdown/menu in the app carries — 96-glass.css's `.pop`/`.lg--overlay`
+ * block), so this rule is GEOMETRY ONLY, exactly the ownership split `.pop`'s
+ * own header comment there draws ("position, z-index, min-width, padding...
+ * belongs to U-10/U-11; this file sets no geometry"). The `data-glass="off"`
+ * fallback (Reduce Transparency, or the material slider at its floor) still
+ * paints an opaque `--sf-overlay` plate and a `--rule` border — that mapping
+ * is 96-glass.css's `html[data-glass="off"] .lg--overlay > .lg__plate` /
+ * `html[data-glass="off"] .lg` rules, not restated here. */
+.expl-chassis .xq-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  border-radius: var(--r-lg);
+  --g-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.expl-chassis .xq-menu[hidden] { display: none; }
+
+/* S9 · U5 (live-QA 2) — THE ROW REGION SCROLLS; THE FOOTER STAYS.
+ *
+ * At ten families (four group headers + ten rows) the menu ran past the bottom
+ * of the viewport with no affordance, and what fell off the end was the
+ * computed "N askable questions in this build" claim — the one line in this
+ * popover whose whole purpose is to be read. Capping `.xq-menu` itself would
+ * have clipped the footer just as effectively, so the cap lives on the rows
+ * and the footer is pinned below them (the head/scroll/foot split
+ * components/dropdown.js already uses for a long option list).
+ *
+ * `.xq-menu`'s own `overflow: hidden` stays: it is what clips the glass
+ * material to the popover's radius. The scroller is nested inside
+ * `.lg__content`, so every material layer still paints behind the whole
+ * popover rather than being cut to the row region.
+ *
+ * The cap is viewport-relative with a hard ceiling so the list is always short
+ * enough to leave the footer on screen, and never so tall on a big display
+ * that the menu becomes the page. `overscroll-behavior` keeps a flick at the
+ * end of the list from scrolling the canvas behind it. */
+.expl-chassis .xq-mscroll {
+  max-height: min(46vh, 26rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* THE DOMAIN GROUP HEADER (§2.7's "mono group headers"). Same mono/kicker
+ * vocabulary the popover foot beside it already uses (`.xq-popfoot`, above)
+ * — the family menu's own house voice, not a borrowed one. Sits directly on
+ * `.lg__content` (the glass mount's content layer), so it paints above every
+ * material layer like the rows beside it.
+ *
+ * OWNER RULING 10.6f (2026-08-27) — "Section headings need to be more
+ * defined and use a different color to be more apparent when it's a heading
+ * vs just one of the options." (Screenshot: the family menu's SOCIAL group
+ * header nearly identical to option rows.) The header used to be DIMMER than
+ * the thing it introduces: `--text-3` here vs `.xq-k` (a ROW's own mono
+ * kicker, e.g. a platform label inside an option) at `--text-2` and .14em
+ * tracking — a heading that recedes below its own content reads as "one more
+ * line of row text", not a section break.
+ *
+ * Now an accent-tinted mono label (the app's own "muted-accent eyebrow ink"
+ * idiom, `.ph-eyebrow` in 00-base.css/05-signal.css) at 600 weight, tightened
+ * tracking (pulled further from `.xq-k`'s wide .14em rather than toward it —
+ * the two diverge in BOTH color and rhythm now, not by a half-step in only
+ * one), and a wider top inset for non-first groups so a header visibly
+ * CLEARS the previous group's last row instead of sitting flush under it.
+ *
+ * --accent-text-small, not --accent-text or a hand-mixed accent/text blend:
+ * it is the family's own <=11.5px small-text solve (theme.js RES-A, target
+ * 7:1, re-solved live per theme/org accent) rather than the >=12px solve or
+ * an unverified literal. MEASURED against the NOW-OPAQUE overlay plate this
+ * menu sits on (10.6e, done together per that ruling's own instruction) at
+ * the default accent: 8.83:1 light, 6.03:1 dark — both clear WCAG AA 4.5:1
+ * with real headroom (dark falls just under the 7:1 small-text TARGET, same
+ * as `.sn-group`'s own `--text-3` choice elsewhere in the app, but with far
+ * more margin than that value had here). The PRIOR `--text-3` choice,
+ * measured the same way against this same now-opaque plate, is only 3.81:1
+ * in dark — an AA FAILURE the color swap fixes as a side effect, not only a
+ * distinctiveness win. (`.xq-state`/`.xq-mfoot` also read `--text-3` against
+ * this plate and share that same dark-mode number; out of this ruling's
+ * named scope — group headings only — so flagged separately rather than
+ * folded in here.) */
+.expl-chassis .xq-mgrp {
+  /* --space-4 (16px) rather than the rows' own literal 18px horizontal pad
+   * (`.xq-opt`, above) — Design Law 16's raw-px spacing ratchet may only
+   * decrease, so a NEW declaration takes the token scale rather than typing
+   * a number, even at the cost of the header sitting 2px inside the row
+   * text's left edge; a mono kicker label reads as its own register, not a
+   * continuation of the row text it groups, so the two are not expected to
+   * align hairline-exact. */
+  padding: var(--space-3) var(--space-4) var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--accent-text-small);
+}
+/* The first group in the menu sits directly under the popover's own inner
+ * padding, not under a previous group's rows — it needs the SMALLER inset,
+ * not the wider "clearing" one every later header takes to separate itself
+ * from the group above it. */
+.expl-chassis .xq-mgrp:first-child { padding-top: var(--space-2); }
+
+.expl-chassis .xq-opt {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--space-3);
+  padding: var(--space-3) 18px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--rule-faint);
+  background: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.expl-chassis .xq-opt:last-of-type { border-bottom: 0; }
+.expl-chassis .xq-opt:hover { background: var(--sf-raised-2); }
+.expl-chassis .xq-opt.on { background: var(--accent-sf); }
+.expl-chassis .xq-opt.on .xq-q { color: var(--accent-tint-ink); }
+
+.expl-chassis .xq-opt:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: calc(var(--focus-off) * -1);
+}
+
+.expl-chassis .xq-k {
+  grid-column: 1;
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--text-2);
+}
+
+ /* D-U50-3: the artifact sets var(--disp) on BOTH the live sentence and the
+  * menu row's echo of it. The standing one-Fraunces-anchor-per-screen law
+  * (v5-design-gate test 6) allows exactly one, and the anchor belongs on the
+  * LIVE question — the menu row is a preview of it, not a second claim. */
+.expl-chassis .xq-q {
+  grid-column: 1;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-num);
+  color: var(--text);
+}
+
+.expl-chassis .xq-s {
+  grid-column: 1;
+  font-size: var(--fs-label);
+  color: var(--text-2);
+}
+
+/* 10.6e FOLLOW-UP (2026-08-27, same wave) — this row's state word used to
+ * read `--text-3` directly on the popover's own plate. `--text-3` was
+ * already a near-miss there (a partially-translucent plate let it vary with
+ * whatever backdrop showed through); 10.6e's fix above makes that plate
+ * deterministically opaque, and MEASURED against the fixed dark
+ * `--sf-overlay` ground that produces, `--text-3` reads 3.81:1 — below WCAG
+ * AA 4.5:1. `--text-2` reads 5.60:1 dark / 8.45:1 light against the same
+ * ground — moved here, not to the group-header's `--accent-text-small`
+ * (below): a status word is not a heading and does not want the accent
+ * tone. `.pend`'s `--warn-ink` was independently re-measured (7.76 dark /
+ * 7.18 light against --sf-overlay) and already clears AA with margin —
+ * unchanged. */
+.expl-chassis .xq-state {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.expl-chassis .xq-state.pend { color: var(--warn-ink); }
+
+/* 10.6e FOLLOW-UP — same swap, same reason. This row sits on its OWN opaque
+ * `--sf-raised-2` background (not the popover plate directly), and even
+ * there `--text-3` measured 4.46:1 in dark — under the 4.5:1 AA floor by a
+ * hair. `--text-2` measures 6.54:1 on this same background. */
+.expl-chassis .xq-mfoot {
+  padding: 9px 18px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-2);
+  background: var(--sf-raised-2);
+}
+
+.expl-chassis .xq-mfoot b { color: var(--text-2); font-weight: 500; }
+
+/* ── 5 · the scope row (EXPLORE-REFINED.html:89-93) ──────────────────────── */
+
+/* B254 — the scope row shares the question capsule's left edge (and therefore
+ * the canvas's); it is no longer centred independently of the answer. */
+.expl-chassis .xscopes {
+  max-width: 860px;
+  margin: var(--space-2) 0 0;
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.expl-chassis .xscope {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-body);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: 4px 13px;
+  color: var(--text-2);
+  background: var(--sf-raised);
+}
+
+.expl-chassis .xscope b { color: var(--text); font-weight: 600; }
+
+.expl-chassis .xscope-av {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--fs-kicker);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.expl-chassis .xscope-logos { display: flex; gap: 3px; align-items: center; }
+
+/* ── 6 · canvas + evidence rail (EXPLORE-REFINED.html:96-101) ────────────── */
+
+/* OSB-4 — owner send-back: "Explore tab is poorly sized to the full size of
+ * the screen" (large dead side margins on a ~2000px window).
+ *
+ * ROOT CAUSE: `view.js` wraps the whole chassis in the shared `.page` class
+ * (05-signal.css: `max-width:1360px; margin:0 auto`) — the app-wide cap
+ * every single-column screen uses. EXPLORE-REFINED.html's own `#page`
+ * (:96, the contract this chassis is a verbatim transplant of) carries NO
+ * such cap — it is a FLUID `grid-template-columns:minmax(0,1fr) 340px`
+ * that fills the true content edge, and the mockup does its own width
+ * discipline one level DOWN: `#canvas .inner{max-width:880px}` (ported as
+ * `.xcanvas-inner` below) for Investigations' reading column, and
+ * `#audience .inner{max-width:920px}` (ported as `.xa-inner`,
+ * 22-explore-aud.css) for Audience's. Both inner caps are already correct
+ * and already narrower than 1360px, so they are the ONLY clamp the
+ * contract draws — the outer 1360px was an extra cap the transplant
+ * picked up for free by reusing `.page`'s outer wrapper class, and it is
+ * what stacked a second, uncalled-for gutter outside the evidence rail
+ * (Investigations) and did nothing but sit inertly outside the 920px
+ * column (Audience — verified: removing it does not move that column,
+ * since 920 < 1360's own inner width at every viewport this app runs at).
+ *
+ * FIX: un-cap the chassis itself so wide windows use the width the
+ * contract intends — the evidence rail pins to the real content edge and
+ * the two inner measures above keep reading columns comfortable
+ * regardless of viewport. Scoped to `.expl-chassis` only; every other
+ * screen keeps the shared `.page` cap untouched — Content/Music/
+ * Connections/Data/Admin all measure the identical 1360px-of-1920px cap
+ * live and are NOT touched by this unit (out of the writable-file list;
+ * reported to the orchestrator as OSB-4's sweep finding, not fixed here). */
+.page.expl-chassis {
+  max-width: none;
+}
+
+/* W6-EXIT item 2 — THE 5PX CAPSULE OFFSET. `.content` (00-base.css) is
+ * `overflow-y:auto` with no scrollbar-gutter, so whenever its content
+ * overflows (Explore's Audience segment is a normal single-scroll page) the
+ * classic scrollbar eats ~10px off the RIGHT only: clientWidth measured 1430
+ * against Music's 1440, and everything `justify-content:center` inside —
+ * `.xseg-wrap`'s segmented capsule first among them — sits 5px left of the
+ * true viewport centre Music's capsule holds (Music escapes because its
+ * chassis clips the shell scroller outright, 20-music.css:713).
+ *
+ * Music's clip model is NOT honest here: Investigations is a bounded-pane
+ * chassis, but Audience genuinely scrolls in `.content` and needs the real
+ * scroller. So the fix is the symmetric gutter, scoped to the Explore-hosting
+ * scroller only: `stable both-edges` reserves the scrollbar's width on BOTH
+ * edges whether or not the bar is drawn, so the content box is centred in the
+ * viewport on both segments and in both overflow states — the capsule lands
+ * on the same centre line as Music's, and it no longer shifts when switching
+ * Audience <-> Investigations. Scoped by the same `:has` this chassis already
+ * uses for its `.view-wrap` sizing, so no other route's scroller (or centred
+ * content) moves. */
+.content:has(.page.expl-chassis) {
+  scrollbar-gutter: stable both-edges;
+}
+
+.expl-chassis .xpage {
+  display: grid;
+  /* F-16: shared workbench rail measure — 08-workbench.css. */
+  grid-template-columns: minmax(0, 1fr) var(--wb-rail-w);
+  gap: var(--wb-gutter);
+}
+/* WIDE-WIDTH PANE BUDGET — owner ruling 2026-08-20 item 8. The rail is pinned
+   at the 340px measure it was given for a 1360px page, so every pixel a wide
+   window adds lands entirely in the main column. Past 1600px it takes a share
+   of the surplus instead. Below 1600px nothing changes; the narrowing
+   breakpoints further down still win by source order. The full audit note is
+   in 20-music.css, where the product's one real inter-panel gutter lives. */
+@media (min-width: 1600px) {
+  .expl-chassis .xpage { grid-template-columns: minmax(0, 1fr) var(--wb-rail-w-wide); }
+}
+
+/* B255 (§3 "nothing critical at the window bottom edge") — this pane is a
+ * NESTED scroller inside a fixed-height chassis, and its bottom was a hard
+ * guillotine: measured at 1440x900 the canvas bottom sits at 852px and the
+ * ranked-list footnote straddles it (top 845 / bottom 860), sliced through its
+ * x-height by an edge the frame gives no hint of. Per-family internal overflow
+ * measured +46px (growth/outliers), +410px (timing), +4759px (cross-platform).
+ *
+ * The fix is the shell's own D8 ramp, expressed as a MASK rather than a scrim:
+ * this pane has no background of its own (the animated backdrop shows through
+ * it), so a solid-colour gradient overlay would paint a band that does not
+ * match the field behind it. A mask fades the pane's own paint to the backdrop
+ * instead, at every scroll offset, and — because it is applied to the SCROLL
+ * PORT, not the content — it never travels with the rows.
+ *
+ * The bottom padding is a full ramp + line-height, so at maximum scroll the
+ * fade covers padding only and the last real row lands fully opaque. Popovers
+ * are portalled to document.body (components/popover.js:149), so the mask
+ * cannot clip an open ⓘ. */
+.expl-chassis .xcanvas {
+  /* Top 26px -> 14px, the third of the item-4 headroom cuts. The 70px bottom is
+     the mask ramp plus a line-height and must NOT be trimmed with it: it is
+     what keeps the last real row fully opaque at maximum scroll. */
+  padding: 14px 34px 70px;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-mask-image: linear-gradient(to bottom, currentColor 0, currentColor calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to bottom, currentColor 0, currentColor calc(100% - 34px), transparent 100%);
+}
+
+/* B252 (§3 "width discipline — no orphan max-width caps; wide windows get more
+ * content, not more margin"). The 880px cap left a 356px void between the
+ * answer's right edge and the evidence rail at 2000px while the two densest
+ * objects on the screen (the 18-series chart, the 56-row cross-platform list)
+ * were starved. The data plane is now fluid to a 1500px working width and
+ * LEFT-ALIGNED (B254: it shares the question capsule's edge instead of being
+ * re-centred inside its own column). Prose keeps its own ~72ch measure one
+ * level down — `.xf-headline` / `.xf-subline`, 22-explore-fam.css. */
+.expl-chassis .xcanvas-inner {
+  width: min(100%, 1500px);
+  margin: 0;
+}
+
+/* B253 (§7 "empty states are designed, honest and compact — never a full-size
+ * blank field"; §9 gradient-tinted empty-state heroes).
+ *
+ * geography's typed-absence answer measured 76px of content inside a 562px
+ * canvas — 486px of void beside a rail that was full to y=850, so the eye
+ * landed on the SECONDARY plane. A typed absence IS the family's answer
+ * (families/geo.js `emptyState()`), so it gets the designed compact card the
+ * answered states' first object gets, optically settled in the canvas rather
+ * than stranded at the top of a tall void. Selector: an inner whose LAST child
+ * is the subline — i.e. nothing was drawn after the answer sentence. Nothing
+ * here changes a word of the typed reason, which stays visible (§10, never
+ * title-only).
+ *
+ * The card is centred on the CROSS axis only. It stays LEFT-ALIGNED on the
+ * inline axis because B254 is the stronger constraint: the question capsule
+ * and the answer it produces must share one left edge, and horizontal
+ * centring re-broke that on geography alone (capsule x=68 vs card x=290 at
+ * 1440, x=570 at 2000). Vertical settling delivers B253's void reduction
+ * without costing B254 its alignment. */
+.expl-chassis .xcanvas:has(> .xcanvas-inner > .xf-subline:last-child) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.expl-chassis .xcanvas-inner:has(> .xf-subline:last-child) {
+  width: min(100%, 520px);
+  margin: 0;
+  padding: var(--space-7);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  /* `--accent-sf` (not a color-mix over `--accent`): the accent engine writes
+   * this token per MODE, so the hero's tint follows the owner's accent AND the
+   * dark ladder without this partial guessing an interpolation. A raw oklch
+   * mix of a purple accent into a warm near-white took the short hue path and
+   * landed on peach — the token is the accent's own surface value. */
+  background: linear-gradient(158deg, var(--accent-sf) 0%, var(--sf-raised) 64%);
+}
+
+.expl-chassis .xcanvas-inner:has(> .xf-subline:last-child) > .xf-subline {
+  margin-bottom: 0;
+}
+
+/* B255 — the rail is the same nested-scroller shape (measured overflow 555px
+ * on outliers, 421px cross-platform, 319px timing) and gets the same ramp. It
+ * DOES paint its own surface, so the mask fades that surface out; the ramp is
+ * shorter because the rail's rows are shorter. */
+.expl-chassis .xrail {
+  border-left: 1px solid var(--rule);
+  background: var(--sf-raised);
+  /* Top 18 -> 12 and sides 20 -> 18 (owner ruling 2026-08-20 item 5). The 60px
+     bottom is the mask ramp's own clearance and stays: trimming it would fade
+     the last exclusion row. */
+  padding: 12px 18px 60px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  -webkit-mask-image: linear-gradient(to bottom, currentColor 0, currentColor calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to bottom, currentColor 0, currentColor calc(100% - 28px), transparent 100%);
+}
+
+/* Audience's top pad tracks `.xcanvas`'s — both are cut by item 4. */
+.expl-chassis .xaud { padding: 14px 34px 70px; }
+
+/* A225 — THE BOUNDED-PANE CHASSIS (owner defect, same shape 20-music.css's
+ * D7 fix and 20-content.css's `.ctnt-chassis` already document in this tree).
+ *
+ * CONTRACT: EXPLORE-REFINED.html:96-101 — `#page` is a FIXED-HEIGHT two-
+ * column grid (`height:calc(100vh - 133px)`) with `#canvas`/`#rightpane`
+ * EACH `overflow-y:auto; overscroll-behavior:contain`, and `#qwrap`/`#xtabs`
+ * pinned above the panes. `.xcanvas`/`.xrail` already carried those two
+ * overflow declarations (above) — they were DEAD, because `.xpage`'s
+ * `align-items:start` let both panes grow to their own content height on an
+ * unconstrained ancestor, so the shared `main#main-content` scroller (the
+ * app's single real scroller) swallowed the whole page instead: the question
+ * bar, the segment tabs and the evidence rail's "Evidence · sources" head all
+ * scrolled out of view together with the canvas, and the rail never got its
+ * own independent scroll.
+ *
+ * The same four-deep chain 20-music.css's D7 comment documents — every link
+ * needs BOTH a resolved height and `min-height:0`, or `overflow` on the leaf
+ * is inert:
+ *
+ *     main.content (flex:1, overflow-y:auto)   ← already bounded by the shell
+ *       └ .view-wrap                            ← height:100% (rule below)
+ *           └ .page.expl-chassis                 ← height:100%, grid rows
+ *               └ .xpage                          ← min-height:0, overflow:hidden
+ *                   └ .xcanvas / .xrail            ← min-height:0 + overflow (above)
+ *
+ * Scoped to `[data-explore-seg="investigations"]` — the Audience segment
+ * (`.xaud`) is a normal single-scroll page (no two-pane grid to bound) and
+ * keeps the shared-scroller shape every other screen has; only Investigations
+ * needs the fixed-height frame. `:has(> .page.expl-chassis)` scopes the
+ * `.view-wrap` sizing so no other route's `.view-wrap` changes.
+ *
+ * 10.6a — the bounded-height treatment now lands on `.expl-main`, not on
+ * `.expl-chassis` itself: the chassis is a ROW (rail + main, §1 above) at
+ * every width, and `auto auto minmax(0, 1fr)`'s THREE rows were the old
+ * vertical stack (segments / question chrome / xpage) — with the rail no
+ * longer one of those rows, `.expl-main` keeps the remaining two:
+ * question chrome, then `.xpage`. `.expl-chassis` itself keeps `height:100%`
+ * so the flex row's `align-items:stretch` hands `.expl-main` a real number
+ * rather than shrink-to-content — the rail (§1) no longer reads this height
+ * at all now that its visible capsule is `position: fixed`, but `.expl-main`
+ * still needs it for the two-row grid immediately below. */
+/* 2026-09-24 optimize-16 Scroll K — ONE SCROLL PLANE (owner 1.6 plan).
+ * The bounded-pane chain above is RETIRED for Ask (investigations) and
+ * Reports: `main.content` is the one plane on both, and the Ask seat's
+ * `.xask-scroll` no longer scrolls inside it. The `.view-wrap` height pin
+ * stays ONLY for the Compare segment, whose bounded picker panes
+ * (22-explore-cmp.css) still depend on it. */
+.view-wrap:has(> .route-workbench__content > .page.expl-chassis[data-explore-seg="compare"]) {
+  height: 100%;
+  min-height: 0;
+}
+.expl-chassis[data-explore-seg="investigations"] {
+  /* optimize-16 (U5 item 52): two rows — the compact seat row, then the body.
+   * Scroll K: both rows size to content; the chassis grows with the page. */
+  display: grid;
+  grid-template-rows: auto auto;
+}
+.expl-chassis[data-explore-seg="investigations"] .expl-main {
+  display: grid;
+  grid-template-rows: auto auto;
+}
+.expl-chassis[data-explore-seg="investigations"] .xpage {
+  min-height: 0;
+  overflow: visible;
+  align-items: start;
+}
+.expl-chassis[data-explore-seg="investigations"] .xcanvas,
+.expl-chassis[data-explore-seg="investigations"] .xrail {
+  overflow-y: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* The artifact measures the two panes against the viewport (`fitPage()`); the
+ * port's panes live inside the shell's own scroller, so the grid collapses to
+ * one column below the artifact's own 1100px breakpoint instead. Below that
+ * breakpoint the bounded-pane chassis also stands down (matching
+ * `.mus-chassis`/`.ctnt-chassis`'s own `data-panes` breakpoint posture) —
+ * every pane hands back to the document scroller rather than clipping
+ * content inside a now-too-narrow fixed-height column. */
+@media (max-width: 1100px) {
+  .expl-chassis .xpage { grid-template-columns: minmax(0, 1fr); }
+  .expl-chassis .xrail { border-left: 0; border-top: 1px solid var(--rule); }
+  .expl-chassis[data-explore-seg="investigations"] {
+    height: auto;
+  }
+  /* 10.6a — the rail is NOT the thing this breakpoint stands down. Owner
+   * ruling 10.6a picked the rail variant over the shared-horizontal-line one
+   * deliberately; a narrow window collapses the CANVAS+RAIL two-pane grid
+   * back to one column below, exactly as it always has, but the segment rail
+   * stays a vertical rail at every width. The 2026-08-27 "one fixed home"
+   * amendment (§1) already made the rail's own geometry unconditional on
+   * `[data-explore-seg]` and on `.expl-main`'s resolved height, so there is
+   * nothing left for THIS breakpoint to swap on the rail — the override this
+   * comment used to describe (a stretch/centred -> sticky/intrinsic flip) no
+   * longer exists anywhere for it to fall back FROM. */
+  .expl-chassis[data-explore-seg="investigations"] .expl-main {
+    display: block;
+    height: auto;
+  }
+  .expl-chassis[data-explore-seg="investigations"] .xpage {
+    overflow: visible;
+  }
+  .expl-chassis[data-explore-seg="investigations"] .xcanvas,
+  .expl-chassis[data-explore-seg="investigations"] .xrail {
+    overflow-y: visible;
+  }
+  /* B255 — the bottom ramp is a SCROLL-PORT affordance. Below the breakpoint
+   * both panes hand back to the document scroller and are as tall as their own
+   * content, so the same mask would fade the last real line of a pane that
+   * isn't clipping anything. It stands down with the bounded-pane chassis. */
+  .expl-chassis .xcanvas,
+  .expl-chassis .xrail {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+
+/* ── 7 · ASK (U17, optimize-16 2026-09-24) ──────────────────────────────────
+ *
+ * The Investigations seat became ASK: a question-first landing (free text,
+ * suggestions, Browse, saved) and an answer frame around each family body.
+ * Two rows inside the bounded chassis (§6's A225 chain): `.xask-top` never
+ * scrolls, so the question bar's menu and chip popovers overflow over the
+ * content beneath without being clipped; `.xask-scroll` is the one scroller
+ * (classified via its data-scroll-preserve emission, ask-view.js). Tokens only
+ * — no raw hex, no raw radii, and no new Fraunces: `.xf-headline` stays the
+ * seat's one display anchor. */
+.expl-chassis[data-explore-seg="investigations"] .xask {
+  display: grid;
+  grid-template-rows: auto auto;
+  min-height: 0;
+}
+
+.expl-chassis .xask-top {
+  position: relative;
+  z-index: 2;
+  padding: var(--space-3) var(--space-7) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 1100px;
+}
+
+.expl-chassis .xask-scroll {
+  /* Scroll K (2026-09-24): named for what it was — it no longer scrolls; the
+   * landing and the answer frame flow into `main.content`, the one plane. */
+  min-height: 0;
+  padding: var(--space-2) var(--space-7) var(--space-8);
+}
+
+.expl-chassis .xask-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 1100px;
+}
+
+/* The answer frame's question bar sits inside `.xask-top`, which already
+ * carries the seat's gutter — the chassis `.xq-wrap` gutter would double it. */
+.expl-chassis .xask-top .xq-wrap { padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* the free-text field */
+.expl-chassis .xask-hero { display: flex; flex-direction: column; gap: var(--space-2); }
+.expl-chassis .xask-title {
+  font-size: var(--fs-title);
+  font-weight: 600;
+  color: var(--text);
+}
+.expl-chassis .xask-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--sf-raised);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.expl-chassis .xask-field:focus-within { border-color: var(--interact); box-shadow: var(--elev-2); }
+/* A11y H (2026-09-24 optimize-16): the input is outline:0, and a 1px border
+   tint alone is too faint a focus cue — keyboard focus gets the standard ring
+   on the field. */
+.expl-chassis .xask-field:has(.xask-input:focus-visible) { outline: 2px solid var(--interact); outline-offset: var(--focus-ring-offset); }
+.expl-chassis .xask-spark { color: var(--accent); flex: none; }
+.expl-chassis .xask-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-heading);
+  padding: var(--space-1) 0;
+}
+.expl-chassis .xask-input::placeholder { color: var(--text-3); }
+.expl-chassis .xask-hint { margin: 0; font-size: var(--fs-meta); color: var(--text-3); }
+
+/* shared buttons */
+.expl-chassis .xask-go,
+.expl-chassis .xask-primary {
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.expl-chassis .xask-go:hover,
+.expl-chassis .xask-primary:hover { background: var(--accent-hover); }
+.expl-chassis .xask-primary[disabled] { opacity: 0.5; cursor: not-allowed; }
+.expl-chassis .xask-link {
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: var(--fs-label);
+  cursor: pointer;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--r-sm);
+}
+.expl-chassis .xask-link:hover { background: var(--accent-tint); color: var(--accent-tint-ink); }
+.expl-chassis :is(.xask-go, .xask-primary, .xask-link, .xask-card, .xask-bq, .xask-chip,
+  .xask-back, .xask-save, .xask-pick, .xask-tok-x, .xc-starter):focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* the read-back card */
+.expl-chassis .xask-interp {
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r-md);
+  background: var(--accent-sf);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.expl-chassis .xask-interp--miss { border-color: var(--rule); background: var(--sf-raised); }
+.expl-chassis .xask-interp p { margin: 0; }
+.expl-chassis .xask-interp-said { font-size: var(--fs-meta); color: var(--text-3); }
+.expl-chassis .xask-interp-lead,
+.expl-chassis .xask-interp-q,
+.expl-chassis .xask-interp-miss { font-size: var(--fs-body); color: var(--text-2); }
+.expl-chassis .xask-interp-actions { display: flex; gap: var(--space-2); align-items: center; }
+.expl-chassis .xask-understood { font-size: var(--fs-meta); color: var(--text-3); }
+.expl-chassis .xask-tok {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+  color: var(--text-2);
+  padding: 0 var(--space-2);
+  font-size: var(--fs-meta);
+}
+.expl-chassis .xask-tok--focus { background: var(--accent-tint); color: var(--accent-tint-ink); }
+.expl-chassis .xask-tok-x {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  padding: var(--space-1);
+  display: inline-flex;
+  border-radius: var(--r-pill);
+}
+.expl-chassis .xask-note { margin: 0; font-size: var(--fs-label); color: var(--text-2); line-height: 1.5; }
+.expl-chassis .xask-note--flag {
+  border-left: 2px solid var(--accent);
+  padding-left: var(--space-3);
+}
+
+/* sections */
+.expl-chassis .xask-sect { display: flex; flex-direction: column; gap: var(--space-3); }
+.expl-chassis .xask-h {
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.expl-chassis .xask-wait { margin: 0; font-size: var(--fs-label); color: var(--text-3); }
+
+/* suggestion cards */
+.expl-chassis .xask-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+.expl-chassis .xask-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.expl-chassis .xask-card:hover { border-color: var(--accent-border); box-shadow: var(--elev-1); }
+.expl-chassis .xask-card-k { font-size: var(--fs-meta); color: var(--text-3); }
+.expl-chassis .xask-card-q { font-size: var(--fs-heading); font-weight: 600; line-height: 1.3; }
+.expl-chassis .xask-card-t { font-size: var(--fs-label); color: var(--accent-text); }
+
+/* browse */
+.expl-chassis .xask-browse {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4) var(--space-6);
+}
+.expl-chassis .xask-bh { margin: 0 0 var(--space-1); font-size: var(--fs-meta); color: var(--text-3); font-weight: 600; }
+.expl-chassis .xask-blist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.expl-chassis .xask-bq {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-body);
+  color: var(--text);
+  text-align: left;
+  padding: var(--space-1) 0;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+}
+.expl-chassis .xask-bq:hover { color: var(--accent-text); }
+/* 2026-09-27 optimize-16 w2c (unit 2.7): each question carries its computed
+   teaser (the family's own answer), and the answers pinned from the answer
+   sheet sit above the gallery with their pinned figures. */
+.expl-chassis .xask-bq { display: flex; flex-direction: column; gap: 2px; }
+.expl-chassis .xask-bq-t { font-size: var(--fs-meta); color: var(--text-3); line-height: 1.35; }
+.expl-chassis .xask-bq:hover .xask-bq-t { color: var(--text-2); }
+.expl-chassis .xask-pins { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); max-width: 760px; }
+.expl-chassis .xask-pin { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--sf-raised); border: 1px solid var(--rule); border-radius: var(--r-md); }
+.expl-chassis .xask-pin-open { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; border: 0; background: none; font: inherit; color: var(--text); text-align: left; padding: 0; cursor: pointer; border-radius: var(--r-sm); }
+.expl-chassis .xask-pin-q { font-size: var(--fs-body); font-weight: 600; }
+.expl-chassis .xask-pin-a { font-size: var(--fs-body); color: var(--text-2); }
+.expl-chassis .xask-pin-m { font-size: var(--fs-meta); color: var(--text-3); }
+.expl-chassis .xask-pin-moved { font-size: var(--fs-meta); color: var(--text); padding-left: var(--space-2); border-left: 2px solid var(--warn); }
+.expl-chassis .xask-pin-open:hover .xask-pin-q { color: var(--accent-text); }
+.expl-chassis .xask-saved { display: flex; flex-direction: column; max-width: 640px; }
+
+/* the answer frame */
+.expl-chassis .xask-ahead { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.expl-chassis .xask-ahead-sp { flex: 1; }
+.expl-chassis .xask-back,
+.expl-chassis .xask-save {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border: 1px solid var(--rule);
+  background: var(--sf-raised);
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-label);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.expl-chassis .xask-back:hover,
+.expl-chassis .xask-save:hover { border-color: var(--rule-strong); color: var(--text); }
+.expl-chassis .xask-saveform { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.expl-chassis .xask-saveinput { min-width: 240px; }
+
+.expl-chassis .xask-focus {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.expl-chassis .xask-focus-h { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-body); }
+.expl-chassis .xask-focus-list { margin: 0; padding-left: var(--space-4); font-size: var(--fs-label); color: var(--text-2); display: flex; flex-direction: column; gap: var(--space-1); }
+
+.expl-chassis .xask-selbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r-md);
+  background: var(--sf-overlay);
+  box-shadow: var(--elev-2);
+}
+.expl-chassis .xask-seln { font-size: var(--fs-label); font-weight: 600; color: var(--text); }
+.expl-chassis .xask-selnames {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expl-chassis .xask-next { display: flex; flex-direction: column; gap: var(--space-4); }
+.expl-chassis .xask-explain,
+.expl-chassis .xask-follow { display: flex; flex-direction: column; gap: var(--space-2); }
+.expl-chassis .xask-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.expl-chassis .xask-chip {
+  align-self: flex-start;
+  border: 1px solid var(--rule);
+  background: var(--sf-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-label);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.expl-chassis .xask-chip:hover { border-color: var(--accent-border); color: var(--accent-text); }
+
+.expl-chassis .xask-method {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+}
+.expl-chassis .xask-method-s {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  list-style: none;
+}
+.expl-chassis .xask-method-s::-webkit-details-marker { display: none; }
+.expl-chassis .xask-method-sub { color: var(--text-3); font-size: var(--fs-meta); }
+.expl-chassis .xask-rail {
+  margin-top: var(--space-3);
+  max-width: 640px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Compare-as-an-action: the row toggle (growth + outliers rows). */
+.expl-chassis .xask-pickcell { position: relative; display: block; }
+.expl-chassis .xask-pick {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-sm);
+  background: var(--sf-raised);
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.expl-chassis .xask-pickcell .xask-pick { position: absolute; top: calc(-1 * var(--space-1)); left: calc(-1 * var(--space-1)); opacity: 0; }
+.expl-chassis .xf-grow-row:hover .xask-pick,
+.expl-chassis .xask-pick:focus-visible,
+.expl-chassis .xask-pick.on { opacity: 1; }
+.expl-chassis .xask-pick.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.expl-chassis .xask-pick[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+
+/* the outliers top list (ranked evidence, compact) */
+.expl-chassis .xf-toplist { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; }
+.expl-chassis .xf-toprow {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--rule-faint);
+  font-size: var(--fs-label);
+}
+.expl-chassis .xf-toprow:last-child { border-bottom: 0; }
+.expl-chassis .xf-topcap { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.expl-chassis .xf-topmeta { color: var(--text-3); font-size: var(--fs-meta); white-space: nowrap; }
+.expl-chassis .xf-topval { color: var(--text-2); white-space: nowrap; }
+.expl-chassis .xf-topx { color: var(--accent-text); font-weight: 600; white-space: nowrap; }
+.expl-chassis .xf-topx.dn { color: var(--text-3); }
+
+@media (max-width: 1100px) {
+  .expl-chassis[data-explore-seg="investigations"] .xask { display: block; height: auto; }
+  .expl-chassis .xask-scroll { overflow-y: visible; }
+  .expl-chassis .xf-toprow { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+  .expl-chassis .xf-topmeta, .expl-chassis .xf-topval { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   2026-09-27 optimize-16 — THE QUESTIONS LIBRARY (screens/explore/questions/
+   library-view.js; owner-approved mock .sa-work/mocks/questions/).
+   L0 header · ask field · Suggested (4 answer cards) · ONE grid of four groups.
+   ══════════════════════════════════════════════════════════════════════ */
+.qlib { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-4) 0 var(--space-6); }
+.qlib-head { display: flex; flex-direction: column; gap: var(--space-1); }
+.qlib-title { margin: 0; font-family: var(--font-display, inherit); font-size: var(--fs-display, 28px); font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+.qlib-ctx { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; font-size: var(--fs-label); color: var(--text-3); }
+.qlib-artist { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text); cursor: pointer; list-style: none; }
+.qlib-artist::-webkit-details-marker { display: none; }
+.qlib-artist-menu { position: relative; }
+.qlib-ask {
+  appearance: none; display: flex; align-items: center; gap: var(--space-2); width: 100%; max-width: 720px;
+  height: 44px; padding: 0 var(--space-3); font: inherit; text-align: left; cursor: text;
+  color: var(--text-3); background: var(--sf-raised); border: 1px solid var(--rule); border-radius: var(--r-pill);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.qlib-ask:hover, .qlib-ask:focus-visible { border-color: var(--accent-border); box-shadow: var(--elev-1); }
+.qlib-ask-spark { color: var(--accent-text); flex: none; }
+.qlib-ask-ph { flex: 1; }
+.qlib-sect { display: flex; flex-direction: column; gap: var(--space-3); }
+.qlib-h { margin: 0; font-size: var(--fs-heading); font-weight: 600; color: var(--text); }
+.qlib-wait { margin: 0; font-size: var(--fs-label); color: var(--text-3); }
+.qlib-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+.qlib-card {
+  appearance: none; display: flex; flex-direction: column; gap: var(--space-2); text-align: left; font: inherit; cursor: pointer;
+  color: var(--text); background: var(--sf-raised); border: 1px solid var(--rule); border-radius: var(--r-md);
+  padding: var(--space-3) var(--space-4);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.qlib-card:hover { border-color: var(--accent-border); box-shadow: var(--elev-1); }
+.qlib-card:active { transform: scale(.99); }
+.qlib-chip { align-self: flex-start; font-size: var(--fs-meta); color: var(--accent-text); background: var(--accent-sf); border-radius: var(--r-pill); padding: 1px 8px; }
+.qlib-card-top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-2); min-height: 40px; flex-wrap: wrap; }
+.qlib-card-fig { font-size: 30px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); }
+.qlib-card-u { display: block; width: 100%; order: 3; font-size: var(--fs-meta); color: var(--text-3); }
+.qlib-card-wait, .qlib-card-none { font-size: var(--fs-label); color: var(--text-3); }
+.qlib-card-q { font-size: var(--fs-label); font-weight: 600; line-height: 1.35; }
+.qlib-card-see { display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-meta); color: var(--accent-text); }
+.qlib-mini { flex: none; color: var(--accent); fill: var(--accent); opacity: .55; }
+.qlib-mini rect.is-lead { opacity: 1; }
+.qlib-mini--line { fill: none; opacity: .9; }
+.qlib-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+@media (max-width: 1100px) { .qlib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qlib-col { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.qlib-gh { margin: 0; font-size: var(--fs-meta); font-weight: 600; letter-spacing: normal; color: var(--text-3); }
+.qlib-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.qlib-row {
+  appearance: none; width: 100%; display: flex; flex-direction: column; gap: 4px; text-align: left; font: inherit; cursor: pointer;
+  color: var(--text); background: transparent; border: 1px solid transparent; border-radius: var(--r-sm);
+  padding: var(--space-2);
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.qlib-row:hover { background: var(--sf-raised); border-color: var(--rule); }
+.qlib-row-q { font-size: var(--fs-label); line-height: 1.35; }
+.qlib-row-f { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.qlib-row-p { font-size: var(--fs-meta); color: var(--accent-text); font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qlib-dot { display: inline-block; width: 6px; height: 6px; margin-right: 6px; vertical-align: middle; border-radius: 50%; background: var(--accent); }
+.qlib-tag { display: inline-block; font-size: var(--fs-meta); color: var(--text-3); border: 1px solid var(--rule); border-radius: var(--r-pill); padding: 0 6px; margin-left: 4px; white-space: nowrap; }
+.qlib-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,231 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/report--streamsources-topalbums-toptracks-tracklisteners-trackstreams-artist-windowed-da-1a2c40dd",
+  "platform": "amazon",
+  "family": "report",
+  "role": "report",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 110,
+    "recordedAtMs": 1786935851342,
+    "recordedAt": "2026-08-17T03:04:11.342Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://reporting.artists.amazon.com/V1/web/report/-",
+    "urlTemplate": "reporting.artists.amazon.com/V1/web/report/-",
+    "pageUrl": "https://artists.amazon.com/reports/overview",
+    "postDataSummary": {
+      "bytes": 734,
+      "form": "json",
+      "shape": {
+        "artistAsin": "B0N4SQTC4G",
+        "topAlbumsQueryV2": {
+          "endTime": "2026-08-17T03:04:10.889Z",
+          "resultSize": 300,
+          "startTime": "2026-08-11T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "topTracksQueryV2": {
+          "endTime": "2026-08-17T03:04:10.889Z",
+          "resultSize": 300,
+          "startTime": "2026-08-11T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "trackStreamsQueryV2": {
+          "endTime": "2026-08-17T03:04:10.889Z",
+          "resultSize": 300,
+          "startTime": "2026-08-11T00:00:00.000Z",
+          "timeZone": "UTC",
+          "granularity": "DAY"
+        },
+        "trackListenersQueryV2": {
+          "endTime": "2026-08-17T03:04:10.889Z",
+          "resultSize": 300,
+          "startTime": "2026-08-11T00:00:00.000Z",
+          "timeZone": "UTC",
+          "granularity": "DAY"
+        },
+        "streamSourcesQueryV2": {
+          "endTime": "2026-08-17T03:04:10.889Z",
+          "resultSize": 300,
+          "startTime": "2026-08-11T00:00:00.000Z",
+          "timeZone": "UTC"
+        }
+      }
+    },
+    "postDataReconstructed": "{\"artistAsin\":\"B0N4SQTC4G\",\"topAlbumsQueryV2\":{\"endTime\":\"2026-08-17T03:04:10.889Z\",\"resultSize\":300,\"startTime\":\"2026-08-11T00:00:00.000Z\",\"timeZone\":\"UTC\"},\"topTracksQueryV2\":{\"endTime\":\"2026-08-17T03:04:10.889Z\",\"resultSize\":300,\"startTime\":\"2026-08-11T00:00:00.000Z\",\"timeZone\":\"UTC\"},\"trackStreamsQueryV2\":{\"endTime\":\"2026-08-17T03:04:10.889Z\",\"resultSize\":300,\"startTime\":\"2026-08-11T00:00:00.000Z\",\"timeZone\":\"UTC\",\"granularity\":\"DAY\"},\"trackListenersQueryV2\":{\"endTime\":\"2026-08-17T03:04:10.889Z\",\"resultSize\":300,\"startTime\":\"2026-08-11T00:00:00.000Z\",\"timeZone\":\"UTC\",\"granularity\":\"DAY\"},\"streamSourcesQueryV2\":{\"endTime\":\"2026-08-17T03:04:10.889Z\",\"resultSize\":300,\"startTime\":\"2026-08-11T00:00:00.000Z\",\"timeZone\":\"UTC\"}}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2431,
+    "serializedBytes": 1872,
+    "recorderTruncated": false
+  },
+  "variant": "streamSources+topAlbums+topTracks+trackListeners+trackStreams--artist--windowed--DAY--UTC",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "streamSourcesInfo": {
+      "streamSourcesInfoList": [
+        {
+          "percentage": 0,
+          "source": "Playlist"
+        },
+        {
+          "percentage": 74,
+          "source": "Library"
+        },
+        {
+          "percentage": 23,
+          "source": "Browse"
+        },
+        {
+          "percentage": 3,
+          "source": "Station"
+        }
+      ]
+    },
+    "topAlbumsInfo": {
+      "albumInfoList": [
+        {
+          "asin": "B0U3CAZIMJ",
+          "delta": 0,
+          "globalAsin": "B0FLUV9VQY",
+          "listeners": 0,
+          "streams": 11
+        }
+      ]
+    },
+    "topTracksInfo": {
+      "trackInfoList": [
+        {
+          "asin": "B091TKQPQS",
+          "delta": 0,
+          "globalAsin": "B091TKQPQS",
+          "listeners": 0,
+          "streams": 11
+        },
+        {
+          "asin": "B0T5LVI3M6",
+          "delta": 0,
+          "globalAsin": "B0T5LVI3M6",
+          "listeners": 0,
+          "streams": 10
+        },
+        {
+          "asin": "B0KP1DA34X",
+          "delta": 0,
+          "globalAsin": "B0KP1DA34X",
+          "listeners": 0,
+          "streams": 5
+        },
+        {
+          "asin": "B0EARRT2C6",
+          "delta": 0,
+          "globalAsin": "B0EARRT2C6",
+          "listeners": 0,
+          "streams": 4
+        },
+        {
+          "asin": "B0BHCAX0KE",
+          "delta": 0,
+          "globalAsin": "B0BHCAX0KE",
+          "listeners": 0,
+          "streams": 2
+        },
+        {
+          "asin": "T3LKM3N6RD",
+          "delta": 0,
+          "globalAsin": "B0FZH9Q210",
+          "listeners": 0,
+          "streams": 2
+        },
+        {
+          "asin": "B0DNKLRFQG",
+          "delta": 0,
+          "globalAsin": "B0DNKLRFQG",
+          "listeners": 0,
+          "streams": 1
+        },
+        {
+          "asin": "B0DNKNRCPB",
+          "delta": 0,
+          "globalAsin": "B0DNKNRCPB",
+          "listeners": 0,
+          "streams": 1
+        }
+      ]
+    },
+    "trackListenersInfo": {
+      "dataPointList": [
+        {
+          "timestamp": "2026-08-11T00:00:00.000Z",
+          "value": 3
+        },
+        {
+          "timestamp": "2026-08-12T00:00:00.000Z",
+          "value": 5
+        },
+        {
+          "timestamp": "2026-08-13T00:00:00.000Z",
+          "value": 4
+        },
+        {
+          "timestamp": "2026-08-14T00:00:00.000Z",
+          "value": 4
+        },
+        {
+          "timestamp": "2026-08-15T00:00:00.000Z",
+          "value": 5
+        },
+        {
+          "timestamp": "2026-08-16T00:00:00.000Z",
+          "value": 3
+        },
+        {
+          "timestamp": "2026-08-17T00:00:00.000Z",
+          "value": 0
+        }
+      ],
+      "delta": 0,
+      "totalCount": 14
+    },
+    "trackStreamsInfo": {
+      "dataPointList": [
+        {
+          "timestamp": "2026-08-11T00:00:00.000Z",
+          "value": 7
+        },
+        {
+          "timestamp": "2026-08-12T00:00:00.000Z",
+          "value": 9
+        },
+        {
+          "timestamp": "2026-08-13T00:00:00.000Z",
+          "value": 4
+        },
+        {
+          "timestamp": "2026-08-14T00:00:00.000Z",
+          "value": 4
+        },
+        {
+          "timestamp": "2026-08-15T00:00:00.000Z",
+          "value": 9
+        },
+        {
+          "timestamp": "2026-08-16T00:00:00.000Z",
+          "value": 3
+        },
+        {
+          "timestamp": "2026-08-17T00:00:00.000Z",
+          "value": 0
+        }
+      ],
+      "delta": 0,
+      "totalCount": 36
+    }
+  }
+}

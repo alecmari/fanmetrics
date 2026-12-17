@@ -1,0 +1,498 @@
+/* ===========================================================================
+   11-chips.css — THE CHIP SET AND THE STAMP SET.
+   Unit U-12 (overnight renderer port, W0-B).
+
+   Contract: the cross-mockup census at `a5dec7876cae1a80e.md` section 5(iii),
+   read back against the artifacts themselves —
+     TODAY-REFINED.html:1013-1025 (.cchip / .off / .lgs), :1084-1090 (.wmore),
+       :149-153 (.vchip), :424-426 (.dcat), :303-307 (.wstamp), :288 (.wsrc)
+     EXPLORE-REFINED.html:64-75 (.qchip/.car/.copt/.cnote), :279-292
+       (.wchip/.pchip/.stamp), :315-318 (.dchip), :221-223 (.tailchip)
+     CONNECTIONS-REFINED.html:233-239 (.chip tones), :356-361 (.nchip/.pipd),
+       :145 (.gstamp), :315-322 (.dverb/.dstate), :110 (.hz)
+     SETTINGS-REFINED.html:197-202 (.chip tones), :303 (.srcnote), :386 (GLYPH)
+     CONTENT-REFINED.html:111-114 and MUSIC-CATALOG-REFINED.html:175-210
+       (.lanechip / .cmchip / .stchip)
+
+   TWELVE-PLUS CLASS NAMES COLLAPSE TO ONE VOCABULARY. The canonical set is
+   `.chp*` for chips and `.stm*` for stamps. The legacy names are declared ONCE,
+   at the bottom of this file, as compatibility aliases so markup ported
+   verbatim out of a mockup still resolves. They exist here and in `chips.js` /
+   `stamp.js` and NOWHERE ELSE in the tree - that is the acceptance grep.
+
+   TWO LEGACY NAMES ARE DELIBERATELY NOT ALIASED, both because they are already
+   taken in this tree and manifest rule 2 forbids overloading a name:
+     `.chip` - six partials declare it and seven modules emit it. Aliasing it
+               would repaint every existing chip in the product.
+     `.g`    - 23 declarations at top level, plus U-10's `#pop .pl .g`. The
+               SETTINGS glyph mark is renamed `.glyphm` instead.
+
+   TOKENS ONLY. No hardcoded hex, no literal duration, no literal easing. The
+   artifacts' blue/amber/red/green map onto `--accent` / `--warn` / `--bad` /
+   `--good` and their `-ink` / `-sf` companions, which is what makes a chip
+   follow the owner's accent and both theme ladders.
+
+   NO GLASS (A9-adjacent). A chip sits on the data plate, opaque, always. There
+   is no `backdrop-filter` in this file and no chip may carry `.lg`.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   0 . THE SHARED HELP CURSOR
+   `.hz` is CONNECTIONS' and SETTINGS' idiom: a data line whose explanation
+   lives in its `title`. One declaration, shared by chips and stamps, because
+   both surfaces use it and a second spelling of "this has more to say" is
+   exactly the drift this unit exists to stop.
+   ------------------------------------------------------------------------ */
+.hz { cursor: help; }
+.hz:hover { color: var(--text); }
+
+/* ---------------------------------------------------------------------------
+   1 . THE ROW
+   ------------------------------------------------------------------------ */
+.chps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+/* ---------------------------------------------------------------------------
+   2 . THE CHIP - the shape all six variants share
+   ------------------------------------------------------------------------ */
+.chp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--text-2);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+  transition: color var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              background-color var(--dur-fast) var(--ease);
+}
+button.chp { font: inherit; font-family: var(--font-mono); cursor: pointer; }
+button.chp:hover { color: var(--text); border-color: var(--text-3); }
+button.chp:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* THE SELECTED STATE. `--accent-tint-ink` rather than raw `--accent`: accent
+   text on an accent tint fails the contrast floor at several live hues, and
+   OE-U3 already solved that pairing once for the whole product. */
+.chp.on {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-tint-ink);
+  font-weight: 500;
+}
+
+/* THE DISABLED STATE - and it is a STATE, not an absence.
+   "An option this widget cannot honestly offer is SHOWN, greyed, dashed, and
+    carries its reason behind an ⓘ. It is never dropped from the row and never
+    silently substituted with something that happens to have data."
+   The dashed border is the shape that says "this is here, and it is not
+   available" without spending a colour on it - the same dashed idiom the
+   not-captured coverage mark uses, for the same reason. */
+.chp.off {
+  color: var(--text-3);
+  background: var(--sf-sunken);
+  border-style: dashed;
+  border-color: var(--rule);
+  cursor: default;
+}
+.chp.off .whyq { font-size: var(--fs-meta); color: var(--text-3); padding: 0 1px; }
+
+/* the parts */
+.chp__l { min-width: 0; }
+.chp__v { font-weight: 500; color: var(--text); }
+/* F-06 · was 9px. A chip's count is a NUMBER THE USER READS — a fact, not a
+   decoration — and it is not uppercase, so the ladder's one sub-11 step does
+   not apply to it. It takes --fs-meta, the sans fact rung, and sits in a chip
+   that already has the 2px of headroom that costs. */
+.chp__cnt { font-size: var(--fs-meta); color: var(--text-3); }
+.chp__note {
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  color: var(--text-3);
+  margin-left: var(--space-2);
+}
+.chp__g { font-style: normal; }
+.chp__sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex: none;
+}
+.chp__pip { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.chp__pip.up { background: var(--good); }
+.chp__pip.off { background: var(--text-3); }
+.chp__car { font-size: var(--fs-meta); opacity: .55; }
+
+/* ---------------------------------------------------------------------------
+   3 . THE SIX VARIANTS
+   ------------------------------------------------------------------------ */
+
+/* 3.1 SELECT - the workhorse. Uppercase mono, the cfg sheet's own register. */
+.chp--select { font-size: var(--fs-meta); padding: 4px 10px; }
+
+/* The ROW form: EXPLORE's option row inside the chip popover. Same component,
+   a different presentation, so a listbox row cannot drift from the pill that
+   selects the same value. */
+.chp--select.chp--row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  white-space: normal;
+  text-transform: none;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  border: none;
+  border-bottom: 1px solid var(--rule-faint);
+  border-radius: 0;
+  background: none;
+  padding: 8px 15px;
+}
+.chp--select.chp--row:last-child { border-bottom: none; }
+button.chp--select.chp--row:hover { background: var(--sf-sunken); border-color: var(--rule-faint); }
+.chp--select.chp--row.on {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+  font-weight: 600;
+  border-color: var(--rule-faint);
+}
+.chp--select.chp--row.off { background: none; border-style: solid; border-color: var(--rule-faint); }
+
+/* 3.2 WORD - the inline editable word chip. Not a pill: a word in a sentence,
+   underlined in the accent, that opens its option popover. The radius is
+   top-only because the popover attaches to its bottom edge. */
+.chp--word {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 2px solid var(--accent-border);
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  padding: 0 3px;
+  white-space: normal;
+}
+button.chp--word:hover {
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+  border-bottom-color: var(--accent);
+}
+
+/* 3.3 FACT - read-only, tone-coded. Sunken rather than raised: a statement is
+   not a control and must not read as one. */
+.chp--fact {
+  background: var(--sf-sunken);
+  border-color: var(--rule-faint);
+  cursor: default;
+}
+
+/* 3.4 WARN - the honesty flag. Amber, and never quiet enough to miss. */
+.chp--warn {
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  color: var(--warn-ink);
+  background: var(--warn-sf);
+  border-color: var(--warn);
+  cursor: default;
+}
+.chp--warn .chp__g { font-size: var(--fs-meta); }
+
+/* 3.5 FILTER - the single-select nav row. */
+.chp--filter { font-size: var(--fs-meta); letter-spacing: normal; padding: 4px 12px; }
+
+/* 3.6 ENTITY - pip + label + value. */
+.chp--entity { font-size: var(--fs-meta); letter-spacing: normal; padding: 4px 11px; }
+
+/* ---------------------------------------------------------------------------
+   4 . THE TONE SET - eleven tones, and no tone substitutes for another
+   `zero` is a CAPTURED ZERO: a real reading, and it earns the positive ink.
+   `miss` is NO ROW AT ALL: dashed, quiet, and never the same claim as `zero`.
+   The two are drawn differently on purpose - A4's rule, applied to the chip
+   that carries it.
+   ------------------------------------------------------------------------ */
+.chp--t-zero .chp__v { color: var(--good-ink); }
+.chp--t-miss { color: var(--text-3); border-style: dashed; }
+/* RES-A (B124(c)): the chip body is 9.5px mono, so its ink is small text —
+   raw --accent measured 4.6:1 light, the WORST accent-ink reading in the
+   product. --accent-text-small solves §5's 7:1 target; the BORDER keeps
+   --accent-border (non-text, 3:1 rule, unchanged). */
+.chp--t-dedup { color: var(--accent-text-small); border-color: var(--accent-border); }
+.chp--t-pend { color: var(--warn-ink); background: var(--warn-sf); border-color: transparent; }
+.chp--t-rec { color: var(--good-ink); background: var(--good-sf); border-color: transparent; }
+.chp--t-adm { color: var(--accent-tint-ink); background: var(--accent-tint); border-color: transparent; }
+.chp--t-plan { color: var(--text-2); background: var(--sf-sunken-2); border-color: transparent; }
+.chp--t-bad { color: var(--bad-ink); background: var(--bad-sf); border-color: transparent; }
+.chp--t-up { color: var(--good-ink); background: var(--good-sf); border-color: transparent; }
+.chp--t-dn { color: var(--bad-ink); background: var(--bad-sf); border-color: transparent; }
+.chp--t-fl { color: var(--text-3); background: var(--sf-sunken-2); border-color: transparent; }
+
+/* ---------------------------------------------------------------------------
+   5 . THE OVERFLOW AFFORDANCE - a truncated list is NEVER silently truncated
+   ------------------------------------------------------------------------ */
+.wmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  line-height: 1.35;
+  color: var(--text-2);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease);
+}
+.wmore:hover { color: var(--accent); }
+.wmore:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+.wmore__arw { font-style: normal; }
+
+/* ---------------------------------------------------------------------------
+   6 . THE STAMP - one idea, three presentations
+   ------------------------------------------------------------------------ */
+/* `.wstamp` and `.gstamp` are the two legacy stamp names, and they ride the
+   canonical block itself rather than a copy of it, so the alias can never drift
+   from what it aliases. `.wstamp` IS ALREADY LIVE: U-09's absence footer emits
+   `class="absence-foot-stamp wstamp"` (`components/absence.js:149`) and U-08's
+   dataset-clock documents "`.wstamp` uppercases it in CSS" — this file is the
+   declaration those two were written against. */
+.stm,
+.wstamp,
+.gstamp {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+button.stm {
+  font: inherit;
+  font-family: var(--font-mono);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease);
+}
+button.stm:hover { color: var(--text); }
+button.stm:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+  border-radius: var(--r-sm);
+}
+.stm__i { margin-left: 3px; font-size: var(--fs-meta); }
+.stm--section { font-size: var(--fs-meta); letter-spacing: normal; }
+.stm--group { text-align: right; letter-spacing: normal; }
+.stm--group .stm__b,
+.stm--group b { color: var(--text-2); font-weight: 500; }
+
+/* B6 - THE ONE RIGHT-SIDE HEADER CLUSTER, TRUNCATION-SAFE.
+   The stamp is `flex:none` (above), so when the head runs out of width it is
+   the source hint that ellipses. A freshness claim is never the thing that
+   gets cut. */
+.stm-cluster {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* F-24 - THE OVERFLOW AFFORDANCE. When a head is handed more evidence than the
+   cluster's three-member budget, the surplus folds into ONE `+N` control on the
+   SAME `data-action="pop"` disclosure the stamp already owns - it is never
+   dropped (see components/stamp.js headCluster / BADGE_BUDGET). Painted as the
+   quietest member of the row on purpose: it is a door, not a fact, and it must
+   not outrank the freshness claim beside it. `flex:none` so it is never the
+   member that ellipses. */
+.stm-more {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  color: var(--text-3);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1;
+}
+.stm-more:hover { color: var(--text-2); }
+
+/* the source hint - hover-only, and it costs the head no ink at rest */
+.wsrc {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  opacity: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.stm-cluster:hover .wsrc,
+[data-src]:hover .wsrc { opacity: .75; }
+
+/* ---------------------------------------------------------------------------
+   7 . THE STAMP FAMILY - disposition marks, glyph marks, provenance lines
+   ------------------------------------------------------------------------ */
+.dverb {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  font-weight: 500;
+  border-radius: var(--r-pill);
+  padding: 2.5px 10px;
+  border: 1px solid var(--rule);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+/* RECAPTURE keeps the accent, but as the BORDER: accent ink on an accent tint
+   fails the contrast floor at several live hues (OE-U3), so the fill carries
+   `--accent-tint-ink` and the accent identifies the verb from the edge. */
+.dverb.recapture { color: var(--accent-tint-ink); border-color: var(--accent); background: var(--accent-tint); }
+.dverb.reauthenticate { color: var(--bad-ink); border-color: var(--bad); background: var(--bad-sf); }
+.dverb.repair { color: var(--warn-ink); border-color: var(--warn); background: var(--warn-sf); }
+/* RETIRE is dashed and unsaturated on purpose: it is a recommendation awaiting
+   the owner, not a state the app has already entered. */
+.dverb.retire { color: var(--text-2); border-color: var(--rule); background: var(--sf-sunken); border-style: dashed; }
+.dstate {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  margin-left: auto;
+  text-align: right;
+}
+
+/* SETTINGS' six state marks. No shape is reused, and nothing here is
+   distinguished by colour alone - the glyph carries the meaning and the colour
+   only seconds it. */
+.glyphm { font-family: var(--font-mono); font-size: var(--fs-stamp); line-height: 1; cursor: help; color: var(--text-2); }
+.glyphm--on { color: var(--good-ink); }
+.glyphm--off { color: var(--text-3); }
+.glyphm--unset { color: var(--text-3); }
+.glyphm--na { color: var(--text-3); }
+.glyphm--pend { color: var(--warn-ink); }
+.glyphm--bad { color: var(--bad-ink); }
+.glyphm-legend { display: grid; gap: 4px; }
+.glyphm-legend__row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: baseline;
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+}
+
+/* the provenance line under a panel */
+/* F-06 · was 9px. A provenance line is the definition of a mono site carrying a
+   fact — where the number above it came from — so B301's floor applies and it
+   takes --fs-stamp (11px). It is a full-width line under a panel with no
+   container constraint; the generous 1.75 leading is tightened a step so the
+   block's own height barely moves. */
+.srcnote {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  line-height: 1.5;
+  color: var(--text-3);
+  margin-top: 9px;
+}
+
+/* ---------------------------------------------------------------------------
+   8 . COMPATIBILITY ALIASES - the legacy class names, declared ONCE
+   Markup ported verbatim out of a mockup resolves; new code calls the API and
+   emits the canonical class. Every state class is compounded onto its alias
+   base (`.cchip.on`, never a bare `.on`) so an alias can never leak styling
+   onto an unrelated element that happens to carry the same state word.
+   `.chip` and `.g` are absent by design - see the file header.
+   ------------------------------------------------------------------------ */
+.cchip { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: var(--fs-stamp); letter-spacing: normal; color: var(--text-2); background: var(--sf-raised); border: 1px solid var(--rule); border-radius: var(--r-pill); padding: 4px 10px; white-space: nowrap; cursor: pointer; }
+.cchip.on { background: var(--accent-tint); border-color: var(--accent); color: var(--accent-tint-ink); }
+.cchip.off { color: var(--text-3); background: var(--sf-sunken); border-style: dashed; cursor: default; }
+
+.copt { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; font-size: var(--fs-body); padding: 8px 15px; border-bottom: 1px solid var(--rule-faint); cursor: pointer; }
+.copt.on { background: var(--accent-tint); color: var(--accent-tint-ink); font-weight: 600; }
+.copt.dis { color: var(--text-3); cursor: default; }
+.copt .cnote { font-family: var(--font-mono); font-size: var(--fs-stamp); letter-spacing: normal; color: var(--text-3); white-space: nowrap; }
+
+.qchip { display: inline-block; color: var(--accent); border-bottom: 2px solid var(--accent-border); border-radius: var(--r-sm) var(--r-sm) 0 0; padding: 0 3px; cursor: pointer; }
+.qchip .car { font-size: var(--fs-meta); opacity: .55; margin-left: 1px; }
+
+.wchip { display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: var(--fs-stamp); letter-spacing: normal; white-space: nowrap; color: var(--warn-ink); background: var(--warn-sf); border: 1px solid var(--warn); border-radius: var(--r-pill); padding: 2px 9px; }
+
+.vchip,
+.pchip,
+.dcat,
+.lanechip,
+.cmchip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: var(--fs-stamp); letter-spacing: normal; color: var(--text-2); background: var(--sf-raised); border: 1px solid var(--rule); border-radius: var(--r-pill); padding: 4px 12px; cursor: pointer; }
+.vchip.on,
+.pchip.on,
+.dcat.on,
+.lanechip.on,
+.cmchip.on { background: var(--accent-tint); border-color: var(--accent); color: var(--accent-tint-ink); font-weight: 500; }
+.pchip .cnt,
+.lanechip .cnt { font-family: var(--font-mono); font-size: var(--fs-stamp); color: var(--text-3); }
+.lanechip .pip { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+.stchip,
+.tailchip,
+.winchip,
+.dchip { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: var(--fs-stamp); letter-spacing: normal; color: var(--text-2); background: var(--sf-sunken); border: 1px solid var(--rule-faint); border-radius: var(--r-pill); padding: 2px 9px; white-space: nowrap; }
+.tailchip b { font-family: var(--font-mono); font-size: var(--fs-kicker); color: var(--text); font-weight: 500; margin-left: 5px; }
+.dchip.up { color: var(--good-ink); background: var(--good-sf); border-color: transparent; }
+.dchip.dn { color: var(--bad-ink); background: var(--bad-sf); border-color: transparent; }
+.dchip.fl { color: var(--text-3); background: var(--sf-sunken-2); border-color: transparent; }
+
+.nchip { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: var(--fs-stamp); letter-spacing: normal; color: var(--text-2); background: var(--sf-sunken); border: 1px solid var(--rule); border-radius: var(--r-pill); padding: 4px 11px; }
+.nchip .pipd { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.nchip .pipd.up { background: var(--good); }
+.nchip .pipd.off { background: var(--text-3); }
+.nchip b { color: var(--text); font-weight: 500; }
+
+/* `.wstamp` / `.gstamp` are declared with the canonical `.stm` block above, not
+   here — see the note beside it. Only the group form's value ink is extra. */
+.gstamp b { color: var(--text-2); font-weight: 500; }
+
+/* ---------------------------------------------------------------------------
+   9 . REDUCED MOTION
+   A20: the media query is a REINFORCEMENT. Nothing in this file animates
+   anything but colour and opacity on hover, so there is no entrance to skip -
+   the transitions are dropped anyway, because a colour that snaps is correct
+   and a colour that crossfades under a reduced-motion preference is not.
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .chp,
+  button.stm,
+  .wmore,
+  .wsrc { transition: none; }
+}

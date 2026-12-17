@@ -1,0 +1,201 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/report--streamsources-topalbums-toptracks-tracklisteners-trackstreams-artist-windowed-ho-83397819",
+  "platform": "amazon",
+  "family": "report",
+  "role": "report",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 134,
+    "recordedAtMs": 1786935855919,
+    "recordedAt": "2026-08-17T03:04:15.919Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://reporting.artists.amazon.com/V1/web/report/-",
+    "urlTemplate": "reporting.artists.amazon.com/V1/web/report/-",
+    "pageUrl": "https://artists.amazon.com/reports/overview",
+    "postDataSummary": {
+      "bytes": 736,
+      "form": "json",
+      "shape": {
+        "artistAsin": "B0N4SQTC4G",
+        "topAlbumsQueryV2": {
+          "endTime": "2026-08-17T03:04:15.569Z",
+          "resultSize": 300,
+          "startTime": "2026-08-16T04:00:00.000Z",
+          "timeZone": "CDT"
+        },
+        "topTracksQueryV2": {
+          "endTime": "2026-08-17T03:04:15.569Z",
+          "resultSize": 300,
+          "startTime": "2026-08-16T04:00:00.000Z",
+          "timeZone": "CDT"
+        },
+        "trackStreamsQueryV2": {
+          "endTime": "2026-08-17T03:04:15.569Z",
+          "resultSize": 300,
+          "startTime": "2026-08-16T04:00:00.000Z",
+          "timeZone": "CDT",
+          "granularity": "HOUR"
+        },
+        "trackListenersQueryV2": {
+          "endTime": "2026-08-17T03:04:15.569Z",
+          "resultSize": 300,
+          "startTime": "2026-08-16T04:00:00.000Z",
+          "timeZone": "CDT",
+          "granularity": "HOUR"
+        },
+        "streamSourcesQueryV2": {
+          "endTime": "2026-08-17T03:04:15.569Z",
+          "resultSize": 300,
+          "startTime": "2026-08-16T04:00:00.000Z",
+          "timeZone": "CDT"
+        }
+      }
+    },
+    "postDataReconstructed": "{\"artistAsin\":\"B0N4SQTC4G\",\"topAlbumsQueryV2\":{\"endTime\":\"2026-08-17T03:04:15.569Z\",\"resultSize\":300,\"startTime\":\"2026-08-16T04:00:00.000Z\",\"timeZone\":\"CDT\"},\"topTracksQueryV2\":{\"endTime\":\"2026-08-17T03:04:15.569Z\",\"resultSize\":300,\"startTime\":\"2026-08-16T04:00:00.000Z\",\"timeZone\":\"CDT\"},\"trackStreamsQueryV2\":{\"endTime\":\"2026-08-17T03:04:15.569Z\",\"resultSize\":300,\"startTime\":\"2026-08-16T04:00:00.000Z\",\"timeZone\":\"CDT\",\"granularity\":\"HOUR\"},\"trackListenersQueryV2\":{\"endTime\":\"2026-08-17T03:04:15.569Z\",\"resultSize\":300,\"startTime\":\"2026-08-16T04:00:00.000Z\",\"timeZone\":\"CDT\",\"granularity\":\"HOUR\"},\"streamSourcesQueryV2\":{\"endTime\":\"2026-08-17T03:04:15.569Z\",\"resultSize\":300,\"startTime\":\"2026-08-16T04:00:00.000Z\",\"timeZone\":\"CDT\"}}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 3474,
+    "serializedBytes": 2930,
+    "recorderTruncated": false
+  },
+  "variant": "streamSources+topAlbums+topTracks+trackListeners+trackStreams--artist--windowed--HOUR--CDT",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.trackListenersInfo.dataPointList": 24,
+    "$.trackStreamsInfo.dataPointList": 24
+  },
+  "body": {
+    "streamSourcesInfo": {
+      "streamSourcesInfoList": [
+        {
+          "percentage": 0,
+          "source": "Station"
+        },
+        {
+          "percentage": 0,
+          "source": "Browse"
+        },
+        {
+          "percentage": 0,
+          "source": "Playlist"
+        },
+        {
+          "percentage": 100,
+          "source": "Library"
+        }
+      ]
+    },
+    "topAlbumsInfo": {
+      "albumInfoList": []
+    },
+    "topTracksInfo": {
+      "trackInfoList": [
+        {
+          "asin": "B091TKQPQS",
+          "delta": 0,
+          "globalAsin": "B091TKQPQS",
+          "listeners": 0,
+          "streams": 1
+        }
+      ]
+    },
+    "trackListenersInfo": {
+      "dataPointList": [
+        {
+          "timestamp": "2026-08-16T04:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T05:00:00.000Z",
+          "value": 1
+        },
+        {
+          "timestamp": "2026-08-16T06:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T07:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T08:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T09:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T10:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T11:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T12:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T13:00:00.000Z",
+          "value": 0
+        }
+      ],
+      "delta": 0,
+      "totalCount": 1
+    },
+    "trackStreamsInfo": {
+      "dataPointList": [
+        {
+          "timestamp": "2026-08-16T04:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T05:00:00.000Z",
+          "value": 1
+        },
+        {
+          "timestamp": "2026-08-16T06:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T07:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T08:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T09:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T10:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T11:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T12:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2026-08-16T13:00:00.000Z",
+          "value": 0
+        }
+      ],
+      "delta": 0,
+      "totalCount": 1
+    }
+  }
+}

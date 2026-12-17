@@ -1,0 +1,375 @@
+/* ===========================================================================
+ * 22-content-table.css — U-32: the Content ▸ Table view.
+ *
+ * CONTRACT: CONTENT-CALENDAR.html:542-546 (`#thead`), :546-594 (`#ptable`,
+ * `.nofig`, `.nd`, `#tempty`, the `.colhide` breakpoint), :446-460
+ * (`.legendnote` + `#pager` + `.pgbtn`).
+ * The `#tbar2` sort/threshold row is styled by the chassis (20-content.css,
+ * U-30) because the toolbar owns that row — see screens/content/table.js's
+ * header for why the control lives there and the body lives here.
+ *
+ * RULES THIS BLOCK OBEYS
+ *   - Manifested token names only. No hardcoded hex, no literal duration, no
+ *     literal easing, so the table follows the owner accent and both theme
+ *     ladders for free.
+ *   - A9: NO GLASS in the content plane. Every surface here is flat.
+ *   - Every rule is scoped under `.ctnt-chassis`, so the generic class names
+ *     this view shares with the rest of the app (.nchip, .ico, .nd, .n) can
+ *     never reach another screen.
+ *   - Ruled rows, NO ZEBRA — the artifact rules its lists and stripes none of
+ *     them.
+ * =========================================================================== */
+
+/* ---------- the head: count, window, the two threshold numbers, the toggle ---------- */
+.ctnt-chassis .tbl-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+.ctnt-chassis .tbl-head .tt {
+  /* 2026-09-25 optimize-16 w2a1: a block head (Hanken 15/600), not a serif title. */
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.008em;
+  color: var(--text);
+}
+.ctnt-chassis .tbl-head .tt__n { color: var(--text-2); font-weight: 500; margin-left: 4px; }
+.ctnt-chassis .tbl-head .tn {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.ctnt-chassis .tbl-head .tn b { color: var(--text); font-weight: 500; }
+.ctnt-chassis .tbl-head .tright {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* The head chips. A chip that STATES a fact and a chip that CHANGES the result
+ * look different on purpose: the toggle carries the accent when it is on,
+ * because it is the only one of them that has removed anything. */
+.ctnt-chassis .tbl-head .nchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: 3px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+              background-color var(--dur-fast) var(--ease);
+}
+.ctnt-chassis .tbl-head .nchip:hover { border-color: var(--rule-strong); color: var(--text); }
+.ctnt-chassis .tbl-head .nchip i { font-style: normal; color: var(--text-3); font-size: var(--fs-meta); }
+.ctnt-chassis .tbl-head .nchip--neutral { color: var(--text-3); }
+.ctnt-chassis .tbl-head .nchip.tgl.on {
+  border-color: var(--accent-border);
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+}
+.ctnt-chassis .tbl-head .nchip .ico {
+  font-style: normal;
+  font-size: var(--fs-meta);
+  line-height: 1;
+  color: var(--text-3);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ---------- the table: the kit's K12 (1.9 Plan D Content Task 12) ----------
+ * The kit draws the head (a real button per sortable column, the arrow read
+ * from aria-sort), the row hover and focus, and the gap mark. This partial
+ * only fits it to the pane: the region does not scroll on its own (overflow
+ * clip makes no scroll box), so the kit's sticky head pins to the table pane
+ * as the old one did (B160), one pixel high so no thumbnail row bleeds
+ * through the seam. */
+.ctnt-chassis #content-ptable.kit-table { overflow: clip; }
+.ctnt-chassis #content-ptable .kit-table__t { table-layout: fixed; }
+.ctnt-chassis #content-ptable .kit-table__h { inset-block-start: -1px; z-index: 3; }
+/* The cover column's head is read, not shown. */
+.ctnt-chassis #content-ptable .kit-table__h:first-child .kit-table__lbl {
+  position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.ctnt-chassis #content-ptable .kit-table__c { vertical-align: middle; }
+.ctnt-chassis #content-ptable tbody tr.open { background: var(--accent-tint); }
+
+.ctnt-chassis #content-ptable .tth img {
+  width: 30px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  display: block;
+  border: 1px solid var(--rule-faint);
+  background: var(--sf-sunken);
+}
+/* A placement no cover was stored for has no picture to show; the slot keeps
+ * its size and says so on hover rather than collapsing the row — and it is
+ * HATCHED, never a filled grey box that could be mistaken for a dark image. */
+.ctnt-chassis #content-ptable .tth .ph {
+  width: 30px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  display: block;
+  cursor: help;
+  border: 1px dashed var(--rule-faint);
+  background: repeating-linear-gradient(135deg,
+    var(--sf-sunken) 0 4px,
+    var(--bg-2) 4px 5px);
+}
+
+.ctnt-chassis #content-ptable td > .h {
+  font-size: var(--fs-label);
+  color: var(--text-2);
+}
+/* The post cell's button: the caption, quoted, opens the row in the rail. */
+.ctnt-chassis #content-ptable .ctnt-trow__open {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.ctnt-chassis #content-ptable .pl {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-meta);
+  min-width: 0;
+  color: var(--text);
+}
+.ctnt-chassis #content-ptable .pl span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctnt-chassis #content-ptable .ty {
+  font-size: var(--fs-body);
+  color: var(--text-2);
+}
+.ctnt-chassis #content-ptable .dt {
+  font-size: var(--fs-body);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ctnt-chassis #content-ptable .n,
+.ctnt-chassis #content-ptable .eg {
+  /* TV floor: table numbers 14px, Hanken tabular lining figures. */
+  font-family: var(--font-num, var(--font-sans));
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--text);
+}
+/* A metric the capture does not carry is a typed dash that explains itself —
+ * never a 0, and never a 0.0%. */
+.ctnt-chassis #content-ptable .nd { color: var(--text-3); cursor: help; }
+
+/* A ROW THAT CAN PRINT NOTHING says so once, quietly, instead of four times.
+ * Four dashes across four columns read as a broken row; one labelled cell
+ * reads as the fact it is. A row that can print even ONE figure never comes
+ * here. */
+.ctnt-chassis #content-ptable .nofig {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: .02em;
+  color: var(--text-3);
+  cursor: help;
+}
+.ctnt-chassis #content-ptable .nofig .ico {
+  margin-left: 7px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: 1;
+  color: var(--text-3);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ---------- the empty result. Dashed, never filled: a filter result is drawn
+ * as an outline so it can never be mistaken for a table with nothing in it. */
+.ctnt-chassis .tbl-empty {
+  border: 1.5px dashed var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  margin-top: var(--space-4);
+}
+.ctnt-chassis .tbl-empty .t { font-weight: 650; font-size: 14px; color: var(--text); }
+.ctnt-chassis .tbl-empty .s {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+  margin-top: var(--space-1);
+  line-height: 1.55;
+}
+
+/* ---------- the pager. The total never hides behind a page. ---------- */
+.ctnt-chassis .tbl-pager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+.ctnt-chassis .tbl-pager .rng {
+  font-size: var(--fs-body);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.ctnt-chassis .tbl-pager .rng b { color: var(--text); font-weight: 500; }
+.ctnt-chassis .tbl-pager .pgs {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.ctnt-chassis .pgbtn {
+  min-width: 27px;
+  height: 27px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--sf-raised-2);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+              background-color var(--dur-fast) var(--ease);
+}
+.ctnt-chassis .pgbtn:hover:not(.dis):not(.on) { border-color: var(--rule-strong); color: var(--text); }
+.ctnt-chassis .pgbtn.on {
+  background: var(--accent);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+  cursor: default;
+}
+.ctnt-chassis .pgbtn.dis { opacity: .34; cursor: default; }
+.ctnt-chassis .pgbtn.gap { border-color: transparent; background: none; cursor: default; color: var(--text-3); }
+.ctnt-chassis .pgbtn.step { padding: 0 11px; }
+
+/* ---------- the footer legend: how this table may be read ---------- */
+.ctnt-chassis .tbl-legend {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+  margin-top: var(--space-3);
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+.ctnt-chassis .tbl-legend .ico {
+  font-size: var(--fs-meta);
+  line-height: 1;
+  color: var(--text-3);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Column widths, on the head cells (table-layout: fixed reads the first row):
+ * 1 cover, 3 platform, 4 type, 5 date, 6 views, 7 likes, 8 comments,
+ * 9 engagement rate. The post column takes the rest. */
+.ctnt-chassis #content-tablepane { container: ctnttable / inline-size; }
+.ctnt-chassis #content-ptable th:nth-child(1) { width: 46px; }
+.ctnt-chassis #content-ptable th:nth-child(3) { width: 126px; }
+.ctnt-chassis #content-ptable th:nth-child(4) { width: 80px; }
+.ctnt-chassis #content-ptable th:nth-child(5) { width: 98px; }
+.ctnt-chassis #content-ptable th:nth-child(6) { width: 92px; }
+.ctnt-chassis #content-ptable th:nth-child(7) { width: 86px; }
+.ctnt-chassis #content-ptable th:nth-child(8) { width: 100px; }
+/* r18-writing fix 1: the head reads "Engagement rate" + the sort arrow —
+ * under 122px of 12px/500 Hanken, measured in Electron — so the column is
+ * label + padding, rounded up. */
+.ctnt-chassis #content-ptable th:nth-child(9) { width: 144px; }
+
+/* The two collapsible columns. Platform and Type are the row's context, not
+ * its figures, so they are what a narrow PANE drops — never a metric. A
+ * container query on the table pane (2026-09-25 optimize-16 w2a1 fix round:
+ * the old viewport @media kept them at the 1280 window, where the rail
+ * leaves ~600px and the fixed columns pushed Comments and Engagement under
+ * the rail). The platform still reads from the row's glyph in the Post cell's
+ * handle line and the side rail. */
+.ctnt-chassis #content-ptable td > .h { position: relative; display: flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.ctnt-chassis #content-ptable td > .h .pp-src { flex: none; color: var(--text-2); }
+.ctnt-chassis #content-ptable td > .h .hh { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* The platform's name and type in words: read by assistive tech only (the
+   glyph shows the platform; the Platform/Type columns, when shown, say it). */
+.ctnt-chassis #content-ptable td > .h .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container ctnttable (max-width: 900px) {
+  .ctnt-chassis #content-ptable :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
+}
+@container ctnttable (max-width: 700px) {
+  .ctnt-chassis #content-ptable th:nth-child(1) { width: 40px; }
+  .ctnt-chassis #content-ptable th:nth-child(5) { width: 74px; }
+  .ctnt-chassis #content-ptable th:nth-child(6) { width: 86px; }
+  .ctnt-chassis #content-ptable th:nth-child(7) { width: 76px; }
+  .ctnt-chassis #content-ptable th:nth-child(8) { width: 86px; }
+  .ctnt-chassis #content-ptable th:nth-child(9) { width: 136px; } /* label + 2×6px */
+  .ctnt-chassis #content-ptable th,
+  .ctnt-chassis #content-ptable td { padding-left: 6px; padding-right: 6px; }
+}
+
+/* A figure's number host keeps the row's numeral voice. */
+.ctnt-chassis #content-ptable .ctnt-tnum { font-family: var(--font-num, var(--font-sans)); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+/* w2a1i (2026-09-25): a figure the newest capture did not re-read — muted,
+   with its own date on the sub-line (the post page's "14 · Sep 14, not
+   re-read"). */
+.ctnt-tcarry { color: var(--text-2); }
+.ctnt-tcarry__d { display: block; font-size: var(--fs-label); color: var(--text-3); white-space: nowrap; }
+
+/* ---------- 1.7 screen anatomy: table panel + rail panel ---------- */
+.ctnt-chassis[data-panes="1"] .ctnt-page.view-table { border: 1px solid var(--rule); border-top: 0; box-shadow: var(--shadow-sm); }
+.ctnt-chassis .tbl-legend {
+  font-family: var(--font-sans);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  color: var(--text-3);
+  font-size: var(--fs-label);
+}
+/* The rail is a panel's body: its note and footnote close it as one foot. */
+.ctnt-chassis .ctnt-refnote { font-size: var(--fs-label); border-top: 1px solid var(--rule); }
+.ctnt-chassis #content-side .note { border-left: 0; padding-left: 0; font-size: var(--fs-label); color: var(--text-3); }
+
+/* The column rule runs the full panel height: it belongs to the table pane, not to the rail's content. */
+.ctnt-chassis[data-view="table"] #content-side { border-left: 0; }
+.ctnt-chassis[data-view="table"] #content-tablepane { border-right: 1px solid var(--rule); }
+.ctnt-chassis .ctnt-refnote { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.ctnt-chassis .ctnt-refnote > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

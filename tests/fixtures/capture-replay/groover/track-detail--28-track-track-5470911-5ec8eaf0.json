@@ -1,0 +1,81 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/track-detail--28-track-track-5470911-5ec8eaf0",
+  "platform": "groover",
+  "family": "track-detail",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 633,
+    "recordedAtMs": 1786937698786,
+    "recordedAt": "2026-08-17T03:34:58.786Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/track/track/5470911/",
+    "urlTemplate": "groover.co/core/track/track/{n}/",
+    "pageUrl": "https://groover.co/en/band/homepage/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1220,
+    "serializedBytes": 1329,
+    "recorderTruncated": false
+  },
+  "variant": "track-track-5470911",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "id": 5470911,
+    "name": "Marlow",
+    "release_date": "2024-12-04",
+    "latest_draft_date": "2025-02-11T12:46:32.637833Z",
+    "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+    "event": "",
+    "secondary_link": "https://open.spotify.com/track/Xg73rO7H4x1MZLNNMMLXV9",
+    "tags": {
+      "identity": {
+        "artist_kind": [],
+        "subgenre": [],
+        "lyrics_lang": [
+          649
+        ],
+        "mood": [],
+        "format": [],
+        "track_age": [
+          637
+        ]
+      }
+    },
+    "in_previous_campaign": true,
+    "upsells": [],
+    "link": "https://www.youtube.com/watch?v=tVugLJy1FR7",
+    "track_file": null,
+    "is_exclu": false,
+    "is_demo": false,
+    "is_boosted": null,
+    "is_archived": false,
+    "is_public": false,
+    "date_created": "2025-01-31T17:31:51.104982Z",
+    "extra_pictures": [],
+    "album_cover": null,
+    "album_link": null,
+    "ep_link": "",
+    "files_update_timestamp": "2025-02-07T17:52:16.405196Z",
+    "groover_score": null,
+    "deleted": false,
+    "press_release": null,
+    "created_from_profile": false,
+    "generated_from": "draft",
+    "lyrics": "",
+    "copy_of": null,
+    "identity_tags": [
+      649,
+      637
+    ]
+  }
+}

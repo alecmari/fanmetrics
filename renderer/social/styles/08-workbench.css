@@ -1,0 +1,276 @@
+/* ===========================================================================
+ * 08-workbench.css — THE WORKBENCH GRAMMAR (F-16).
+ *
+ * WHAT THIS FILE IS. Five routes in this product are "workbenches": a page
+ * chassis that is a CSS grid of two or three panes, one of which is a fixed
+ * right-hand evidence rail. Until this file each of them typed its own rail
+ * measure, its own >=1600px clamp and its own gutter, in its own partial:
+ *
+ *     .ctnt-page.view-posts   20-content.css:515        minmax(352px,.5fr) 1fr 340px
+ *     .ctnt-page.view-table   20-content.css:516        1fr 340px
+ *     .ctnt-page.view-cal     20-content.css:517        1fr 340px
+ *     .expl-chassis .xpage    20-explore.css:1038       1fr 340px
+ *     .cnxb .cnx-cols         22-connections-right.css  1fr 340px
+ *     .mus-page--3            20-music.css:569          400px 1fr 340px
+ *
+ * Six declarations, one measure, six places to forget. The >=1600px wide-width
+ * budget (owner ruling 2026-08-20 item 8) had to be typed four more times on
+ * top of that, and it already drifted: three routes clamp at 19vw and Music's
+ * third rail at 20vw.
+ *
+ * WHAT THIS FILE IS NOT. It is NOT a re-measure. Owner ruling 2026-08-20
+ * item 8 is closed: the gap-0 rulings stand, Music keeps its --space-4 gutter
+ * as the product's one real inter-panel gutter, and every clamp below is the
+ * value that shipped, moved rather than retuned. Converging the PLUMBING is
+ * this unit's whole mandate; converging the NUMBERS would be re-opening a
+ * ruling. Where a route's measure genuinely differs (Music's 20vw third rail,
+ * Music's 400px lead rail, Settings' 220px nav rail) the difference is kept and
+ * declared as a scoped override of the shared property, not as a fresh literal
+ * in a route partial. A reader who wants to know "how wide is an evidence rail
+ * in this product" now has exactly one place to look, and a reader who wants to
+ * know "which route is different, and by how much" can see it as an override.
+ *
+ * ORDERING. Lexicographic concat (scripts/build-css.mjs): this lands after
+ * 07-section-grammar.css and before every 10-, 20- and 22- consumer, so the
+ * properties are declared before any route reads them and every route's own
+ * media query still wins by source order.
+ *
+ * THE TEMPLATES these properties serve are ratified in
+ * docs/v5-redesign/DESIGN-SPEC.md §"The workbench grammar".
+ * =========================================================================== */
+
+:root {
+  /* --wb-rail-w — THE EVIDENCE RAIL. The right-hand pane that carries the
+     supporting facts for whatever the main pane is showing: Content's post
+     side-rail, Explore's detail rail, Connections' right pane, Music's
+     three-pane detail rail. 340px is the measure every one of them shipped
+     with, taken from the CONNECTIONS-REFINED / CONTENT-CALENDAR artifacts. */
+  --wb-rail-w: 340px;
+
+  /* --wb-rail-w-wide — the same rail past 1600px (owner ruling 2026-08-20
+     item 8: "past 1600px the fixed tracks take a SHARE of the surplus"). The
+     floor is the base measure, so nothing below 1600px can ever change; the
+     ceiling stops the rail eating a 2560px window. */
+  --wb-rail-w-wide: clamp(340px, 19vw, 420px);
+
+  /* --wb-gutter — the inter-pane gutter. ZERO is the ratified default: these
+     panes are hairline-separated and self-padding, so a gutter would be a
+     second separator drawn on top of the first. Music overrides this to
+     --space-4 (see below) because its lead rail is a detached panel, not a
+     hairline-abutted pane. */
+  --wb-gutter: 0px;
+
+  /* --wb-pane-pad — the inner gutter a rail gives its own content, on BOTH
+     sides (CONNECTIONS-REFINED.html:87 `#rightpane{padding:18px 20px 60px}`).
+     Named so a rail that grows a scrollbar never presses a right-aligned mono
+     value against it. */
+  --wb-pane-pad: 20px;
+}
+
+/* ── DECLARED EXCEPTIONS ────────────────────────────────────────────────────
+ * Each of these is a route whose measure is deliberately NOT the shared one.
+ * They are scoped overrides of the shared property rather than literals in the
+ * route partial, so the exception is visible from here and the route rule
+ * still reads `var(--wb-…)` like every other route. Zero visual change: each
+ * value below is byte-identical to what the route partial used to type.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+/* MUSIC — the three-pane dossier. Two exceptions, both pre-existing:
+ *   (a) its inter-panel gutter is real (--space-4, cut one rung by owner
+ *       ruling 2026-08-20 item 8 from --space-5). It is the ONLY genuine
+ *       gutter in the product's multi-pane screens; the audit behind that
+ *       ruling is recorded in full at 20-music.css:570-588 and is not
+ *       restated here.
+ *   (b) its wide-width rail clamp is 20vw, not the 19vw the other three
+ *       share. Left at 20vw deliberately — retuning it to 19vw would be
+ *       re-measuring a shipped layout, which this unit is explicitly not
+ *       chartered to do.
+ * Its 400px LEAD rail is a third exception and stays a literal in
+ * 20-music.css:569 — it is a lead rail, not an evidence rail, so it is not a
+ * --wb-rail-w consumer at all and giving it a shared name would imply a
+ * convergence that does not exist. */
+.mus-page {
+  --wb-gutter: var(--space-4);
+  --wb-rail-w-wide: clamp(340px, 20vw, 420px);
+}
+
+/* ===========================================================================
+ * THE PANE SPLITTER (unit 1.3, 2026-09-25 optimize-16 w1a; DESIGN-1.6 §1.5
+ * "Resizable panes", §3.2 "Splitter", §5.4 "Shared split", §7 hit areas).
+ *
+ * Markup and behaviour live in components/pane-split.js:
+ *     .psplit[data-pane-split=<key>]            the grid, one per screen family
+ *       > .psplit__pane.psplit__lead             the list
+ *       > .psplit__divider[role=separator]       the 1px hairline
+ *       > .psplit__pane.psplit__detail           the detail
+ *
+ * --wb-lead-w is THE LEAD (list) WIDTH. The module writes it inline on the
+ * container (the chosen width, or 0px when the list is hidden). The grid
+ * clamps what is DISPLAYED so the detail pane keeps its minimum in a narrow
+ * window, without rewriting the chosen width: when the window grows again
+ * the chosen width comes back.
+ *
+ * The divider is a macOS divider, not an IDE one: a 1px --rule-faint line, a
+ * 9px hit area (4px either side), the col-resize cursor and a focus ring for
+ * the keyboard. Hover changes the cursor and nothing else; no grip is drawn.
+ *
+ * Motion: pointer dragging writes the width straight through (1:1, no
+ * transition). Only a hide or show animates, and only while the module has
+ * set data-animating, on the smooth spring (--spring-smooth-dur and --spring
+ * come from unit 1.7; the fallbacks keep this working before they land).
+ * Reduce Motion and the Instant profile snap.
+ * =========================================================================== */
+
+/* The lead width token. Registered and inherited: a consumer inside the
+   split may read it (the chosen width, or 0px when the list is hidden). */
+@property --wb-lead-w {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 296px;
+}
+
+/* THE ANIMATED VALUE IS THE TRACK, NOT THE TOKEN (w1ai-b 2026-09-25, measured
+   with SP/builds/w1ai-b/psplit-perf.cjs: a release-like detail with a lede,
+   three 720-point SVG charts and a 220-row table, 5 hides + 5 shows, DPR 2).
+   Tweening the INHERITED --wb-lead-w restyled every descendant of the split
+   on each frame (≈80 ms of style over 30 frames). --psplit-track does not
+   inherit and is computed from --wb-lead-w on the container alone, so a
+   hide/show restyles one element per frame; the grid track still moves, so
+   the detail lays out once per frame (≈2.6 ms at 1728×1080 and 2560×1440).
+   Result: p95 frame = one 60 Hz refresh, 0 frames over 25 ms. The pointer
+   drag never animates. */
+@property --psplit-track {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 296px;
+}
+
+:root {
+  --wb-lead-w: 296px;
+}
+
+.psplit {
+  --psplit-lead-min: 248px;
+  --psplit-detail-min: 640px;
+  --psplit-track: var(--wb-lead-w);
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    min(var(--psplit-track), max(var(--psplit-lead-min), 100% - var(--psplit-detail-min) - 1px))
+    1px
+    minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.psplit__pane {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The list is a query container so a consumer can drop secondary columns at
+   narrow widths (§5.4: below 280 the "all time" figure drops) with
+   `@container psplit-lead (max-width: 279px)`. Horizontal overflow is
+   clipped so nothing ever paints under the divider. */
+.psplit__lead {
+  container: psplit-lead / inline-size;
+  overflow-x: clip;
+}
+
+.psplit__divider {
+  position: relative;
+  z-index: 2;
+  width: 1px;
+  background: var(--rule-faint);
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+/* The 9px hit area: the 1px track plus 4px on either side. */
+.psplit__divider::before {
+  content: '';
+  position: absolute;
+  inset: 0 -4px;
+  border-radius: var(--r-sm);
+}
+
+/* Keyboard focus only: the ring is drawn INSIDE the 9px hit area (inset, as
+   on capsules), so it never bleeds over the panes or past the split's top
+   and bottom edges. A pointer press drops focus (pane-split.js), so a drag
+   or a double-click never leaves a ring behind. */
+.psplit__divider:focus-visible::before {
+  box-shadow: inset 0 0 0 var(--focus-w) var(--accent-ring);
+}
+
+/* Hidden list: no line, and the hit area sits wholly inside the detail pane
+   so the divider can still be dragged back out from the edge. */
+.psplit[data-collapsed="1"] > .psplit__divider {
+  background: transparent;
+}
+
+.psplit[data-collapsed="1"] > .psplit__divider::before {
+  inset: 0 -8px 0 0;
+}
+
+.psplit[data-collapsed="1"] > .psplit__lead {
+  overflow: clip;
+  opacity: 0;
+}
+
+/* While dragging: the cursor holds everywhere, text never selects, and the
+   panes ignore the pointer so nothing under it lights up. */
+.psplit[data-dragging="1"] {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.psplit[data-dragging="1"] > .psplit__pane {
+  pointer-events: none;
+}
+
+/* Hide and show, on the smooth spring. The list's content is held at its
+   open width while the track moves, so it clips instead of re-wrapping on
+   every frame, and fades with the same timing. */
+.psplit[data-animating="1"] {
+  transition: --psplit-track var(--dur) var(--ease-standard);
+}
+
+.psplit[data-animating="1"] > .psplit__lead {
+  overflow: clip;
+  transition: opacity var(--dur) var(--ease-standard);
+}
+
+.psplit[data-animating="1"] > .psplit__lead > * {
+  min-width: var(--psplit-lead-hold, auto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psplit[data-animating="1"],
+  .psplit[data-animating="1"] > .psplit__lead {
+    transition: none;
+  }
+}
+
+html[data-motion="instant"] .psplit[data-animating="1"],
+html[data-motion="instant"] .psplit[data-animating="1"] > .psplit__lead {
+  transition: none;
+}
+
+/* Increase Contrast: hairlines go to --rule-strong (DESIGN-1.6 §7). */
+@media (prefers-contrast: more) {
+  .psplit__divider {
+    background: var(--rule-strong);
+  }
+}
+
+@media (forced-colors: active) {
+  .psplit__divider {
+    background: CanvasText;
+  }
+
+  .psplit__divider:focus-visible::before {
+    box-shadow: none;
+    outline: var(--focus-w) solid Highlight;
+  }
+}

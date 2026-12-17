@@ -1,0 +1,35 @@
+/*
+ * 24-vf-content.css — VISUAL-FIRST-17 unit vf-content (screens/content/posts.js).
+ * Coverage table: logo + @handle (no platform name), freshness ring on the logo.
+ * Removed posts: "<n> marked removed" + per-account logo chips + ⓘ.
+ * Duplicate suggestions: logo + date. Tokens only; text at the 12px label size or up.
+ */
+.ctnt-cov__who .sv-logo { flex: none; }
+.vfc-handle { min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+
+.ctnt-cov__rm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+.vfc-rm-t { color: var(--text-2); }
+.vfc-rm-t .n { color: var(--text); font-weight: 500; }
+.vfc-rm-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
+.vfc-rm-chip { display: inline-flex; align-items: center; }
+.vfc-rm-in { display: inline-flex; align-items: center; gap: var(--space-1); }
+.vfc-rm-in .n { font-size: var(--fs-label); color: var(--text-2); font-variant-numeric: tabular-nums lining-nums; }
+.vfc-rm-k { font-size: var(--fs-label); color: var(--text-2); }
+
+.ctnt-sug__mp { display: inline-flex; align-items: center; gap: var(--space-1); }
+.ctnt-sug__mp .n { color: var(--text-3); }
+
+.vfc-logo { display: inline-flex; flex: none; }
+
+/* The freshness ring is drawn inside the logo's own box so the logo column
+   stays one width and the handles stay aligned. */
+.ctnt-cov__who .sv-logo--behind { box-shadow: none; }
+.ctnt-cov__who .sv-logo--behind::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--warn); pointer-events: none; }
+.ctnt-sug__mp .sv-logo, .ctnt-sug__mp > span:first-child { display: inline-flex; align-items: center; vertical-align: middle; }
+.vfc-mis { color: var(--warn); }
+.vfc-mis .n { font-weight: 500; }

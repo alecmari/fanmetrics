@@ -1,0 +1,7 @@
+{
+  "_comment": "supported is present but wrong-typed (string, not boolean) — honest ambiguity, degrades to unavailable rather than guessing.",
+  "supported": "yes",
+  "accounts": [
+    { "id": "acct-1", "name": "Sample", "platforms": [] }
+  ]
+}

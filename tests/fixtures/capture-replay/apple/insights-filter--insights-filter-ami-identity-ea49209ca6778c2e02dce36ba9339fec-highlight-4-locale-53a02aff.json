@@ -1,0 +1,150 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/insights-filter--insights-filter-ami-identity-ea49209ca6778c2e02dce36ba9339fec-highlight-4-locale-53a02aff",
+  "platform": "apple",
+  "family": "insights-filter",
+  "role": "insights-filter",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 189,
+    "recordedAtMs": 1786936382392,
+    "recordedAt": "2026-08-17T03:13:02.392Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/insights/filter/ami:identity:ea49209ca6778c2e02dce36ba9339fec?platform=WEB&highlight=4&period=ytd&locale=en-US",
+    "urlTemplate": "artists.apple.com/api/measure/insights/filter/ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec?period=ytd",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2482,
+    "serializedBytes": 4440,
+    "recorderTruncated": false
+  },
+  "variant": "insights-filter-ami:identity:ea49209ca6778c2e02dce36ba9339fec--highlight=4&locale=en-US&period=ytd&platform=WEB",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "insights": [
+        {
+          "insightId": "WkZro84JVtAYav7",
+          "insightType": "TM1A_MILESTONES_CUMULATIVE",
+          "dataSet": "SONG",
+          "insightText": "<strong>Come Around Again</strong> hit <strong>1,000</strong> all-time plays.",
+          "insightTextForCard": "1K plays",
+          "insightTextForShare": "by @@artist@@ has 1K plays on Apple Music",
+          "localizedTimestamp": "July 11, 2026",
+          "link": "/a/artist/4437276847/trends?period=ltd&sortKey=total&sortOrder=desc&feature=plays&targetType=artist&targetId=4437276847&viewBy=song&rows=7843216849",
+          "linkForShare": "https://music.apple.com/album/s/2685235143?i=7843216849&app=music&itscg=10002&itsct=mus_4437276847&ct=WkZro84JVtAYav7&at=FAHnAKLl9&ls=1",
+          "cardColor": "#E1D9D8",
+          "artistName": "Sample Artist B",
+          "songName": "Come Around Again",
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/09/d5/d7/09d5d78d-c1f9-cd38-5fdc-da6261cb2657/849458406652.jpg/{w}x{h}{c}.jpg",
+          "query": {
+            "artistId": 4437276847,
+            "ageRange": "AGGREGATED",
+            "gender": "AGGREGATED",
+            "geoType": "CONTINENT",
+            "geoId": -1,
+            "granularity": "D",
+            "isoCodeCountry": "",
+            "feature": "PLAYS"
+          }
+        },
+        {
+          "insightId": "tLtiZwMuwN12QJn",
+          "insightType": "TM1A_MILESTONES_CUMULATIVE",
+          "dataSet": "SONG",
+          "insightText": "<strong>Middle of Nowhere</strong> hit <strong>10</strong> all-time Shazam Count.",
+          "insightTextForCard": "10 Shazam Count",
+          "insightTextForShare": "by @@artist@@ has 10 Shazam Count",
+          "localizedTimestamp": "May 30, 2026",
+          "link": "/a/artist/4437276847/trends?period=ltd&sortKey=total&sortOrder=desc&feature=tags&targetType=artist&targetId=4437276847&viewBy=song&rows=1512888057",
+          "linkForShare": "https://music.apple.com/album/s/8721797631?i=1512888057&app=music&itscg=10002&itsct=mus_4437276847&ct=tLtiZwMuwN12QJn&at=FAHnAKLl9&ls=1",
+          "cardColor": "#181C22",
+          "artistName": "Sample Artist B",
+          "songName": "Middle of Nowhere",
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/44/d1/ea/44d1ea9c-f922-4752-846e-649eda35179d/753898844015.jpg/{w}x{h}{c}.jpg",
+          "query": {
+            "artistId": 4437276847,
+            "ageRange": "AGGREGATED",
+            "gender": "AGGREGATED",
+            "geoType": "CONTINENT",
+            "geoId": -1,
+            "granularity": "D",
+            "isoCodeCountry": "",
+            "feature": "TAGS"
+          }
+        },
+        {
+          "insightId": "2DEDlqIYH8AAAAAZNcE4E",
+          "insightType": "TM1A_MILESTONES_CUMULATIVE",
+          "dataSet": "SONG",
+          "insightText": "<strong>September (feat. Ava Lindqvist)</strong> hit <strong>100</strong> all-time plays.",
+          "insightTextForCard": "100 plays",
+          "insightTextForShare": "by @@artist@@ has 100 plays on Apple Music",
+          "localizedTimestamp": "May 16, 2026",
+          "link": "/a/artist/4437276847/trends?period=ltd&sortKey=total&sortOrder=desc&feature=plays&targetType=artist&targetId=4437276847&viewBy=song&rows=6446360802",
+          "linkForShare": "https://music.apple.com/album/s/2077261776?i=6446360802&app=music&itscg=10002&itsct=mus_4437276847&ct=2DEDlqIYH8AAAAAZNcE4E&at=FAHnAKLl9&ls=1",
+          "cardColor": "#E1D8D8",
+          "artistName": "Sample Artist B",
+          "songName": "September (feat. Ava Lindqvist)",
+          "artwork": "https://is3-ssl.mzstatic.com/image/thumb/Music211/v4/93/d1/d7/93d1d761-aa57-9bf2-eb51-3eb799841a34/787615054356.jpg/{w}x{h}{c}.jpg",
+          "query": {
+            "artistId": 4437276847,
+            "ageRange": "AGGREGATED",
+            "gender": "AGGREGATED",
+            "geoType": "CONTINENT",
+            "geoId": -1,
+            "granularity": "D",
+            "isoCodeCountry": "",
+            "feature": "PLAYS"
+          }
+        },
+        {
+          "insightId": "VXpPK8oAaLy8AhgUz",
+          "insightType": "TM1A_MILESTONES_CUMULATIVE",
+          "dataSet": "SONG",
+          "insightText": "<strong>Paper Lanterns</strong> hit <strong>5,000</strong> all-time plays in <strong>the U.S.</strong>.",
+          "insightTextForCard": "5K plays in the U.S.",
+          "insightTextForShare": "by @@artist@@ has 5K plays in the U.S.",
+          "localizedTimestamp": "May 10, 2026",
+          "link": "/a/artist/4437276847/trends?period=ltd&sortKey=total&sortOrder=desc&feature=plays&targetType=artist&targetId=4437276847&viewBy=song&rows=2677178824&territory=USA",
+          "linkForShare": "https://music.apple.com/album/s/2342742008?i=2677178824&app=music&itscg=10002&itsct=mus_4437276847&ct=VXpPK8oAaLy8AhgUz&at=FAHnAKLl9&ls=1",
+          "cardColor": "#3882CA",
+          "artistName": "Sample Artist B",
+          "songName": "Paper Lanterns",
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+          "query": {
+            "artistId": 4437276847,
+            "ageRange": "AGGREGATED",
+            "gender": "AGGREGATED",
+            "geoType": "COUNTRY",
+            "geoId": 6252001,
+            "geoISO2Country": "US",
+            "granularity": "D",
+            "geoMetadata": {
+              "latitude": 39.26967988320458,
+              "longitude": -90.77746048848283,
+              "name": "United States",
+              "areaName": null,
+              "geoType": "COUNTRY",
+              "isoCodeCountry": "USA",
+              "isoCodeContinent": "NA",
+              "id": 6252001
+            },
+            "isoCodeCountry": "USA",
+            "feature": "PLAYS"
+          }
+        }
+      ]
+    },
+    "messages": []
+  }
+}

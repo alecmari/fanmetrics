@@ -1,0 +1,166 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/songs--artist-5vwbadudh8ryktypdkpx06-songs-time-filter-28day-1cb2f051",
+  "platform": "spotify",
+  "family": "songs",
+  "role": "songs",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 691,
+    "recordedAtMs": 1786934898421,
+    "recordedAt": "2026-08-17T02:48:18.421Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/catalog-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/songs?time-filter=28day",
+    "urlTemplate": "generic.wg.spotify.com/catalog-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/songs",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/music/songs",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 923,
+    "serializedBytes": 3421,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-songs--time-filter=28day",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "songs": [
+      {
+        "id": "OrkcgpNhy2bRMl66uR4UdQ",
+        "trackName": "September",
+        "trackUri": "spotify:track:OrkcgpNhy2bRMl66uR4UdQ",
+        "releaseDate": "2026-05-08",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e0270e88de4e3870a4e5749cac1",
+        "numStreams": "3335",
+        "numListeners": "136",
+        "numSavers": "16",
+        "numCanvasViews": "0",
+        "isDisabled": false,
+        "showSplitRightsBadge": false
+      },
+      {
+        "id": "EPICc9cWZIw76kGraQjHMI",
+        "trackName": "The Daydreamer",
+        "trackUri": "spotify:track:EPICc9cWZIw76kGraQjHMI",
+        "releaseDate": "2025-02-28",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f9a55ec890a46fa5b5727778",
+        "numStreams": "3130",
+        "numListeners": "129",
+        "numSavers": "5",
+        "numCanvasViews": "43",
+        "isDisabled": false,
+        "showSplitRightsBadge": false
+      },
+      {
+        "id": "3iwULgBrEep0YDiCnzhTEf",
+        "trackName": "Watch the Clock",
+        "trackUri": "spotify:track:3iwULgBrEep0YDiCnzhTEf",
+        "releaseDate": "2025-02-28",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f9a55ec890a46fa5b5727778",
+        "numStreams": "3024",
+        "numListeners": "58",
+        "numSavers": "4",
+        "numCanvasViews": "24",
+        "isDisabled": false,
+        "showSplitRightsBadge": false
+      },
+      {
+        "id": "1DCoy2HxC0mH80xBcpkVI9",
+        "trackName": "Paper Lanterns",
+        "trackUri": "spotify:track:1DCoy2HxC0mH80xBcpkVI9",
+        "releaseDate": "2025-12-05",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02aec1827037ab8e2a9c604ca3",
+        "numStreams": "2814",
+        "numListeners": "1187",
+        "numSavers": "43",
+        "numCanvasViews": "0",
+        "isDisabled": false,
+        "showSplitRightsBadge": false
+      },
+      {
+        "id": "lc2BhxBCwVGwqpyGCU88hf",
+        "trackName": "Middle of Nowhere",
+        "trackUri": "spotify:track:lc2BhxBCwVGwqpyGCU88hf",
+        "releaseDate": "2026-01-16",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02777d79a538e85be2533b3019",
+        "numStreams": "655",
+        "numListeners": "279",
+        "numSavers": "9",
+        "numCanvasViews": "0",
+        "isDisabled": false,
+        "showSplitRightsBadge": false
+      },
+      {
+        "id": "CII3ru044YF9nC1uE2UIoD",
+        "trackName": "Come Around Again",
+        "trackUri": "spotify:track:CII3ru044YF9nC1uE2UIoD",
+        "releaseDate": "2026-02-27",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02ca4f5294685f53bc19b218f9",
+        "numStreams": "491",
+        "numListeners": "200",
+        "numSavers": "11",
+        "numCanvasViews": "0",
+        "isDisabled": false,
+        "showSplitRightsBadge": false
+      },
+      {
+        "id": "zO2oSh9OdwBDXILRSQGhBJ",
+        "trackName": "Rooms I Outgrew",
+        "trackUri": "spotify:track:zO2oSh9OdwBDXILRSQGhBJ",
+        "releaseDate": "2025-02-28",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02f9a55ec890a46fa5b5727778",
+        "numStreams": "399",
+        "numListeners": "179",
+        "numSavers": "6",
+        "numCanvasViews": "47",
+        "isDisabled": false,
+        "showSplitRightsBadge": false
+      },
+      {
+        "id": "Xg73rO7H4x1MZLNNMMLXV9",
+        "trackName": "Marlow",
+        "trackUri": "spotify:track:Xg73rO7H4x1MZLNNMMLXV9",
+        "releaseDate": "2024-12-04",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e027c9927b089a527d83c3a9d79",
+        "numStreams": "310",
+        "numListeners": "146",
+        "numSavers": "5",
+        "numCanvasViews": "52",
+        "isDisabled": false,
+        "showSplitRightsBadge": false
+      },
+      {
+        "id": "ge5eSFOBZycvViaWSYyQ6A",
+        "trackName": "Pantomime",
+        "trackUri": "spotify:track:ge5eSFOBZycvViaWSYyQ6A",
+        "releaseDate": "2025-01-08",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e023ec2070ee021b066185c69f1",
+        "numStreams": "195",
+        "numListeners": "94",
+        "numSavers": "3",
+        "numCanvasViews": "15",
+        "isDisabled": false,
+        "showSplitRightsBadge": false
+      },
+      {
+        "id": "jWXyFuAQefhAsjkHPsqffK",
+        "trackName": "Amber Signal",
+        "trackUri": "spotify:track:jWXyFuAQefhAsjkHPsqffK",
+        "releaseDate": "2025-09-19",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e028362f49daeb3c358ad4027dc",
+        "numStreams": "152",
+        "numListeners": "69",
+        "numSavers": "1",
+        "numCanvasViews": "0",
+        "isDisabled": false,
+        "showSplitRightsBadge": false
+      }
+    ]
+  }
+}

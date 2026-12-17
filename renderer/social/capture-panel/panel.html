@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self';" />
+  <title>Collect — Fanmetrics</title>
+  <link rel="stylesheet" href="./panel.css" />
+</head>
+<body>
+  <!-- A341: the DESIGNED first paint, not a raw "Connecting…" string. The rail
+       is fully structured before any role lands: identity, the read-only
+       promise, and a skeleton of the checklist. panel.js render(null) emits
+       the same markup, so the boot state and the typed-absent state cannot
+       drift apart. -->
+  <div id="root" class="panel">
+    <div id="ghead">
+      <div class="gh1">
+        <span class="gtitle">Capture panel</span>
+        <span class="kicker">connecting</span>
+      </div>
+      <div class="gcrumb absent"><span class="cdot"></span><b>waiting for the page</b></div>
+    </div>
+    <div id="gscroll">
+      <div class="gwait">Waiting for the capture session. Your steps appear here as soon as it reports in.</div>
+      <div class="gskel">
+        <div class="skrow"><span class="skring"></span><span class="skcol"><span class="sk tall"></span><span class="sk"></span></span></div>
+        <div class="skrow"><span class="skring"></span><span class="skcol"><span class="sk tall"></span><span class="sk"></span></span></div>
+        <div class="skrow"><span class="skring"></span><span class="skcol"><span class="sk tall"></span><span class="sk"></span></span></div>
+      </div>
+    </div>
+    <div id="gfoot">
+      <button class="fbtn" disabled>Nothing to import yet</button>
+      <div class="fnote">This window only reads what the page already shows you. It never clicks or submits anything.</div>
+    </div>
+  </div>
+  <!-- The committed page-grouping seed (A355). A plain classic script that
+       publishes window.CAPTURE_GUIDE_MAP and nothing else; panel.js degrades to
+       the ungrouped checklist if it is absent. -->
+  <script src="./guide-map.js"></script>
+  <!-- The walkthrough steps (optimize-16 U13b). Same kind of plain script:
+       publishes window.CAPTURE_WALKTHROUGH and nothing else; panel.js falls
+       back to one step per role if it is absent. -->
+  <script src="./walkthrough.js"></script>
+  <script src="./panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "_fixture": "SYNTHETIC. Invented install_ids for S2-P5. §N.1(a) requires every proposed account_links row to be tagged with the writing device's install_id; in a real run these come from the device registry on the single evidence-writer device. `default_install_id` covers accounts held by the device running the census; `by_account_id` models the multi-device shape, where a local account id was observed on a different install.",
+  "default_install_id": "install-synthetic-aaaa-0001",
+  "by_account_id": {
+    "0f1a2b3c-1111-4aaa-9001-000000000002": "install-synthetic-bbbb-0002",
+    "0f1a2b3c-2222-4aaa-9002-000000000006": "install-synthetic-bbbb-0002"
+  }
+}

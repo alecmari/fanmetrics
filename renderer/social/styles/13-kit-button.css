@@ -1,0 +1,291 @@
+/* 13-kit-button.css — K1, the button and the icon button (1.9 Plan B, Task 7;
+   components/kit/button.js; mockups/1.9/design-direction.src.html "One button,
+   six states" and "Action button").
+
+   Four kinds on one geometry: md is --ctl-h, sm is --ctl-h-sm, the radius is
+   --r-ctl, an icon button is square. Primary is the accent with --accent-ink;
+   plain is the raised control plate with a hairline edge; quiet has no plate
+   until hover; danger is the one kind that is red at rest.
+
+   States, each written for the pseudo-class and the kit page's forcing class:
+   · hover (.is-hover) is a tone change: the background, and on plain its
+     1px inset edge steps to --rule-strong (the edge, not a shadow: R39). It
+     never transforms, lifts or gains an outer shadow;
+   · pressed (.is-pressed, or [data-pressing="1"] from materialize.js) shrinks
+     to .97 over --dur-micro; the return is THE press return in
+     25-shell-motion.css ([data-pressing="0"]:not(:active), --spring-press over
+     --dur-slow). No rule here that sets a transition outranks that rule, so it
+     always wins the release. Fades only, Instant and macOS Reduce Motion drop
+     the scale (the tone change stays). A kit button states its own pressed
+     tone, so it takes no press brightness filter;
+   · focus (.is-focus) is a 2px ring (reads --interact) at a 2px offset, on every kind;
+     the button keeps its own transition while focused (button:focus-visible
+     in 00-base would replace it);
+   · working, done and failed are the morph button's results (data-morph):
+     a neutral sunken plate with the spinner; the solid green receipt with
+     the tick, which draws in once over --dur;
+     the red plate with its glyph. Each also has a word. Red reaches a button
+     that is not kind danger only as `failed`, never by a pointer state;
+   · off is `disabled`: faded, no hover, no press. The same look for
+     aria-disabled="true" (offFocusable), which stays in the Tab order.
+
+   The spinner (`spin`, the sanctioned busy loop) turns only while work is in
+   flight. Where the speeds collapse to 0.001ms (Fades only, Instant, Reduce
+   Motion) it stands still: a still arc beside the word.
+   Tokens only (tests/r19-kit-button.test.js). */
+
+.kit-btn {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space-1) * 1.5);
+  margin: 0;
+  border: 0;
+  border-radius: var(--r-ctl);
+  font-family: var(--font-sans);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--tr-body);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    transform var(--dur-micro) var(--ease-standard);
+}
+
+.kit-btn--md {
+  height: var(--ctl-h);
+  padding: 0 var(--space-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-label);
+}
+
+.kit-btn--sm {
+  height: var(--ctl-h-sm);
+  padding: 0 var(--space-2);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+}
+
+.kit-btn--md.kit-btn--icon { width: var(--ctl-h); padding: 0; }
+.kit-btn--sm.kit-btn--icon { width: var(--ctl-h-sm); padding: 0; }
+
+.kit-btn__icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.kit-btn__icon > svg,
+.kit-btn__spin,
+.kit-btn__tick,
+.kit-btn__fail {
+  display: block;
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.kit-btn--sm .kit-btn__icon > svg,
+.kit-btn--sm .kit-btn__spin,
+.kit-btn--sm .kit-btn__tick,
+.kit-btn--sm .kit-btn__fail {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+.kit-btn__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── kinds at rest ───────────────────────────────────────────────────────── */
+.kit-btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.kit-btn--plain {
+  background: var(--sf-raised-2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  color: var(--text);
+}
+
+.kit-btn--quiet {
+  background: transparent;
+  color: var(--text-2);
+}
+
+/* Red ink a step towards the text so it reads on the plate in both themes. */
+.kit-btn--danger {
+  background: var(--sf-raised-2);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bad) 45%, var(--rule));
+  color: color-mix(in oklab, var(--bad) 78%, var(--text));
+}
+
+/* ── hover: the background, and only the background ───────────────────── */
+.kit-btn--primary:not(:disabled, [aria-disabled="true"]):hover,
+.kit-btn--primary.is-hover {
+  background: var(--accent-hover);
+}
+
+.kit-btn--plain:not(:disabled, [aria-disabled="true"]):hover,
+.kit-btn--plain.is-hover {
+  background: var(--sf-overlay);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+
+/* Quiet takes a wash of the ink on hover and press, not the mockup's
+   --sf-sunken: a quiet button also sits on the tray plane (a tray's actions
+   slot is --sf-sunken), where a --sf-sunken plate would not show at all. The
+   wash reads on every plane (R40). */
+.kit-btn--quiet:not(:disabled, [aria-disabled="true"]):hover,
+.kit-btn--quiet.is-hover {
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+}
+
+.kit-btn--danger:not(:disabled, [aria-disabled="true"]):hover,
+.kit-btn--danger.is-hover {
+  background: var(--bad-sf);
+}
+
+/* ── pressed: a deeper tone, and the press ─────────────────────────────── */
+.kit-btn--primary:not(:disabled, [aria-disabled="true"]):active,
+.kit-btn--primary.is-pressed {
+  background: var(--accent-active);
+}
+
+.kit-btn--plain:not(:disabled, [aria-disabled="true"]):active,
+.kit-btn--plain.is-pressed {
+  background: var(--sf-sunken);
+}
+
+.kit-btn--quiet:not(:disabled, [aria-disabled="true"]):active,
+.kit-btn--quiet.is-pressed {
+  background: color-mix(in oklab, var(--text) 13%, transparent);
+}
+
+.kit-btn--danger:not(:disabled, [aria-disabled="true"]):active,
+.kit-btn--danger.is-pressed {
+  background: color-mix(in oklab, var(--bad) 16%, var(--bad-sf));
+}
+
+.kit-btn[data-pressing="1"],
+.kit-btn.is-pressed {
+  transform: scale(.97);
+}
+
+/* 25-shell-motion.css gives every [data-pressing="1"] a brightness step; a
+   kit button's pressed tone is its own, so it takes none (0,2,0 beats that
+   rule's 0,1,0). */
+.kit-btn:is([data-pressing="1"], :active, .is-pressed) {
+  filter: none;
+}
+
+html:is([data-motion="reduced"], [data-motion="instant"]) .kit-btn:is([data-pressing="1"], .is-pressed) {
+  transform: none;
+}
+
+/* ── focus: 2px ring (--interact), 2px offset, on every kind ─────────────────── */
+.kit-btn:focus-visible,
+.kit-btn.is-focus {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* The global button:focus-visible rule (0,1,1) sets a transition of its own;
+   this (0,2,0) restates the button's, with the ring's legs. It ties the
+   release rule in 25-shell-motion.css, which sorts later and so still wins. */
+.kit-btn:focus-visible {
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    transform var(--dur-micro) var(--ease-standard),
+    outline-color var(--dur-fast) var(--ease-standard),
+    outline-offset var(--dur-fast) var(--ease-standard);
+}
+
+/* ── the morph results ─────────────────────────────────────────────────── */
+.kit-btn.kit-btn--morph[data-morph="working"] {
+  background: var(--sf-sunken-2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  color: var(--text-2);
+  cursor: progress;
+}
+
+/* The receipt: a solid --good fill with the inverse plane's ink (light ink
+   in the light theme, dark ink in the dark one): 4.91:1 light, 8.39:1 dark. */
+.kit-btn.kit-btn--morph[data-morph="done"] {
+  background: var(--good);
+  box-shadow: none;
+  color: var(--inv-text);
+}
+
+.kit-btn.kit-btn--morph[data-morph="failed"] {
+  background: var(--bad-sf);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bad) 50%, transparent);
+  color: var(--bad-ink);
+}
+
+.kit-btn__tick { color: var(--inv-text); }
+
+/* The tick draws in once (the path's pathLength is 1). Where motion is off it
+   is simply there: the rest offset is 0, and animation: none leaves it drawn. */
+.kit-btn__tick path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: kit-btn-draw var(--dur) var(--ease-standard) both;
+}
+
+@keyframes kit-btn-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.kit-btn__fail { color: var(--bad); }
+
+.kit-btn__spin-track { opacity: .3; }
+
+.kit-btn__spin {
+  animation: spin var(--dur-chart) var(--ease-fade) infinite;
+}
+
+html:is([data-motion="reduced"], [data-motion="instant"]) :is(.kit-btn__spin, .kit-btn__tick path) {
+  animation: none;
+}
+
+/* ── off ───────────────────────────────────────────────────────────────── */
+.kit-btn:is(:disabled, [aria-disabled="true"]) {
+  opacity: .45;
+  cursor: default;
+}
+
+/* ── the kit page's specimen rows ──────────────────────────────────────── */
+.kit-btn-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* --space-3 between buttons, so two focus rings (2px offset + 2px each)
+   never touch. */
+.kit-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-btn:is([data-pressing="1"], .is-pressed) {
+    transform: none;
+  }
+
+  .kit-btn__spin,
+  .kit-btn__tick path {
+    animation: none;
+  }
+}

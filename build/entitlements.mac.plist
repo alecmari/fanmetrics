@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <!-- Required for V8 JIT in the main process -->
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <!--
+      Deliberately absent (1.6 fuses fix, ipc-surface-r1-2 / r2-4):
+      - allow-dyld-environment-variables: nothing reads DYLD_* at runtime, and
+        keeping it lets any same-user process inject a dylib into the main
+        process (and its Keychain "Safe Storage" access) via DYLD_INSERT_LIBRARIES.
+      - disable-library-validation: every Mach-O the main process loads
+        (Electron Framework, .node addons, node-llama-cpp dylibs) lives in the
+        bundle and is signed with the same Team ID by electron-builder.
+      - allow-unsigned-executable-memory: the main process only downloads
+        models with node-llama-cpp; llama.cpp inference runs in the
+        llama-server helper, which keeps it via the inherit plist. V8 needs
+        only allow-jit.
+      The Electron fuses in package.json "build.electronFuses" close the
+      matching NODE_OPTIONS / inspect routes. RunAsNode stays on until the
+      Playwright Chromium install stops forking from the main process.
+      Check a packaged build with: node build/verify-hardening.js <app>
+    -->
+  </dict>
+</plist>

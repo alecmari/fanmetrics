@@ -1,0 +1,367 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/kpi--targets-1-type-artist-period-l7-gran-d-features-listeners-tags-spins-e9c8aa87",
+  "platform": "apple",
+  "family": "kpi",
+  "role": "kpi",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 154,
+    "recordedAtMs": 1786936374778,
+    "recordedAt": "2026-08-17T03:12:54.778Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/stats/kpi?period=l7&granularity=d&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22breakout%22%3A%22city%22%2C%22limit%22%3A%22500%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%7D%5D&features=listeners%2Ctags%2Cspins",
+    "urlTemplate": "artists.apple.com/api/measure/stats/kpi",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec?period=lw",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 6346,
+    "serializedBytes": 52225,
+    "recorderTruncated": false
+  },
+  "variant": "targets-1--type-artist--period-l7--gran-d--features-listeners,tags,spins",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.kpi.results": 112
+  },
+  "body": {
+    "kpi": {
+      "startDate": "2026-08-09T00:00:00Z",
+      "endDate": "2026-08-15T23:59:59Z",
+      "results": [
+        {
+          "values": [],
+          "kpiTotal": 29,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "1850147"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 35.6895,
+              "longitude": 139.69171,
+              "id": 1850147,
+              "name": "Tokyo",
+              "geoType": "CITY",
+              "countryCode": "JPN",
+              "continentCode": "AS",
+              "areaName": "Tokyo"
+            }
+          },
+          "features": {
+            "listeners": {
+              "kpiTotal": 11,
+              "kpiAverage": 1.8333333333333333,
+              "kpiType": "daily_average"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 24,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "2643743"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 51.50853,
+              "longitude": -0.12574,
+              "id": 2643743,
+              "name": "London",
+              "geoType": "CITY",
+              "countryCode": "GBR",
+              "continentCode": "EU",
+              "areaName": "England"
+            }
+          },
+          "features": {
+            "listeners": {
+              "kpiTotal": 11,
+              "kpiAverage": 1.5714285714285714,
+              "kpiType": "daily_average"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 18,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "4180439"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 33.749,
+              "longitude": -84.38798,
+              "id": 4180439,
+              "name": "Atlanta",
+              "geoType": "CITY",
+              "countryCode": "USA",
+              "continentCode": "NA",
+              "areaName": "Georgia"
+            }
+          },
+          "features": {
+            "listeners": {
+              "kpiTotal": 6,
+              "kpiAverage": 1,
+              "kpiType": "daily_average"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 10,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "4145381"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 39.74595,
+              "longitude": -75.54659,
+              "id": 4145381,
+              "name": "Wilmington",
+              "geoType": "CITY",
+              "countryCode": "USA",
+              "continentCode": "NA",
+              "areaName": "Delaware"
+            }
+          },
+          "features": {
+            "listeners": {
+              "kpiTotal": 6,
+              "kpiAverage": 1,
+              "kpiType": "daily_average"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 8,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "4140963"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 38.89511,
+              "longitude": -77.03637,
+              "id": 4140963,
+              "name": "Washington, D.C.",
+              "geoType": "CITY",
+              "countryCode": "USA",
+              "continentCode": "NA",
+              "areaName": "Washington, D.C."
+            }
+          },
+          "features": {
+            "listeners": {
+              "kpiTotal": 4,
+              "kpiAverage": 1.3333333333333333,
+              "kpiType": "daily_average"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 7,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "4315588"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 30.45075,
+              "longitude": -91.15455,
+              "id": 4315588,
+              "name": "Baton Rouge",
+              "geoType": "CITY",
+              "countryCode": "USA",
+              "continentCode": "NA",
+              "areaName": "Louisiana"
+            }
+          },
+          "features": {
+            "listeners": {
+              "kpiTotal": 2,
+              "kpiAverage": 1,
+              "kpiType": "daily_average"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 7,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "4887398"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 41.85003,
+              "longitude": -87.65005,
+              "id": 4887398,
+              "name": "Chicago",
+              "geoType": "CITY",
+              "countryCode": "USA",
+              "continentCode": "NA",
+              "areaName": "Illinois"
+            }
+          },
+          "features": {
+            "listeners": {
+              "kpiTotal": 5,
+              "kpiAverage": 1.25,
+              "kpiType": "daily_average"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 7,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "5419384"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 39.73915,
+              "longitude": -104.9847,
+              "id": 5419384,
+              "name": "Denver",
+              "geoType": "CITY",
+              "countryCode": "USA",
+              "continentCode": "NA",
+              "areaName": "Colorado"
+            }
+          },
+          "features": {
+            "listeners": {
+              "kpiTotal": 5,
+              "kpiAverage": 1.25,
+              "kpiType": "daily_average"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 7,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "5206379"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 40.44062,
+              "longitude": -79.99589,
+              "id": 5206379,
+              "name": "Pittsburgh",
+              "geoType": "CITY",
+              "countryCode": "USA",
+              "continentCode": "NA",
+              "areaName": "Pennsylvania"
+            }
+          },
+          "features": {
+            "listeners": {
+              "kpiTotal": 6,
+              "kpiAverage": 1.2,
+              "kpiType": "daily_average"
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 6,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays",
+            "city": "4393217"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 39.09973,
+              "longitude": -94.57857,
+              "id": 4393217,
+              "name": "Kansas City",
+              "geoType": "CITY",
+              "countryCode": "USA",
+              "continentCode": "NA",
+              "areaName": "Missouri"
+            }
+          },
+          "features": {
+            "listeners": {
+              "kpiTotal": 5,
+              "kpiAverage": 1,
+              "kpiType": "daily_average"
+            }
+          }
+        }
+      ],
+      "pagingMetadata": {
+        "offset": 0,
+        "limit": 500,
+        "total": 112
+      }
+    }
+  }
+}

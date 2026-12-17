@@ -1,0 +1,584 @@
+/* ============================================================================
+ * 22-content-cal.css — U-33: CONTENT ▸ CALENDAR.
+ *
+ * CONTRACT: CONTENT-CALENDAR.html:405-446 (`#calhead`, `.sc`, `#caldow`,
+ * `#calgrid`, `.cell` and every modifier, `.callegend`, `.legendnote`), plus
+ * the right-pane calendar readouts at :468-520 (`.freshbig`, `.frow`,
+ * `.acctrow`, `.mm`, `.l2row`, `.dday`, `.dct`). Finish from
+ * ELEVATED-APP.html:5073+ (`contentCalendar`): the hatch pattern for
+ * un-captured days.
+ *
+ * SCOPE. Every rule is nested under `.ctnt-chassis`, so this partial's short
+ * class names (.cell, .marks, .mm, .frow, .l2row) can never reach another
+ * screen. `.sc`, `.dstates`, `.railback`, `.railnote`, `.nd`, `.note`,
+ * `.drow.gap` and `.thx` are already defined by U-30's 20-content.css and
+ * U-31's 22-content-posts.css and are NOT redefined here.
+ *
+ * The artifact's raw hexes and rgba() literals are translated to this tree's
+ * own tokens (the port's standing colour rule): --rule / --rule-strong /
+ * --rule-faint for hairlines, --sf-* for surfaces, --accent* for the "a
+ * session ran" register, --warn-static for a failed run (B169 — was --bad;
+ * a session with a failed run still ran and returned data, a warn-grade
+ * fact, matching the header chip's own warn ramp), --text-3 for faint ink.
+ * ========================================================================== */
+
+/* ---------- month header + pager ---------- */
+.ctnt-chassis #content-calhead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.ctnt-chassis #content-calhead .pg {
+  appearance: none;
+  width: 27px;
+  height: 27px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--sf-raised-2);
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.ctnt-chassis #content-calhead .pg:hover { border-color: var(--rule-strong); color: var(--text); }
+.ctnt-chassis #content-calhead .pg:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+}
+.ctnt-chassis #content-calhead .pg.dis { opacity: 0.3; pointer-events: none; }
+.ctnt-chassis #content-calhead .cm {
+  /* 2026-09-25 optimize-16 w2a1: one serif per screen at most, and Content
+     has none (§4.8); the month is a block head in Hanken. */
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.012em;
+  min-width: 210px;
+  text-align: center;
+  color: var(--text);
+}
+.ctnt-chassis #content-calhead .cstates {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* 1.9 Plan D, Content Task 17 (note 34): the month and day state chips are
+ * the kit token (13-kit-token.css draws them); a long one wraps onto the
+ * next line of the row rather than being cut at 1024. */
+.ctnt-chassis #content-calhead .cstates .kit-token,
+.ctnt-chassis #content-side .dstates .kit-token { max-width: 100%; }
+.ctnt-chassis #content-calhead .cstates .kit-token__label,
+.ctnt-chassis #content-side .dstates .kit-token__label { white-space: normal; }
+
+/* A month with no post on the record: the kit's one-line empty state, above
+ * the grid that still says which kind of empty each day is (note 43). */
+.ctnt-chassis #content-calwrap > .kit-empty { margin-top: var(--space-3); }
+
+/* ---------- the grid ---------- */
+/* FR-14 (h) / SD-W4-1: the ARIA row wrappers (`role="row"`, one per weekday
+ * header row and one per week) are `display: contents` so they are invisible
+ * to the CSS Grid track layout — their real children (the weekday
+ * `role="columnheader"` spans / the `role="gridcell"` buttons) are still
+ * direct auto-placed items of `#content-caldow`/`#content-calgrid`'s own
+ * `grid-template-columns: repeat(7, …)`. Removing this rule would break the
+ * 7-column grid (a `display: contents` element with no box of its own is the
+ * only way to insert an ARIA-required wrapper without becoming an 8th grid
+ * item itself). */
+.ctnt-chassis .arow { display: contents; }
+.ctnt-chassis #content-caldow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: var(--space-4);
+}
+.ctnt-chassis #content-caldow span {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  text-align: center;
+  padding-bottom: 5px;
+}
+.ctnt-chassis #content-calgrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ctnt-chassis #content-calgrid .cell {
+  position: relative;
+  appearance: none;
+  display: block;
+  width: 100%;
+  /* POLISH ITER-1 · L05 · B173 — the cell was frozen at 116×96 at 1440, at
+   * 1920 AND at 2000 (§3: "wide windows get more content, not more margin";
+   * §7: density is a feature). The width came from the 850px `.inner` cap
+   * (removed in 20-content.css); the HEIGHT came from this constant. Height
+   * now follows the cell's own ratio between a floor and a ceiling —
+   * clamp(84px, width/1.5, 116px) — so a wider window makes cells wider and
+   * modestly taller instead of stranding the grid, while the ceiling keeps
+   * six full week rows inside the pane at 1080/1250 tall (a day number plus
+   * at most three 16px platform chips does not earn a 160px box). */
+  min-height: 84px;
+  aspect-ratio: var(--ratio-cal-cell);
+  max-height: 116px;
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  padding: 6px 7px 11px;
+  overflow: hidden;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity var(--dur-fast) linear, border-color var(--dur-fast) var(--ease-standard);
+}
+.ctnt-chassis #content-calgrid .cell:hover { border-color: var(--rule-strong); }
+.ctnt-chassis #content-calgrid .cell:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: 1px;
+}
+.ctnt-chassis #content-calgrid .cell.pad {
+  background: none;
+  border-color: transparent;
+  cursor: default;
+  min-height: 0;
+}
+
+/* VALUE-AS-BACKGROUND BAR. Density is a bottom-anchored bar whose HEIGHT
+ * carries the value (8% floor → 45% ceiling), sitting clear of the 3px
+ * coverage tick so the cell's field and the cell's edge each carry exactly
+ * one thing. */
+.ctnt-chassis #content-calgrid .cell .dfill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--accent-tint);
+  box-shadow: inset 0 1px 0 var(--accent-border);
+}
+.ctnt-chassis #content-calgrid .cell .dn,
+.ctnt-chassis #content-calgrid .cell .marks { position: relative; z-index: 1; }
+.ctnt-chassis #content-calgrid .cell .cap0,
+.ctnt-chassis #content-calgrid .cell .captick { z-index: 1; }
+.ctnt-chassis #content-calgrid .cell .dn {
+  font-family: var(--font-num, var(--font-sans));
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.ctnt-chassis #content-calgrid .cell.mon .dn { color: var(--text); font-weight: 500; }
+/* the Monday notation mark carries into the grid as a left-edge tick */
+.ctnt-chassis #content-calgrid .cell.mon::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  z-index: 2;
+  background: var(--rule-strong);
+}
+.ctnt-chassis #content-calgrid .cell.today {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+.ctnt-chassis #content-calgrid .cell.open {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.ctnt-chassis #content-calgrid .cell .marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+  margin-top: 6px;
+}
+.ctnt-chassis #content-calgrid .cell .marks .mx {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-2);
+  margin: 0 3px 0 -1px;
+  font-variant-numeric: tabular-nums;
+}
+.ctnt-chassis #content-calgrid .cell .captick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--rule-strong);
+}
+/* POLISH ITER-1 · L09 · B169 — was --bad (the ERROR/red ramp). The header
+ * chip stating the identical fact ("N with failed runs", #content-calhead
+ * .sc.warn above) already used the WARN/amber ramp — a session that had a
+ * failed run still ran and returned data, which is a warn-grade fact, not an
+ * error-grade one (error is reserved for a session that returned nothing).
+ * Two renderings of one fact, 40px apart, used two different severities; both
+ * now read amber. --warn-static/-ink is the app's established raw-fill pair
+ * for a small saturated mark (the same pairing `.cm-pri-med`, `.os-chip` and
+ * the session-card "expiring" state already use), matching the tinted-badge
+ * `--warn` family the header chip reads through. */
+.ctnt-chassis #content-calgrid .cell .captick.fail { background: var(--warn-static); }
+/* 2026-09-24 optimize-16 (owner item 21) — B152's in-cell "failed / total"
+ * stamp is retired: it printed on almost every day and crowded the platform
+ * marks. The failed edge keeps the amber of B169 and adds a STRIPE as its
+ * non-colour channel (the fact survives greyscale without a numeral in the
+ * cell); the counts live in the cell tooltip, the bar's own label and the day
+ * panel. Same 3px band geometry as a clean run. */
+.ctnt-chassis #content-calgrid .cell .captick.fail {
+  background: repeating-linear-gradient(90deg, var(--warn-static) 0 6px, transparent 6px 9px);
+}
+.ctnt-chassis .legrow .gl.cn {
+  /* The legend's failed-run sample: the same amber as the striped edge. */
+  font-size: var(--fs-stamp);
+  color: var(--warn-static-ink);
+}
+.ctnt-chassis #content-calgrid .cell .cap0 {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  font-family: var(--font-num, var(--font-sans));
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+
+/* THE HONEST NOT-CAPTURED CELL. Visually distinct from a covered day that saw
+ * nothing: a diagonal hatch plus a dashed edge. This is the one treatment on
+ * the screen that must never be mistaken for a zero. */
+.ctnt-chassis #content-calgrid .cell.nocov {
+  background: repeating-linear-gradient(135deg, var(--sf-raised-2) 0 4px, var(--rule-faint) 4px 5px);
+  border-style: dashed;
+  border-color: var(--rule);
+}
+/* THE THIRD COVERAGE STATE. Posts on this day exist on the record but no
+ * capture session ever ran on it — they were recovered retroactively. */
+.ctnt-chassis #content-calgrid .cell.rec {
+  background: var(--sf-raised-2);
+  border-color: var(--rule);
+}
+.ctnt-chassis #content-calgrid .cell.fut {
+  border-style: dashed;
+  border-color: var(--rule);
+  background: var(--sf-raised-2);
+}
+
+/* ---------- the printed legend ---------- */
+.ctnt-chassis .callegend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 4px 18px;
+  margin-top: var(--space-4);
+}
+.ctnt-chassis .legrow {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 9px;
+  align-items: start;
+  padding: 5px 0;
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+}
+.ctnt-chassis .legrow .gl {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: center;
+  color: var(--text);
+}
+.ctnt-chassis .legrow .gl.nc { color: var(--text-2); }
+.ctnt-chassis .legrow .gl.fo { color: var(--accent); }
+.ctnt-chassis .legrow b { color: var(--text); font-weight: 600; }
+.ctnt-chassis .legendnote {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  margin-top: var(--space-3);
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+
+/* ============================================================================
+ * RIGHT PANE — the calendar's own rail readouts (levels 1 and 2).
+ * ========================================================================== */
+
+.ctnt-chassis #content-side .sect {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  margin: var(--space-6) 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ctnt-chassis #content-side .sect:first-child { margin-top: 0; }
+
+.ctnt-chassis .railcounts { margin-top: var(--space-3); }
+.ctnt-chassis .frow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 4px 0;
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+  border-bottom: 1px solid var(--rule-faint);
+}
+.ctnt-chassis .frow:last-child { border-bottom: none; }
+.ctnt-chassis .frow .v {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+/* A faint value is a value the record does not carry, or one the filter has
+ * switched off. It is never a styled zero pretending to be a measurement. */
+.ctnt-chassis .vfaint { color: var(--text-3); }
+.ctnt-chassis .railabsent {
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  border: 1px dashed var(--rule);
+  border-radius: var(--r-sm);
+  padding: 8px 9px;
+}
+
+/* ---------- by account ---------- */
+.ctnt-chassis .acctrow {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr) auto 62px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--rule-faint);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+.ctnt-chassis .acctrow:hover { color: var(--text); }
+.ctnt-chassis .acctrow:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+}
+.ctnt-chassis .acctrow.off { opacity: 0.55; }
+.ctnt-chassis .acctrow .h {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctnt-chassis .acctrow .n { font-variant-numeric: tabular-nums; color: var(--text); }
+.ctnt-chassis .acctrow.off .n { color: var(--text-3); }
+.ctnt-chassis .acctbar {
+  position: relative;
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+  overflow: hidden;
+}
+.ctnt-chassis .acctbar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--w, 0) * 100%);
+  border-radius: inherit;
+}
+/* The ghost is what the month RECORDED; the fill is what the filter leaves in
+ * view. Two bars, never one — so a filter can never look like an absence. */
+.ctnt-chassis .acctbar .ghost { background: var(--rule); }
+.ctnt-chassis .acctbar .fill { background: var(--accent); }
+
+/* ---------- months ---------- */
+.ctnt-chassis .mmlist { display: flex; flex-direction: column; }
+.ctnt-chassis .mm {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 34px 20px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+.ctnt-chassis .mm:hover { background: var(--sf-raised-2); color: var(--text); }
+.ctnt-chassis .mm:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+}
+.ctnt-chassis .mm.on { border-color: var(--rule-strong); background: var(--sf-raised-2); color: var(--text); }
+.ctnt-chassis .mm .lab {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+.ctnt-chassis .mm .trk {
+  position: relative;
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+  overflow: hidden;
+}
+.ctnt-chassis .mm .trk i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--w, 0) * 100%);
+  border-radius: inherit;
+}
+.ctnt-chassis .mm .trk .ghost { background: var(--rule); }
+.ctnt-chassis .mm .trk .fill { background: var(--accent); }
+.ctnt-chassis .mm .n { font-variant-numeric: tabular-nums; text-align: right; }
+.ctnt-chassis .mm .cp {
+  font-family: var(--font-num, var(--font-sans));
+  font-size: var(--fs-meta);
+  text-align: center;
+  color: var(--text-3);
+}
+.ctnt-chassis .mm .cp.has { color: var(--text-2); }
+.ctnt-chassis .mm .cp.rec { color: var(--accent); }
+
+/* ---------- level 2 · one day ---------- */
+.ctnt-chassis .dday {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.ctnt-chassis .l2row {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 6px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.ctnt-chassis .l2row:hover { background: var(--sf-raised-2); }
+.ctnt-chassis .l2row:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+}
+.ctnt-chassis .l2row.on { border-color: var(--accent); background: var(--sf-raised-2); }
+.ctnt-chassis .l2row .th,
+.ctnt-chassis .l2row .thx {
+  width: 34px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  display: block;
+}
+/* CONTENT-LL item 3: no cover yet, the kit letter tile sits in the frame. */
+.ctnt-chassis .l2row .thx { display: grid; place-items: center; }
+.ctnt-chassis .l2row .bd { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ctnt-chassis .l2row .l1 { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.ctnt-chassis .l2row .hnd {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctnt-chassis .l2row .ty {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-pill);
+  padding: 0 5px;
+}
+.ctnt-chassis .l2row .cp {
+  font-size: var(--fs-meta);
+  line-height: 1.35;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ctnt-chassis .l2row .hl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  flex: none;
+}
+.ctnt-chassis .l2row .hl .v {
+  font-size: var(--fs-body);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.ctnt-chassis .l2row .hl .k {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+
+/* ---------- Task 17: day cell press, the day list, the month slide ---------- */
+/* States: hover 120 (--dur-fast, above), pressed 90 (--dur-micro, the kit's
+ * press depth), focused, today and selected (.open) as drawn above. */
+.ctnt-chassis #content-calgrid .cell:not(.pad):active {
+  transform: scale(var(--scale-press));
+  transition-duration: var(--dur-micro);
+}
+
+/* The day's posts: one [data-list-keys] list (J, K, Enter, Space for Peek). */
+.ctnt-chassis #content-side .ctnt-calday {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* A month change slides once in the direction pressed (calendar.js sets
+ * data-slide for that one paint). 180 ms on Standard; none under Reduce
+ * Motion or the in-app Fades only setting; Instant runs it at 0. */
+@keyframes ctnt-cal-slide-next {
+  from { opacity: 0; transform: translateX(var(--space-4)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ctnt-cal-slide-prev {
+  from { opacity: 0; transform: translateX(calc(-1 * var(--space-4))); }
+  to { opacity: 1; transform: none; }
+}
+.ctnt-chassis #content-calgrid[data-slide="next"] { animation: ctnt-cal-slide-next var(--dur) var(--ease-enter); }
+.ctnt-chassis #content-calgrid[data-slide="prev"] { animation: ctnt-cal-slide-prev var(--dur) var(--ease-enter); }
+@media (prefers-reduced-motion: reduce) {
+  .ctnt-chassis #content-calgrid[data-slide] { animation: none; }
+}
+html[data-motion="reduced"] .ctnt-chassis #content-calgrid[data-slide] { animation: none; }
+
+/* ---------- narrow ---------- */
+@media (max-width: 1240px) {
+  .ctnt-chassis #content-calhead .cm { min-width: 0; }
+  .ctnt-chassis #content-calgrid .cell { min-height: 74px; }
+}

@@ -1,0 +1,57 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/report--toptracks-artist-windowed-none-cdt-d33b17ab",
+  "platform": "amazon",
+  "family": "report",
+  "role": "report",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 204,
+    "recordedAtMs": 1786935879173,
+    "recordedAt": "2026-08-17T03:04:39.173Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://reporting.artists.amazon.com/V1/web/report/-",
+    "urlTemplate": "reporting.artists.amazon.com/V1/web/report/-",
+    "pageUrl": "https://artists.amazon.com/reports/songs",
+    "postDataSummary": {
+      "bytes": 158,
+      "form": "json",
+      "shape": {
+        "artistAsin": "B0N4SQTC4G",
+        "topTracksQueryV2": {
+          "endTime": "2026-08-17T03:04:38.848Z",
+          "resultSize": 300,
+          "startTime": "2026-08-16T04:00:00.000Z",
+          "timeZone": "CDT"
+        }
+      }
+    },
+    "postDataReconstructed": "{\"artistAsin\":\"B0N4SQTC4G\",\"topTracksQueryV2\":{\"endTime\":\"2026-08-17T03:04:38.848Z\",\"resultSize\":300,\"startTime\":\"2026-08-16T04:00:00.000Z\",\"timeZone\":\"CDT\"}}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 651,
+    "serializedBytes": 121,
+    "recorderTruncated": false
+  },
+  "variant": "topTracks--artist--windowed--none--CDT",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "topTracksInfo": {
+      "trackInfoList": [
+        {
+          "asin": "B091TKQPQS",
+          "delta": 0,
+          "globalAsin": "B091TKQPQS",
+          "listeners": 0,
+          "streams": 1
+        }
+      ]
+    }
+  }
+}

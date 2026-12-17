@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "id": "17858366000001",
+      "message": "Amazing track!",
+      "username": "fan_user1",
+      "like_count": 12,
+      "timestamp": "2026-06-01T20:30:00+0000"
+    },
+    {
+      "id": "17858366000002",
+      "message": "Love this so much 🔥",
+      "username": "fan_user2",
+      "like_count": 8,
+      "timestamp": "2026-06-01T21:15:00+0000"
+    },
+    {
+      "id": "17858366000003",
+      "message": "When is the next one?",
+      "username": "fan_user3",
+      "like_count": 5,
+      "timestamp": "2026-06-01T22:00:00+0000"
+    }
+  ],
+  "paging": {
+    "cursors": {
+      "before": "cursor_comments_before",
+      "after": "cursor_comments_after"
+    }
+  }
+}

@@ -1,0 +1,344 @@
+/* ============================================================================
+ * 22-today-w1.css — U-21: TODAY ▸ the FINDINGS batch widget interiors.
+ *
+ * CONTRACT: TODAY-REFINED.html "widget interiors" (:471-517 the finding /
+ * milestone / badge rows, :576-585 the pace bars, :1100-1149 the B12 compaction
+ * classes `.dcap` `.tight` `.fc` `.facross` `.bc` `.bacross` `.mc` `.pc1` and
+ * the A4/B5 two-column track). Five templates: digest · notify-findings ·
+ * badge-findings · milestones · quiet-gainers.
+ *
+ * SCOPE. Every rule is nested under `.wcard`, which is the ONE element both a
+ * placed board card and a dock tray preview are built from (board.js
+ * `widgetHTML`, dock.js `previewHTML`). That is what keeps this partial's very
+ * short artifact class names — `.f` `.b` `.m` `.p` `.act` `.foot` — from ever
+ * reaching another screen. Nothing here is declared unscoped.
+ *
+ * OWNERSHIP. `.wcard` chrome, `.whead`, `.wrule`, `.wbody`, the grid and the
+ * edit affordances belong to U-20's 20-today.css. `.wmore` belongs to U-12's
+ * 11-chips.css, `.whyq` to U-10's 11-popover.css and `.nodata`/`.ndc` to
+ * U-09's 11-absence.css — none of them are redefined here.
+ *
+ * COLOUR. The artifact's raw hexes and rgba() literals are translated to this
+ * tree's own tokens (the port's standing colour rule, Direction C "Signal"):
+ * --bad/--bad-ink for the error register, --info/--info-ink for the watch
+ * register, --good for a milestone crossing, --accent for the live pace bar,
+ * --rule/--rule-faint for hairlines, --text-3 for faint ink. Zero raw colours
+ * and zero raw font stacks — Apple bar #2/#3.
+ * ========================================================================== */
+
+/* optimize-16 · U14 (2026-09-24): the board chrome titles moved to Hanken
+   (plain-case, Apple-widget label register) — see `.wcard .wtitle` in
+   20-today.css. The Fraunces declaration that lived here is retired. */
+
+/* ---------- digest — the Stripe five-metrics numeral grid ---------- */
+/* Colour is STATUS ONLY. Stripe's rule, verbatim from the calibration report:
+   "when every data point is coloured, colour loses meaning." The error count is
+   red, the device-local count is faint because it is not a team finding, and
+   every other numeral is plain ink. */
+/* MINIMUM-DATA: one or two families do not stretch across 1180px. */
+/* The `+N` numeral rides in the same grid as a fourth, narrower column. */
+/* The 2x1 budget: 3 cells in 581px, so the numeral steps down one notch. */
+
+.wcard .dnum {
+  all: unset;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+.wcard .dnum:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--r-sm);
+}
+.wcard .dnum .dn {
+  display: block;
+  font-family: var(--font-sans); /* U14: Hanken, was Fraunces */
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.wcard .dnum .dn.error { color: var(--bad-ink); }
+.wcard .dnum .dn.local { color: var(--text-3); }
+.wcard .dnum .dl {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-2);
+  margin-top: 9px;
+  line-height: 1.4;
+}
+.wcard .dnum .dl .i { color: var(--text-3); }
+.wcard .dnum:hover .dl { color: var(--text); }
+/* optimize-16 — LOW-SIGNAL families (rate outliers, capture gaps). Same tile,
+   same count, same popover; drawn a step quieter so a numerous but rarely
+   actionable family stops reading as the loudest fact on the board. No status
+   ink: a capture-gap count is not the capture gap itself (Alerts carries that). */
+.wcard .dnum.low .dn { font-size: var(--fs-title); font-weight: 600; color: var(--text-2); }
+.wcard .dnum.low .dl { color: var(--text-3); }
+
+/* ---------- notify-findings — the tiered finding rows ---------- */
+.wcard .f {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 0 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.wcard .f:first-of-type { padding-top: 0; }
+.wcard .f:last-of-type { border-bottom: none; padding-bottom: 0; }
+.wcard .f .pip {
+  grid-row: 1 / 9;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  font-weight: 500;
+  margin-top: 1px;
+}
+.wcard .f .pip.error {
+  background: color-mix(in oklab, var(--bad) 12%, transparent);
+  color: var(--bad-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bad) 28%, transparent);
+}
+.wcard .f .pip.watch {
+  background: color-mix(in oklab, var(--info) 12%, transparent);
+  color: var(--info-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--info) 26%, transparent);
+}
+.wcard .f .ttl {
+  font-family: var(--font-sans); /* U14: Hanken, was Fraunces */
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.32;
+}
+
+/* The B12 2x1/row compaction: the gap drawing is cut and the title clamps. */
+
+/* Three findings ACROSS the 1180px row. The track count is fixed at 3 even for
+   one finding: a lone alert stretched full width would read as an emphasis the
+   tier did not assign it. */
+
+/* ---------- the shared finding footer: action chip + its ⓘ ---------- */
+.wcard .foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.wcard .act {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  color: var(--text);
+  cursor: pointer;
+  background: var(--sf-raised);
+  transition: border-color var(--dur-fast) var(--ease-standard),
+              background var(--dur-fast) var(--ease-standard);
+}
+.wcard .act:hover { border-color: var(--text); background: var(--sf-raised-2); }
+.wcard .act.red { color: var(--bad-ink); border-color: color-mix(in oklab, var(--bad) 35%, transparent); }
+.wcard .act.red:hover {
+  border-color: var(--bad);
+  background: color-mix(in oklab, var(--bad) 6%, var(--sf-raised));
+}
+.wcard .act.blue { color: var(--info-ink); border-color: color-mix(in oklab, var(--info) 35%, transparent); }
+.wcard .act.blue:hover {
+  border-color: var(--info);
+  background: color-mix(in oklab, var(--info) 6%, var(--sf-raised));
+}
+.wcard .act:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ---------- the gap bar — a labelled SILENCE, not a data series ---------- */
+/* No tick marks: the individual missed capture dates are not known, so none are
+   drawn. The length is scaled against the longest gap on screen so two
+   collectors compare honestly. */
+@keyframes tdyw1gapx { to { transform: scaleX(1); } }
+
+/* ---------- badge-findings — the signal rows ---------- */
+.wcard .b {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.wcard .b:first-of-type { padding-top: 0; }
+.wcard .b:last-of-type { border-bottom: none; padding-bottom: 0; }
+.wcard .b .dot {
+  grid-row: 1 / 9;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--text-3);
+  margin: 7px auto 0;
+}
+.wcard .b .ttl {
+  font-family: var(--font-sans); /* U14: Hanken, was Fraunces */
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--text);
+  line-height: 1.35;
+}
+.wcard .b .foot { margin-top: 6px; }
+/* 2026-09-24 optimize-16 Layout F: at 2x1 the row's ⓘ took a line of its own
+   under the sentence, which pushed the "N older than 30 days" count below the
+   body's clip edge (a count the reader never saw). The ⓘ moves to a third
+   column beside the sentence; nothing is dropped. */
+/* B1 · a bigger size means MORE DATA — the evidence line exists only at 2x2. */
+
+/* ---------- milestones — one crossing, at two densities ---------- */
+.wcard .m {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 2px 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--good) 13%, transparent);
+}
+.wcard .m:first-of-type { padding-top: 0; }
+.wcard .m:last-of-type { border-bottom: none; padding-bottom: 0; }
+.wcard .m .dia {
+  grid-row: 1 / 3;
+  color: var(--good-ink);
+  font-size: var(--fs-meta);
+  line-height: 1.9;
+  text-align: center;
+}
+.wcard .m .ttl {
+  font-family: var(--font-sans); /* U14: Hanken, was Fraunces */
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.32;
+}
+.wcard .m .stamp {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--good-ink);
+}
+.wcard .m.mc {
+  padding: 0;
+  border-bottom: none;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 1px 9px;
+}
+.wcard .m.mc .dia { grid-row: 1 / 3; font-size: var(--fs-meta); line-height: 1.6; }
+.wcard .m.mc .ttl { font-size: var(--fs-body); line-height: 1.3; }
+.wcard .m.mc .stamp { font-size: var(--fs-meta); }
+/* 2026-09-24 optimize-16 Layout F: at 1x1 (~188px of text) a long crossing
+   wrapped to four lines and the fourth sat under the body's clip edge, cut
+   mid-line. Three lines, then an ellipsis; the full sentence is the row's
+   title and is listed verbatim in the ⓘ note. The text node is untouched. */
+.wcard[data-size="1x1"] .m.mc .ttl {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* ---------- quiet-gainers — the pace track (A4/B5) ---------- */
+.wcard .p { padding: 10px 0; border-bottom: 1px solid var(--rule-faint); }
+.wcard .p:first-of-type { padding-top: 0; }
+.wcard .p:last-of-type { border-bottom: none; padding-bottom: 0; }
+.wcard .p .pt { font-family: var(--font-sans); /* U14: Hanken, was Fraunces */ font-weight: 600; font-size: 15px; }
+.wcard .p .pm {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-2);
+  margin-top: 2px;
+  letter-spacing: normal;
+}
+/* A4/B5 · THE OVERLAP FIX. The label used to be one absolutely-positioned
+   caption pinned to the right edge of the track, so its pixels and the bar's
+   pixels competed for the same strip. The track is a two-column GRID with a
+   fixed 58px label gutter: overlap is not avoided here, it is made
+   structurally impossible. */
+.wcard .ptrk {
+  margin-top: 5px;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 2px 9px;
+  align-items: center;
+}
+.wcard .ptrk .pl {
+  grid-column: 1;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.wcard .ptrk .pb {
+  grid-column: 2;
+  justify-self: start;
+  height: 7px;
+  border-radius: var(--r-pill);
+  transform-origin: left;
+  transform: scaleX(0);
+  /* F-20: was `0.55s` — the same bar-growth beat as `.gapbar` above, and it
+     takes the same --dur-chart rung. */
+  animation: tdyw1barx var(--dur-chart) var(--ease-standard) forwards;
+}
+.wcard .ptrk .pb.now { background: var(--accent); }
+.wcard .ptrk .pb.base { height: 5px; background: var(--rule-strong); }
+@keyframes tdyw1barx { to { transform: scaleX(1); } }
+
+.wcard .p.pc1 { padding: 0; border-bottom: none; }
+.wcard .p.pc1 .pt {
+  font-size: var(--fs-body);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wcard .p.pc1 .pm { font-size: var(--fs-meta); margin-top: 1px; }
+
+/* ---------- reduced motion ---------- */
+/* The two draw-ins carry no information the static end state does not, so they
+   are dropped outright rather than shortened. */
+@media (prefers-reduced-motion: reduce) {
+  .wcard .ptrk .pb {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ── U8 (T6) · widget body is NOT a box ────────────────────────────────────
+   The calendar's week grid owns an unscoped `.wk` (23-calendar.css: border,
+   surface fill, radius, overflow hidden). The widget anatomy reuses the same
+   class name, so every Streams / Release / Posts body drew a second bordered
+   frame with zero padding inside the card's own padding, and its overflow
+   clipped the first and last lines. Inside a card the widget body is plain
+   layout; the card's padding tokens are the only inset. */
+.wcard .wk { border: 0; border-radius: 0; background: none; overflow: visible; --wk-gut: 0px; }
+.wcard .wk > * { flex-shrink: 0; }
+.wcard .wk--M { gap: var(--space-1); --tb-wk-hero: clamp(24px, 7cqi, 30px); }
+.wcard .wk--M .wk-sup { -webkit-line-clamp: 1; line-clamp: 1; }
+.wcard .wk--M .wk-main { gap: 2px; }
+
+/* ── U8 round 2 · one hero anchor, one-line windows, hero never clips ───────
+   Release, Posts and Streams share the same vertical rhythm at M: the window
+   line and hero sit at the top of the body and any breakdown follows. The
+   hero ellipsizes rather than clipping a unit on the narrowest card. */
+.wcard .wk--M .wk-top { margin-top: 0; }
+.wcard .wk--M .wk-bk { -webkit-line-clamp: 2; line-clamp: 2; }
+.wcard .wk-hero { max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding-block: 0.06em; }

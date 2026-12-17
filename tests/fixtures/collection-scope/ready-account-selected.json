@@ -1,0 +1,14 @@
+{
+  "_comment": "Account-level selection key (not a platform key) marks the account row selected.",
+  "supported": true,
+  "accounts": [
+    {
+      "id": "acct-9",
+      "name": "Sample Artist Nine",
+      "platforms": [
+        { "key": "acct-9:instagram", "platform": "instagram", "label": "Instagram", "enabled": true }
+      ]
+    }
+  ],
+  "selection": ["acct-9"]
+}

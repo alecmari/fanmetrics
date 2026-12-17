@@ -1,0 +1,257 @@
+/* ===========================================================================
+   22-settings-calendars.css — Settings › Calendars (1.7 U7, owner unit U7).
+   Mock frame: .sa-work/mocks/17/calendar-settings-*.
+
+   Opaque like every Settings pane (no glass). Tokens only, 12 px floor,
+   sentence case. The page is wider than the reading measure because it holds
+   two tables; wide panes add the listing pages beside the calendars (a
+   container query on .cs-page), narrow panes stack them. Nothing scrolls
+   sideways: tables clip their cells with an ellipsis instead.
+   =========================================================================== */
+
+/* The Settings route asks for the reading width (main.content[data-width=
+   "reading"]); this page alone widens it so wide screens can add the listing
+   pages beside the calendars. Without :has() support it simply stays at the
+   reading width, stacked, which is the narrow layout anyway. */
+.content[data-width="reading"] > #sa-route:has(.sn-inner[data-section="calendars"]) { max-width: min(100%, 2240px); }
+.sn-inner[data-section="calendars"] { max-width: 2160px; }
+
+.cs-page { container-type: inline-size; container-name: cs-page; min-width: 0; }
+.cs-loading { min-height: 240px; }
+.cs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-6); max-width: none; }
+.cs-main, .cs-side { min-width: 0; }
+.cs-side > .cs-group { margin-top: 40px; }
+
+@container cs-page (min-width: 1180px) {
+  .cs-grid { grid-template-columns: minmax(0, 720px) minmax(440px, 1fr); max-width: none; align-items: start; }
+  .cs-side > .cs-group { margin-top: 0; }
+}
+/* Very wide panes: the calendars table grows too (more of each name, wider
+   menus) instead of the extra width going only to the URL columns. */
+@container cs-page (min-width: 1800px) {
+  .cs-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+}
+
+/* ── group head: title, kick, ⓘ on one line ─────────────────────────────── */
+.cs-group .sn-phead { margin-bottom: 10px; }
+.cs-ptrow { display: flex; align-items: center; gap: var(--space-2); min-height: 22px; }
+.cs-kick { font-size: var(--fs-label); color: var(--text-3); white-space: nowrap; }
+.cs-pad { padding: 14px 16px; }
+.cs-none { margin: 0; font-size: var(--fs-body); color: var(--text-2); }
+.cs-dim { color: var(--text-3); }
+.cs-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.cs-unread { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-body); color: var(--text-2); }
+
+/* ── the Google Calendar card ─────────────────────────────────────────── */
+.cs-acc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3) 14px;
+  padding: 14px 16px;
+}
+.cs-acc-ic {
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--accent) 12%, var(--sf-raised));
+  color: var(--accent);
+}
+.cs-acc-txt { min-width: 0; }
+.cs-acc-t { font-size: var(--fs-body); font-weight: var(--fw-heading); color: var(--text); }
+.cs-acc-sub {
+  margin-top: 2px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px;
+  font-size: var(--fs-label); color: var(--text-2);
+}
+.cs-acc-mail { color: var(--text); overflow-wrap: anywhere; }
+.cs-acc-read { display: inline-flex; align-items: center; gap: 4px; }
+.cs-dot { color: var(--text-3); }
+.cs-acc-act .cs-quiet { border-color: transparent; color: var(--text-2); }
+.cs-acc-act .cs-quiet:hover { color: var(--text); }
+.cs-acc-act { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+/* Signal tokens defined in every theme (--warn-sf / --warn-ink are redefined
+   for dark; the tint, border and icon warn tokens are light-only). */
+.cs-acc--warn { border-color: color-mix(in oklab, var(--warn) 40%, var(--rule)); }
+.cs-warn {
+  margin: 8px 0 0;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  background: var(--warn-sf);
+  color: var(--warn-ink);
+  font-size: var(--fs-label);
+}
+.cs-warn svg { color: var(--warn); flex: none; }
+
+/* ── tables ───────────────────────────────────────────────────────────── */
+.cs-tablewrap { overflow: hidden; }
+.cs-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--fs-body); }
+.cs-table th, .cs-table td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: middle;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cs-table thead th {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  color: var(--text-2);
+  padding-top: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.cs-table tbody tr + tr > * { border-top: 1px solid var(--rule-faint); }
+.cs-table tbody th { font-weight: var(--fw-label); color: var(--text); }
+.cs-table td.cs-c-sel { overflow: visible; }
+/* Menus fill their column so both columns share one edge (the mock). */
+.cs-table .cs-c-sel .sa-dd-wrap { display: flex; width: 100%; min-width: 0; }
+.cs-table .cs-c-sel .sa-dd-btn { width: 100%; min-width: 0; justify-content: space-between; }
+.cs-table .cs-c-sel .sa-dd-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+/* Whose leads with ✦ (From the title) or the artist's disc: an overlay on the
+   trigger's left edge, which the trigger pads for. */
+.cs-c-whose { position: relative; }
+.cs-sel-glyph {
+  /* Above the trigger even while its menu is open (the open wrap is z 200). */
+  position: absolute; z-index: 201;
+  left: 22px; top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center;
+  pointer-events: none;
+  color: var(--text-2);
+}
+.cs-sel-ic { display: inline-flex; }
+.cs-c-whose.cs-has-glyph .sa-dd-btn { padding-left: 32px; }
+
+/* One-letter artist disc (20 px, 12 px glyph). */
+.cs-av {
+  width: 20px; height: 20px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-meta);
+  flex: none;
+}
+
+.cs-cals .cs-c-tick { width: 44px; padding-left: 16px; padding-right: 0; }
+.cs-cals .cs-c-n { width: 72px; text-align: right; padding-right: 16px; font-variant-numeric: tabular-nums; }
+.cs-cals .cs-c-name { width: 30%; }
+.cs-cals .cs-c-kind { width: 24%; }
+.cs-cals tbody td { height: 46px; }
+.cs-cal-cell { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.cs-cal-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-tick { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.cs-tick:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: 2px; }
+.cs-cal-name { color: var(--text); }
+.cs-off .cs-cal-name { color: var(--text-2); }
+.cs-cal-err {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 1px;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--warn-ink);
+}
+.cs-cal-err svg { flex: none; color: var(--warn); }
+
+/* ── title rules ──────────────────────────────────────────────────────── */
+.cs-rules { list-style: none; margin: 0; padding: 0; }
+.cs-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  padding: 6px 12px 6px 20px;
+  font-size: var(--fs-body);
+}
+.cs-rules > li + li { border-top: 1px solid var(--rule-faint); }
+.cs-phrase { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-arrow { display: inline-grid; place-items: center; color: var(--text-3); }
+.cs-who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--text); white-space: nowrap; overflow: hidden; }
+/* The artist's name is the fact the row states: it keeps its width and the
+   billed-as note shrinks first. */
+.cs-who-name { flex: 0 0 auto; max-width: 70%; overflow: hidden; text-overflow: ellipsis; }
+.cs-billed { flex: 1 1 0; min-width: 0; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; }
+.cs-x {
+  appearance: none;
+  display: inline-grid; place-items: center;
+  width: 26px; height: 26px;
+  padding: 0; border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.cs-x:hover { color: var(--text); background: var(--sf-sunken); }
+.cs-x:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: 1px; }
+.cs-addrow { padding: 8px 16px 10px; }
+.cs-add {
+  appearance: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  font: inherit;
+  font-size: var(--fs-body);
+  color: var(--text);
+  cursor: pointer;
+}
+.cs-add:hover { background: var(--sf-sunken); }
+.cs-add:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: 1px; }
+.cs-draft .cs-in { min-width: 0; width: 100%; }
+.cs-draft .cs-who { overflow: visible; }
+.cs-draft .cs-who .sa-dd-wrap { min-width: 160px; }
+.cs-draft-act { display: inline-flex; gap: var(--space-2); }
+.cs-draft--lp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 12px 10px 16px;
+  border-top: 1px solid var(--rule-faint);
+}
+
+/* ── listing pages ────────────────────────────────────────────────────── */
+/* The billed-as name is what the row exists to show: wide panes give it room. */
+.cs-lp thead th:first-child, .cs-lp .cs-lp-who { width: clamp(150px, 18%, 220px); padding-left: 16px; }
+.cs-lp thead th.cs-c-x, .cs-lp .cs-c-x { width: 36px; padding-left: 0; padding-right: 8px; }
+.cs-lp .cs-lp-whoin { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cs-lp .cs-lp-who .cs-who-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-lp td { padding-left: 4px; padding-right: 4px; }
+.cs-url {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-label);
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+.cs-url::placeholder { color: var(--text-3); }
+.cs-url:hover { border-color: var(--rule-faint); }
+.cs-url:focus { border-color: var(--rule); background: var(--sf-base); outline: none; }
+.cs-url:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: 0; }
+.cs-lp td.cs-c-sel .sa-dd-wrap { display: inline-flex; width: auto; max-width: 260px; }
+.cs-lp td.cs-c-sel .sa-dd-btn { width: auto; }
+
+/* A refused listing URL: kept as typed, marked, its reason under the field. */
+.cs-lp td.cs-c-bad { overflow: visible; white-space: normal; vertical-align: top; padding-top: 6px; }
+.cs-url--bad, .cs-url--bad:hover { border-color: color-mix(in oklab, var(--warn) 40%, var(--rule)); }
+.cs-url-err {
+  display: block;
+  margin: 2px 6px 4px;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--warn-ink);
+  white-space: normal;
+}
+/* An unresolved title rule's menu sits where the artist's name would. */
+.cs-rule .cs-who .sa-dd-wrap { min-width: 0; max-width: 100%; }

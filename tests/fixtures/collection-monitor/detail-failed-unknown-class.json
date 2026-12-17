@@ -1,0 +1,11 @@
+{
+  "_comment": "Failed run with no errorClass key at all on the error object -- must resolve to the literal UNKNOWN, never a silently missing key.",
+  "run": {
+    "commandId": "cmd-300",
+    "lifecycle": "failed",
+    "placedAt": "2026-08-03T09:45:00.000Z",
+    "platform": "tiktok",
+    "accountLabel": "Green Door Artists",
+    "error": {}
+  }
+}

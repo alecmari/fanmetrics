@@ -1,0 +1,16 @@
+{
+  "_comment": "LOGIN-UX-1 fixture. Anchor now = 2026-08-03T12:00:00.000Z. Sign-in attempt rejected server-side (revoked token), prior binding still intact locally -> failed, binding still shown.",
+  "binding": {
+    "installationId": "coworker:sam",
+    "role": "coworker",
+    "label": "Sam",
+    "validatedAt": "2026-06-01T08:00:00.000Z"
+  },
+  "session": null,
+  "attempt": null,
+  "connection": "connected",
+  "lastError": {
+    "code": "revoked",
+    "message": "This installation's login was rejected — contact your admin to reprovision."
+  }
+}

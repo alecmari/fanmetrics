@@ -1,0 +1,13 @@
+{
+  "_comment": "XSS-attempt strings in every caller-controlled text field -- adapter must pass them through verbatim (unescaped); the view is responsible for escaping.",
+  "runs": [
+    {
+      "commandId": "<img src=x onerror=alert(1)>",
+      "lifecycle": "failed",
+      "placedAt": "2026-08-03T10:00:00.000Z",
+      "platform": "<script>alert('platform')</script>",
+      "accountLabel": "\"><svg onload=alert(2)>",
+      "error": { "errorClass": "<b>INJECTED</b>" }
+    }
+  ]
+}

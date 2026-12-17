@@ -1,0 +1,242 @@
+/* styles/20-posts.css — Posts screen partial (3.5 rewire).
+ *
+ * Ported from the 3.5 mockup (docs/redesign-reference/3.5-wireframe: theme.css
+ * "POSTS GRID" block + views2.css "scard/posts-toolbar/posts-row" block +
+ * styles.css ".chip/.segmented"). Mockup var names were rewritten to the
+ * theme.js token vocabulary per REWIRE-ARCHITECTURE's fixed map:
+ *   --card→--card-bg, --muted→--text-2, --muted2→--text-3, --divider→--border,
+ *   --shadow→--card-shadow, --shadow-hover→--shadow-hover, --radius→--radius-region,
+ *   --accent-soft→--accent-tint, --accent→--accent.
+ * ZERO hardcoded hex — every color is a theme var (mockup #fff/#FAFAFC/#F4F5F8/
+ * #F1F2F6/rgba(0,0,0,.45) → surface/bg-2/bg-3/text-mix tokens). Brand platform
+ * colors live in components/platform.js, never here.
+ *
+ * Concatenated AFTER 00-base.css (lexicographic), so these rules intentionally
+ * override the legacy posts CSS still parked in 00-base.css (the pre-migration
+ * views/posts.js layout, which lacked the leading cover column + @handle + grid
+ * view). Shared primitives (.page, .card, .card-pad-lg, .card-title, .row-flex,
+ * .gap8, .num, .muted, .scard*, .es-*, .empty-state, page-head/title/sub) stay
+ * in 00-base.css; this partial owns the posts-specific row/grid/toolbar layout
+ * to MATCH the mockup. Owned solely by the Posts screen so parallel screen
+ * partials never collide here.
+ *
+ * TASK 4-CSS (OVERNIGHT-SHELL-REDESIGN unit 4): Library's own pageHeader +
+ * in-body pill rail are gone (the topbar/subbar own the "Content"/"Library"
+ * title now — screens/content/index.js's subbar) — this partial adds the
+ * `.posts-measure`/`.posts-masthead`/`.posts-eyebrow-*`/`.posts-refreshing`/
+ * `.posts-foot*`/`.posts-guided-cta` V5 page-grammar classes, mirroring
+ * Timeline's own `.tl-measure`/`.tl-eyebrow`/`.tl-foot` (20-timeline.css) —
+ * the golden precedent for a screen whose eyebrow+footer wrap the working
+ * measure. `.posts-page-scards .scard`/`.post-card` are flattened to the
+ * hard law's bounded-region treatment (one border, --radius-region, no
+ * static shadow, hover changes border-color at most, non-interactive tiles
+ * get no hover state at all) — the shared `.scard`/`.card` base primitives
+ * (00-base.css) still carry a legacy shadow+hover-lift for other,
+ * not-yet-converted screens; these are scoped overrides, not edits to that
+ * shared file. Every remaining `border-radius` in this file was walked to
+ * resolve legacy aliases (--radius-sm/-md/-pill/-xs) to their exact
+ * numerically-identical canonical name (--radius-control/-overlay/-round) —
+ * zero visual change, per the hard law's "radii ONLY the four ratified
+ * tokens." Dead selectors the JS no longer emits (`.posts-compare-link`,
+ * superseded by the footer sigline's `.posts-foot-link`) are removed.
+ */
+
+/* "vs typical" badge — a muted pill set off from the views number so it reads
+ * as a separate annotation, not "<views> × <n>". Sits to the right of the
+ * count with a clear gap. */
+.vs-typical-badge {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+/* S6-C2: engagement-vs-typical TONE — a real standout (>=2x, adapter.js's
+ * vsTypicalTone) or a real underperform (<=0.5x) reads with color, not the
+ * same neutral pill as an unremarkable post (the "so what" the owner charter
+ * asks every number to answer). Uses the SAME --good/--bad tint-on-surface
+ * treatment other tone chips already use app-wide, never a bespoke color.
+ * S8-AXE-CLOSE-2: the original 14% tint measured 4.43:1 in light mode against
+ * real post rows (fails AA 4.5:1 by a hair) — live axe caught it on Content's
+ * real data (a probe-only/no-artist smoke run never renders a real vs-typical
+ * badge, so this was invisible to the canonical empty-profile gate). Dropped
+ * to 10%, matching the shared .badge.pos/.badge.neg tint fix from
+ * S8-AXE-CLOSE-1 (00-base.css) — measured 4.66:1 (light) / 6.53:1 (dark),
+ * uniform across the full accent-hue wheel (--good/--bad are fixed mockup
+ * hues, not user-hue-driven; --bg-2's hue tracks the user's accent but its
+ * tint is too faint to move the ratio meaningfully). */
+.vs-typical-badge.pos {
+  background: color-mix(in oklch, var(--good) 10%, var(--bg-2));
+  border-color: color-mix(in oklch, var(--good) 45%, var(--rule));
+  color: var(--good-ink);
+}
+.vs-typical-badge.neg {
+  background: color-mix(in oklch, var(--bad) 10%, var(--bg-2));
+  border-color: color-mix(in oklch, var(--bad) 45%, var(--rule));
+  color: var(--bad-ink);
+}
+/* OE-U2: an instrument-grade "tone dot" leads a real (non-neutral) tone
+ * badge — CSS-only (::before on the already-shipped .pos/.neg modifier, no
+ * new view.js markup) so a standout/underperform post reads at a glance even
+ * before the ×N text is parsed, matching the .sig-pill dot-leads-a-status
+ * grammar (05-signal.css) used elsewhere in the app. A neutral (untoned)
+ * badge gets no dot — never fabricate a tone the adapter didn't compute. */
+.vs-typical-badge.pos::before,
+.vs-typical-badge.neg::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-right: var(--space-1);
+  vertical-align: middle;
+}
+.vs-typical-badge.pos::before { background: var(--good); }
+.vs-typical-badge.neg::before { background: var(--bad); }
+/* ============ GRID VIEW (.posts-grid / .post-card, D4) ============ */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-4);
+}
+/* A grid card is an independently-actionable object (the whole card is the
+ * `open-post-detail` button) — bounded region per THEME §6: one border,
+ * --radius-region, --surface, NO box-shadow, NO hover-lift; hover changes
+ * border-color at most (mirrors 20-music.css's .mc-card treatment exactly). */
+.post-card {
+  background: var(--sf-raised);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  font: inherit;
+  padding: 0;
+}
+.post-card:hover,
+.post-card:focus-visible { border-color: var(--rule-strong); }
+.post-card-cover { position: relative; aspect-ratio: var(--ratio-compact); display: block; }
+.post-card-cover .post-brand-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Flat placeholder fill — the decorative accent radial-gradient was retired
+   * (theme bans decorative gradients; gradients are reserved for artwork / a
+   * data scale with a legend / a scroll-edge mask). */
+  background: var(--bg-2);
+}
+.post-card-cover .post-brand-cover svg { filter: drop-shadow(0 6px 14px color-mix(in oklch, var(--text) 12%, transparent)); }
+.post-card-cap {
+  padding: 12px 13px 0;
+  font-weight: 500;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text);
+}
+.post-card-meta { padding: 8px 13px 0; }
+.post-card-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 13px 13px;
+  color: var(--text-2);
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+
+/* ============ EMPTY STATE ICON — MOVED OUT (unit 10 / U10-07b + U10-17) =====
+ * The three `.empty-state .es-ic` / `.es-sub` rules that lived here are gone.
+ * TASK 4-CSS had already established they were UNSCOPED global primitives that
+ * Library itself no longer renders (guidedEmpty()/noResults() replaced it) and
+ * asked the unit-10 sweep to relocate them; that is done — they now live in
+ * styles/00-base.css beside `.empty-state` / `.es-title`.
+ *
+ * The relocation also RESOLVED a live load-order conflict rather than moving
+ * one: a second, DIFFERENT copy of the same three selectors sat in
+ * 20-trends.css, which sorts after this file, so the trends values (a 48×48
+ * accent-tint tile, --accent-tint-ink, --text-3 sub) were what every screen
+ * actually painted — this file's flat --text-3 icon and --text-2 sub had been
+ * losing since the two partials were split. 00-base.css now carries exactly
+ * the winning declarations, so the rendered result is unchanged and there is
+ * one owner instead of two. */
+
+.post-card-wrap { display: flex; flex-direction: column; position: relative; }
+.post-card-wrap > .pin-btn {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+}
+.post-card-wrap:hover > .pin-btn,
+.post-card-wrap > .pin-btn:focus-visible,
+.post-card-wrap > .pin-btn.pinned {
+  opacity: 1;
+}
+
+/* An UNTAGGED post's picker is a standing offer, not a finding: on a full
+   library that is one identical dashed chip per row, forty of them, out-
+   shouting the posts they hang under. It recedes until the row is engaged —
+   but the quieting is applied to the chip's BORDER only, never to its text.
+   OPACITY WAS TRIED AND REVERTED (the smoke run's axe pass caught it
+   immediately): `opacity: .45` on the row dragged `.sa-dd-label` to a 1.98:1
+   contrast ratio against the dark surface, four serious violations on the
+   Content route. Legibility is not a thing a de-emphasis may spend — the
+   label keeps its full `--text-3` value and only the dashed outline fades,
+   which is what was carrying the visual noise anyway.
+   A row that DOES carry a release pill is a finding and never recedes. */
+.posts-table-card .posts-promo-row:not(:has(.promo-pill)) .sa-dd-btn {
+  border-color: color-mix(in oklch, var(--rule) 45%, transparent);
+  transition: border-color var(--dur) var(--ease-standard);
+}
+.promo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+/* `--accent-ink`, not `--bg` (QA fix, 2026-07-26). This was the one
+   accent-filled control in the app still inking itself with the PAGE colour:
+   in light mode that is #f0f4f7, which against the accent measures 4.30:1 —
+   a serious axe failure at 11.5px, caught on the QA `indie` run (the only
+   dataset with a release-linked post, which is why no earlier sweep saw it).
+   `--accent-ink` is the token that exists for exactly this pair and is what
+   `.tb-route-btn.active` and both topbar count badges already use; it clears
+   AA at 4.75:1. */
+.promo-pill-solid {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+.promo-pill-outline {
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+}
+
+/* ============ V5 PAGE GRAMMAR — measure, masthead/eyebrow, footer sigline
+ * (TASK 4-CSS, mirrors 20-timeline.css's .tl-measure/.tl-eyebrow/.tl-foot —
+ * the golden precedent for a screen whose eyebrow+footer wrap the working
+ * measure while section() itself owns the flat title/hairline/body grammar
+ * in between) ============ */
+

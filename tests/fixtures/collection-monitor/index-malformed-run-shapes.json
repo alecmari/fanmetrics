@@ -1,0 +1,10 @@
+{
+  "_comment": "Hostile/wrong-typed run entries: a string, a number, an array, null, and a prototype-inherited object -- none should crash or produce a live-looking row.",
+  "runs": [
+    "not-an-object",
+    42,
+    [1, 2, 3],
+    null,
+    true
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/shazam--shazam-artists-ami-identity-ea49209ca6778c2e02dce36ba9339fec-limit-5-493a3e4a",
+  "platform": "apple",
+  "family": "shazam",
+  "role": "shazam",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 331,
+    "recordedAtMs": 1786936489073,
+    "recordedAt": "2026-08-17T03:14:49.073Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/charts/shazam/artists/ami:identity:ea49209ca6778c2e02dce36ba9339fec?limit=5",
+    "urlTemplate": "artists.apple.com/api/measure/charts/shazam/artists/ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/your-music?period=ltd",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1223,
+    "serializedBytes": 14,
+    "recorderTruncated": false
+  },
+  "variant": "shazam-artists-ami:identity:ea49209ca6778c2e02dce36ba9339fec--limit=5",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "results": []
+  }
+}

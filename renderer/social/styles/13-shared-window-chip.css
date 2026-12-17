@@ -1,0 +1,11 @@
+/* 13-shared-window-chip.css — 1.9 Plan D Task 8b (components/window-chip.js).
+   A chart on another window says so in its head, beside one press back to
+   the scope. Layout only, on tokens; the token and the button are the kit's. */
+
+.win-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}

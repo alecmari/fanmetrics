@@ -1,0 +1,202 @@
+/*
+ * 22-today-w2.css — U-22's widget templates: Collectors, Devices, Tasks.
+ *
+ * `22-` sorts AFTER `20-today.css`, so the board chassis always cascades first
+ * and these rules only ever add the per-template row grammar the chassis has no
+ * opinion about. Five concurrent template batches each own their own `22-today-wN`
+ * partial so no two ever contend on one file.
+ *
+ * PORTED FROM TODAY-REFINED.html's own stylesheet, per class:
+ *   .hbar/.hleg/.crow      :562-574 + the compact overrides at :1131-1136
+ *   .dev/.pip/.hchip/.tisum :914-922 + the compact overrides at :1207-1212
+ *   .tk*                    :832-864 + the compact overrides at :1324-1329
+ *   .ca/.cat/.cas          :935-942 + the compact overrides at :1221-1224
+ *
+ * TOKENS ONLY — no hardcoded hex/rgb. The artifact's two literal chip fills
+ * become --good-sf and --surface-2, and its literal white check becomes
+ * --accent-ink. (No hex literal appears anywhere in this file, comments
+ * included: a colour literal quoted in prose poisons every grep probe that
+ * looks for one.) Radii are
+ * the 6/10/12 trio plus --radius-round for pills. Meta/labels are JetBrains
+ * Mono (--font-mono). No static card shadows, no hover lift, no looping
+ * animation. Both themes inherit from theme.js's token writes — this file never
+ * overrides a token, only consumes var(--…).
+ *
+ * ONE TEMPLATE IN THIS BATCH DRAWS NOTHING AND SO HAS NO RULES HERE.
+ * `saved-investigations` renders the shared typed-absent block for as long as
+ * its read model does not exist (§4 D-02), and that block is 11-absence.css's.
+ * Shipping its row grammar now would be dead CSS whose only effect is to make a
+ * missing surface look present in a grep. `capture-actions` DOES draw rows —
+ * U-63's authored Spotify runbook is real — so its `.ca` grammar is live below.
+ */
+
+/* ── collector-health · the severity bar ──────────────────────────────────── */
+/* H-4 fix — 'stale' rides the same calm/neutral --info token as the
+   connections screen's .pip.stale (20-connections.css). A connection graded
+   error purely by an overdue cadence clock, with no failed run on record, is
+   not painted in the same danger hue as a genuine failure. */
+/* D-U22-2 · the fourth segment. A connection nothing graded is NOT ok, and it
+   is not an error either — it gets the neutral ink, never a severity hue. */
+/* axe (serious, color-contrast): `opacity: .7` diluted --text-3 (already the
+   ladder's dimmest AA-safe ink) toward the card background and measured only
+   3.03:1 light / 3.48:1 dark on --sf-raised — below the 4.5:1 floor in BOTH
+   themes. --text-3 is already the dedicated muted/tertiary rung of the
+   VOCABULARY-MANIFEST ink ladder (00-base.css :root / html[data-mode="dark"])
+   and is measured >=4.5:1 against every surface token on its own; dropping
+   the opacity multiplier (rather than reaching for a token below the
+   3-rung ladder's floor, which does not exist) restores that guarantee: */
+/* H-4 fix — see the .hb-s note above this file. */
+
+/* ── collector-health · the connection rows ───────────────────────────────── */
+.crow {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: var(--fs-meta);
+}
+.crow:last-of-type { border-bottom: none; }
+.crow.cc {
+  padding: 4px 0;
+  font-size: var(--fs-meta);
+  line-height: 1.35;
+  grid-template-columns: 15px minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.crow .cn {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* B3 · the PERSONA that owns the account, set beside the platform name. The
+   platform key it was resolved from stays in the store and is never printed. */
+.crow .cn i {
+  font-style: normal;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  margin-left: 7px;
+  letter-spacing: normal;
+}
+.crow.cc .cn i { margin-left: 6px; font-size: var(--fs-meta); }
+.crow .cg {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--bad-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.crow .cg.w { color: var(--warn-ink); }
+/* RES-A (B124(c)): --accent-text-small, not --accent-text. 10.5px mono
+   carrying a FACT (the Collectors grade) — §5's 7:1 small-text target
+   applies, not the 4.5 floor. Measured 5.53:1 light / 6.82:1 dark before. */
+.crow .cg.k { color: var(--accent-text-small); }
+/* H-4 fix — the display grade's neutral tone, mirroring the connections
+   screen's `.chealth.stale { color: var(--info-ink); }` (20-connections.css).
+   A merely-overdue connection (no failed run on record) reads calm, not red;
+   an unstyled `.cg` (no modifier class) is reserved for a genuine failure and
+   stays the default --bad-ink above. */
+.crow .cg.s { color: var(--info-ink); }
+/* Ungraded. Neutral ink, so a row nothing graded never reads as a grade. */
+.crow .cg.n { color: var(--text-3); }
+
+/* ── team-integrity · device rows ─────────────────────────────────────────── */
+
+.dev {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 2px 9px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.dev:first-of-type { padding-top: 0; }
+.dev:last-of-type { border-bottom: none; padding-bottom: 0; }
+.dev .pip {
+  grid-row: 1 / 4;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  margin-top: 5px;
+}
+.dev .pip.up { background: var(--accent); }
+.dev .pip.off { background: var(--text-3); opacity: 0.5; }
+/* THREE pip states, not two: a roster row that carried no liveness field is
+   drawn hollow rather than as offline. A machine is never reported down on the
+   strength of a missing field. */
+.dev .pip.unk {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--text-3);
+  opacity: 0.6;
+}
+.dev .dname { font-size: 12px; font-weight: 650; }
+.dev .dmeta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+
+.hchip {
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  border-radius: var(--r-pill);
+  padding: 2px 8px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.hchip.ok { background: var(--good-sf); color: var(--good-ink); }
+/* The agreement chip is UNGRADED for as long as D-01 is open, so `wait` is the
+   only branch this board renders. It is deliberately quiet: an absence should
+   not out-shout the device it sits beside. */
+.hchip.wait { background: var(--sf-raised-2); color: var(--text-3); }
+
+/* ── tasks · the one card that reports nothing ────────────────────────────── */
+
+.tkin {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.tkin::placeholder { color: var(--text-3); }
+.tkin:focus-visible { outline: none; }
+/* ── capture-actions · the runbook rows ───────────────────────────────────── */
+/* TODAY-REFINED.html:935-942 (`.ca`) and its compact overrides at :1221-1224.
+   The artifact's `.lg` glyph cell is `.calogo` here — `.lg` is U-04's glass
+   material class in this tree and must never wrap a 15px row glyph (D-U22-11).
+   The artifact's `.car` right-hand tag is not emitted: it carried the mock's
+   `r:'RUNBOOK'` literal, which is not a datum this build reads. */
+
+.ca {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: center;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+.ca:first-of-type { padding-top: 0; }
+.ca:last-of-type { border-bottom: none; padding-bottom: 0; }
+.ca .cat { grid-column: 2; font-size: 12px; font-weight: 600; }
+.ca:hover .cat { color: var(--accent); }
+.ca:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+
+/* The two compact forms. 1x1 drops the step summary entirely (budget: glyph +
+   title only); 2x1 moves it to the third column beside the title. */
+
+/* A24 · the behind connections that have NO authored procedure. Named, never
+   hidden and never given an invented list. Neutral ink: it is an absence, not a
+   severity. */

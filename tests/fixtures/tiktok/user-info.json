@@ -1,0 +1,16 @@
+{
+  "data": {
+    "user": {
+      "open_id": "fixture-open-id",
+      "follower_count": 88143,
+      "following_count": 412,
+      "likes_count": 1204331,
+      "video_count": 94
+    }
+  },
+  "error": {
+    "code": "ok",
+    "message": "",
+    "log_id": "test_log_id_001"
+  }
+}

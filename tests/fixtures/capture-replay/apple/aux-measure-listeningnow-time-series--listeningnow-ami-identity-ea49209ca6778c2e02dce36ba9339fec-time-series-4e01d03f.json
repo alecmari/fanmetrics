@@ -1,0 +1,83 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/aux-measure-listeningnow-time-series--listeningnow-ami-identity-ea49209ca6778c2e02dce36ba9339fec-time-series-4e01d03f",
+  "platform": "apple",
+  "family": "aux-measure-listeningNow-time_series",
+  "role": null,
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 138,
+    "recordedAtMs": 1786936369743,
+    "recordedAt": "2026-08-17T03:12:49.743Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/listeningNow/ami:identity:ea49209ca6778c2e02dce36ba9339fec/time_series",
+    "urlTemplate": "artists.apple.com/api/measure/listeningNow/ami:identity:ea49209ca6778c2e02dce36ba9339fec/time_series",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec?period=w4",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 8989,
+    "serializedBytes": 141181,
+    "recorderTruncated": false
+  },
+  "variant": "listeningNow-ami:identity:ea49209ca6778c2e02dce36ba9339fec-time_series",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.data.timeSeries": 2880
+  },
+  "body": {
+    "data": {
+      "timeSeries": [
+        {
+          "timestamp": "2026-08-15T03:13:00Z",
+          "count": "0"
+        },
+        {
+          "timestamp": "2026-08-15T03:14:00Z",
+          "count": "0"
+        },
+        {
+          "timestamp": "2026-08-15T03:15:00Z",
+          "count": "0"
+        },
+        {
+          "timestamp": "2026-08-15T03:16:00Z",
+          "count": "0"
+        },
+        {
+          "timestamp": "2026-08-15T03:17:00Z",
+          "count": "0"
+        },
+        {
+          "timestamp": "2026-08-15T03:18:00Z",
+          "count": "0"
+        },
+        {
+          "timestamp": "2026-08-15T03:19:00Z",
+          "count": "0"
+        },
+        {
+          "timestamp": "2026-08-15T03:20:00Z",
+          "count": "0"
+        },
+        {
+          "timestamp": "2026-08-15T03:21:00Z",
+          "count": "0"
+        },
+        {
+          "timestamp": "2026-08-15T03:22:00Z",
+          "count": "0"
+        }
+      ],
+      "avg": "0.0",
+      "max": "0"
+    },
+    "messages": []
+  }
+}

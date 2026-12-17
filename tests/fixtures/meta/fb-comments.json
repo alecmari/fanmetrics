@@ -1,0 +1,30 @@
+{
+  "data": [
+    {
+      "id": "111222333444555_999888777666555_comment1",
+      "message": "Congrats on the release!",
+      "from": { "name": "Jane Smith", "id": "10000000001" },
+      "like_count": 7,
+      "created_time": "2026-06-01T19:00:00+0000",
+      "comment_count": 2
+    },
+    {
+      "id": "111222333444555_999888777666555_comment2",
+      "message": "This is a banger 🎶",
+      "from": { "name": "Bob Jones", "id": "10000000002" },
+      "like_count": 4,
+      "created_time": "2026-06-01T20:00:00+0000",
+      "comment_count": 0
+    }
+  ],
+  "paging": {
+    "cursors": {
+      "before": "fb_comment_cursor_before",
+      "after": "fb_comment_cursor_after"
+    }
+  },
+  "summary": {
+    "total_count": 23,
+    "can_comment": true
+  }
+}

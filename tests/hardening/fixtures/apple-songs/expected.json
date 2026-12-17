@@ -1,0 +1,71 @@
+{
+  "releases": [
+    {
+      "title": "Ambersignal",
+      "releaseDate": null,
+      "releaseType": "single"
+    },
+    {
+      "title": "Morning Tea",
+      "releaseDate": null,
+      "releaseType": "single"
+    },
+    {
+      "title": "Midnight Drive",
+      "releaseDate": null,
+      "releaseType": "single"
+    }
+  ],
+  "metricPoints": [
+    {
+      "releaseTitle": "Ambersignal",
+      "platformKey": "applemusic",
+      "capturedAt": "2026-01-10",
+      "streams": 45200,
+      "shazams": 88,
+      "purchases": 22,
+      "source": "imported",
+      "payload": {
+        "source": "imported",
+        "signals": {
+          "avgDailyListeners": 312,
+          "radioSpins": 14
+        }
+      }
+    },
+    {
+      "releaseTitle": "Morning Tea",
+      "platformKey": "applemusic",
+      "capturedAt": "2026-01-10",
+      "streams": 10000,
+      "shazams": 13,
+      "purchases": 5,
+      "source": "imported",
+      "payload": {
+        "source": "imported",
+        "signals": {
+          "avgDailyListeners": 71,
+          "radioSpins": 3
+        }
+      }
+    },
+    {
+      "releaseTitle": "Midnight Drive",
+      "platformKey": "applemusic",
+      "capturedAt": "2026-01-10",
+      "streams": 123456,
+      "shazams": 201,
+      "purchases": 67,
+      "source": "imported",
+      "payload": {
+        "source": "imported",
+        "signals": {
+          "avgDailyListeners": 890,
+          "radioSpins": 45
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "format": "songs"
+}

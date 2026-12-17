@@ -1,0 +1,18 @@
+{
+  "_comment": "LOGIN-UX-1 fixture. Anchor now = 2026-08-03T12:00:00.000Z. Re-entry with a token that does not match this installation's server-bound identity -> REJECTED as binding-mismatch, never a rebind (plan §4/§5). The existing binding for THIS installation is what is shown, not the rejected token's identity.",
+  "binding": {
+    "installationId": "coworker:jordan",
+    "role": "coworker",
+    "label": "Jordan",
+    "validatedAt": "2026-07-20T10:00:00.000Z"
+  },
+  "session": {
+    "state": "binding-mismatch"
+  },
+  "attempt": null,
+  "connection": "connected",
+  "lastError": {
+    "code": "invalid",
+    "message": "That token does not match this installation's bound identity."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "root": true,
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "ecmaVersion": 2022
+  },
+  "env": {
+    "es2022": true
+  },
+  "ignorePatterns": [
+    "node_modules/",
+    "dist/",
+    ".ql-out/",
+    "build/build-info.json",
+    "renderer/assets/**",
+    "**/*.min.js",
+    "electron/creative-analysis/lab-vendor/**",
+    "renderer/social/vendor/**"
+  ],
+  "rules": {
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "no-empty": "warn",
+    "no-constant-condition": ["warn", { "checkLoops": false }],
+    "no-control-regex": "off",
+    "no-useless-escape": "warn",
+    "no-prototype-builtins": "warn",
+    "no-async-promise-executor": "warn",
+    "no-inner-declarations": "warn",
+    "no-case-declarations": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["electron/**/*.js", "src/**/*.js"],
+      "parserOptions": {
+        "sourceType": "script"
+      },
+      "env": {
+        "node": true,
+        "browser": true
+      }
+    },
+    {
+      "files": ["renderer/**/*.js"],
+      "parserOptions": {
+        "sourceType": "module"
+      },
+      "env": {
+        "browser": true,
+        "node": false
+      }
+    },
+    {
+      "files": ["tests/**/*.js"],
+      "parserOptions": {
+        "sourceType": "script"
+      },
+      "env": {
+        "node": true
+      }
+    },
+    {
+      "files": ["build/**/*.js"],
+      "parserOptions": {
+        "sourceType": "script"
+      },
+      "env": {
+        "node": true
+      }
+    }
+  ]
+}

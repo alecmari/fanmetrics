@@ -1,0 +1,11 @@
+{
+  "_comment": "A lastError is present — must classify as 'failed' even though other fields look otherwise fine.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00300",
+  "lastSyncAt": "2026-08-03T11:00:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [
+    { "installationId": "owner:alec:mini", "label": "Mac mini", "lastPublishedAt": "2026-08-03T11:00:00.000Z" }
+  ],
+  "lastError": "sync_publish_rejected"
+}

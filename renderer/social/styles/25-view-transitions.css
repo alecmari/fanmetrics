@@ -1,0 +1,140 @@
+/* styles/25-view-transitions.css — optimize-16 U23, retimed by DESIGN-1.6 §3
+ * (unit 1.7, 2026-09-25).
+ *
+ * The pseudo-element half of core/view-transitions.js. Two plans, two speeds:
+ *   html[data-vt="route"] — a screen change: the outgoing column fades out
+ *                           over 100ms and the incoming one fades in over
+ *                           150ms. NO translate, no lift. The sidebar, toolbar
+ *                           and ambient are the new state immediately.
+ *   html[data-vt="morph"] — a card's artwork + title travel into the detail
+ *                           header (or back out) on the smooth spring; the
+ *                           rest of the column crossfades in 180ms, in place.
+ *   html[data-vt-motion="fade"] — Reduce Motion (the module's 'fade' plan):
+ *                           nothing is named, nothing moves; the column
+ *                           crossfades over 150ms.
+ * Instant never reaches here (the module skips the transition); the block at
+ * the end neutralises it anyway. Sparklines never morph into charts and chart
+ * paths never morph: only the two named parts ever travel.
+ *
+ * Names exist ONLY while a transition runs: `html[data-vt]` names <main>, and
+ * the module sets `view-transition-name` inline on the one source and one
+ * destination element per part. Nothing here names an element permanently —
+ * a named element is its own backdrop root while captured, which would strip
+ * the glass surfaces' blur on every frame of the app's life. */
+
+/* Never block input: the overlay the platform draws during a transition must
+   let clicks through to the live DOM beneath it. */
+::view-transition { pointer-events: none; }
+
+/* The chrome is not animated — it simply IS the new state. The root group's
+   default size/transform animation is switched off too, so nothing outside
+   the routed column is ever interpolated (sidebar, toolbar and ambient never
+   animate on a route change, DESIGN-1.6 §3.2). */
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; }
+::view-transition-group(root) { animation: none; }
+
+/* The routed column is its own layer only while a transition runs. <main> (the
+   scroller) is named rather than #sa-route so the layer's box never moves with
+   the scroll position — the old and new screens overlap in place. */
+html[data-vt] #main-content { view-transition-name: sa-main; }
+
+/* Route: out 100ms, in 150ms, opacity only. The group never animates, so the
+   column's box never moves. */
+::view-transition-group(sa-main) { animation: none; }
+::view-transition-old(sa-main) {
+  animation: sa-vt-fade-out var(--dur) var(--ease-exit) both;
+}
+::view-transition-new(sa-main) {
+  animation: sa-vt-fade-in var(--dur) var(--ease-standard) both;
+}
+/* Morph: the rest of the column crossfades in 180ms while the pair travels. */
+html[data-vt="morph"]::view-transition-old(sa-main) {
+  animation: sa-vt-fade-out var(--dur) var(--ease-exit) both;
+}
+html[data-vt="morph"]::view-transition-new(sa-main) {
+  animation: sa-vt-fade-in var(--dur) var(--ease-standard) both;
+}
+/* Reduce Motion: one 150ms opacity crossfade, whatever the plan kind. */
+html[data-vt-motion="fade"]::view-transition-old(sa-main),
+html[data-vt-motion="fade"]::view-transition-new(sa-main) {
+  animation-duration: var(--dur-fast);
+  animation-timing-function: linear;
+}
+
+/* The travelling pair (artwork + title only). view-transition-class is set by
+   the module alongside the name (sa-morph-art / sa-morph-title). Smooth
+   spring, no overshoot — this is data, it does not bounce. */
+::view-transition-group(*.sa-morph-art),
+::view-transition-group(*.sa-morph-title) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-enter);
+}
+::view-transition-group(*.sa-morph-art) { overflow: clip; }
+/* Cover art keeps its proportions while the box changes shape (a square rail
+   thumb into a wider header tile): cover-fit, never stretched. */
+::view-transition-old(*.sa-morph-art),
+::view-transition-new(*.sa-morph-art) {
+  height: 100%;
+  object-fit: cover;
+}
+/* Titles: the new heading fades in as the old label fades out along the path. */
+::view-transition-old(*.sa-morph-title) {
+  animation: sa-vt-fade-out var(--dur) var(--ease-exit) both;
+}
+::view-transition-new(*.sa-morph-title) {
+  animation: sa-vt-fade-in var(--dur) var(--ease-standard) both;
+}
+
+@keyframes sa-vt-fade-out { to { opacity: 0; } }
+@keyframes sa-vt-fade-in { from { opacity: 0; } }
+
+/* Instant switching: a remembered screen painted while the real load runs is
+   shown as-is but is not interactive until the fresh render replaces it. */
+#sa-route[data-stale] { pointer-events: none; }
+
+/* Belt and braces. Instant: the module never starts a transition. */
+html[data-motion="instant"]::view-transition-group(*),
+html[data-motion="instant"]::view-transition-old(*),
+html[data-motion="instant"]::view-transition-new(*) {
+  animation: none;
+}
+/* Reduce Motion: the module names nothing, so only the column crossfades. If a
+   named pair ever reached here, it would not travel: groups snap, and every
+   image is a 150ms opacity fade (§3.4). The universal kill layer in
+   00-base.css does not reach these pseudo-elements, so this is the one place
+   the fade is timed. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+  ::view-transition-old(*) {
+    animation: sa-vt-fade-out var(--dur-fast) linear both !important;
+  }
+  ::view-transition-new(*) {
+    animation: sa-vt-fade-in var(--dur-fast) linear both !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* Crossfade (Reduce Motion form of a sliding chrome change — the sidebar
+   collapse, 2026-09-25 fix round): the module stamps html[data-vt-xfade]
+   instead of data-vt, so <main> is not named; the root snapshot — which every
+   other plan hides — crossfades in place over 150ms. Higher specificity than
+   the root rules above and the Reduce Motion block. */
+html[data-vt-xfade]::view-transition-group(root) { animation: none !important; }
+html[data-vt-xfade]::view-transition-old(root) {
+  display: block;
+  animation: sa-vt-fade-out var(--dur-fast) linear both !important;
+}
+html[data-vt-xfade]::view-transition-new(root) {
+  animation: sa-vt-fade-in var(--dur-fast) linear both !important;
+}
+
+/* A navigation carried by a view transition does not also replay `viewin`
+   underneath it (app.js stamps this on the live route host in the same task
+   as the write, so the keyframe never starts). */
+#sa-route[data-vt-entrance].view-enter { animation: none; }

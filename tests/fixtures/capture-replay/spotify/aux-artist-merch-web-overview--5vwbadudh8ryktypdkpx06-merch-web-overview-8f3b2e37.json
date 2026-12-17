@@ -1,0 +1,88 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-artist-merch-web-overview--5vwbadudh8ryktypdkpx06-merch-web-overview-8f3b2e37",
+  "platform": "spotify",
+  "family": "aux-artist-merch-web-overview",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1373,
+    "recordedAtMs": 1786935049379,
+    "recordedAt": "2026-08-17T02:50:49.379Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/merch-tab-view-service/v1/artist/dlcBTt8hKFL2r8D17YJlBf/merch/web-overview",
+    "urlTemplate": "generic.wg.spotify.com/merch-tab-view-service/v1/artist/dlcBTt8hKFL2r8D17YJlBf/merch/web-overview",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/merch-events/merch",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 518,
+    "serializedBytes": 1014,
+    "recorderTruncated": false
+  },
+  "variant": "dlcBTt8hKFL2r8D17YJlBf-merch-web-overview",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "merchListings": [],
+    "shopDomain": "",
+    "canEdit": true,
+    "showComingSoon": false,
+    "allCategoryItems": [
+      {
+        "category": "Single",
+        "name": "September",
+        "categoryItemId": "spotify:album:BwB8FUzQ9UY02pKIvAtjbS"
+      },
+      {
+        "category": "Single",
+        "name": "Come Around Again",
+        "categoryItemId": "spotify:album:z3ybwcy5BfwWAuX8gq1TBQ"
+      },
+      {
+        "category": "Single",
+        "name": "Middle of Nowhere",
+        "categoryItemId": "spotify:album:f76jVnuvw32BpfePDz29PU"
+      },
+      {
+        "category": "Single",
+        "name": "Paper Lanterns",
+        "categoryItemId": "spotify:album:hxNbNidoVJP3Ub2XEQxz4z"
+      },
+      {
+        "category": "Single",
+        "name": "Amber Signal",
+        "categoryItemId": "spotify:album:bIES4vEYGEPWsEoQ5IoCNt"
+      },
+      {
+        "category": "EP",
+        "name": "The Daydreamer",
+        "categoryItemId": "spotify:album:DwUfW97OMhGqUtUEhAXbhI"
+      },
+      {
+        "category": "Single",
+        "name": "Pantomime",
+        "categoryItemId": "spotify:album:9Y63I6YH6bmXWWbiOrVUUs"
+      },
+      {
+        "category": "Single",
+        "name": "Marlow",
+        "categoryItemId": "spotify:album:WXLte628Wm5jRJJf4EtKxw"
+      }
+    ],
+    "useAssociationForPinned": true,
+    "merchSummary": {
+      "numTotal": 0,
+      "numPinned": 0,
+      "numTagged": 0,
+      "numOutOfStock": 0
+    },
+    "maxPinnedItems": 5
+  }
+}

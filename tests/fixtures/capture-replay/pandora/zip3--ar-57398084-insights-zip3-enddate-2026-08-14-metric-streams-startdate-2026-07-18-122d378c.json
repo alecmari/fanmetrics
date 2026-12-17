@@ -1,0 +1,66 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/zip3--ar-57398084-insights-zip3-enddate-2026-08-14-metric-streams-startdate-2026-07-18-122d378c",
+  "platform": "pandora",
+  "family": "zip3",
+  "role": "zip3",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 183,
+    "recordedAtMs": 1786936068815,
+    "recordedAt": "2026-08-17T03:07:48.815Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/artist/AR:57398084/insights/zip3?startDate=2026-07-18&endDate=2026-08-14&metric=streams",
+    "urlTemplate": "amp.pandora.com/rest/artist/AR:57398084/insights/zip3",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/insights",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 832,
+    "serializedBytes": 316,
+    "recorderTruncated": false
+  },
+  "variant": "AR:57398084-insights-zip3--endDate=2026-08-14&metric=streams&startDate=2026-07-18",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "points": [
+      {
+        "zip3": 246,
+        "total": 1,
+        "pandoraZip3Total": 2026187
+      },
+      {
+        "zip3": 630,
+        "total": 1,
+        "pandoraZip3Total": 32084332
+      },
+      {
+        "zip3": 648,
+        "total": 1,
+        "pandoraZip3Total": 9362765
+      },
+      {
+        "zip3": 701,
+        "total": 1,
+        "pandoraZip3Total": 20565779
+      },
+      {
+        "zip3": 920,
+        "total": 1,
+        "pandoraZip3Total": 77548774
+      },
+      {
+        "zip3": 956,
+        "total": 1,
+        "pandoraZip3Total": 66106292
+      }
+    ]
+  }
+}

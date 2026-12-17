@@ -1,0 +1,267 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/report--streamsources-topalbums-toptracks-tracklisteners-trackstreams-artist-alltime-wee-1c0f0374",
+  "platform": "amazon",
+  "family": "report",
+  "role": "report",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 146,
+    "recordedAtMs": 1786935860473,
+    "recordedAt": "2026-08-17T03:04:20.473Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://reporting.artists.amazon.com/V1/web/report/-",
+    "urlTemplate": "reporting.artists.amazon.com/V1/web/report/-",
+    "pageUrl": "https://artists.amazon.com/reports/overview",
+    "postDataSummary": {
+      "bytes": 541,
+      "form": "json",
+      "shape": {
+        "artistAsin": "B0N4SQTC4G",
+        "topAlbumsQueryV2": {
+          "endTime": "2026-08-17T03:04:19.790Z",
+          "resultSize": 300,
+          "timeZone": "UTC"
+        },
+        "topTracksQueryV2": {
+          "endTime": "2026-08-17T03:04:19.790Z",
+          "resultSize": 300,
+          "timeZone": "UTC"
+        },
+        "trackStreamsQueryV2": {
+          "endTime": "2026-08-17T03:04:19.790Z",
+          "resultSize": 300,
+          "timeZone": "UTC",
+          "granularity": "WEEK"
+        },
+        "trackListenersQueryV2": {
+          "endTime": "2026-08-17T03:04:19.790Z",
+          "resultSize": 300,
+          "timeZone": "UTC",
+          "granularity": "WEEK"
+        },
+        "streamSourcesQueryV2": {
+          "endTime": "2026-08-17T03:04:19.790Z",
+          "resultSize": 300,
+          "timeZone": "UTC"
+        }
+      }
+    },
+    "postDataReconstructed": "{\"artistAsin\":\"B0N4SQTC4G\",\"topAlbumsQueryV2\":{\"endTime\":\"2026-08-17T03:04:19.790Z\",\"resultSize\":300,\"timeZone\":\"UTC\"},\"topTracksQueryV2\":{\"endTime\":\"2026-08-17T03:04:19.790Z\",\"resultSize\":300,\"timeZone\":\"UTC\"},\"trackStreamsQueryV2\":{\"endTime\":\"2026-08-17T03:04:19.790Z\",\"resultSize\":300,\"timeZone\":\"UTC\",\"granularity\":\"WEEK\"},\"trackListenersQueryV2\":{\"endTime\":\"2026-08-17T03:04:19.790Z\",\"resultSize\":300,\"timeZone\":\"UTC\",\"granularity\":\"WEEK\"},\"streamSourcesQueryV2\":{\"endTime\":\"2026-08-17T03:04:19.790Z\",\"resultSize\":300,\"timeZone\":\"UTC\"}}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 18187,
+    "serializedBytes": 17605,
+    "recorderTruncated": false
+  },
+  "variant": "streamSources+topAlbums+topTracks+trackListeners+trackStreams--artist--alltime--WEEK--UTC",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.trackListenersInfo.dataPointList": 158,
+    "$.trackStreamsInfo.dataPointList": 158
+  },
+  "body": {
+    "streamSourcesInfo": {
+      "streamSourcesInfoList": [
+        {
+          "percentage": 48,
+          "source": "Browse"
+        },
+        {
+          "percentage": 49,
+          "source": "Library"
+        },
+        {
+          "percentage": 1,
+          "source": "Playlist"
+        },
+        {
+          "percentage": 2,
+          "source": "Station"
+        }
+      ]
+    },
+    "topAlbumsInfo": {
+      "albumInfoList": [
+        {
+          "asin": "B0U3CAZIMJ",
+          "delta": 0,
+          "globalAsin": "B0FLUV9VQY",
+          "listeners": 0,
+          "streams": 2275
+        }
+      ]
+    },
+    "topTracksInfo": {
+      "trackInfoList": [
+        {
+          "asin": "B0T5LVI3M6",
+          "delta": 0,
+          "globalAsin": "B0T5LVI3M6",
+          "listeners": 0,
+          "streams": 1708
+        },
+        {
+          "asin": "B0KP1DA34X",
+          "delta": 0,
+          "globalAsin": "B0KP1DA34X",
+          "listeners": 0,
+          "streams": 655
+        },
+        {
+          "asin": "B0DNKLRFQG",
+          "delta": 0,
+          "globalAsin": "B0DNKLRFQG",
+          "listeners": 0,
+          "streams": 526
+        },
+        {
+          "asin": "B0VAYS4KQT",
+          "delta": 0,
+          "globalAsin": "B0VAYS4KQT",
+          "listeners": 0,
+          "streams": 386
+        },
+        {
+          "asin": "B0DNKNRCPB",
+          "delta": 0,
+          "globalAsin": "B0DNKNRCPB",
+          "listeners": 0,
+          "streams": 374
+        },
+        {
+          "asin": "B091TKQPQS",
+          "delta": 0,
+          "globalAsin": "B091TKQPQS",
+          "listeners": 0,
+          "streams": 346
+        },
+        {
+          "asin": "B0BHCAX0KE",
+          "delta": 0,
+          "globalAsin": "B0BHCAX0KE",
+          "listeners": 0,
+          "streams": 342
+        },
+        {
+          "asin": "B0EARRT2C6",
+          "delta": 0,
+          "globalAsin": "B0EARRT2C6",
+          "listeners": 0,
+          "streams": 334
+        },
+        {
+          "asin": "T3LKM3N6RD",
+          "delta": 0,
+          "globalAsin": "B0FZH9Q210",
+          "listeners": 0,
+          "streams": 101
+        },
+        {
+          "asin": "B0PAJD4UYX",
+          "delta": 0,
+          "globalAsin": "B0PAJD4UYX",
+          "listeners": 0,
+          "streams": 23
+        }
+      ]
+    },
+    "trackListenersInfo": {
+      "dataPointList": [
+        {
+          "timestamp": "2023-08-14T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-08-21T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-08-28T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-04T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-11T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-18T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-25T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-02T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-09T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-16T00:00:00.000Z",
+          "value": 0
+        }
+      ],
+      "delta": 0,
+      "totalCount": 534
+    },
+    "trackStreamsInfo": {
+      "dataPointList": [
+        {
+          "timestamp": "2023-08-14T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-08-21T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-08-28T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-04T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-11T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-18T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-25T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-02T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-09T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-16T00:00:00.000Z",
+          "value": 0
+        }
+      ],
+      "delta": 0,
+      "totalCount": 4795
+    }
+  }
+}

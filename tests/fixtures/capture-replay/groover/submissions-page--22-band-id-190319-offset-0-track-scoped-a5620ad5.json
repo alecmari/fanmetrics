@@ -1,0 +1,314 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/submissions-page--22-band-id-190319-offset-0-track-scoped-a5620ad5",
+  "platform": "groover",
+  "family": "submissions-page",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 919,
+    "recordedAtMs": 1786937725174,
+    "recordedAt": "2026-08-17T03:35:25.174Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/submission/submissions/?band_id=190319&offset=0&limit=20&track_ids=1598953",
+    "urlTemplate": "groover.co/core/submission/submissions/",
+    "pageUrl": "https://groover.co/en/band/dashboard/?page=0&track=1598953",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 3056,
+    "serializedBytes": 10030,
+    "recorderTruncated": false
+  },
+  "variant": "band_id=190319&offset=0&track-scoped",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "count": 4,
+    "next": null,
+    "previous": null,
+    "results": [
+      {
+        "id": 98874260,
+        "answer": null,
+        "campaign": {
+          "id": 2760682,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 1598953,
+          "name": "Middle of Nowhere",
+          "link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/lc2BhxBCwVGwqpyGCU88hf",
+          "files_update_timestamp": "2026-06-22T18:35:09.970383Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-01-16",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Ex",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-06-30T05:00:00Z",
+        "date_sent": "2026-06-22T18:49:14.996295Z",
+        "date_answered": null,
+        "date_shared": null,
+        "last_read_agency": "2026-06-22T18:49:15.995923Z",
+        "update_timestamp": "2026-06-22T18:49:14.996317Z",
+        "influencer": 1726,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-06-30T04:00:00.187739+00:00",
+        "progress_status": "canceled"
+      },
+      {
+        "id": 45831141,
+        "answer": {
+          "id": 2573825,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 183871,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-02-12T18:33:58.253244Z",
+              "date_updated": "2026-02-12T18:33:58.253244Z",
+              "completed_at": "2026-02-12T18:33:58.253244Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 5003529,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 1598953,
+          "name": "Middle of Nowhere",
+          "link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/lc2BhxBCwVGwqpyGCU88hf",
+          "files_update_timestamp": "2026-06-22T18:35:09.970383Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-01-16",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": "Thanks for taking the time to listen to this submission.",
+        "expiry_date": "2026-02-19T05:00:00Z",
+        "date_sent": "2026-02-11T06:40:14.686285Z",
+        "date_answered": "2026-02-12T18:33:56.296532Z",
+        "date_shared": null,
+        "last_read_agency": "2026-02-13T00:44:52.492652Z",
+        "update_timestamp": "2026-02-12T18:33:56.298399Z",
+        "influencer": 21436,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": "very_selective_refusal",
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-02-12T18:33:56.296532+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 97208390,
+        "answer": {
+          "id": 1864765,
+          "link": "https://open.spotify.com/playlist/8d9zQd2Z7PAg9bVrnASceD?si=q1MI-1J2Tpy35YoRHa9Tqg",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": "2026-02-10T15:34:41.151078Z",
+          "asked_files": [],
+          "decisions": [
+            10,
+            18
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 990427,
+              "opportunity": "spotify-playlist",
+              "links": [
+                "https://open.spotify.com/playlist/8d9zQd2Z7PAg9bVrnASceD?si=q1MI-1J2Tpy35YoRHa9Tqg"
+              ],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-02-10T15:34:41.253191Z",
+              "date_updated": "2026-02-10T15:34:41.253191Z",
+              "completed_at": "2026-02-10T15:34:41.151078Z"
+            }
+          ],
+          "messages": [
+            {
+              "id": 7723455,
+              "message": "https://open.spotify.com/playlist/8d9zQd2Z7PAg9bVrnASceD?si=q1MI-1J2Tpy35YoRHa9Tqg",
+              "date_created": "2026-03-26T09:25:06.841768Z",
+              "date_updated": "2026-03-26T09:25:06.841773Z"
+            }
+          ]
+        },
+        "campaign": {
+          "id": 5314532,
+          "info": ""
+        },
+        "track": {
+          "id": 1598953,
+          "name": "Middle of Nowhere",
+          "link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/lc2BhxBCwVGwqpyGCU88hf",
+          "files_update_timestamp": "2026-06-22T18:35:09.970383Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-01-16",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se",
+          "Wa"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-02-07T05:00:00Z",
+        "date_sent": "2026-01-31T01:45:08.999600Z",
+        "date_answered": "2026-01-31T18:01:39.690036Z",
+        "date_shared": "2026-02-10T15:34:41.252939Z",
+        "last_read_agency": "2026-02-11T02:44:39.080635Z",
+        "update_timestamp": "2026-02-10T15:34:41.256216Z",
+        "influencer": 84363,
+        "influencer_email": "user-f4896b6a@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": "big_impact",
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "4.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-02-10T15:34:41.252939+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 78147432,
+        "answer": {
+          "id": 2586491,
+          "link": "https://open.spotify.com/playlist/ScBCU4u4gCtM87i4DTM6IZ",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": "2026-02-02T23:44:58.403218Z",
+          "asked_files": [],
+          "decisions": [
+            10,
+            18
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 6621050,
+              "opportunity": "spotify-playlist",
+              "links": [
+                "https://open.spotify.com/playlist/ScBCU4u4gCtM87i4DTM6IZ"
+              ],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-02-02T23:44:58.451304Z",
+              "date_updated": "2026-02-02T23:44:58.451304Z",
+              "completed_at": "2026-02-02T23:44:58.403218Z"
+            }
+          ],
+          "messages": [
+            {
+              "id": 9507586,
+              "message": "https://open.spotify.com/playlist/ScBCU4u4gCtM87i4DTM6IZ",
+              "date_created": "2026-03-26T09:25:05.816082Z",
+              "date_updated": "2026-03-26T09:25:05.816087Z"
+            }
+          ]
+        },
+        "campaign": {
+          "id": 5314532,
+          "info": ""
+        },
+        "track": {
+          "id": 1598953,
+          "name": "Middle of Nowhere",
+          "link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/lc2BhxBCwVGwqpyGCU88hf",
+          "files_update_timestamp": "2026-06-22T18:35:09.970383Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-01-16",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se",
+          "Wa"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-02-07T05:00:00Z",
+        "date_sent": "2026-01-31T01:45:08.999664Z",
+        "date_answered": "2026-02-01T00:45:02.533159Z",
+        "date_shared": "2026-02-02T23:44:58.451171Z",
+        "last_read_agency": "2026-02-04T18:14:51.881056Z",
+        "update_timestamp": "2026-02-02T23:44:58.453599Z",
+        "influencer": 60799,
+        "influencer_email": "user-8aae414f@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": "big_impact",
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "4.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-02-02T23:44:58.451171+00:00",
+        "progress_status": "done"
+      }
+    ]
+  }
+}

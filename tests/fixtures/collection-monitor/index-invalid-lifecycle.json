@@ -1,0 +1,10 @@
+{
+  "_comment": "Fix round 1 finding 2: an out-of-enum lifecycle must reject the row -- non-empty raw array with zero surviving rows classifies 'partial' (projection gaps), never a fabricated live row with lifecycle 'unknown'.",
+  "runs": [
+    {
+      "commandId": "cmd-bad",
+      "lifecycle": "bogus",
+      "placedAt": "2026-08-03T09:40:00.000Z"
+    }
+  ]
+}

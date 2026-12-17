@@ -1,0 +1,41 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/hydrate--hydrate-playlist-recentlyadded-b3e476a0",
+  "platform": "amazon",
+  "family": "hydrate",
+  "role": "hydrate",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 102,
+    "recordedAtMs": 1786935851201,
+    "recordedAt": "2026-08-17T03:04:11.201Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://catalog.artists.amazon.com/V1/web/hydrate/playlist/recentlyAdded",
+    "urlTemplate": "catalog.artists.amazon.com/V1/web/hydrate/playlist/recentlyAdded",
+    "pageUrl": "https://artists.amazon.com/reports/overview",
+    "postDataSummary": {
+      "bytes": 27,
+      "form": "json",
+      "shape": {
+        "artistAsin": "B0N4SQTC4G"
+      }
+    },
+    "postDataReconstructed": "{\"artistAsin\":\"B0N4SQTC4G\"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 548,
+    "serializedBytes": 20,
+    "recorderTruncated": false
+  },
+  "variant": "hydrate-playlist-recentlyAdded",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "recentlyAdded": []
+  }
+}

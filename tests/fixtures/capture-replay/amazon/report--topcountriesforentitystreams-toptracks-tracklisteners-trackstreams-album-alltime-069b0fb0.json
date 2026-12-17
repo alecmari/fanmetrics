@@ -1,0 +1,246 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/report--topcountriesforentitystreams-toptracks-tracklisteners-trackstreams-album-alltime-069b0fb0",
+  "platform": "amazon",
+  "family": "report",
+  "role": "report",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 162,
+    "recordedAtMs": 1786935864920,
+    "recordedAt": "2026-08-17T03:04:24.920Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://reporting.artists.amazon.com/V1/web/report/-",
+    "urlTemplate": "reporting.artists.amazon.com/V1/web/report/-",
+    "pageUrl": "https://artists.amazon.com/reports/album/B0U3CAZIMJ",
+    "postDataSummary": {
+      "bytes": 599,
+      "form": "json",
+      "shape": {
+        "artistAsin": "B0N4SQTC4G",
+        "topTracksQueryV2": {
+          "endTime": "2026-08-17T03:04:24.296Z",
+          "resultSize": 50,
+          "timeZone": "UTC",
+          "granularity": "WEEK",
+          "albumAsin": "B0U3CAZIMJ"
+        },
+        "trackStreamsQueryV2": {
+          "endTime": "2026-08-17T03:04:24.296Z",
+          "resultSize": 50,
+          "timeZone": "UTC",
+          "granularity": "WEEK",
+          "albumAsin": "B0U3CAZIMJ"
+        },
+        "trackListenersQueryV2": {
+          "endTime": "2026-08-17T03:04:24.296Z",
+          "resultSize": 50,
+          "timeZone": "UTC",
+          "granularity": "WEEK",
+          "albumAsin": "B0U3CAZIMJ"
+        },
+        "topCountriesForEntityStreamsQuery": {
+          "endTime": "2026-08-17T03:04:24.296Z",
+          "resultSize": 50,
+          "timeZone": "UTC",
+          "entityType": "ALBUM",
+          "entityId": "B0U3CAZIMJ"
+        }
+      }
+    },
+    "postDataReconstructed": "{\"artistAsin\":\"B0N4SQTC4G\",\"topTracksQueryV2\":{\"endTime\":\"2026-08-17T03:04:24.296Z\",\"resultSize\":50,\"timeZone\":\"UTC\",\"granularity\":\"WEEK\",\"albumAsin\":\"B0U3CAZIMJ\"},\"trackStreamsQueryV2\":{\"endTime\":\"2026-08-17T03:04:24.296Z\",\"resultSize\":50,\"timeZone\":\"UTC\",\"granularity\":\"WEEK\",\"albumAsin\":\"B0U3CAZIMJ\"},\"trackListenersQueryV2\":{\"endTime\":\"2026-08-17T03:04:24.296Z\",\"resultSize\":50,\"timeZone\":\"UTC\",\"granularity\":\"WEEK\",\"albumAsin\":\"B0U3CAZIMJ\"},\"topCountriesForEntityStreamsQuery\":{\"endTime\":\"2026-08-17T03:04:24.296Z\",\"resultSize\":50,\"timeZone\":\"UTC\",\"entityType\":\"ALBUM\",\"entityId\":\"B0U3CAZIMJ\"}}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 17775,
+    "serializedBytes": 17212,
+    "recorderTruncated": false
+  },
+  "variant": "topCountriesForEntityStreams+topTracks+trackListeners+trackStreams--album--alltime--WEEK--UTC",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.trackListenersInfo.dataPointList": 158,
+    "$.trackStreamsInfo.dataPointList": 158
+  },
+  "body": {
+    "topCountriesInfo": {
+      "countryInfoList": [
+        {
+          "countryCode": "US",
+          "listeners": 1704
+        },
+        {
+          "countryCode": "GB",
+          "listeners": 325
+        },
+        {
+          "countryCode": "JP",
+          "listeners": 202
+        },
+        {
+          "countryCode": "CA",
+          "listeners": 26
+        },
+        {
+          "countryCode": "ES",
+          "listeners": 9
+        },
+        {
+          "countryCode": "DE",
+          "listeners": 3
+        },
+        {
+          "countryCode": "IT",
+          "listeners": 3
+        },
+        {
+          "countryCode": "BR",
+          "listeners": 1
+        },
+        {
+          "countryCode": "FR",
+          "listeners": 1
+        },
+        {
+          "countryCode": "IN",
+          "listeners": 1
+        }
+      ]
+    },
+    "topTracksInfo": {
+      "trackInfoList": [
+        {
+          "asin": "B0KP1DA34X",
+          "delta": 0,
+          "globalAsin": "B0KP1DA34X",
+          "listeners": 0,
+          "streams": 655
+        },
+        {
+          "asin": "B0DNKLRFQG",
+          "delta": 0,
+          "globalAsin": "B0DNKLRFQG",
+          "listeners": 0,
+          "streams": 526
+        },
+        {
+          "asin": "B0VAYS4KQT",
+          "delta": 0,
+          "globalAsin": "B0VAYS4KQT",
+          "listeners": 0,
+          "streams": 386
+        },
+        {
+          "asin": "B0DNKNRCPB",
+          "delta": 0,
+          "globalAsin": "B0DNKNRCPB",
+          "listeners": 0,
+          "streams": 374
+        },
+        {
+          "asin": "B0EARRT2C6",
+          "delta": 0,
+          "globalAsin": "B0EARRT2C6",
+          "listeners": 0,
+          "streams": 334
+        }
+      ]
+    },
+    "trackListenersInfo": {
+      "dataPointList": [
+        {
+          "timestamp": "2023-08-14T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-08-21T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-08-28T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-04T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-11T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-18T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-25T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-02T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-09T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-16T00:00:00.000Z",
+          "value": 0
+        }
+      ],
+      "delta": 0,
+      "totalCount": 217
+    },
+    "trackStreamsInfo": {
+      "dataPointList": [
+        {
+          "timestamp": "2023-08-14T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-08-21T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-08-28T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-04T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-11T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-18T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-09-25T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-02T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-09T00:00:00.000Z",
+          "value": 0
+        },
+        {
+          "timestamp": "2023-10-16T00:00:00.000Z",
+          "value": 0
+        }
+      ],
+      "delta": 0,
+      "totalCount": 2275
+    }
+  }
+}

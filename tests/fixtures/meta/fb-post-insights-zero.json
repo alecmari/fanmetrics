@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "id": "111222333444555_888777666555444/insights/post_impressions",
+      "name": "post_impressions",
+      "period": "lifetime",
+      "values": [
+        { "value": 0, "end_time": "2026-06-03T07:00:00+0000" }
+      ],
+      "title": "Post Impressions"
+    },
+    {
+      "id": "111222333444555_888777666555444/insights/post_video_views",
+      "name": "post_video_views",
+      "period": "lifetime",
+      "values": [
+        { "value": 0, "end_time": "2026-06-03T07:00:00+0000" }
+      ],
+      "title": "Post Video Views"
+    }
+  ]
+}

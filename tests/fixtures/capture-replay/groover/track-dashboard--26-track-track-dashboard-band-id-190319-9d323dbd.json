@@ -1,0 +1,133 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/track-dashboard--26-track-track-dashboard-band-id-190319-9d323dbd",
+  "platform": "groover",
+  "family": "track-dashboard",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 740,
+    "recordedAtMs": 1786937707023,
+    "recordedAt": "2026-08-17T03:35:07.023Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/track/track/dashboard/?band_id=190319",
+    "urlTemplate": "groover.co/core/track/track/dashboard/",
+    "pageUrl": "https://groover.co/en/band/dashboard/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1328,
+    "serializedBytes": 3136,
+    "recorderTruncated": false
+  },
+  "variant": "track-track-dashboard--band_id=190319",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": [
+    {
+      "id": 1598953,
+      "link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "name": "Middle of Nowhere",
+      "unread_submissions": [],
+      "release_date": "2026-01-16",
+      "ep_link": "https://open.spotify.com/album/f76jVnuvw32BpfePDz29PU",
+      "secondary_link": "https://open.spotify.com/track/lc2BhxBCwVGwqpyGCU88hf",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 8224111,
+      "link": "https://soundcloud.com/sample-artist-b/september-feat-megan-spencer?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "name": "September (feat. Ava Lindqvist)",
+      "unread_submissions": [],
+      "release_date": "2026-05-08",
+      "ep_link": "https://open.spotify.com/album/BwB8FUzQ9UY02pKIvAtjbS",
+      "secondary_link": "https://open.spotify.com/track/OrkcgpNhy2bRMl66uR4UdQ",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 3341837,
+      "link": "https://soundcloud.com/sample-artist-b/cooler-than-me?utm_medium=api&utm_campaign=social_sharing&utm_source=id_59007",
+      "name": "Paper Lanterns",
+      "unread_submissions": [],
+      "release_date": "2025-12-05",
+      "ep_link": "https://open.spotify.com/album/hxNbNidoVJP3Ub2XEQxz4z",
+      "secondary_link": "https://open.spotify.com/track/1DCoy2HxC0mH80xBcpkVI9",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 7613025,
+      "link": "https://soundcloud.com/sample-artist-b/september-feat-megan-spencer?utm_medium=api&utm_campaign=social_sharing&utm_source=id_59007",
+      "name": "September",
+      "unread_submissions": [],
+      "release_date": "2026-05-08",
+      "ep_link": "https://open.spotify.com/album/BwB8FUzQ9UY02pKIvAtjbS",
+      "secondary_link": "https://open.spotify.com/track/OrkcgpNhy2bRMl66uR4UdQ",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 5526339,
+      "link": "https://soundcloud.com/sample-artist-b/i-want-you-back?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "name": "Come Around Again",
+      "unread_submissions": [],
+      "release_date": "2026-02-27",
+      "ep_link": "https://open.spotify.com/album/z3ybwcy5BfwWAuX8gq1TBQ",
+      "secondary_link": "https://open.spotify.com/track/CII3ru044YF9nC1uE2UIoD",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 7082539,
+      "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+      "name": "Amber Signal",
+      "unread_submissions": [],
+      "release_date": "2025-09-19",
+      "ep_link": "",
+      "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 9877861,
+      "link": "https://youtu.be/mRjrE4o52KD?si=mce-pradgRkQpezg",
+      "name": "Rooms I Outgrew",
+      "unread_submissions": [],
+      "release_date": "2025-02-28",
+      "ep_link": "https://open.spotify.com/album/DwUfW97OMhGqUtUEhAXbhI?si=O4SituQcTui2rmfzk20Idg",
+      "secondary_link": "https://open.spotify.com/track/zO2oSh9OdwBDXILRSQGhBJ",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 1616153,
+      "link": "https://www.youtube.com/watch?v=K1G2nlrVXEG",
+      "name": "Pantomime",
+      "unread_submissions": [],
+      "release_date": "2025-01-08",
+      "ep_link": "",
+      "secondary_link": "https://open.spotify.com/track/ge5eSFOBZycvViaWSYyQ6A",
+      "upsells": [],
+      "is_boosted": null
+    },
+    {
+      "id": 5470911,
+      "link": "https://www.youtube.com/watch?v=tVugLJy1FR7",
+      "name": "Marlow",
+      "unread_submissions": [],
+      "release_date": "2024-12-04",
+      "ep_link": "",
+      "secondary_link": "https://open.spotify.com/track/Xg73rO7H4x1MZLNNMMLXV9",
+      "upsells": [],
+      "is_boosted": null
+    }
+  ]
+}

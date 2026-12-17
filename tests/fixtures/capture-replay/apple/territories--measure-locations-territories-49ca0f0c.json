@@ -1,0 +1,156 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/territories--measure-locations-territories-49ca0f0c",
+  "platform": "apple",
+  "family": "territories",
+  "role": "territories",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 213,
+    "recordedAtMs": 1786936387713,
+    "recordedAt": "2026-08-17T03:13:07.713Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/locations/territories?",
+    "urlTemplate": "artists.apple.com/api/measure/locations/territories",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/trends?period=ltd&sortKey=total&sortOrder=desc",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 12009,
+    "serializedBytes": 54953,
+    "recorderTruncated": false
+  },
+  "variant": "measure-locations-territories",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$": 252
+  },
+  "body": [
+    {
+      "id": "1149361",
+      "name": "Afghanistan",
+      "geoType": "COUNTRY",
+      "latitude": 34.48843137931035,
+      "longitude": 67.12989324137938,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "countryCode": "AFG",
+      "continentCode": "AS"
+    },
+    {
+      "id": "661882",
+      "name": "Åland Islands",
+      "geoType": "COUNTRY",
+      "latitude": 60.19402861111111,
+      "longitude": 20.229739444444444,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "countryCode": "ALA",
+      "continentCode": "EU"
+    },
+    {
+      "id": "783754",
+      "name": "Albania",
+      "geoType": "COUNTRY",
+      "latitude": 41.115325622119805,
+      "longitude": 20.043643917050698,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "countryCode": "ALB",
+      "continentCode": "EU"
+    },
+    {
+      "id": "2589581",
+      "name": "Algeria",
+      "geoType": "COUNTRY",
+      "latitude": 35.26932722397476,
+      "longitude": 3.3575060252365927,
+      "hasPlayData": true,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "countryCode": "DZA",
+      "continentCode": "AF"
+    },
+    {
+      "id": "5880801",
+      "name": "American Samoa",
+      "geoType": "COUNTRY",
+      "latitude": -14.089782666666668,
+      "longitude": -170.5293456666667,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "countryCode": "ASM",
+      "continentCode": "OC"
+    },
+    {
+      "id": "3041565",
+      "name": "Andorra",
+      "geoType": "COUNTRY",
+      "latitude": 42.542137272727274,
+      "longitude": 1.5628418181818184,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "countryCode": "AND",
+      "continentCode": "EU"
+    },
+    {
+      "id": "3351879",
+      "name": "Angola",
+      "geoType": "COUNTRY",
+      "latitude": -11.749432608695646,
+      "longitude": 15.731432753623185,
+      "hasPlayData": true,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "countryCode": "AGO",
+      "continentCode": "AF"
+    },
+    {
+      "id": "3573511",
+      "name": "Anguilla",
+      "geoType": "COUNTRY",
+      "latitude": 18.210943999999998,
+      "longitude": -63.059065333333336,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "AIA",
+      "continentCode": "NA"
+    },
+    {
+      "id": "6697173",
+      "name": "Antarctica",
+      "geoType": "COUNTRY",
+      "latitude": -70.54268750000001,
+      "longitude": 23.183151250000005,
+      "hasPlayData": false,
+      "hasSpinsData": false,
+      "hasSalesData": false,
+      "countryCode": "ATA",
+      "continentCode": "AN"
+    },
+    {
+      "id": "3576396",
+      "name": "Antigua and Barbuda",
+      "geoType": "COUNTRY",
+      "latitude": 17.120540833333333,
+      "longitude": -61.79812624999999,
+      "hasPlayData": true,
+      "hasSpinsData": true,
+      "hasSalesData": true,
+      "countryCode": "ATG",
+      "continentCode": "NA"
+    }
+  ]
+}

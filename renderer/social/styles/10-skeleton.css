@@ -1,0 +1,94 @@
+/* 10-skeleton.css — route-loading skeleton blocks.
+   Shown between navigation and IPC load completion (ctx.routeLoading). */
+
+/* `@keyframes sk-pulse` — DELETED (unit 10 banned-audit B1, owner ruling
+ * 2026-07-25). The static-skeleton law is ratified and unambiguous: a
+ * first-load skeleton shows GEOMETRY ONLY, no shimmer, no breathe
+ * (GROUND-TRUTH-DIGEST §2.9 loading rule, KICKOFF §2 motion bullet). The
+ * 0.45↔0.85 opacity loop on `.sk-block` was the last survivor of the pair —
+ * its sibling `sa-shimmer` / `.chart-skeleton::after` was deleted for this
+ * exact reason and this one was left synced to a corpse. The keyframe goes
+ * with the consumer, not just the consumer (precedent: the fix wave's
+ * `activity-pulse`, whose keyframe was deleted outright — see the note in
+ * 00-base.css's §6.4 reduced-motion block) — a dormant keyframe is how a
+ * banned pattern comes back. NOTE: an earlier draft of this comment cited
+ * `00-base.css:4480` (the proposed `cmPulse` deletion) as the precedent. That
+ * deletion was REVERTED by the same 2026-07-25 ruling — `cmPulse` and
+ * `sig-dot-pulse` were judgment calls kept alive at the time (Q-U10-3),
+ * while this skeleton loop was the unambiguous case. Do not read the two as
+ * one decision. (`cmPulse` was later deleted with the post drawer in 1.9
+ * Plan A.)
+ * `.sk-block`'s --surface-2 fill + hairline already carry the geometry. */
+
+.sk-route {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sk-block {
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  /* No animation, by law. Do not re-add a pulse/shimmer/breathe here. */
+}
+
+.sk-block--header {
+  height: 32px;
+  width: 40%;
+  border-radius: var(--r-sm);
+}
+
+.sk-block--card {
+  height: 120px;
+  border-radius: var(--r-lg);
+}
+
+/* PHASE-5 D4 — per-archetype layouts (components/skeleton.js). Every
+   archetype block reuses the shared .sk-block primitive (background/border/
+   radius/animation already declared above) — only the container geometry
+   differs per archetype, no new visual language. */
+
+.sk-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.sk-block--kpi {
+  height: 76px;
+  border-radius: var(--r-lg);
+}
+
+.sk-block--chart {
+  height: 260px;
+  border-radius: var(--r-lg);
+}
+
+.sk-list-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sk-block--row {
+  height: 56px;
+  border-radius: var(--r-lg);
+}
+
+.sk-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.sk-block--tile {
+  height: 108px;
+  border-radius: var(--r-lg);
+}
+
+/* The `@media (prefers-reduced-motion: reduce) { .sk-block { animation: none } }`
+ * escape hatch went with the pulse — there is no motion left to reduce. Its
+ * presence is what let the loop survive every motion gate: a reduced-motion
+ * guard makes a banned animation look handled without making it legal. */

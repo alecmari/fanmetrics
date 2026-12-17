@@ -1,0 +1,968 @@
+/* styles/20-settings.css — Settings screen partial.
+ *
+ * Owns ONLY the net-new classes the Settings module introduces beyond what
+ * 00-base.css already ships (the settings chrome — .set-row, .persona-acct,
+ * .theme-card/.accent-grid, .hue-slider, .ws-row/.mem-row, .src-pill,
+ * .sa-input, .session-pill — all live in 00-base.css and are reused as-is).
+ * Shared primitives (.btn/.primary, .btn-accent-text, .radio/.rdot,
+ * .toggle/.knob, .sa-select, .num, .muted, .row-flex/.gap*) live in
+ * 00-base.css / 20-dashboard.css / 20-export.css. OE-U1: .int-row and its
+ * App-Services-form siblings retired — the merged App Services rows live in
+ * the Connections screen's own partial (styles/20-connections.css, .conn-row
+ * grid) instead.
+ *
+ * OVERNIGHT-SHELL-REDESIGN unit 8 (KICKOFF.md §5): every `.card`/`setCard()`
+ * shell (.set-card/.set-card-head, the old sub-nav `.card`, every per-section
+ * card wrapper) is RETIRED — sections now render through the shared
+ * components/section-grammar.js `section()` (a flat title + hairline + body,
+ * no box). Each individually-actionable Persona object keeps a BOUNDED
+ * REGION (one border, --radius-region, --surface bg, no shadow) — the same
+ * object-card treatment Music's catalog cards use. The Appearance 4-control
+ * ruling also retired `.card-style-grid`/`.style-option` (the Elevated/
+ * Outlined/Frosted picker) — dead selectors removed below.
+ *
+ * UNIT 8 REDO (owner pixel-reject, 2026-07-24 — KICKOFF §5 item 8): the
+ * `.set-subnav` local nav rail + its `.set-nav-item`/`.set-nav-group[-label]`
+ * pill-tab styling are DELETED outright, not merely de-carded. That rail —
+ * the "boxed white local-nav card with the legacy section list" the owner's
+ * pixel evidence named — was a MIS-APPLICATION of the Explore `.expl-rail`
+ * exception (a genuine local-hierarchy rail with its own metric catalog/
+ * filters), not a sanctioned pattern for "pick which screen sub-view": that
+ * job belongs to the topbar SUBBAR (Zone 2), which Timeline/Music/Data
+ * (units 2/3/4/7) already proved out generically via
+ * `registerScreen(route, { subbar(ctx) {...} })` — Settings now uses the
+ * exact same mechanism (screens/settings/index.js's `subbar(ctx)` +
+ * handlers.js's route-scoped `subbar-select`). `.settings-body`/`.set-content`
+ * (the two-column grid + inner flex stack these rules used to complete) are
+ * ALSO dead — the shell now emits a single bare `.page.set-page` wrapper
+ * around the active section's own content (views/settings-shell.js), no
+ * second column, no nested content div. Their base-layer rules
+ * (`.settings-body`, `.set-subnav`, `.set-nav-item[:hover|.active]`,
+ * `.set-nav-ic`, `.set-content`, `.set-card`, `.set-card-head`,
+ * `.set-card-sub`, `.set-section-head`, `.set-section-title`) were DELETED
+ * from 00-base.css in this same pass rather than deferred to the unit-10
+ * dead-selector sweep: that deferral is exactly what would let a future
+ * builder re-grow the rail (or re-add a caption `<p class="set-card-sub">`)
+ * and still have it look styled. Deleting `.set-card-sub` is the mechanical
+ * fence behind the ratified "disclosure-not-captions" law.
+ *
+ * ZERO hardcoded hex — every color is a theme.js var. Canonical radii tokens
+ * only (--radius-control/-region/-overlay/-round) — no legacy aliases.
+ * Owned solely by the Settings screen so parallel screen partials never
+ * collide here.
+ */
+
+/* ============ PAGE: the bare shell wrapper (UNIT 8R) ==================== */
+/* views/settings-shell.js emits exactly one element of its own —
+ * `<div class="page set-page">` — so this rule is the whole of Settings'
+ * page geometry. Two jobs, both token-only:
+ *
+ *  1. WORKING MEASURE. Settings is a prose-y utility surface (label/control
+ *     rows, help text, forms), so it sits at --measure-working (840px)
+ *     rather than `.page`'s 1360px default — the same treatment the
+ *     Connections screen's own `.conn-page` already applies when it renders
+ *     standalone, and the measure Timeline/Admin/Team use via their
+ *     `-measure` wrappers. `.page`'s `margin: 0 auto` (00-base.css) still
+ *     applies here (same element, same specificity, later partial wins on
+ *     max-width only), so the column stays centred in the content well.
+ *     Nested `.conn-page` re-declares the identical max-width, which is a
+ *     no-op inside this wrapper rather than a double clamp.
+ *
+ *  2. STACK RHYTHM. The old `.set-content { display:flex; gap:16px }` used
+ *     to supply the inter-section gap and is now deleted; the flat section
+ *     grammar carries it instead (`.sg-sec { margin-bottom: var(--space-6) }`
+ *     / `:last-of-type { 0 }`, 07-section-grammar.css). `display: block` is
+ *     stated explicitly so those sibling margins are NOT swallowed by an
+ *     inherited flex/grid formatting context — the same posture
+ *     `.tl-page { display: block }` takes in 20-timeline.css. No padding of
+ *     its own: `.content`'s 30px/34px/48px well already supplies it. */
+.set-page {
+  display: block;
+  max-width: var(--measure-working);
+}
+
+/* ============ PERSONAS: object cards (bounded regions, no shadow) ======== */
+/* Each persona is independently actionable (rename / remove / reassign
+ * accounts) so it keeps its own bounded-region card inside the flat
+ * "Personas" section body — the stacking gap replaces the sibling-`.card`
+ * flex-gap `.set-content` used to supply for free when these were top-level
+ * section children. */
+.persona-cards { display: flex; flex-direction: column; gap: var(--space-3); }
+.persona-card {
+  padding: var(--card-pad-y) var(--card-pad-x);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+}
+/* Settings is a utility screen — ZERO Fraunces (unit-8 typography law). This
+ * class used to carry an explicit `font-family: var(--font-sans)` because the
+ * shared `.card-title` it replaces set --font-display; B2 (2026-07-25) fixed
+ * that at source, so only the real delta (650 weight) is authored here. */
+.persona-card-title { font-size: 14px; font-weight: 650; color: var(--text); }
+
+/* ============ PERSONAS: account row extras ============ */
+/* Latest-snapshot follower count on each persona account row + the persona
+ * header's running total. The provenance badge reuses .badge from ui.js. */
+.pa-followers { font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.pa-total { white-space: nowrap; }
+/* PX-agency-29 — the composition disclosure under a "pooled reach" total. It sits
+ * on its own line (the head row is `.row-flex`, so `flex-basis: 100%` breaks it
+ * below the chips rather than squeezing them) and reads as a footnote to the
+ * number, not as a second fact competing with it. Only rendered when the pool
+ * actually mixes followers with monthly listeners. */
+.pa-total-note { flex-basis: 100%; font-size: var(--fs-label); line-height: 1.35; color: var(--text-3); }
+/* The persona head row is a non-wrapping `.row-flex`; the disclosure needs its
+ * own line, so the row that carries one is allowed to wrap. Scoped to the note's
+ * own parent so no other `.row-flex` changes behaviour. */
+.row-flex:has(> .pa-total-note) { flex-wrap: wrap; }
+/* Per-account gear + progressive-disclosure action cluster (D11). The gear sits
+ * at the row's right edge; the cluster (Move / Edit / Remove) wraps onto a full
+ * line below the row when open (.persona-acct is allowed to wrap). */
+.persona-acct { flex-wrap: wrap; }
+
+/* "Add account" row at the bottom of each persona card — opens the artist modal
+ * to enable a new platform. Full-width dashed affordance so it reads as an add
+ * action distinct from the listed account rows. */
+.persona-add-account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--rule);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  cursor: pointer;
+}
+.persona-add-account:hover {
+  border-color: var(--accent);
+  color: var(--accent-tint-ink);
+  background: var(--accent-tint);
+}
+.persona-add-account svg { width: 14px; height: 14px; }
+
+.pa-actions {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+}
+.pa-act-move { display: inline-flex; align-items: center; gap: var(--space-2); margin-right: auto; }
+.pa-act-lbl { font-size: var(--fs-label); color: var(--text-3); white-space: nowrap; }
+.pa-act-move .sa-select-wrap { min-width: 160px; }
+
+/* ============ App Services (OE-U1) ============ */
+/* Settings › Integrations retired (owner finding: it looked mismatched next
+ * to Connections — the two "were not merged and one of them looked god
+ * awful"). Its rows now render INSIDE the Connections screen's App Services
+ * section, reusing .conn-row, .conn-row-panel, the .conn-field-x family, and
+ * .conn-token-card verbatim from styles/20-connections.css — the
+ * .int-row-stack, .int-key-form, .int-toggle-row, and .set-mini-label
+ * overrides that used to live here are gone, not just unused. Only the
+ * shared last-4-suffix chip stays below, since it's a small generic
+ * primitive both the platform rows and the App Services rows in that same
+ * partial still use. */
+
+/* Last-4 suffix / linked-name chip — monospace so the key tail reads clearly. */
+.key-suffix {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* §8: a settings row whose control is moot in the current state (e.g. Run-at /
+ * Run-on when automatic refresh is off) is dimmed and inert rather than hidden,
+ * so the user can see the saved value will apply again once the prerequisite is
+ * re-enabled. (U1 ships the matching rule per the spec; this is the local
+ * fallback so the row is honestly dimmed regardless of partial ordering.) */
+.set-row.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* ============ EXPORT & SYNC ============ */
+/* §8: the .export-sync-cadence rule died with the removed auto-send block. */
+
+/* ============ WORKSPACE: artist-row avatar + inline error ============ */
+/* A-18: the artist-roster avatar uses the shared .avatar-chip class (00-base.css
+ * owns the parametric oklch construction via --av-h); this partial supplies only
+ * the row sizing the old inline `.ws-logo sm` carried (36px chip, 13px initials).
+ * No color literal lives here: the lightness and chroma come from the artist
+ * tokens (--artist-l/-c, --artist-ink-l/-c in 01-tokens.css). */
+.mem-avatar { width: 36px; height: 36px; font-size: var(--fs-body); }
+
+/* A-41: workspace rename error. Replaces the inline `style="color:var(--bad)"` on
+ * the rename-error line with a named class (no inline color literal survives). */
+.set-error-text { color: var(--bad); }
+
+/* ============ APPEARANCE: chroma slider row ============ */
+.set-chroma-row { margin-top: 14px; gap: var(--space-3); }
+.chroma-slider { flex: 1; }
+
+/* ============ SCRAPING: rounded-review queue (R2-13) ============ */
+
+/* ============ V5 SIGNAL ADOPTION ============ */
+/* UNIT 8 REDO: the sub-nav pill-tab upgrade (.set-nav-item active border +
+ * .set-nav-group cluster labels) that used to live here is DELETED along
+ * with the `.set-subnav` rail itself — see this file's header. Section
+ * switching now renders as topbar subbar segments (layout/shell.js's
+ * `.tb-subbar-seg`, styled once, shared by every subbar-hosting screen), so
+ * this partial owns no pill-tab styling of its own anymore. */
+
+/* Workspace inline inputs (rename + update token). These previously had no
+ * rule at all, so under studio-dark's global color-scheme: dark the UA
+ * painted them as native dark inputs even on the light theme. Mirrors the
+ * .sa-input house pattern (00-base.css) with flex stretch inside the
+ * row-flex next to their Save/Clear buttons. */
+.ws-rename-input {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  color: var(--text);
+  border-radius: var(--r-sm);
+  /* release-18 controls: form fields share the --ctl-h rung with the
+     .btn / .sa-dd-btn / .sa-input they sit beside. */
+  height: calc(var(--ctl-h) + var(--hit-x));
+  padding: 0 10px;
+  font-size: var(--fs-body);
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
+}
+.ws-rename-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+/* ============ ORGANIZATION (S8-B2, D2) ============ */
+/* Identity strip: avatar + name (both roles see this).
+ *
+ * PX-mid-30: this used to be a grey outlined CIRCLE over --surface-2 while the
+ * same org rendered as a filled green square in the topbar and a pale-blue
+ * square on Settings → Workspace — three treatments for one tenant. It is now
+ * the shared `.org-chip` recipe (00-base.css): flat accent-tint square, mono
+ * initials, no --av-h hue. The square shape is load-bearing — a circle is the
+ * PERSON/roster-member treatment, and the org is not a roster member. */
+.org-identity-row { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.org-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: var(--r-md); flex-shrink: 0;
+  overflow: hidden;
+  background: var(--accent-tint);
+}
+.org-avatar-md { width: 36px; height: 36px; }
+.org-avatar-img { width: 100%; height: 100%; object-fit: cover; }
+.org-avatar-fallback { font-family: var(--font-mono); font-weight: 700; font-size: 14px; letter-spacing: 0.01em; color: var(--accent-tint-ink); }
+.org-identity-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.org-identity-name { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; font-size: var(--fs-num); color: var(--text); }
+/* Small color dot next to the org name showing the current accent (when set). */
+.org-accent-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 1px solid var(--rule-strong); }
+
+.org-edit-trigger { margin-top: var(--space-1); }
+/* The admin edit form reuses .ws-field (workspace.js's inline-rename pattern)
+ * for its OWN field rows — no new field-layout class needed here. */
+
+/* Accent preset grid — same visual family as .accent-grid/.accent-swatch-btn
+ * (00-base.css, the personal theme accent picker) but namespaced org- since
+ * these are plain hex swatches (ORG_ACCENT_PRESETS), not the oklch preset
+ * objects the personal picker renders. */
+.org-accent-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
+.org-accent-swatch-btn { display: flex; align-items: center; justify-content: center; padding: 3px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+.org-accent-swatch-btn.on { border-color: var(--accent); }
+.org-accent-swatch-btn:hover { border-color: var(--rule-strong); }
+.org-accent-swatch-btn.on:hover { border-color: var(--interact); }
+.org-accent-swatch { width: 24px; height: 24px; border-radius: 50%; display: inline-block; }
+
+/* ============ APPEARANCE: the ratified 4-control surface ============ */
+/* Theme / Accent / Density / Motion all reuse .theme-grid/.theme-card
+ * (00-base.css, the existing radio-card family) — no new layout classes
+ * needed beyond this comment marking the section. OVERNIGHT-SHELL-REDESIGN
+ * unit 8 (KICKOFF.md §5) retired the Card style / Skin / Mode / Chart
+ * palette / Dark-mode variant / Chart draw-in / Sidebar-collapse cards that
+ * used to share this family — see screens/settings/appearance.js's own
+ * header for the full list and rationale. `.card-style-grid`/`.style-option`
+ * (the retired Elevated/Outlined/Frosted picker) live in 00-base.css and are
+ * DEAD selectors, still flagged for the unit-10 sweep. They are deliberately
+ * NOT deleted alongside 8R's `.set-*` rail/card block: that block had to go
+ * because leaving it lets the REJECTED chrome re-grow and still look styled,
+ * whereas `.card-style-grid` names a control that no longer exists in any
+ * form and cannot come back by accident. */
+
+/* ===========================================================================
+   THE SETTINGS CHASSIS — the `.sn-*` family (1.6 Settings IA).
+
+   2026-09-25 optimize-16 w1a · DESIGN-1.6 §5.9 / §2.1 / §6. Settings is a
+   READING screen: one opaque pane (no glass on Settings panes), centred at the
+   reading measure, seven job pages whose section list lives in the one app
+   sidebar (Rail Q). Each page is a head (title, the question it answers), then
+   titled groups — a 15.5/650 heading, a question line, a scope line ("Saved on
+   this Mac only" / "Shared with your team") and ONE opaque rows plate: label
+   600 plus one sentence, control trailing. Switches use the accent. No
+   uppercase kickers, no mono labels, no hover lifts.
+
+   NAMESPACE. `.row` `.panel` `.chip` `.g` are all taken in this tree, so the
+   chassis lives under `.sn-`.
+   =========================================================================== */
+
+.sn-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  align-items: start;
+}
+
+/* OPAQUE (§2.1 "never glass: … Settings panes"). The pane paints the window's
+   own base rung so no backdrop shows through a Settings page; the plates are
+   the one raised rung on it. */
+.sn-pane {
+  min-width: 0;
+  background: var(--sf-base);
+  border-radius: var(--r-md);
+}
+.sn-pane > .sn-pane__content {
+  min-height: 0;
+  padding: var(--space-6) var(--space-6) var(--space-8);
+}
+.sn-pane__content:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: calc(-1 * var(--focus-w));
+}
+.sn-inner {
+  max-width: var(--measure-reading, 760px);
+  margin: 0 auto;
+}
+
+/* Arriving at a page is a route change: the incoming page fades in, no
+   translate (§3.2). A value change repaints still (the class is only emitted
+   on a sidebar move). */
+.sn-enter { animation: sn-fade var(--dur) var(--ease-enter) both; }
+@keyframes sn-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── the page head ─────────────────────────────────────────────────────── */
+.sn-head { margin: 0 0 var(--space-6); padding: 0 2px; display: flex; align-items: baseline; gap: var(--space-2); }
+.sn-title {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  margin: 0;
+}
+.sn-sub {
+  margin: 6px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 62ch;
+}
+.sn-scope {
+  margin: 2px 0 0;
+  color: var(--text-3);
+  font-size: var(--fs-label);
+  line-height: 1.4;
+}
+.sn-scope--page { margin-top: 4px; }
+.sn-hz { cursor: help; }
+
+/* ── a group: heading, question, scope, one plate ──────────────────────── */
+.sn-panel { margin-top: 40px; }
+.sn-head + .sn-panel { margin-top: 0; }
+.sn-phead { margin: 0 0 10px; padding: 0 2px; }
+.sn-ptrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.sn-pt {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.006em;
+  color: var(--text);
+  margin: 0;
+}
+.sn-pk {
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.sn-ptrow { justify-content: flex-start; flex-wrap: nowrap; }
+.sn-pend { margin-left: auto; display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.sn-pscope {
+  display: inline-flex; align-items: center; height: var(--space-6); padding: 0 var(--space-3);
+  border-radius: var(--r-pill); background: var(--bg-2);
+  color: var(--text-2); font-size: var(--fs-label); white-space: nowrap;
+}
+.sn-psub {
+  margin: 3px 0 0;
+  font-size: var(--fs-body);
+  color: var(--text-2);
+  line-height: 1.45;
+}
+.sn-plate {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-md);
+  box-shadow: var(--elev-1);
+  overflow: hidden;
+}
+/* A deep link landed here (core/settings-anchor.js, 2026-10-01): the block
+   lands below BOTH top bands — #scroll-edge's frost (96-glass.css, 76px) and
+   #scrimtop's scroll-linked dim (02-shell-topbar.css, --scrim-h) — so its
+   title reads at full contrast (rev1 M1; live: at 96px it still sat in the
+   dim's 15-32% stops); then its plate glows once in the accent and settles.
+   One shot, on tokens; Instant (--dur-chart 0s) and reduced motion keep a
+   still ring instead. */
+.sn-panel[data-panel] { scroll-margin-top: max(var(--scrim-h, 150px), calc(var(--chrome-inset-top, 76px) + var(--space-5))); }
+@keyframes sn-landed {
+  0%, 35% { box-shadow: 0 0 0 2px var(--accent), var(--elev-1); background-color: var(--accent-tint); }
+  100% { box-shadow: 0 0 0 2px transparent, var(--elev-1); }
+}
+.sn-panel.is-landed > .sn-plate { animation: sn-landed calc(var(--dur-chart) * 2.5) var(--ease) both; }
+html[data-motion="instant"] .sn-panel.is-landed > .sn-plate { animation: none; box-shadow: 0 0 0 2px var(--accent), var(--elev-1); }
+.sn-fnote {
+  margin: 0;
+  padding: var(--space-3) 16px;
+  border-top: 1px solid var(--rule-faint);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* ── a row: label 600 + one sentence, control trailing ─────────────────── */
+.sn-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-5);
+  row-gap: 2px;
+  align-items: center;
+  padding: calc(13px + var(--hit-x) / 4) 16px;
+  position: relative;
+}
+/* Hairlines are inset from the leading edge, as in a grouped list. */
+.sn-plate > .sn-row + .sn-row::before,
+.sn-plate > .sn-row + .sn-disc::before,
+.sn-plate > .sn-how::before,
+.sn-plate > .sn-rowhost + .sn-row::before,
+.sn-plate > .sn-embed + .sn-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  border-top: 1px solid var(--rule-faint);
+}
+.sn-lab {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.sn-rt { font-weight: 600; }
+/* A row with only a label and a value has no help line: drop the row-gap so the
+   value centres on the label instead of on the empty rows beneath it. */
+.sn-row:not(:has(> .sn-help, > .sn-prov, > .sn-rscope)) { row-gap: 0; }
+.sn-help {
+  grid-column: 1;
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+  color: var(--text-2);
+  max-width: 60ch;
+}
+.sn-prov,
+.sn-rscope {
+  grid-column: 1;
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+.sn-val,
+.sn-ctl {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  justify-self: end;
+  align-self: center;
+}
+/* A slider with named stops (Liveliness, 1.9 Task 9 fix round 1, B3) spans
+   the row under its label and help: a trailing column is sized by its
+   content and squeezed the five names, or pushed the row wider. */
+.sn-row:has(> .sn-ctl > .kit-slider--stops) { grid-template-columns: minmax(0, 1fr); }
+.sn-row > .sn-ctl:has(> .kit-slider--stops) {
+  grid-column: 1;
+  grid-row: auto;
+  order: 1;
+  justify-self: stretch;
+  margin-top: var(--space-2);
+}
+.sn-val {
+  font-size: var(--fs-body);
+  color: var(--text-2);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sn-val.sn-dim { color: var(--text-3); }
+/* The failed-read row (§5.9 "Couldn't read this setting · Retry"): the
+   sentence and its Retry sit together in the trailing slot. */
+.sn-val:has(.sn-unread) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.sn-unread { color: var(--text-2); }
+.sn-unread-sep { color: var(--text-3); }
+
+/* ── controls ──────────────────────────────────────────────────────────── */
+.sn-tog {
+  width: 38px;
+  height: 22px;
+  border-radius: var(--r-pill);
+  background: color-mix(in oklab, var(--text) 18%, transparent);
+  position: relative;
+  cursor: pointer;
+  border: none;
+  flex: none;
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+.sn-tog::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: oklch(100% 0 0);
+  box-shadow: var(--elev-1);
+  transition: transform var(--dur) var(--ease-standard);
+}
+/* Switches use the accent, never --good (§4.8). */
+.sn-tog.sn-on { background: var(--accent); }
+.sn-tog.sn-on::after { transform: translateX(16px); }
+.sn-tog:disabled { opacity: .4; cursor: not-allowed; }
+.sn-tog:focus-visible {
+  outline: var(--focus-w) solid var(--accent-ring, var(--interact));
+  outline-offset: 2px;
+}
+
+.sn-seg {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+  border-radius: var(--r-md);
+}
+.sn-segb {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  padding: 4px 11px;
+  min-height: calc(24px + var(--hit-x));
+  background: transparent;
+  border: none;
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.sn-segb:hover { color: var(--text); }
+.sn-segb.sn-on {
+  background: var(--sf-raised-2);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--rule), var(--elev-1);
+}
+.sn-segb:focus-visible {
+  outline: var(--focus-w) solid var(--accent-ring, var(--interact));
+  outline-offset: -2px;
+}
+.sn-seg.sn-dis .sn-segb { color: var(--text-3); cursor: not-allowed; }
+.sn-seg.sn-dis .sn-segb.sn-on { box-shadow: none; background: transparent; }
+
+.sn-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(26px + var(--hit-x));
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  border: 1px solid var(--rule);
+  background: var(--sf-raised-2);
+  border-radius: var(--r-sm);
+  padding: 4px 12px;
+  cursor: pointer;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+.sn-btn:hover { background: color-mix(in oklab, var(--text) 8%, var(--sf-raised-2)); }
+.sn-btn.sn-ghost { background: transparent; color: var(--text); }
+.sn-btn.sn-ghost:hover { background: color-mix(in oklab, var(--text) 7%, transparent); }
+.sn-btn.sn-red { border-color: color-mix(in oklab, var(--bad) 55%, transparent); color: var(--bad-ink); }
+.sn-btn:disabled { opacity: .45; cursor: not-allowed; }
+.sn-btn:disabled:hover { background: var(--sf-raised-2); }
+.sn-btn.sn-ghost:disabled:hover { background: transparent; }
+.sn-btn:focus-visible {
+  outline: var(--focus-w) solid var(--accent-ring, var(--interact));
+  outline-offset: 2px;
+}
+.sn-txtf {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: 5px 10px;
+  min-width: 220px;
+  background: var(--sf-base);
+  color: var(--text);
+}
+.sn-txtf.sn-empty::placeholder { color: var(--text-3); }
+.sn-ctlpair { display: inline-flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+
+/* ── accent presets (all ten, one row) ─────────────────────────────────── */
+.sn-inner .sn-swatches { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.sn-inner .sn-sw {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-pill);
+  border: 1px solid color-mix(in oklab, var(--text) 14%, transparent);
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+}
+.sn-inner .sn-sw:hover { transform: none; }
+.sn-inner .sn-sw.sn-on { box-shadow: 0 0 0 2px var(--sf-raised), 0 0 0 4px var(--text-2); }
+
+/* ── theme tiles: real mini-windows ────────────────────────────────────────
+   Each tile is drawn from THAT theme's own surface ladder. These preview
+   tokens mirror 00-base.css (html[data-mode="light"] / [data-mode="dark"] /
+   [data-tone="midnight"]: --sf-sunken, --sf-base, --sf-raised, --rule, --text
+   with that theme's --sub-h / --ink-h); tests/opt-w1a-u12-settings-ia.test.js
+   locks them to the ladder so a re-tuned theme cannot leave a stale tile. */
+/* the --mw-* preview tokens (.sn-mw[data-mw=…]) live in 01-tokens.css,
+   moved there by the raw-value gate with the same selectors and values. */
+.sn-themes { display: flex; gap: 12px; justify-content: flex-end; }
+.sn-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+}
+.sn-tile.sn-on { color: var(--text); font-weight: 600; }
+.sn-mw,
+.sn-mw-split {
+  position: relative;
+  display: flex;
+  width: 84px;
+  height: 54px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--mw-base);
+  box-shadow: 0 0 0 1px var(--mw-rule, var(--rule)), var(--elev-1);
+}
+.sn-tile.sn-on > .sn-mw,
+.sn-tile.sn-on > .sn-mw-split { box-shadow: 0 0 0 2px var(--sf-raised), 0 0 0 4px var(--accent); }
+.sn-tile:focus-visible { outline: none; }
+.sn-tile:focus-visible > .sn-mw,
+.sn-tile:focus-visible > .sn-mw-split { box-shadow: 0 0 0 2px var(--sf-raised), 0 0 0 4px var(--accent-ring, var(--interact)); }
+.sn-mw-split > .sn-mw { position: absolute; inset: 0; box-shadow: none; border-radius: 0; }
+.sn-mw-split > .sn-mw + .sn-mw { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.sn-mw-sb {
+  width: 24px;
+  flex: none;
+  background: var(--mw-sb);
+  box-shadow: inset -1px 0 0 var(--mw-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 5px 0;
+}
+.sn-mw-sb > i {
+  display: block;
+  height: 3px;
+  border-radius: var(--r-pill);
+  background: color-mix(in oklab, var(--mw-ink) 28%, transparent);
+}
+.sn-mw-sb > i:first-child { background: color-mix(in oklab, var(--accent) 70%, transparent); }
+.sn-mw-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 6px 0;
+}
+.sn-mw-bar {
+  align-self: flex-end;
+  width: 26px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--mw-raised);
+  box-shadow: 0 0 0 1px var(--mw-rule);
+}
+.sn-mw-card {
+  flex: 1;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  background: var(--mw-raised);
+  box-shadow: 0 0 0 1px var(--mw-rule);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sn-mw-card > i {
+  display: block;
+  height: 3px;
+  width: 70%;
+  border-radius: var(--r-pill);
+  background: color-mix(in oklab, var(--mw-ink) 30%, transparent);
+}
+.sn-mw-card > i + i { width: 45%; }
+.sn-mw-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ── disclosure and "How this works" ───────────────────────────────────── */
+.sn-disc { position: relative; }
+.sn-dhd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text-2);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+.sn-dhd:hover { color: var(--text); }
+.sn-dhd:focus-visible {
+  outline: var(--focus-w) solid var(--accent-ring, var(--interact));
+  outline-offset: -2px;
+  border-radius: var(--r-sm);
+}
+.sn-dcar {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--dur) var(--ease-standard);
+  flex: none;
+}
+.sn-disc.sn-open .sn-dcar { transform: rotate(45deg); }
+.sn-dbody { padding: 0 0 4px; }
+.sn-dbody > .sn-row + .sn-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  border-top: 1px solid var(--rule-faint);
+}
+.sn-how { position: relative; }
+.sn-howsum { margin: 0; padding: 12px 16px 0; color: var(--text-2); font-size: var(--fs-meta); max-width: 64ch; }
+.sn-how > .sn-disc > .sn-dhd { padding-top: 6px; }
+.sn-decs { padding: 0 16px 12px; }
+.sn-portals { padding: 0 16px 12px; }
+.sn-census-head { padding: 12px 16px 4px; font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+/* An embedded legacy body (account, personas) sits inside the plate. */
+.sn-embed { --embed-x: 16px; padding: 8px var(--embed-x) 12px; }
+/* The Team sync and sign-in rows are real rows: they run to the plate's edges like
+   their siblings (no second 16px gutter) and carry the same hairlines. */
+.sn-embed > .set-account-sync-switch-row,
+.sn-embed > #set-account-signin { margin-inline: calc(-1 * var(--embed-x)); position: relative; }
+#set-account-signin > .sn-row { position: relative; }
+#set-account-signin > .sn-row + .sn-row::before,
+.set-account-sync-switch-row + #set-account-signin > .sn-row:first-child::before {
+  content: ''; position: absolute; top: 0; left: var(--embed-x); right: 0; border-top: 1px solid var(--rule-faint);
+}
+.sn-embed .sg-sec:first-child { margin-top: 0; }
+/* A nested panel (sync evidence) inside an Advanced group loses its gap. */
+.sn-dbody > .sn-panel { margin: 16px 16px 12px; }
+
+/* A typed-absent state inside a plate: the plate is the frame, so the state
+   drops its own; its dataset stamp describes data, and nothing in Settings is
+   a reading, so the stamp line is not drawn here. */
+.sn-plate > .absence,
+.sn-plate > .nodata { margin: 0; padding: 14px 16px; border: none; background: transparent; box-shadow: none; }
+.sn-plate .absence-foot { display: none; }
+
+/* The organization strip leads the Organization plate. 22-settings-a.css
+   draws it for the retired page (uppercase mono role line); here it is plain
+   sentence case, and the plate's own padding frames it. */
+.sn-plate > .sn-orgstrip {
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 16px;
+  margin: 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.sn-plate > .sn-orgstrip .sn-av { width: 44px; height: 44px; border-radius: var(--r-md); font-size: 17px; }
+.sn-plate > .sn-orgstrip .sn-on1 { font-size: 17px; font-weight: 650; }
+.sn-plate > .sn-orgstrip .sn-on2 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+.sn-embed > .sg-sec:last-child { margin-bottom: 0; }
+.sn-embed .sg-sec-note {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+
+/* Artists list: counts in the UI face, Add artist framed by the plate. */
+.sn-inner .sn-acount { font-family: var(--font-sans); font-size: var(--fs-meta); color: var(--text-2); letter-spacing: 0; }
+.sn-inner .sn-acount.sn-dim { color: var(--text-3); }
+.sn-plate > .sn-addrow { margin: 0; padding: 10px 16px 12px; border-top: 1px solid var(--rule-faint); }
+/* Personas: the persona groups sit flat in the plate, not card-in-card. */
+.sn-embed .persona-cards { gap: 0; }
+.sn-embed .persona-card { border: none; border-radius: 0; background: transparent; padding: 10px 0; }
+.sn-embed .persona-card + .persona-card { border-top: 1px solid var(--rule-faint); }
+
+/* ── the sidebar badge (a fixable count) and the Advanced chevron ──────── */
+.sn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.sn-bdot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+.sn-badge--bad .sn-bdot { background: var(--bad); }
+.sn-bcount { font-family: var(--font-sans); font-size: var(--fs-label); }
+#sidebar .tab .sb-chev { margin-left: auto; color: var(--text-3); display: inline-flex; }
+#sidebar .tab .sn-badge + .sb-chev { margin-left: 6px; }
+
+/* ── Connections & keys: the service groups inside a plate ─────────────── */
+.sn-plate .conn-page--embed { max-width: none; padding: 0; }
+.sn-plate .conn-page--embed .conn-subhead {
+  margin: 0;
+  padding: 12px 16px 4px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.sn-plate .conn-table-card {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.sn-plate .conn-subrow { padding-left: 28px; }
+.sn-plate .conn-quiet {
+  margin: 0;
+  padding: 10px 16px 12px;
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  border-top: 1px solid var(--rule-faint);
+}
+.sn-rowhost .conn-table-card { border-bottom: 1px solid var(--rule-faint); }
+
+/* Increase Contrast: hairlines go to the strong rule (§7). */
+html[data-contrast="more"] .sn-plate,
+html.contrast-more .sn-plate { border-color: var(--rule-strong); }
+
+.set-account-sync-switch-row .toggle:disabled { opacity: .5; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-enter { animation: none; opacity: 1; }
+  .sn-panel.is-landed > .sn-plate { animation: none; box-shadow: 0 0 0 2px var(--accent), var(--elev-1); }
+  .sn-tog::after,
+  .sn-dcar { transition: none; }
+}
+
+@container (max-width: 820px) {
+  .sn-pane > .sn-pane__content { padding: var(--space-5) var(--space-4) var(--space-7); }
+}
+@media (max-width: 900px) {
+  .sn-row { grid-template-columns: minmax(0, 1fr); }
+  .sn-val,
+  .sn-ctl { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; }
+  .sn-themes,
+  .sn-inner .sn-swatches { justify-content: flex-start; flex-wrap: wrap; }
+}
+
+/* Settings > Account > Devices (xss-b-r2-1): a teammate's device can carry an
+   unbroken multi-kilobyte platform or label string. The identity column must be
+   able to shrink and clip so the Evidence-writer control stays reachable and
+   the page never scrolls sideways. */
+.set-account-device-row { min-width: 0; max-width: 100%; }
+.set-account-device-id { flex: 1 1 0; min-width: 0; }
+.set-account-device-id .set-account-val {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2, 8px);
+  min-width: 0;
+  max-width: 100%;
+}
+/* Only the label text truncates; the This Mac / Removed badges (the marks)
+   stay whole next to it. */
+.set-account-device-id .set-account-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.set-account-device-id .set-account-val > :not(.set-account-label) { flex-shrink: 0; }
+.set-account-device-id .sm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.set-account-device-row > .row-flex { flex-shrink: 0; }
+
+/* 1.7 anatomy — the Appearance "More…" line lives inside the card. */
+.sn-disc--card { border-top: 1px solid var(--rule); }
+.sn-disc--card > .sn-dhd { display: flex; align-items: center; gap: var(--space-2); width: 100%; padding: var(--space-4) 0; }
+.sn-disc--card .sn-dsum { margin-left: auto; color: var(--text-3); font-size: var(--fs-label); font-weight: 400; white-space: normal; text-align: right; }
+.sn-ctlword { color: var(--text-2); font-size: var(--fs-label); margin-right: var(--space-2); }
+.sn-ctl .ws-rename-input { width: 16rem; max-width: 100%; flex: none; }
+/* release-18 controls: a dense .btn.sm (24px) inline with a form field
+   (28px, --ctl-h) takes the field's rung so the row reads as one line. */
+.row-flex:has(> .ws-rename-input) > .btn.sm { height: calc(var(--ctl-h) + var(--hit-x)); }

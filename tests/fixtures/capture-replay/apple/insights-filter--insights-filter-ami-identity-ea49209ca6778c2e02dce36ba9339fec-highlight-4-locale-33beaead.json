@@ -1,0 +1,100 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/insights-filter--insights-filter-ami-identity-ea49209ca6778c2e02dce36ba9339fec-highlight-4-locale-33beaead",
+  "platform": "apple",
+  "family": "insights-filter",
+  "role": "insights-filter",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 162,
+    "recordedAtMs": 1786936377251,
+    "recordedAt": "2026-08-17T03:12:57.251Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/insights/filter/ami:identity:ea49209ca6778c2e02dce36ba9339fec?platform=WEB&highlight=4&period=l56&locale=en-US",
+    "urlTemplate": "artists.apple.com/api/measure/insights/filter/ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec?period=w8",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2222,
+    "serializedBytes": 2328,
+    "recorderTruncated": false
+  },
+  "variant": "insights-filter-ami:identity:ea49209ca6778c2e02dce36ba9339fec--highlight=4&locale=en-US&period=l56&platform=WEB",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "insights": [
+        {
+          "insightId": "WkZro84JVtAYav7",
+          "insightType": "TM1A_MILESTONES_CUMULATIVE",
+          "dataSet": "SONG",
+          "insightText": "<strong>Come Around Again</strong> hit <strong>1,000</strong> all-time plays.",
+          "insightTextForCard": "1K plays",
+          "insightTextForShare": "by @@artist@@ has 1K plays on Apple Music",
+          "localizedTimestamp": "July 11, 2026",
+          "link": "/a/artist/4437276847/trends?period=ltd&sortKey=total&sortOrder=desc&feature=plays&targetType=artist&targetId=4437276847&viewBy=song&rows=7843216849",
+          "linkForShare": "https://music.apple.com/album/s/2685235143?i=7843216849&app=music&itscg=10002&itsct=mus_4437276847&ct=WkZro84JVtAYav7&at=FAHnAKLl9&ls=1",
+          "cardColor": "#E1D9D8",
+          "artistName": "Sample Artist B",
+          "songName": "Come Around Again",
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/09/d5/d7/09d5d78d-c1f9-cd38-5fdc-da6261cb2657/849458406652.jpg/{w}x{h}{c}.jpg",
+          "query": {
+            "artistId": 4437276847,
+            "ageRange": "AGGREGATED",
+            "gender": "AGGREGATED",
+            "geoType": "CONTINENT",
+            "geoId": -1,
+            "granularity": "D",
+            "isoCodeCountry": "",
+            "feature": "PLAYS"
+          }
+        },
+        {
+          "insightId": "kYV3iqNx7RY",
+          "insightType": "TM1A_MILESTONES_CUMULATIVE",
+          "dataSet": "ARTIST",
+          "insightText": "You passed <strong>100</strong> all-time plays in <strong>Brazil</strong>.",
+          "insightTextForCard": "100 plays in Brazil",
+          "insightTextForShare": "100 plays in Brazil",
+          "localizedTimestamp": "June 26, 2026",
+          "link": "/a/artist/4437276847/trends?period=ltd&sortKey=total&sortOrder=desc&feature=plays&targetType=artist&targetId=4437276847&viewBy=song&territory=BRA",
+          "linkForShare": "https://music.apple.com/artist/a/4437276847?app=music&itscg=10002&itsct=mus_4437276847&ct=kYV3iqNx7RY&at=FAHnAKLl9&ls=1",
+          "cardColor": "#0c0d0c",
+          "artistName": "Sample Artist B",
+          "songName": "",
+          "artwork": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/e5/a9/ff/e5a9ffcd-e1ee-db7e-88ed-25b5049b8ad9/Spdbire7THioh6mpAI6aF9injZkx48fhSpdbire7THioh6mpAI6aF9injZkx48fhS.259Z_cropped.png/{w}x{h}bb.jpg?cb=1",
+          "query": {
+            "artistId": 4437276847,
+            "ageRange": "AGGREGATED",
+            "gender": "AGGREGATED",
+            "geoType": "COUNTRY",
+            "geoId": 3469034,
+            "geoISO2Country": "BR",
+            "granularity": "D",
+            "geoMetadata": {
+              "latitude": -16.303327618860486,
+              "longitude": -46.0137342567127,
+              "name": "Brazil",
+              "areaName": null,
+              "geoType": "COUNTRY",
+              "isoCodeCountry": "BRA",
+              "isoCodeContinent": "SA",
+              "id": 3469034
+            },
+            "isoCodeCountry": "BRA",
+            "feature": "PLAYS"
+          }
+        }
+      ]
+    },
+    "messages": []
+  }
+}

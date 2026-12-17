@@ -1,0 +1,8 @@
+{
+  "_comment": "Fix round 1 finding 2: an out-of-enum lifecycle must reject the row from live rendering -- never fabricated to a synthetic 'unknown' lifecycle inside a live state.",
+  "run": {
+    "commandId": "cmd-bad",
+    "lifecycle": "bogus",
+    "placedAt": "2026-08-03T09:40:00.000Z"
+  }
+}

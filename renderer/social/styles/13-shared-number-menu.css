@@ -1,0 +1,19 @@
+/* 13-shared-number-menu.css — the number menu's root (1.9 Plan D, Group 0,
+   Task 4a; components/number-menu.js).
+
+   PLACE ONLY. #num-menu-root sits on <body>, outside #app; the script writes
+   its left and top (at the pointer, or at the number from the keyboard,
+   clamped inside the window). The menu's look is the kit menu's
+   (13-kit-menu.css). No z-index token exists, so the layer is a number: above
+   the kit sheet (4400; a number inside Peek has a menu too) and under the
+   confirm dialog and the toast rail (4500). */
+
+#num-menu-root {
+  position: fixed;
+  inset: auto;
+  z-index: 4450;
+}
+
+#num-menu-root:empty {
+  display: none;
+}

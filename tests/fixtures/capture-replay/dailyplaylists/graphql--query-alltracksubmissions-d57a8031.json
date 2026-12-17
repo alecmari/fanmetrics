@@ -1,0 +1,386 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "dailyplaylists/graphql--query-alltracksubmissions-d57a8031",
+  "platform": "dailyplaylists",
+  "family": "graphql",
+  "role": null,
+  "source": {
+    "session": "dp-walkthrough-1",
+    "eventIndex": 99,
+    "recordedAtMs": 1786938047017,
+    "recordedAt": "2026-08-17T03:40:47.017Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.dailyplaylists.com/graphql",
+    "urlTemplate": "api.dailyplaylists.com/graphql",
+    "pageUrl": "https://dailyplaylists.com/dashboard/",
+    "postDataSummary": {
+      "bytes": 1063,
+      "form": "json",
+      "shape": {
+        "query": "\n      query {\n          allTrackSubmissions(\n            orderBy:{field:\"createdAt\", direction:\"desc\"},\n            spotifyUserId:\"0sampleuser0000000000000\", \n            simplified: true,\n         …"
+      }
+    },
+    "postDataReconstructed": "{\"query\":\"\\n      query {\\n          allTrackSubmissions(\\n            orderBy:{field:\\\"createdAt\\\", direction:\\\"desc\\\"},\\n            spotifyUserId:\\\"0sampleuser0000000000000\\\", \\n            simplified: true,\\n         …\"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 12625,
+    "serializedBytes": 116752,
+    "recorderTruncated": false
+  },
+  "variant": "query-allTrackSubmissions",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.data.allTrackSubmissions": 117
+  },
+  "body": {
+    "data": {
+      "allTrackSubmissions": [
+        {
+          "spotifyUserId": "0sampleuser0000000000000",
+          "track": {
+            "spotifyId": "x1gTcLVqG3vokfpKJ1tihV",
+            "name": "The Quiet Acres",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0294ab5f9eedb8df1a4c8fe8ec",
+            "artists": "Sample Artist A",
+            "previewUrl": "https://p.scdn.co/mp3-preview/d77b4e98bfeb50dfec88e1fa27e5692f10084b83?cid=81f7e6abb75a496a9814e889fab42c70",
+            "artistsArr": [
+              {
+                "displayName": "Sample Artist A",
+                "spotifyUrl": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+                "spotifyId": "fwMxtu3wgFO9TLNHrKIQlc"
+              }
+            ],
+            "acceptedSubmissions": 10,
+            "acceptanceRate": 77
+          },
+          "status": "approved",
+          "createdAt": "2026-07-10T19:51:24.000Z",
+          "playlist": {
+            "id": 23684,
+            "name": "JAZZ CAFE' 🍵🍩 Cool and Soul Jazz",
+            "spotifyId": "iLUVysn4dLC7YR4rd4aq6q",
+            "ownerName": "Pseudonym Juniper-7029f44e",
+            "ownerSlug": "curator-c38f2a28",
+            "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84e693dc23559141e47d426ce4",
+            "spotifyOwnerId": "milagroacustico",
+            "totalTracks": 174,
+            "totalFollowers": 1282
+          },
+          "declineReason": null,
+          "isAutomatedSubmission": false
+        },
+        {
+          "spotifyUserId": "0sampleuser0000000000000",
+          "track": {
+            "spotifyId": "x1gTcLVqG3vokfpKJ1tihV",
+            "name": "The Quiet Acres",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0294ab5f9eedb8df1a4c8fe8ec",
+            "artists": "Sample Artist A",
+            "previewUrl": "https://p.scdn.co/mp3-preview/d77b4e98bfeb50dfec88e1fa27e5692f10084b83?cid=81f7e6abb75a496a9814e889fab42c70",
+            "artistsArr": [
+              {
+                "displayName": "Sample Artist A",
+                "spotifyUrl": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+                "spotifyId": "fwMxtu3wgFO9TLNHrKIQlc"
+              }
+            ],
+            "acceptedSubmissions": 10,
+            "acceptanceRate": 77
+          },
+          "status": "approved",
+          "createdAt": "2026-07-10T19:51:24.000Z",
+          "playlist": {
+            "id": 25964,
+            "name": "Folk and Funk Rock",
+            "spotifyId": "VCAY6misB4Kk4kzDbd2nb2",
+            "ownerName": "Pseudonym Meadow-a86c3406",
+            "ownerSlug": "curator-02950a43",
+            "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84eac310155f2d9e3e503ef8b3",
+            "spotifyOwnerId": "7c37cevjdgq8d2gvhiqat37ss",
+            "totalTracks": 90,
+            "totalFollowers": 723
+          },
+          "declineReason": null,
+          "isAutomatedSubmission": false
+        },
+        {
+          "spotifyUserId": "0sampleuser0000000000000",
+          "track": {
+            "spotifyId": "x1gTcLVqG3vokfpKJ1tihV",
+            "name": "The Quiet Acres",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0294ab5f9eedb8df1a4c8fe8ec",
+            "artists": "Sample Artist A",
+            "previewUrl": "https://p.scdn.co/mp3-preview/d77b4e98bfeb50dfec88e1fa27e5692f10084b83?cid=81f7e6abb75a496a9814e889fab42c70",
+            "artistsArr": [
+              {
+                "displayName": "Sample Artist A",
+                "spotifyUrl": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+                "spotifyId": "fwMxtu3wgFO9TLNHrKIQlc"
+              }
+            ],
+            "acceptedSubmissions": 10,
+            "acceptanceRate": 77
+          },
+          "status": "approved",
+          "createdAt": "2026-07-10T19:51:24.000Z",
+          "playlist": {
+            "id": 45318,
+            "name": "Gospel Worship Melodies ",
+            "spotifyId": "yHU3VhmEYQhCJkiLE17PNN",
+            "ownerName": "Pseudonym Indigo-5f90e247",
+            "ownerSlug": "curator-4c85e1a1",
+            "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84a5f3d96636e5d7aff341abe7",
+            "spotifyOwnerId": "68ii8i4awq5l3uvx36xlibtu9",
+            "totalTracks": 277,
+            "totalFollowers": 1591
+          },
+          "declineReason": null,
+          "isAutomatedSubmission": false
+        },
+        {
+          "spotifyUserId": "0sampleuser0000000000000",
+          "track": {
+            "spotifyId": "x1gTcLVqG3vokfpKJ1tihV",
+            "name": "The Quiet Acres",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0294ab5f9eedb8df1a4c8fe8ec",
+            "artists": "Sample Artist A",
+            "previewUrl": "https://p.scdn.co/mp3-preview/d77b4e98bfeb50dfec88e1fa27e5692f10084b83?cid=81f7e6abb75a496a9814e889fab42c70",
+            "artistsArr": [
+              {
+                "displayName": "Sample Artist A",
+                "spotifyUrl": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+                "spotifyId": "fwMxtu3wgFO9TLNHrKIQlc"
+              }
+            ],
+            "acceptedSubmissions": 10,
+            "acceptanceRate": 77
+          },
+          "status": "approved",
+          "createdAt": "2026-07-10T19:51:24.000Z",
+          "playlist": {
+            "id": 56998,
+            "name": "R&B Music City",
+            "spotifyId": "Yx1xiaiqyq9Sed8F2ZWv4i",
+            "ownerName": "Pseudonym Indigo-5f90e247",
+            "ownerSlug": "curator-4c85e1a1",
+            "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da842856a2e815fd806836e9a8ca",
+            "spotifyOwnerId": "68ii8i4awq5l3uvx36xlibtu9",
+            "totalTracks": 357,
+            "totalFollowers": 1479
+          },
+          "declineReason": null,
+          "isAutomatedSubmission": false
+        },
+        {
+          "spotifyUserId": "0sampleuser0000000000000",
+          "track": {
+            "spotifyId": "x1gTcLVqG3vokfpKJ1tihV",
+            "name": "The Quiet Acres",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0294ab5f9eedb8df1a4c8fe8ec",
+            "artists": "Sample Artist A",
+            "previewUrl": "https://p.scdn.co/mp3-preview/d77b4e98bfeb50dfec88e1fa27e5692f10084b83?cid=81f7e6abb75a496a9814e889fab42c70",
+            "artistsArr": [
+              {
+                "displayName": "Sample Artist A",
+                "spotifyUrl": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+                "spotifyId": "fwMxtu3wgFO9TLNHrKIQlc"
+              }
+            ],
+            "acceptedSubmissions": 10,
+            "acceptanceRate": 77
+          },
+          "status": "approved",
+          "createdAt": "2026-07-10T19:51:24.000Z",
+          "playlist": {
+            "id": 74330,
+            "name": "Underground R&B",
+            "spotifyId": "yYICReAKibQq0a4GAjkiKQ",
+            "ownerName": "Pseudonym Dune-07fbdf7c",
+            "ownerSlug": "curator-3be98e61",
+            "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c9b47cd55e87725e85c60d51f",
+            "spotifyOwnerId": "314as7ertwdr2zzyu25oqwcdsha4",
+            "totalTracks": 57,
+            "totalFollowers": 1497
+          },
+          "declineReason": null,
+          "isAutomatedSubmission": false
+        },
+        {
+          "spotifyUserId": "0sampleuser0000000000000",
+          "track": {
+            "spotifyId": "x1gTcLVqG3vokfpKJ1tihV",
+            "name": "The Quiet Acres",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0294ab5f9eedb8df1a4c8fe8ec",
+            "artists": "Sample Artist A",
+            "previewUrl": "https://p.scdn.co/mp3-preview/d77b4e98bfeb50dfec88e1fa27e5692f10084b83?cid=81f7e6abb75a496a9814e889fab42c70",
+            "artistsArr": [
+              {
+                "displayName": "Sample Artist A",
+                "spotifyUrl": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+                "spotifyId": "fwMxtu3wgFO9TLNHrKIQlc"
+              }
+            ],
+            "acceptedSubmissions": 10,
+            "acceptanceRate": 77
+          },
+          "status": "approved",
+          "createdAt": "2026-07-10T19:51:24.000Z",
+          "playlist": {
+            "id": 70658,
+            "name": "Acústico Rock, Country, Blues, Folk 4EvEr8",
+            "spotifyId": "uujp6StriueDITenJvXvdk",
+            "ownerName": "Pseudonym Ember-1c849bdb",
+            "ownerSlug": "curator-d6652ac6",
+            "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84d812917176b952e589f59d4a",
+            "spotifyOwnerId": "31r4bd4yertvbdsbfvhy6us7jfie",
+            "totalTracks": 115,
+            "totalFollowers": 796
+          },
+          "declineReason": null,
+          "isAutomatedSubmission": false
+        },
+        {
+          "spotifyUserId": "0sampleuser0000000000000",
+          "track": {
+            "spotifyId": "x1gTcLVqG3vokfpKJ1tihV",
+            "name": "The Quiet Acres",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0294ab5f9eedb8df1a4c8fe8ec",
+            "artists": "Sample Artist A",
+            "previewUrl": "https://p.scdn.co/mp3-preview/d77b4e98bfeb50dfec88e1fa27e5692f10084b83?cid=81f7e6abb75a496a9814e889fab42c70",
+            "artistsArr": [
+              {
+                "displayName": "Sample Artist A",
+                "spotifyUrl": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+                "spotifyId": "fwMxtu3wgFO9TLNHrKIQlc"
+              }
+            ],
+            "acceptedSubmissions": 10,
+            "acceptanceRate": 77
+          },
+          "status": "approved",
+          "createdAt": "2026-07-10T19:51:24.000Z",
+          "playlist": {
+            "id": 52582,
+            "name": "  UNDERRATED FEMMES ! 👩🏻‍🎤 FEMALE FRONTED | HER MELODIES | UNSUNG HEROINES | HIDDEN ANGELS | DIVA WOMEN",
+            "spotifyId": "GwuTHoYBsM8zYDH80OAny7",
+            "ownerName": "Pseudonym Nimbus-4ced6481",
+            "ownerSlug": "curator-55dec9f8",
+            "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84fa674e44b64173a6aed2a6bd",
+            "spotifyOwnerId": "31aqadd54m54fc2vnajzjnuskoz4",
+            "totalTracks": 35,
+            "totalFollowers": 626
+          },
+          "declineReason": null,
+          "isAutomatedSubmission": false
+        },
+        {
+          "spotifyUserId": "0sampleuser0000000000000",
+          "track": {
+            "spotifyId": "x1gTcLVqG3vokfpKJ1tihV",
+            "name": "The Quiet Acres",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0294ab5f9eedb8df1a4c8fe8ec",
+            "artists": "Sample Artist A",
+            "previewUrl": "https://p.scdn.co/mp3-preview/d77b4e98bfeb50dfec88e1fa27e5692f10084b83?cid=81f7e6abb75a496a9814e889fab42c70",
+            "artistsArr": [
+              {
+                "displayName": "Sample Artist A",
+                "spotifyUrl": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+                "spotifyId": "fwMxtu3wgFO9TLNHrKIQlc"
+              }
+            ],
+            "acceptedSubmissions": 10,
+            "acceptanceRate": 77
+          },
+          "status": "approved",
+          "createdAt": "2026-07-10T19:51:24.000Z",
+          "playlist": {
+            "id": 55916,
+            "name": "2026 | Feel Good Moments",
+            "spotifyId": "ToycvUE3MnxVxwPYU0CLWR",
+            "ownerName": "Pseudonym Ember-62a49550",
+            "ownerSlug": "curator-46b99c9a",
+            "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84df5f9422fe465dbefefb89cf",
+            "spotifyOwnerId": "21vgmvpbcwvmsvuxxkexmhp5i",
+            "totalTracks": 454,
+            "totalFollowers": 860
+          },
+          "declineReason": null,
+          "isAutomatedSubmission": false
+        },
+        {
+          "spotifyUserId": "0sampleuser0000000000000",
+          "track": {
+            "spotifyId": "x1gTcLVqG3vokfpKJ1tihV",
+            "name": "The Quiet Acres",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0294ab5f9eedb8df1a4c8fe8ec",
+            "artists": "Sample Artist A",
+            "previewUrl": "https://p.scdn.co/mp3-preview/d77b4e98bfeb50dfec88e1fa27e5692f10084b83?cid=81f7e6abb75a496a9814e889fab42c70",
+            "artistsArr": [
+              {
+                "displayName": "Sample Artist A",
+                "spotifyUrl": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+                "spotifyId": "fwMxtu3wgFO9TLNHrKIQlc"
+              }
+            ],
+            "acceptedSubmissions": 10,
+            "acceptanceRate": 77
+          },
+          "status": "approved",
+          "createdAt": "2026-07-10T19:51:24.000Z",
+          "playlist": {
+            "id": 71160,
+            "name": "New Indie Americana ",
+            "spotifyId": "ezJIKU8LwCzWaEZ2JsEUyb",
+            "ownerName": "Pseudonym Amber-b2e082de",
+            "ownerSlug": "curator-9796dc13",
+            "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84904678473d1ce0d12848e002",
+            "spotifyOwnerId": "31jnz6gb3osfynb3qtvugfnc6syq",
+            "totalTracks": 123,
+            "totalFollowers": 310
+          },
+          "declineReason": null,
+          "isAutomatedSubmission": false
+        },
+        {
+          "spotifyUserId": "0sampleuser0000000000000",
+          "track": {
+            "spotifyId": "x1gTcLVqG3vokfpKJ1tihV",
+            "name": "The Quiet Acres",
+            "imageUrl": "https://i.scdn.co/image/ab67616d00001e0294ab5f9eedb8df1a4c8fe8ec",
+            "artists": "Sample Artist A",
+            "previewUrl": "https://p.scdn.co/mp3-preview/d77b4e98bfeb50dfec88e1fa27e5692f10084b83?cid=81f7e6abb75a496a9814e889fab42c70",
+            "artistsArr": [
+              {
+                "displayName": "Sample Artist A",
+                "spotifyUrl": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+                "spotifyId": "fwMxtu3wgFO9TLNHrKIQlc"
+              }
+            ],
+            "acceptedSubmissions": 10,
+            "acceptanceRate": 77
+          },
+          "status": "approved",
+          "createdAt": "2026-07-10T19:51:23.000Z",
+          "playlist": {
+            "id": 34753,
+            "name": "New Alt-Country & Americana",
+            "spotifyId": "3HLGwocDaMFWSUO0mCGvds",
+            "ownerName": "Pseudonym Thistle-cddb564e",
+            "ownerSlug": "curator-0dcfa41e",
+            "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da846161630e93098fe5c2218f66",
+            "spotifyOwnerId": "31jujjpzmijvset6tgznfpnauu2y",
+            "totalTracks": 124,
+            "totalFollowers": 4899
+          },
+          "declineReason": null,
+          "isAutomatedSubmission": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,223 @@
+/*
+ * 05-signal.css — Signal layer (v5 creative direction, 2026-07-01).
+ *
+ * Lifts the .tm- dialect from 20-team.css into an app-wide layer (.sig-).
+ * Additive: do NOT edit 00-base.css token values; these props alias them.
+ * Sits after 00-* (base tokens + skins) and before 10-* (charts) in the
+ * lexicographic build order.
+ *
+ * Theme-stability rule (learned from the tm- audit):
+ *   - Elevation backgrounds: color-mix toward transparent or white ONLY.
+ *     Never mix toward --text — it lightens in dark but darkens in light,
+ *     washing out surfaces on the light theme.
+ *   - Text tints: may freely mix with --text and --accent (that IS the
+ *     intent; see --tm-text / --tm-text-mid patterns in 20-team.css).
+ *
+ * No hardcoded hex or rgb() values. No font-family literals. No literal
+ * asterisk-slash inside comment prose (terminates the comment early and
+ * can poison the entire CSS bundle — there is a guard test for this).
+ */
+
+/* ── Scoped custom props on .content (the main scroll container) ─────────── */
+.content {
+  /* Borders: text-derived, always theme-aware, never mixed toward white */
+  --sig-line:        color-mix(in oklch, var(--text) 11%, transparent);
+  --sig-line-strong: color-mix(in oklch, var(--text) 19%, transparent);
+  /* Top highlight — white-mix only (the tm-hi recipe) */
+  --sig-hi:          color-mix(in oklch, white 14%, transparent);
+}
+
+/* ── .page-head upgrade ───────────────────────────────────────────────────── */
+
+/* ── CARD LANGUAGE — RETIRED 2026-09-24 optimize-16 (C1) ─────────────────
+   The Signal-era accent wash on `.card` (a 7% accent top gradient, the
+   --sig-line border, and the opt-in `.sig-hover` lift that no view emits) is
+   gone. `.card` now takes the 1.5 surface directly in 00-base.css:
+   --sf-raised with one --rule hairline. */
+
+/* Dot pulse animation for .live modifier (reduced-motion guard in 00-base.css) */
+@keyframes sig-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+/* F-20 DEDUPE · ONE RULE, TWO CONSUMERS. `.activity-live-dot`
+   (25-shell-motion.css) carried a byte-identical copy of this declaration —
+   same keyframes name, same 2.4s period, same phase-resume custom property —
+   so the live indicator's beat was declared in two files that had no way to
+   stay in step. The Activity panel's dot now shares THIS declaration; the
+   duplicate is gone and 25-shell-motion.css keeps only the dot's geometry. */
+
+.activity-live-dot  {
+  animation: sig-dot-pulse 2.4s ease-in-out infinite;
+  /* Wall-clock phase sync: the shell re-renders ~1x/sec while a scrape runs,
+     recreating this pseudo-element mid-cycle. The inline custom property
+     (set on the pill by shell.js) resumes the pulse at the current phase
+     instead of restarting it — without it the dot never completes a cycle. */
+  animation-delay: var(--sig-pulse-delay);
+}
+
+/* ── .sig-tile — icon tile ────────────────────────────────────────────────── */
+
+/* ── .sig-rings — concentric-rings glow for empty states ─────────────────── */
+/* `.sig-rings.breathe` / `@keyframes sig-breath` — DELETED (W-FIXWAVE motion
+ * cluster). A 6s infinite scale(1 → 1.03) loop: the literal, named "breathing"
+ * pattern the motion law bans by name. It was already dead — the `breathe`
+ * modifier is emitted by ZERO call sites (the one live `.sig-rings` consumer,
+ * screens/music/pitching/view.js, renders the plain class), so this was a
+ * landmine rather than a live violation. Deleted rather than left dormant for
+ * the same reason .sweep-playhead was: a ready-made banned pattern is one
+ * `class="sig-rings breathe"` away from shipping. The unanimated `.sig-rings`
+ * / `.sig-rings-core` presentation above is unchanged. */
+
+/* ── INTERACTIVE FEEDBACK — global micro-interactions ────────────────────── */
+/*
+ * Spring scale-in for buttons and chip controls on :active.
+ * .chip and .rail-pill get a subtle -1px lift on :hover.
+ * Only applied to non-table contexts (dense tables stay calm per spec).
+ */
+button,
+.chip,
+.rail-pill {
+  /* W-MOTION T2: var(--ease) was undefined (no such token exists anywhere in
+   * the ladder) — an invalid custom property makes that transition-list item
+   * invalid at computed-value time, so background/border-color/color never
+   * actually animated here. Fixed to --ease-standard, the curve every other
+   * background/color transition in the app uses.
+   *
+   * PLAYFULNESS PASS (2026-07-26): the transform leg now rides the shared
+   * PROFILE-RESOLVED control.press family (--dur-press-up + --ease-press-up,
+   * 00-base.css) instead of a flat --dur-micro/--ease-spring-press pairing.
+   * This is the app's WIDEST press surface — a bare `button` selector — so it
+   * is what makes the Calm/Lively difference legible everywhere at once:
+   * Calm releases quietly over 220ms, Lively rebounds over 240ms, Instant
+   * drops the compression entirely for a same-frame tonal state (§4.1). */
+  transition:
+    transform var(--dur-slow) var(--ease-standard),
+    background var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+button:active,
+.chip:active,
+.rail-pill:active {
+  /* Pointer-DOWN is its own beat (§4.1): fast in, slow out. Without this the
+   * compression inherited the 220ms release duration in both directions and
+   * read as lag on the way in. */
+  transform: scale(var(--scale-press));
+  transition-duration: var(--dur-micro);
+}
+.chip:hover,
+.rail-pill:hover {
+}
+
+/* ===== SIDEBAR NAV FAMILY (DELETED, UNIT 10 / U10-05, 2026-07-24) =====
+   `.nav-item{,:hover,.active,.active svg,.active::before}`, `.nav-ic`,
+   `@keyframes sig-nav-bar`, `[data-nav="fresh"] .nav-item.active::before` and
+   `.nav-section` are gone. The topbar unit deleted the `<aside class="sidebar">`
+   root and every `.nav-*` emitter with it; the LAST emitter-shaped thing that
+   made this family look reachable was `layout/shell.js`'s never-called
+   `renderToolsBand()`, which unit 10 deleted first (U10-19) precisely so this
+   grep would be honest. Verified 0 live consumers across `renderer/**` +
+   `tests/**` (`nav-item`/`nav-ic`/`nav-section` now appear only in prose
+   comments and in tests that assert their ABSENCE). Replaced by
+   `.tb-routes`/`.tb-route-btn`/`.tb-route-ic`/`.tb-route-label` +
+   `.tb-menu-item` in styles/02-shell-topbar.css.
+
+   Two consequences worth stating, because they are not obvious:
+   - The deleted `.nav-item.active` carried the S8-AXE-CLOSE-2 dark-mode
+     "accent-as-text-on-tint" override. That fix is NOT lost: its live twins
+     `.chip.on` / `.chip.active` (00-base.css:1389-1390, :5758-5759) carry the
+     identical pairing and the identical dark-mode branch, and
+     tests/s8-axe-close-2-contrast.test.js's source-pin was repointed there.
+     The topbar's own active route uses a SOLID accent fill with
+     `--accent-ink` (02-shell-topbar.css:306), not accent-on-tint, so it never
+     needed this override at all.
+   - `.nav-item.active::before` was this file's only `border-radius: 0 2px 2px 0`
+     — i.e. one of the two reasons 05-signal.css is BLOCKED from the design
+     gate's SCOPE_MANIFEST (check 5). Only the `sig-dot-pulse` check-10 owner
+     question (`.sig-pill.live::before`, this file) still blocks it. */
+
+/* ── Sidebar personality (§3) ────────────────────────────────────────────── */
+
+/* Activity pill: the three `.sidebar-status .activity-pill{,.running,
+   .has-failures}` descendant overrides that lived here are DELETED (unit 10 /
+   U10-05, 2026-07-24). `.activity-pill` ITSELF is very much alive —
+   layout/shell.js's `renderActivityPill()` emits it into the topbar's right
+   zone as `activity-pill sig-pill …` — but the `.sidebar-status` ancestor was
+   deleted with the sidebar in the topbar unit, so these three rules had been
+   unreachable ever since (0 emitters of `sidebar-status` anywhere in
+   `renderer/**`; flagged for this sweep by 00-base.css's own DELETED-block
+   note). The pill gets its border/typography from the live `.sig-pill` family
+   above and from styles/02-shell-topbar.css. */
+
+/* ── .sig-chart-tip — floating multi-series hover card (§5) ─────────────────
+ * Floated above the body by chart-hover.js (position:fixed set inline).
+ * Space Grotesk tnum for values; date header in text-3; color dot per series.
+ * No literal asterisk-slash in comment prose (CSS bundle guard).
+ */
+.sig-chart-tip {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+  padding: 10px 13px;
+  min-width: 150px;
+  max-width: 240px;
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+}
+.sct-head {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  margin-bottom: 7px;
+}
+.sct-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 0;
+}
+.sct-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sct-name {
+  flex: 1;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sct-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── Chart hover crosshair ───────────────────────────────────────────────────
+ * Vertical guide line injected into the SVG by chart-hover.js.
+ */
+.chart-hover-crosshair {
+  stroke: color-mix(in oklch, var(--text) 30%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+/* ── Chart container keyboard focus ring ────────────────────────────────────
+ * Containers that receive tabindex="0" from chart-hover.js.
+ */
+[data-chart-hover]:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--r-lg);
+}
+
+/* ── §12 Light-mode card presence — RETIRED 2026-09-24 optimize-16 (C1):
+   the light-mode 11% wash bump went with the base wash above. */

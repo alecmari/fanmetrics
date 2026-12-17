@@ -1,0 +1,17 @@
+{
+  "_comment": "LOGIN-UX-1 fixture. Anchor now = 2026-08-03T12:00:00.000Z. Owner installation owner:alec:mini, validated binding, live unexpired session -> signed-in with full capabilities.",
+  "binding": {
+    "installationId": "owner:alec:mini",
+    "role": "owner",
+    "label": "Alec — Mac mini",
+    "validatedAt": "2026-08-01T09:00:00.000Z"
+  },
+  "session": {
+    "state": "active",
+    "signedInAt": "2026-08-03T08:00:00.000Z",
+    "expiresAt": "2026-08-10T08:00:00.000Z"
+  },
+  "attempt": null,
+  "connection": "connected",
+  "lastError": null
+}

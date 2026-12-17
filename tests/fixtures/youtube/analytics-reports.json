@@ -1,0 +1,80 @@
+{
+  "_comment": "Captured-shape YouTube Analytics reports.query responses (ids=channel==MINE). Synthetic but field-exact to the v2 reports.query envelope: { columnHeaders:[{name,...}], rows:[[...]] }. No live network. reach report covers channel_reach_a1/channel_reach_b1 (thumbnail impressions + CTR, in-API since Jan 2026, YT-COV-4).",
+  "daily": {
+    "columnHeaders": [
+      { "name": "day", "columnType": "DIMENSION", "dataType": "STRING" },
+      { "name": "views", "columnType": "METRIC", "dataType": "INTEGER" },
+      { "name": "estimatedMinutesWatched", "columnType": "METRIC", "dataType": "INTEGER" },
+      { "name": "subscribersGained", "columnType": "METRIC", "dataType": "INTEGER" },
+      { "name": "subscribersLost", "columnType": "METRIC", "dataType": "INTEGER" }
+    ],
+    "rows": [
+      ["2026-05-01", 1200, 4800, 35, 4],
+      ["2026-05-02", 1500, 6100, 41, 6],
+      ["2026-05-03", 980, 3900, 22, 3]
+    ]
+  },
+  "demographics": {
+    "columnHeaders": [
+      { "name": "ageGroup", "columnType": "DIMENSION", "dataType": "STRING" },
+      { "name": "gender", "columnType": "DIMENSION", "dataType": "STRING" },
+      { "name": "viewerPercentage", "columnType": "METRIC", "dataType": "FLOAT" }
+    ],
+    "rows": [
+      ["age18-24", "female", 22.5],
+      ["age18-24", "male", 18.1],
+      ["age25-34", "female", 19.3],
+      ["age25-34", "male", 15.6],
+      ["age13-17", "male", 4.2]
+    ]
+  },
+  "geography": {
+    "columnHeaders": [
+      { "name": "country", "columnType": "DIMENSION", "dataType": "STRING" },
+      { "name": "views", "columnType": "METRIC", "dataType": "INTEGER" },
+      { "name": "estimatedMinutesWatched", "columnType": "METRIC", "dataType": "INTEGER" }
+    ],
+    "rows": [
+      ["US", 8200, 32100],
+      ["GB", 2100, 8400],
+      ["DE", 1450, 5900]
+    ]
+  },
+  "trafficSources": {
+    "columnHeaders": [
+      { "name": "insightTrafficSourceType", "columnType": "DIMENSION", "dataType": "STRING" },
+      { "name": "views", "columnType": "METRIC", "dataType": "INTEGER" },
+      { "name": "estimatedMinutesWatched", "columnType": "METRIC", "dataType": "INTEGER" }
+    ],
+    "rows": [
+      ["YT_SEARCH", 5400, 21000],
+      ["YT_MUSIC", 3100, 14200],
+      ["SUBSCRIBER", 2200, 9100],
+      ["EXT_URL", 800, 2400]
+    ]
+  },
+  "reach": {
+    "_comment": "Aggregate reach report (no dimensions): thumbnail impressions + CTR. channel_reach_a1 (impressions) + channel_reach_b1 (CTR), in-API since Jan 2026.",
+    "columnHeaders": [
+      { "name": "impressions", "columnType": "METRIC", "dataType": "INTEGER" },
+      { "name": "impressionClickThroughRate", "columnType": "METRIC", "dataType": "FLOAT" }
+    ],
+    "rows": [
+      [42500, 4.73]
+    ]
+  },
+  "perVideo": {
+    "_comment": "dimensions=video aggregate over the window (YT-COV-3). Rows: videoId, views, estimatedMinutesWatched, likes, comments. Used by ingestAnalyticsForChannel to write release_metric_points source:'api'.",
+    "columnHeaders": [
+      { "name": "video", "columnType": "DIMENSION", "dataType": "STRING" },
+      { "name": "views", "columnType": "METRIC", "dataType": "INTEGER" },
+      { "name": "estimatedMinutesWatched", "columnType": "METRIC", "dataType": "INTEGER" },
+      { "name": "likes", "columnType": "METRIC", "dataType": "INTEGER" },
+      { "name": "comments", "columnType": "METRIC", "dataType": "INTEGER" }
+    ],
+    "rows": [
+      ["dQw4w9WgXcQ", 8200, 32100, 410, 55],
+      ["abcdef12345", 3480, 14200, 201, 22]
+    ]
+  }
+}

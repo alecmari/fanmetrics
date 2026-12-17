@@ -1,0 +1,499 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   11-appearance.css — THE APPEARANCE PANEL  ·  PORT U-07
+
+   Ported from ELEVATED-APP.html:1220-1420 (the `#appearance` popover, the
+   segmented controls, the accent rail, the material specimen, the backdrop
+   picker and the deep colour editor) plus SETTINGS-REFINED.html:578-595 (the
+   retired-controls disclosure).
+
+   PREFIX BAND. `11-` puts this above the `10-*` shared kit and below
+   `12-dropdown.css` and every `20-*`/`22-*` screen partial, so a screen can
+   always override a primitive — and below `96-glass.css`, so the material
+   always wins over any geometry written here.
+
+   FOUR RENAMES, and only four (recorded deviation D-U07-2). The contract's
+   class names were counted against this tree's live bundle before anything
+   was written:
+
+       .btn   54 existing declarations   ->  .ap-btn
+       .seg   43 existing declarations   ->  .ap-seg
+       .pill   7 existing declarations   ->  not used (the panel needs none)
+       .sw     1 existing declaration    ->  .ap-sw
+
+   Every other contract class — .apsec .aphead .aprow .apnote .kick .rail-sw
+   .gscale .spec .specsw .specglass .bdgrid .bdtile .bdprev .bdname .bddesc
+   .bdmore .bdedit .cwrow .cwchip .dots .well .wlab .wdot .hrow .hsw .wsl
+   .bdclamp — has ZERO existing declarations in the bundle and is ported
+   verbatim. The vocabulary manifest's anti-collision law is the reason for
+   the four, and the count is the evidence.
+
+   D-1 (the campaign-wide translation): the contract's `:root[data-theme=
+   "dark"]` / `:root:not([data-theme="dark"])` become `html[data-mode="dark"]`
+   / `html:not([data-mode="dark"])`. This tree's theme attribute is
+   `data-mode`.
+
+   ONE SCOPE NARROWING. The contract styles `input[type=range]` globally. From
+   a shared partial that is an app-wide change to every range input in the
+   product, which is out of this unit's lane, so the rule is scoped to the
+   panel. Recorded as part of D-U07-2.
+
+   WAVE-4 LIVE-QA · D3 — CLOSED, NOT REPRODUCIBLE. The panel measured bounded
+   at every real viewport in that pass, so nothing in this file changed. The
+   disposition is written here rather than left unrecorded, so the finding is
+   not re-filed as new by the next sweep.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ---- the mono kicker. ELEVATED-APP.html:393. Declared here because the panel
+        is its first consumer and the name is unused in this tree; a later unit
+        that needs it should USE it, not redeclare it. ---------------------- */
+.kick {
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE SHEET
+
+   `#appearance` is a Z3 overlay and a SIBLING of its capsule group, never a
+   child of a `.lg` (A23). Its anchor — `#apbtn` and the `.cx-r` group — lands
+   with the shell in W4; until then the width and the bounded scroll are the
+   only geometry that applies, and both are correct standalone.
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* `position` is restated HERE, on the panel's own id, rather than inherited
+   from `.pop`. `.pop`'s geometry belongs to U-10/U-11 (12-dropdown.css) and has
+   not landed; without it `96-glass.css`'s `.lg { position: relative }` wins and
+   `top: calc(100% + 10px)` displaces the sheet a full page down the document
+   instead of hanging it under its capsule. Setting it on `#appearance` is the
+   same value the contract gives it and does not touch `.pop`. */
+/* U3.4 (audit F-39) — THE MEASURED 400%-ZOOM CLIPPING CAUSE.
+   It is NOT a missing scroller: the internal scroller below already exists and
+   already works, and the vertical cap resolves positive even at extreme zoom
+   (a 1280x800 window at 400% gives a 320x200 layout viewport; 200 - --chrome-h
+   54 - 30 = 116px of scrollable sheet). The defect is HORIZONTAL and it is
+   this line: a fixed `width: 300px` with no shrink, anchored `right: 0` to its
+   capsule inside `#chrome`, which is `position: fixed; left: 0; right: 0`.
+   The arithmetic at a 320px layout viewport, using this tree's own tokens
+   (00-base.css --chrome-x drops to 10px at the <=620px rung,
+   02-shell-topbar.css:862; --pill-h 38px; .cx gap 8px):
+       viewport right edge            320
+       - --chrome-x                   -10  -> #chrome content box ends at 310
+       - the trailing settings circle -38
+       - the .cx gap before it         -8  -> #apbtn capsule right edge = 264
+       - width                       -300  -> panel LEFT edge = -36px
+   36 CSS px (144 device px) of the sheet hangs off the left of the viewport,
+   and because `#chrome` is `position: fixed` that overflow never extends the
+   document's scroll region — there is no leftward scroll past 0, so the
+   clipped column is unreachable rather than merely off-screen.
+   CSS-ONLY FIX (no appearance-panel.js change is needed, and none was made):
+   give the fixed size a ceiling derived from the same tokens, so the sheet
+   shrinks to the space its own anchor actually leaves it instead of
+   overflowing a container that cannot scroll. */
+#appearance {
+  position: absolute;
+  inline-size: 300px;
+  max-inline-size: calc(100vw - var(--chrome-x) * 2 - var(--pill-h) - 8px);
+  right: 0;
+  top: calc(100% + 10px);
+}
+
+/* The sheet grew a specimen and a four-tile picker, so it is bounded and
+   scrolls INSIDE its content layer — never on the `.lg` box itself. Scrolling
+   the box would carry the absolutely-positioned lens with the content and
+   leave the material painted on only the first screenful. */
+#appearance > .lg__content {
+  max-height: calc(100vh - var(--chrome-h) - 30px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.apsec { padding: 8px 8px 4px; }
+.apsec + .apsec { border-top: 1px solid var(--rule-faint); margin-top: 4px; }
+.aphead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+/* the Accent sub-head inside the Appearance panel: same grammar, set off from
+   the control above it rather than from a panel edge. */
+.aphead.ap-sub { margin-top: 14px; }
+
+/* ---- SEGMENTED CONTROL (contract `.seg`) --------------------------------- */
+.ap-seg {
+  display: flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: var(--r-md);
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+}
+.ap-seg button {
+  flex: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  padding: 5px 4px;
+  font: 500 12px/1 var(--font-body);
+  color: var(--text-2);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.ap-seg button:hover { color: var(--text); }
+.ap-seg button:active { transform: scale(.97); transition-duration: var(--dur-micro); }
+.ap-seg button:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.ap-seg button[aria-pressed="true"] {
+  background: var(--sf-overlay);
+  color: var(--text);
+  box-shadow: var(--elev-1);
+}
+
+/* ---- THE ACCENT RAIL (contract `.sw`) ------------------------------------
+   Ten seeds in two rows of five. A18 / OD-J: hue and chroma, never a hex or
+   RGB wheel — there is no colour-input control anywhere in this file. */
+.rail-sw {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.ap-sw {
+  appearance: none;
+  height: 26px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  padding: 0;
+  border: 1px solid oklch(50% 0 0 / .22);
+  position: relative;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.ap-sw:hover { transform: translateY(-1px); }
+.ap-sw:active { transform: scale(.94); transition-duration: var(--dur-micro); }
+.ap-sw:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.ap-sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--sf-overlay), 0 0 0 4px var(--text); }
+
+/* ---- ROWS, READOUTS, NOTES ----------------------------------------------- */
+.aprow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 2px;
+}
+.aprow .aprow-lab { font-size: var(--fs-meta); color: var(--text-2); }
+.aprow b { font: 500 12px/1 var(--font-mono); color: var(--text); }
+.apnote { font: 400 12px/1.45 var(--font-body); color: var(--text-3); margin: 6px 0 0; }
+.apnote b { color: var(--text-2); font-weight: 550; }
+.apnote.ap-flush { margin-top: 0; }
+.apactions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+.apfoot { padding-bottom: 8px; }
+
+/* The dependent-control disclosure: when Surfaces or Contrast is holding the
+   material below the slider's own position, the panel says so at the control
+   rather than letting the number look broken. Same role, voice and treatment
+   as the backdrop editor's clamp line. */
+.apclamp {
+  font: 400 12px/1.45 var(--font-body);
+  color: var(--warn-ink);
+  background: var(--warn-sf);
+  border: 1px solid var(--warn);
+  border-radius: var(--r-sm);
+  padding: 5px 8px;
+  margin: 6px 0 0;
+}
+.apclamp b { font-weight: 600; }
+
+/* ---- SLIDERS -------------------------------------------------------------
+   Scoped, not global — see the header. */
+#appearance input[type="range"],
+.apsec input[type="range"] { width: 100%; accent-color: var(--accent); height: 20px; }
+#appearance input[type="range"][disabled],
+.apsec input[type="range"][disabled] { opacity: .5; cursor: not-allowed; }
+
+/* the two named detents under the material slider. The grid split is written
+   inline from the STANDARD constant so the label sits under its own tick and
+   cannot drift out of sync with the resolver. */
+.gscale {
+  display: grid;
+  align-items: baseline;
+  margin: -2px 0 0;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+.gscale .lo { display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
+.gscale em { font-style: normal; white-space: nowrap; }
+.gscale .mid { color: var(--text); font-weight: 600; }
+.gscale .end { text-align: right; white-space: nowrap; }
+
+.bdtile {
+  appearance: none;
+  cursor: pointer;
+  padding: 5px;
+  text-align: left;
+  border-radius: var(--r-md);
+  border: 1px solid var(--rule);
+  background: color-mix(in oklab, var(--sf-raised) 55%, transparent);
+  display: grid;
+  gap: 5px;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
+}
+.bdtile:hover { border-color: var(--rule-strong); background: var(--sf-raised-2); transform: translateY(-1px); }
+.bdtile:active { transform: scale(.98); transition-duration: var(--dur-micro); }
+.bdtile:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.bdtile[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-sf);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE DEEP COLOUR EDITOR · patterned on the accent rail
+
+   Same grammar as the rail one section above: a row of curated one-click
+   answers first, a fine control under it, and a clamp-disclosure line in the
+   same voice. The difference is that a backdrop has more than one colour in
+   it, so there is one of these per WELL, and the number of wells is a property
+   of the character rather than a constant — Ink with four wells would be three
+   controls that paint nothing.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.bdmore { width: 100%; justify-content: center; margin: 2px 0 0; }
+.bdmore[aria-expanded="true"] {
+  border-color: var(--accent-border);
+  background: var(--accent-sf);
+  color: var(--accent-text);
+}
+.bdedit {
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: color-mix(in oklab, var(--sf-sunken) 62%, transparent);
+  display: grid;
+  gap: 2px;
+}
+.cwrow { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 2px; }
+.cwchip {
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid var(--rule);
+  background: var(--sf-raised);
+  color: var(--text-2);
+  border-radius: var(--r-pill);
+  padding: 4px 9px;
+  font: 500 12px/1 var(--font-body);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+.cwchip:hover { border-color: var(--rule-strong); background: var(--sf-raised-2); color: var(--text); }
+.cwchip:active { transform: scale(.97); transition-duration: var(--dur-micro); }
+.cwchip:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.cwchip[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.cwchip .dots { display: inline-flex; gap: 2px; }
+.cwchip .dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: block;
+  box-shadow: inset 0 0 0 1px oklch(50% 0 0 / .22);
+}
+.well { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--rule-faint); }
+.well:first-of-type { border-top: 0; padding-top: 0; }
+.hrow { display: flex; gap: 4px; margin: 5px 0 6px; }
+.hsw {
+  appearance: none;
+  cursor: pointer;
+  flex: 1;
+  height: 16px;
+  border-radius: var(--r-sm);
+  border: 1px solid oklch(50% 0 0 / .20);
+  padding: 0;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.hsw:hover { transform: translateY(-1px); }
+.hsw:active { transform: scale(.94); transition-duration: var(--dur-micro); }
+.hsw:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.hsw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--sf-raised), 0 0 0 3.5px var(--accent); }
+.wsl {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 15px;
+  margin: 3px 0 5px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule);
+  background-clip: padding-box;
+}
+.wsl:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.wsl::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--sf-overlay);
+  border: 1.5px solid var(--text);
+  box-shadow: var(--elev-1);
+  cursor: pointer;
+}
+.wsl::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--sf-overlay);
+  border: 1.5px solid var(--text);
+  box-shadow: var(--elev-1);
+  cursor: pointer;
+}
+.wlab { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.wlab span { font-size: var(--fs-meta); color: var(--text-2); }
+.wlab b { font: 500 12px/1 var(--font-mono); color: var(--text-3); }
+.wdot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 6px;
+  box-shadow: inset 0 0 0 1px oklch(50% 0 0 / .24);
+}
+
+/* the clamp line. Same role, same voice and the same place as the accent
+   rail's own clamp disclosure — it is the sentence that makes the guardrail
+   a stated behaviour instead of a silent one. */
+.bdclamp {
+  font: 400 12px/1.45 var(--font-body);
+  color: var(--warn-ink);
+  background: var(--warn-sf);
+  border: 1px solid var(--warn);
+  border-radius: var(--r-sm);
+  padding: 5px 8px;
+  margin: 6px 0 0;
+}
+.bdclamp[hidden] { display: none; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MATERIAL SPECIMEN · the real material over a built-in vivid swatch
+
+   The slider's readout was a NUMBER and a WORD. Neither shows what the control
+   does, and over the calm default field the difference between two positions
+   was genuinely hard to see — which is most of how we got here. The specimen
+   is the demo: a real `.lg`, full filter chain, sitting on an opaque swatch of
+   saturated gradient crossed by fine grid lines. Grid lines are the point. A
+   straight line that visibly bows as it enters the tile is a proof of
+   refraction that no amount of copy can substitute for.
+
+   `.spec` must NOT create a backdrop root — no filter, no opacity below 1, no
+   mix-blend-mode — or the tile inside it would render nothing (red-line 9).
+   `overflow:hidden` is safe; it clips painting, it does not isolate.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.spec {
+  position: relative;
+  height: 104px;
+  margin: 8px 0 2px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+.specsw {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg,  rgb(255 255 255 / .20) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .20) 0 1px, transparent 1px 11px),
+    linear-gradient(118deg,
+      oklch(62% .19 var(--acc-h, 296)) 0%,
+      oklch(56% .17 calc(var(--acc-h, 296) + 74)) 44%,
+      oklch(68% .16 calc(var(--acc-h, 296) - 62)) 78%,
+      oklch(48% .18 calc(var(--acc-h, 296) + 150)) 100%);
+}
+/* `.spec > .specglass`, not `.specglass`: the tile is a `.lg`, and
+   96-glass.css's `.lg { position: relative }` cascades AFTER this file at the
+   same specificity. The child combinator raises this rule above it without
+   `!important` and without reaching into 96-. */
+.spec > .specglass {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 26px;
+  height: 56px;
+  --g-radius: var(--r-md);
+  --g-bezel: 10;
+  --g-thickness: 15;
+  --g-refract: 1.85;
+  --g-tint: .26;
+}
+/* the specimen is chrome-weighted on purpose: it demonstrates the CHROME zone,
+   which is the zone the slider's first half actually moves. */
+.spec > .specglass > .lg__content {
+  display: grid;
+  place-items: center;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: normal;
+  color: rgb(255 255 255 / .82);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RETIRED CONTROLS · the disclosure  (SETTINGS-REFINED.html:578-595)
+
+   Six rows, each carrying the `—` glyph the register's six-glyph vocabulary
+   assigns to "not applicable", and the verbatim footer. The rows say plainly
+   which of the six still have a stored value in force — that is the OD-V
+   editorial pass, and it is copy, not layout.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.apretired {
+  margin-top: 8px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: color-mix(in oklab, var(--sf-sunken) 62%, transparent);
+  padding: 8px 10px 10px;
+}
+.apretired[hidden] { display: none; }
+.aprrow {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--rule-faint);
+}
+.aprrow:first-child { border-top: 0; padding-top: 0; }
+.aprglyph { font: 500 12px/1 var(--font-mono); color: var(--text-3); }
+.aprlab { font: 500 12px/1.2 var(--font-body); color: var(--text-2); }
+.aprval { font: 500 12px/1.2 var(--font-mono); color: var(--text-3); text-align: right; }
+.aprhelp {
+  grid-column: 2 / -1;
+  font: 400 12px/1.4 var(--font-body);
+  color: var(--text-3);
+}
+.aprfoot {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  font: 400 12px/1.4 var(--font-body);
+  color: var(--text-2);
+}
+.aprfoot b { font-weight: 600; color: var(--text); }
+
+/* ---- BUTTON (contract `.btn`) -------------------------------------------- */
+.ap-btn {
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid var(--rule);
+  background: var(--sf-overlay);
+  color: var(--text);
+  border-radius: var(--r-md);
+  padding: 6px 11px;
+  font: 500 12px/1 var(--font-body);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.ap-btn:hover { border-color: var(--rule-strong); background: var(--sf-raised-2); }
+.ap-btn:active { transform: scale(.97); transition-duration: var(--dur-micro); }
+.ap-btn:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }

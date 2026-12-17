@@ -1,0 +1,445 @@
+/* ===========================================================================
+   11-geo-map.css — THE WORLD MAP. A log-scaled choropleth on Equal Earth, with
+   dot marks for places too small to shade.
+   Unit U-14 (overnight renderer port, W0-B); refit 2026-09-24 optimize-16 (U1).
+   Contract: EXPLORE-REFINED.html:334-381 (the `.wmap` / `.wlegend` block).
+
+   Sole emitter: `components/geo-map.js`. Every rule here is scoped under
+   `.wmap` or `.wlegend`, because the artifact's own class names inside the map
+   — `.land`, `.sym`, `.conn`, `.rv` / `.rn` / `.rs`, `.sc`, `.tone` — are short
+   and generic. They were counted against the whole built bundle before they
+   were taken (0 bare-class declarations for every one of them, and `.conn-*`
+   in `20-connections.css` is a different name, not a prefix of this one), and
+   they are scoped so a later screen unit cannot collide with them by accident.
+
+   ONE RENAME, RECORDED. The artifact wraps each symbol's entry animation in
+   `<g class="pop">`. `.pop` is already the shared name for the glass plate
+   (`96-glass.css`) and the anchored-menu geometry (`12-dropdown.css`), so the
+   port emits `.wpop` — which is the name of the artifact's own keyframe.
+
+   WHY THE LAND CARRIES NO VALUE, restated where a future edit will see it:
+   a filled country claims a value for every square mile inside its border, and
+   at this data scale that is a lie the size of Russia. `.land` therefore has
+   exactly one fill and one hover state. There is no `.land--v1`, there is no
+   scale on it, and adding one is the defect this whole file exists to prevent.
+   =========================================================================== */
+
+/* ── THE CANVAS ───────────────────────────────────────────────────────────
+   `width:100%` is correct HERE and would be wrong on a chart. `11-charts-svg`
+   forbids it because a chart is stretched with `preserveAspectRatio="none"`,
+   which destroys device-pixel alignment on one axis only. This svg carries
+   `xMidYMid meet`: the rescale is UNIFORM, so a circle stays a circle and the
+   √-area ramp survives it intact. */
+.wmap { position: relative; }
+.wmap svg { width: 100%; height: auto; display: block; }
+
+/* ── LAND IS PAPER ────────────────────────────────────────────────────────
+   `.lit` is a HOVER state — the country under the symbol you are reading. It
+   is never written from data. */
+/* `--geo-paper` — THE MAP'S OWN PAPER, and the second term of every ramp step
+   (geo-map.js `stepPaint`). S9 live-QA milestone-1 defect 4: `--sf-sunken` is
+   12.5% L under a 15.0% page in dark, i.e. the "no captured rows" countries were
+   DARKER than the void around them and the single most load-bearing state on the
+   instrument ("unshaded is not zero") was invisible in one of the two themes.
+   The lift is one visible step AWAY FROM THE PAGE IN EITHER DIRECTION — mixing
+   the sunken rung halfway toward `--rule-faint`, which is lighter than the page
+   in dark and darker than it in light. One expression, no media query, no theme
+   fork, and it moves with a re-themed palette because both terms are tokens.
+
+   Declared on BOTH roots: the legend is the map's SIBLING, not its child, and a
+   ramp swatch that inherited a different paper from the shapes it is the key for
+   would be a key to a scale that is not drawn.
+
+   S9 live-QA MILESTONE-2 defect 12 — ONE STEP FURTHER, SAME EXPRESSION.
+   The 50/50 mix put dark's paper at L 19.25% under a 15.0% page: separated,
+   but by ΔL 0.043, which photographs as land that is barely there. The mix is
+   re-weighted toward `--rule-faint` — 34/66 — which moves paper further from
+   the page in BOTH directions exactly as before, no media query and no theme
+   fork:
+     dark   .34x12.5 + .66x26   = 21.4%  under a 15.0% page  → ΔL 0.064
+     light  .34x94.8 + .66x92   = 92.95% under a 96.4% page  → ΔL 0.035
+   Dark's paper stays below `--sf-raised` (20.0%) territory only in the sense
+   that matters here: nothing this map sits on is a raised card — `.sg-sec` has
+   no ground of its own, so the map's surround IS the page. And it stays far
+   below the faintest LIVE ramp step, which mixes `--chart-1` into this same
+   paper, so "unshaded is not zero" is still read as recessive, not as a value.
+   The light half moves only a third of a percent and stays recessive. */
+.wmap,
+.wlegend { --geo-paper: color-mix(in oklab, var(--sf-sunken) 34%, var(--rule-faint)); }
+
+.wmap .land {
+  fill: var(--geo-paper);
+  stroke: var(--rule);
+  stroke-width: .5;
+  stroke-linejoin: round;
+  fill-rule: evenodd;
+  /* Hairlines stay hairlines when a view preset zooms the map in. */
+  vector-effect: non-scaling-stroke;
+  transition: stroke var(--dur), fill var(--dur), filter var(--dur);
+}
+/* THE MEMBERSHIP HAIRLINE. S9 live-QA milestone-1 defect 7: at a 560px pane the
+   lightest live step is a few percent of lightness from the paper it is mixed
+   into, so a small country holding the bottom band read as a country holding NO
+   row. The fill still carries the whole value encoding; this says only
+   MEMBERSHIP, which is the one thing the choropleth could not say at that size.
+   `--rule-strong` is the atlas's own heaviest border weight. */
+.wmap .land.on-data {
+  stroke: var(--rule-strong);
+  stroke-width: .7;
+}
+.wmap .land.lit {
+  fill: var(--sf-sunken-2);
+  stroke: var(--rule-strong);
+}
+/* THE HOVER / PIN LIFT (2026-09-24 optimize-16). The highlighted country takes a
+   deepened-accent edge inline (geo-map.js `hlStroke`) and this soft lift — it
+   reads as "raised", where the old near-black stroke read as a hole. */
+.wmap .land.on {
+  filter: drop-shadow(0 1px 2px color-mix(in oklab, var(--text) 32%, transparent));
+}
+
+/* ── THE SYMBOLS ──────────────────────────────────────────────────────────
+   Motion rides on the transition INTO the view, never on the values
+   themselves: the radius IS the number and it is never tweened between two
+   numbers. The spring CURVES are the contract's own and stay literal, the same
+   way `--ease-standard` keeps its curve beside `--ease`.
+   U4.1a (F-20) corrects what this note used to claim about the DURATIONS. The
+   symbol transition was `transform .2s` sitting beside `opacity var(--dur)` in
+   one declaration — a mixed declaration in which half the beat tracked the
+   Motion preference and half did not, so Instant left the symbols tweening. .2s
+   is 20ms off `--dur`'s 0.18s rung, so it now takes the rung and the whole
+   declaration moves together. `wpop`'s .52s below genuinely has no rung and is
+   left literal — a real gap, recorded, not silently rounded. */
+.wmap .sym {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity var(--dur) var(--ease-standard), transform var(--dur) var(--ease-standard);
+}
+.wmap .sym circle { pointer-events: all; vector-effect: non-scaling-stroke; }
+/* The paper halo under each dot keeps it legible over shaded land. */
+.wmap .sym .halo { fill: var(--geo-paper); opacity: .9; stroke: none; }
+.wmap .sym:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+.wmap .wpop {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(.25);
+  /* F-20: was a literal `.52s`, half-tokenised alongside `var(--dur)` two
+     rules above — exactly the mixed declaration this check exists to catch.
+     A symbol popping onto a map is chart-family motion, so it takes
+     --dur-chart (0.6s); the 80ms it gains is inside the rung's own tolerance
+     and it now tracks the Motion preference like everything around it. The
+     DELAY keeps its literal units and carries a ruled MOTION_EXCEPTIONS row:
+     it is phase arithmetic across a set of symbols, and re-pointing one term
+     of it per profile would desynchronise the sweep. */
+  animation: wpop var(--dur-chart) var(--ease-standard) forwards;
+  animation-delay: calc(var(--i, 0) * 36ms + 130ms);
+}
+@keyframes wpop { to { opacity: 1; transform: none; } }
+
+/* Hover/focus recedes every other symbol, but keeps them in view as context. */
+.wmap.hot .sym { opacity: .32; }
+.wmap.hot .sym.on { opacity: 1; transform: scale(1.13); }
+
+/* ── THE READ-OUT ─────────────────────────────────────────────────────────
+   Value, place, then the qualifier line — the qualifier is what tells you
+   which window and which unit the number is in, so it is never optional.
+   2026-09-24 optimize-16: it sits NEXT TO the place it reads out (geo-map.js
+   writes left/top from the mark and the current view) instead of in the far
+   top-right corner with a dashed leader across the map. `data-side="l"` flips
+   it to the left of the place near the right edge; `data-vert="b"` drops it
+   below the place near the top. */
+.wmap .wreadout {
+  --rx: 12px;
+  --ry: calc(-100% - 10px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(var(--rx), var(--ry));
+  transition: opacity var(--dur-fast);
+  max-width: 46%;
+  padding: var(--space-2) var(--space-3);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+.wmap .wreadout[data-side="l"] { --rx: calc(-100% - 12px); text-align: right; }
+.wmap .wreadout[data-vert="b"] { --ry: 12px; }
+.wmap.hot .wreadout { opacity: 1; }
+.wmap .wreadout .rv {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.05;
+  color: var(--text);
+}
+.wmap .wreadout .rn { font-size: 12px; font-weight: 650; margin-top: 2px; color: var(--text); }
+.wmap .wreadout .rs {
+  font-size: var(--fs-kicker);
+  color: var(--text-3);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* The "hover a symbol · click to pin" line — it steps aside the moment the
+   read-out it is describing appears. */
+.wmap .whint {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--text-3);
+  opacity: .85;
+  transition: opacity var(--dur-fast);
+  pointer-events: none;
+}
+.wmap.hot .whint { opacity: 0; }
+
+/* ── THE VIEW PRESETS ─────────────────────────────────────────────────────
+   Fit · World · N. America · Europe. Small, quiet, top-left over the ocean;
+   delegated `data-action="wmap-view"` buttons handled inside the component. */
+.wmap .wviews {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: color-mix(in oklab, var(--sf-raised) 88%, transparent);
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-pill);
+  z-index: 1;
+}
+.wmap .wview {
+  font: inherit;
+  font-size: var(--fs-kicker);
+  color: var(--text-2);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-pill);
+  padding: 2px var(--space-2);
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.wmap .wview:hover { color: var(--text); background: var(--sf-sunken); }
+.wmap .wview.on { color: var(--accent-tint-ink); background: var(--accent-tint); }
+.wmap .wview:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* ── THE SCALE KEY ────────────────────────────────────────────────────────
+   A proportional-symbol map without a scale key is decoration. The nested
+   circles are drawn at TRUE symbol size — `overflow:visible` is load-bearing,
+   because the leader lines and their values sit outside the key's own box and
+   clipping them would leave a ramp with no numbers on it. */
+.wlegend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px solid var(--rule-faint);
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+}
+.wlegend .sc { display: flex; align-items: flex-end; gap: 8px; }
+.wlegend .sc svg { display: block; overflow: visible; }
+.wlegend .sc text { font-family: var(--font-mono); fill: var(--text-3); }
+.wlegend .tone { display: inline-flex; align-items: center; gap: 7px; }
+
+/* The layer swatches. Country tone is the caller's paint (written inline,
+   because it is the same value the symbols are drawn in); the city tone is
+   ink, which is what tells the two layers apart — never a second scale. */
+.wlegend .wsw {
+  display: inline-block;
+  border-radius: 50%;
+  font-style: normal;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  opacity: .42;
+  border: 1px solid currentColor;
+}
+/* ── THE UNPLACED COUNTER ─────────────────────────────────────────────────
+   Rows that are in the ranked list and carry no coordinate we could resolve.
+   It sits at the far end of the legend and it is a WARNING tone, because a map
+   quietly showing fewer rows than the list beside it is the failure this
+   counter exists to make impossible. NOT `.wchip` — that name belongs to the
+   chips-and-stamps unit and is not this file's to take. */
+.wlegend .wunplaced {
+  margin-left: auto;
+  color: var(--warn-ink);
+}
+
+/* ── REDUCED MOTION (A20) ─────────────────────────────────────────────────
+   The entry stagger is the only animation here, and it is decorative: every
+   symbol is already at its true radius before the keyframe runs. Removing it
+   removes nothing that carries a number. */
+@media (prefers-reduced-motion: reduce) {
+  .wmap .wpop { animation: none; opacity: 1; transform: none; }
+  .wmap .land,
+  .wmap .sym,
+  .wmap .wview,
+  .wmap .wreadout,
+  .wmap .whint { transition: none; }
+}
+
+/* ── THE MAP↔LIST LINK, ON THE LIST SIDE ──────────────────────────────────
+   `wireWorldMap` toggles `.on` on every `[data-geo-row]` inside the instrument
+   whose key matches the hovered or pinned mark. Without a rule the class was an
+   invisible link — the highlight travelled and painted nothing. It is an
+   OUTLINE rather than a background because a ranked row paints its share band as
+   a `z-index:-1` child that a background on the row would hide.
+
+   It is scoped to the attribute rather than to a screen's class so BOTH
+   consumers of the shared instrument (Explore › Audience and Music › release
+   geography) get the same link from the same rule. */
+[data-geo-row].on {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* ── THE TIME SCRUBBER (Map I, 2026-09-24 optimize-16) ────────────────────
+   Under the legend: a glass `.cpill` holding play/pause and the track, and
+   the stop's words beside it on the page's own ground (no text on the
+   translucency). Ticks sit at their real distance apart in time. Motion is
+   transform (the thumb) and opacity (the frame crossfade) only. */
+.wscrub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+}
+.wscrub .wscrub-cap { flex: 1 1 260px; min-width: 0; max-width: 560px; }
+.wscrub .wscrub-cap > .lg__content { gap: var(--space-2); }
+
+.wscrub-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+.wscrub-play:hover { background: color-mix(in oklab, var(--text) 9%, transparent); }
+.wscrub-play:focus-visible,
+.wscrub-track:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+.wscrub-ico { display: block; }
+.wscrub-ico--pause,
+.wscrub.playing .wscrub-ico--play { display: none; }
+.wscrub.playing .wscrub-ico--pause { display: block; }
+
+.wscrub-track {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 28px;
+  margin: 0 var(--space-3) 0 var(--space-2);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  touch-action: none;
+  /* The thumb's rail is as wide as the track and travels by transform, so at
+     the far end it reaches past the track; clip that past a small margin (the
+     thumb's own halo) so it can never widen the page. */
+  overflow: clip;
+  overflow-clip-margin: 10px;
+}
+.wscrub-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: var(--r-pill);
+  background: var(--rule-strong);
+}
+.wscrub-tick {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--x) * 100%);
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--sf-raised);
+  box-shadow: inset 0 0 0 1.5px var(--text-3);
+}
+.wscrub-tick.on { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.wscrub-thumbrail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateX(calc(var(--p, 1) * 100%));
+  transition: transform var(--dur-slow) var(--ease-standard);
+}
+.wscrub-thumb {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent), var(--shadow-sm);
+}
+
+.wscrub-read {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-2);
+}
+/* Mono for the date only. */
+.wscrub-date { font-family: var(--font-mono); font-size: max(12px, 0.94em); color: var(--text); }
+.wscrub-past { color: var(--text-3); }
+
+/* One capture: nothing to scrub, and it says so in one line. */
+.wscrub-once {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+
+/* The crossfade. The next frame is laid exactly over the last (same box, same
+   viewBox) and fades in; the last is removed when it lands. A swapped-in
+   frame never replays the dots' entry pop. */
+.wmap svg.wfx .wpop { animation: none; opacity: 1; transform: none; }
+.wmap svg.wfx-in {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+.wmap svg.wfx-in.wfx-on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wscrub-thumbrail,
+  .wscrub-play,
+  .wmap svg.wfx-in { transition: none; }
+}

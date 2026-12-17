@@ -1,0 +1,58 @@
+/* ===========================================================================
+ * 22-content-filter.css — Content's K4 filter field and the window line
+ * (1.9 Plan D, Content Task 4). The field, its tokens, list, count, Clear
+ * and the saved-view tokens are the kit's (13-kit-filter-field.css); the
+ * Order segmented is the kit K2 (13-kit-segmented.css). This file only
+ * places them on the page and draws Content's own two pieces: the view's
+ * name row and the one refusal line.
+ *
+ *   · Tokens only: no hex, no raw radii, no literal durations.
+ *   · Layout by container query on the chassis (ctnt), never the viewport.
+ *   · At narrow widths the window line wraps the segmented under its words,
+ *     right-aligned, never clipped.
+ * =========================================================================== */
+
+.ctnt-filter { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.ctnt-filter .kit-filter { min-width: 0; }
+
+/* The saved view's More menu sits at the end of the views row. */
+.ctnt-filter__more { position: relative; display: inline-flex; align-self: flex-end; }
+.ctnt-filter__more .kit-menu {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  z-index: 60;
+  min-width: 180px;
+}
+
+/* The name row: the kit text field and Rename on one line. */
+.ctnt-filter__name {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  max-width: 480px;
+}
+.ctnt-filter__name .kit-field { flex: 1 1 auto; min-width: 0; }
+
+/* A refusal, in the store's own words, under the field. */
+.ctnt-filter__err { margin: 0; font-size: var(--fs-label); color: var(--bad-ink); }
+
+/* The window line: the uploads and the window in words, then the order. */
+.ctnt-winrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  min-width: 0;
+}
+.ctnt-winline { margin: 0; min-width: 0; font-size: var(--fs-label); color: var(--text-2); }
+.ctnt-winrow__order { flex: none; display: inline-flex; }
+/* Task 5 (P9): how far the read of stored posts got, under the field. */
+.ctnt-reach { margin: var(--space-2) 0 0; font-size: var(--fs-label); color: var(--text-2); }
+.ctnt-reach__line .kit-btn { vertical-align: baseline; }
+.ctnt-reach__scope { color: var(--text-3); }
+@container ctnt (max-width: 1080px) {
+  .ctnt-winrow { flex-wrap: wrap; }
+  .ctnt-winrow__order { margin-left: auto; }
+}

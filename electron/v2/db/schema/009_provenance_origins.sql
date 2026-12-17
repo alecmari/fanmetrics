@@ -1,0 +1,49 @@
+-- Migration 009: provenance origins — additive source_origin columns.
+--
+-- ADDITIVE ONLY. This file runs exactly once per database (tracked by filename
+-- in schema_migrations) inside its own BEGIN/COMMIT (see migrate.js). Uses
+-- ALTER TABLE which is safe on SQLite when adding nullable columns.
+--
+-- Joint migration owned by Track B (§3.4) and consumed by Track A (§5.0).
+-- The ONLY schema change Track B makes (INDEX.md §1.2 fix note).
+--
+-- ===========================================================================
+-- PROVENANCE ENUM TABLE (§1.3 — pinned law, identical across all three docs)
+-- ===========================================================================
+--
+--   followers_source (daily_snapshots):
+--     graph:4  exact:4  manual:3  og_likes:2  rounded:1  unknown:0
+--
+--   release_metric_points.source:
+--     'imported'(CSV) | 'api' | 'manual' | 'passive'
+--
+--   audience_demographics.source:
+--     'extension'(legacy) | 'api' | 'imported' | 'passive'
+--
+--   audience_geo.source:
+--     'extension' | 'api' | 'imported' | 'passive'
+--
+--   pitch_submissions.source:
+--     'extension'(legacy) | 'csv'(CSV) | 'api' | 'email' | 'manual' | 'passive'
+--
+--   audience_sources.source_origin (THIS MIGRATION):
+--     'extension' | 'api' | 'imported' | 'passive'
+--     NULL = legacy row = read as 'extension'
+--
+--   stream_imports.source_origin (THIS MIGRATION):
+--     'imported' | 'api' | 'passive'
+--     NULL = legacy row = read as 'imported'
+--
+-- ===========================================================================
+-- 1) audience_sources — add source_origin column.
+--    Nullable: pre-existing rows retain NULL; application layer reads NULL as
+--    'extension' (the implicit legacy origin for all extension-collected data).
+-- ===========================================================================
+ALTER TABLE audience_sources ADD COLUMN source_origin TEXT;
+
+-- ===========================================================================
+-- 2) stream_imports — add source_origin column.
+--    Nullable: pre-existing rows retain NULL; application layer reads NULL as
+--    'imported' (the implicit legacy origin for all user-CSV-imported batches).
+-- ===========================================================================
+ALTER TABLE stream_imports ADD COLUMN source_origin TEXT;

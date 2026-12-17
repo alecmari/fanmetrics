@@ -1,0 +1,33 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-v1-meta-is-data-delayed--v1-meta-is-data-delayed-5850ca0d",
+  "platform": "spotify",
+  "family": "aux-v1-meta-is-data-delayed",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 400,
+    "recordedAtMs": 1786934851983,
+    "recordedAt": "2026-08-17T02:47:31.983Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/s4x-insights-api/v1/meta/is-data-delayed",
+    "urlTemplate": "generic.wg.spotify.com/s4x-insights-api/v1/meta/is-data-delayed",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/home",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 24,
+    "serializedBytes": 2,
+    "recorderTruncated": false
+  },
+  "variant": "v1-meta-is-data-delayed",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {}
+}

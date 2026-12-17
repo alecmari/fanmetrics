@@ -1,0 +1,7 @@
+{
+  "_comment": "Explicit backend signal that the read interface itself is not available on this installation. Wins even though accounts is also present.",
+  "supported": false,
+  "accounts": [
+    { "id": "acct-1", "name": "Should never be shown", "platforms": [] }
+  ]
+}

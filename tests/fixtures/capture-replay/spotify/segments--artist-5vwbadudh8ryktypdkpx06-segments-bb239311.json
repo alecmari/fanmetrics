@@ -1,0 +1,435 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/segments--artist-5vwbadudh8ryktypdkpx06-segments-bb239311",
+  "platform": "spotify",
+  "family": "segments",
+  "role": "segments",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1110,
+    "recordedAtMs": 1786934999290,
+    "recordedAt": "2026-08-17T02:49:59.290Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/fanatic-audience-segments/v2/artist/dlcBTt8hKFL2r8D17YJlBf/segments?",
+    "urlTemplate": "generic.wg.spotify.com/fanatic-audience-segments/v2/artist/dlcBTt8hKFL2r8D17YJlBf/segments",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/segments",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 3463,
+    "serializedBytes": 16150,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-segments",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.segmentCountsTimeline": 28
+  },
+  "body": {
+    "artistId": "dlcBTt8hKFL2r8D17YJlBf",
+    "mostRecentSegmentCounts": {
+      "date": "2026-08-15",
+      "listeners": {
+        "active": {
+          "total": "1200",
+          "super": "47",
+          "moderate": "322",
+          "light": "831"
+        },
+        "programmed": "45341",
+        "previouslyActive": "9215",
+        "reactivated": "506",
+        "newActive": "202",
+        "newListeners": "793"
+      },
+      "streams": {
+        "active": {
+          "total": "13459",
+          "super": "10529",
+          "moderate": "1801",
+          "light": "1129"
+        },
+        "programmed": "901",
+        "previouslyActive": "145"
+      },
+      "streamsPerListener": {
+        "active": {
+          "total": 11.215833333333334,
+          "super": 224.0212765957447,
+          "moderate": 5.593167701863354,
+          "light": 1.358604091456077
+        },
+        "programmed": 0.019871639355109064,
+        "previouslyActive": 0.015735214324470972
+      }
+    },
+    "segmentCountsTimeline": [
+      {
+        "date": "2026-07-19",
+        "listeners": {
+          "active": {
+            "total": "1268",
+            "super": "31",
+            "moderate": "325",
+            "light": "912"
+          },
+          "programmed": "44764",
+          "previouslyActive": "8950",
+          "reactivated": "15",
+          "newActive": "5",
+          "newListeners": "19"
+        },
+        "streams": {
+          "active": {
+            "total": "15946",
+            "super": "12847",
+            "moderate": "1838",
+            "light": "1261"
+          },
+          "programmed": "1179",
+          "previouslyActive": "81"
+        },
+        "streamsPerListener": {
+          "active": {
+            "total": 12.57570977917981,
+            "super": 414.4193548387097,
+            "moderate": 5.655384615384615,
+            "light": 1.3826754385964912
+          },
+          "programmed": 0.026338128853543027,
+          "previouslyActive": 0.009050279329608939
+        }
+      },
+      {
+        "date": "2026-07-20",
+        "listeners": {
+          "active": {
+            "total": "1247",
+            "super": "33",
+            "moderate": "320",
+            "light": "894"
+          },
+          "programmed": "44785",
+          "previouslyActive": "8979",
+          "reactivated": "16",
+          "newActive": "8",
+          "newListeners": "29"
+        },
+        "streams": {
+          "active": {
+            "total": "15757",
+            "super": "12707",
+            "moderate": "1828",
+            "light": "1222"
+          },
+          "programmed": "1160",
+          "previouslyActive": "83"
+        },
+        "streamsPerListener": {
+          "active": {
+            "total": 12.635926222935044,
+            "super": 385.06060606060606,
+            "moderate": 5.7125,
+            "light": 1.366890380313199
+          },
+          "programmed": 0.025901529529976555,
+          "previouslyActive": 0.009243791068047666
+        }
+      },
+      {
+        "date": "2026-07-21",
+        "listeners": {
+          "active": {
+            "total": "1256",
+            "super": "34",
+            "moderate": "328",
+            "light": "894"
+          },
+          "programmed": "44804",
+          "previouslyActive": "8975",
+          "reactivated": "26",
+          "newActive": "5",
+          "newListeners": "24"
+        },
+        "streams": {
+          "active": {
+            "total": "15735",
+            "super": "12663",
+            "moderate": "1856",
+            "light": "1216"
+          },
+          "programmed": "1149",
+          "previouslyActive": "78"
+        },
+        "streamsPerListener": {
+          "active": {
+            "total": 12.527866242038217,
+            "super": 372.44117647058823,
+            "moderate": 5.658536585365853,
+            "light": 1.360178970917226
+          },
+          "programmed": 0.025645031693598785,
+          "previouslyActive": 0.008690807799442897
+        }
+      },
+      {
+        "date": "2026-07-22",
+        "listeners": {
+          "active": {
+            "total": "1254",
+            "super": "34",
+            "moderate": "323",
+            "light": "897"
+          },
+          "programmed": "44817",
+          "previouslyActive": "8981",
+          "reactivated": "24",
+          "newActive": "4",
+          "newListeners": "17"
+        },
+        "streams": {
+          "active": {
+            "total": "15566",
+            "super": "12514",
+            "moderate": "1813",
+            "light": "1239"
+          },
+          "programmed": "1128",
+          "previouslyActive": "73"
+        },
+        "streamsPerListener": {
+          "active": {
+            "total": 12.413078149920254,
+            "super": 368.05882352941177,
+            "moderate": 5.613003095975232,
+            "light": 1.3812709030100334
+          },
+          "programmed": 0.025169020684115403,
+          "previouslyActive": 0.00812827079389823
+        }
+      },
+      {
+        "date": "2026-07-23",
+        "listeners": {
+          "active": {
+            "total": "1259",
+            "super": "35",
+            "moderate": "324",
+            "light": "900"
+          },
+          "programmed": "44836",
+          "previouslyActive": "8985",
+          "reactivated": "18",
+          "newActive": "9",
+          "newListeners": "28"
+        },
+        "streams": {
+          "active": {
+            "total": "15413",
+            "super": "12355",
+            "moderate": "1838",
+            "light": "1220"
+          },
+          "programmed": "1103",
+          "previouslyActive": "91"
+        },
+        "streamsPerListener": {
+          "active": {
+            "total": 12.242255758538523,
+            "super": 353,
+            "moderate": 5.672839506172839,
+            "light": 1.3555555555555556
+          },
+          "programmed": 0.024600767240610225,
+          "previouslyActive": 0.010127991096271563
+        }
+      },
+      {
+        "date": "2026-07-24",
+        "listeners": {
+          "active": {
+            "total": "1260",
+            "super": "39",
+            "moderate": "318",
+            "light": "903"
+          },
+          "programmed": "44859",
+          "previouslyActive": "8992",
+          "reactivated": "19",
+          "newActive": "8",
+          "newListeners": "31"
+        },
+        "streams": {
+          "active": {
+            "total": "15523",
+            "super": "12493",
+            "moderate": "1799",
+            "light": "1231"
+          },
+          "programmed": "1077",
+          "previouslyActive": "94"
+        },
+        "streamsPerListener": {
+          "active": {
+            "total": 12.31984126984127,
+            "super": 320.3333333333333,
+            "moderate": 5.6572327044025155,
+            "light": 1.363233665559247
+          },
+          "programmed": 0.024008560155152812,
+          "previouslyActive": 0.01045373665480427
+        }
+      },
+      {
+        "date": "2026-07-25",
+        "listeners": {
+          "active": {
+            "total": "1263",
+            "super": "38",
+            "moderate": "316",
+            "light": "909"
+          },
+          "programmed": "44868",
+          "previouslyActive": "9001",
+          "reactivated": "18",
+          "newActive": "12",
+          "newListeners": "21"
+        },
+        "streams": {
+          "active": {
+            "total": "15347",
+            "super": "12282",
+            "moderate": "1821",
+            "light": "1244"
+          },
+          "programmed": "1048",
+          "previouslyActive": "84"
+        },
+        "streamsPerListener": {
+          "active": {
+            "total": 12.151227236737926,
+            "super": 323.2105263157895,
+            "moderate": 5.762658227848101,
+            "light": 1.3685368536853686
+          },
+          "programmed": 0.023357403940447535,
+          "previouslyActive": 0.009332296411509832
+        }
+      },
+      {
+        "date": "2026-07-26",
+        "listeners": {
+          "active": {
+            "total": "1254",
+            "super": "37",
+            "moderate": "313",
+            "light": "904"
+          },
+          "programmed": "44877",
+          "previouslyActive": "9016",
+          "reactivated": "18",
+          "newActive": "6",
+          "newListeners": "15"
+        },
+        "streams": {
+          "active": {
+            "total": "15064",
+            "super": "12016",
+            "moderate": "1808",
+            "light": "1240"
+          },
+          "programmed": "1023",
+          "previouslyActive": "82"
+        },
+        "streamsPerListener": {
+          "active": {
+            "total": 12.012759170653908,
+            "super": 324.7567567567568,
+            "moderate": 5.776357827476039,
+            "light": 1.3716814159292035
+          },
+          "programmed": 0.022795641419881007,
+          "previouslyActive": 0.00909494232475599
+        }
+      },
+      {
+        "date": "2026-07-27",
+        "listeners": {
+          "active": {
+            "total": "1274",
+            "super": "36",
+            "moderate": "320",
+            "light": "918"
+          },
+          "programmed": "44886",
+          "previouslyActive": "9009",
+          "reactivated": "33",
+          "newActive": "13",
+          "newListeners": "22"
+        },
+        "streams": {
+          "active": {
+            "total": "14949",
+            "super": "11865",
+            "moderate": "1837",
+            "light": "1247"
+          },
+          "programmed": "1019",
+          "previouslyActive": "82"
+        },
+        "streamsPerListener": {
+          "active": {
+            "total": 11.733908948194662,
+            "super": 329.5833333333333,
+            "moderate": 5.740625,
+            "light": 1.3583877995642701
+          },
+          "programmed": 0.022701956066479526,
+          "previouslyActive": 0.009102009102009102
+        }
+      },
+      {
+        "date": "2026-07-28",
+        "listeners": {
+          "active": {
+            "total": "1271",
+            "super": "37",
+            "moderate": "319",
+            "light": "915"
+          },
+          "programmed": "44894",
+          "previouslyActive": "9018",
+          "reactivated": "20",
+          "newActive": "6",
+          "newListeners": "14"
+        },
+        "streams": {
+          "active": {
+            "total": "14922",
+            "super": "11857",
+            "moderate": "1828",
+            "light": "1237"
+          },
+          "programmed": "970",
+          "previouslyActive": "94"
+        },
+        "streamsPerListener": {
+          "active": {
+            "total": 11.74036191974823,
+            "super": 320.4594594594595,
+            "moderate": 5.730407523510972,
+            "light": 1.351912568306011
+          },
+          "programmed": 0.0216064507506571,
+          "previouslyActive": 0.010423597249944556
+        }
+      }
+    ]
+  }
+}

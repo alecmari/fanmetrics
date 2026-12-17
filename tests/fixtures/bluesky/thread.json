@@ -1,0 +1,103 @@
+{
+  "thread": {
+    "$type": "app.bsky.feed.defs#threadViewPost",
+    "post": {
+      "uri": "at://did:plc:eliasthorne123456789abcdef/app.bsky.feed.post/3l7k4m5n6o7p8q9r",
+      "cid": "bafy2bzaced4dsz62co3c6siye3q4curvquvnzcb5dhpbb7xje5bqabl2u36c4",
+      "author": {
+        "did": "did:plc:eliasthorne123456789abcdef",
+        "handle": "eliasthorne.bsky.social",
+        "displayName": "Elias Thorne"
+      },
+      "record": {
+        "$type": "app.bsky.feed.post",
+        "text": "Beautiful synth progression I worked on today",
+        "createdAt": "2026-06-01T14:30:00.000Z"
+      },
+      "likeCount": 145,
+      "replyCount": 12,
+      "repostCount": 23,
+      "quoteCount": 5
+    },
+    "replies": [
+      {
+        "$type": "app.bsky.feed.defs#threadViewPost",
+        "post": {
+          "uri": "at://did:plc:fan1abcdef123456789/app.bsky.feed.post/reply001",
+          "cid": "bafy2bzacedfan1reply001",
+          "author": {
+            "did": "did:plc:fan1abcdef123456789",
+            "handle": "fan1.bsky.social",
+            "displayName": "Fan One"
+          },
+          "record": {
+            "$type": "app.bsky.feed.post",
+            "text": "This sounds absolutely incredible! Can't wait to hear the full track.",
+            "createdAt": "2026-06-01T14:45:00.000Z",
+            "reply": {
+              "root": { "uri": "at://did:plc:eliasthorne123456789abcdef/app.bsky.feed.post/3l7k4m5n6o7p8q9r", "cid": "bafy2bzaced4dsz62co3c6siye3q4curvquvnzcb5dhpbb7xje5bqabl2u36c4" },
+              "parent": { "uri": "at://did:plc:eliasthorne123456789abcdef/app.bsky.feed.post/3l7k4m5n6o7p8q9r", "cid": "bafy2bzaced4dsz62co3c6siye3q4curvquvnzcb5dhpbb7xje5bqabl2u36c4" }
+            }
+          },
+          "likeCount": 8,
+          "replyCount": 0,
+          "repostCount": 1,
+          "quoteCount": 0
+        },
+        "replies": []
+      },
+      {
+        "$type": "app.bsky.feed.defs#threadViewPost",
+        "post": {
+          "uri": "at://did:plc:fan2abcdef123456789/app.bsky.feed.post/reply002",
+          "cid": "bafy2bzacedfan2reply002",
+          "author": {
+            "did": "did:plc:fan2abcdef123456789",
+            "handle": "musiclover.bsky.social",
+            "displayName": "Music Lover"
+          },
+          "record": {
+            "$type": "app.bsky.feed.post",
+            "text": "Love your work. The atmosphere is magical.",
+            "createdAt": "2026-06-01T15:00:00.000Z",
+            "reply": {
+              "root": { "uri": "at://did:plc:eliasthorne123456789abcdef/app.bsky.feed.post/3l7k4m5n6o7p8q9r", "cid": "bafy2bzaced4dsz62co3c6siye3q4curvquvnzcb5dhpbb7xje5bqabl2u36c4" },
+              "parent": { "uri": "at://did:plc:eliasthorne123456789abcdef/app.bsky.feed.post/3l7k4m5n6o7p8q9r", "cid": "bafy2bzaced4dsz62co3c6siye3q4curvquvnzcb5dhpbb7xje5bqabl2u36c4" }
+            }
+          },
+          "likeCount": 5,
+          "replyCount": 0,
+          "repostCount": 0,
+          "quoteCount": 0
+        },
+        "replies": []
+      },
+      {
+        "$type": "app.bsky.feed.defs#threadViewPost",
+        "post": {
+          "uri": "at://did:plc:fan3abcdef123456789/app.bsky.feed.post/reply003",
+          "cid": "bafy2bzacedfan3reply003",
+          "author": {
+            "did": "did:plc:fan3abcdef123456789",
+            "handle": "synthfan.bsky.social",
+            "displayName": "Synth Fan"
+          },
+          "record": {
+            "$type": "app.bsky.feed.post",
+            "text": "What synthesizer are you using here?",
+            "createdAt": "2026-06-01T15:15:00.000Z",
+            "reply": {
+              "root": { "uri": "at://did:plc:eliasthorne123456789abcdef/app.bsky.feed.post/3l7k4m5n6o7p8q9r", "cid": "bafy2bzaced4dsz62co3c6siye3q4curvquvnzcb5dhpbb7xje5bqabl2u36c4" },
+              "parent": { "uri": "at://did:plc:eliasthorne123456789abcdef/app.bsky.feed.post/3l7k4m5n6o7p8q9r", "cid": "bafy2bzaced4dsz62co3c6siye3q4curvquvnzcb5dhpbb7xje5bqabl2u36c4" }
+            }
+          },
+          "likeCount": 3,
+          "replyCount": 1,
+          "repostCount": 0,
+          "quoteCount": 0
+        },
+        "replies": []
+      }
+    ]
+  }
+}

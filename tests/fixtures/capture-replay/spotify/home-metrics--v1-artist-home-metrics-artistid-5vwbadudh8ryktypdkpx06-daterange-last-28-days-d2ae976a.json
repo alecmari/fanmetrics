@@ -1,0 +1,58 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/home-metrics--v1-artist-home-metrics-artistid-5vwbadudh8ryktypdkpx06-daterange-last-28-days-d2ae976a",
+  "platform": "spotify",
+  "family": "home-metrics",
+  "role": "home-metrics",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 481,
+    "recordedAtMs": 1786934852383,
+    "recordedAt": "2026-08-17T02:47:32.383Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://s4x-home-service.spotify.com/v1/artist-home-metrics?artistId=dlcBTt8hKFL2r8D17YJlBf&dateRange=LAST_28_DAYS",
+    "urlTemplate": "s4x-home-service.spotify.com/v1/artist-home-metrics",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/home",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 225,
+    "serializedBytes": 350,
+    "recorderTruncated": false
+  },
+  "variant": "v1-artist-home-metrics--artistId=dlcBTt8hKFL2r8D17YJlBf&dateRange=LAST_28_DAYS",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "streamingMetrics": {
+      "streams": {
+        "value": 14505,
+        "deltaPct": -17.047924053528536
+      },
+      "listeners": {
+        "value": 1949,
+        "deltaPct": -12.67921146953405
+      }
+    },
+    "audienceMetrics": {
+      "newActiveListeners": {
+        "value": 202,
+        "deltaPct": -10.222222222222223
+      },
+      "totalActiveListeners": {
+        "value": 1200,
+        "deltaPct": -5.3627760252365935
+      },
+      "superListeners": {
+        "value": 47,
+        "deltaPct": 51.61290322580645
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "releases": [
+    {
+      "title": "Ambersignal",
+      "releaseDate": "2024-03-15",
+      "releaseType": "single"
+    },
+    {
+      "title": "Midnight Drive",
+      "releaseDate": "2023-11-01",
+      "releaseType": "single"
+    },
+    {
+      "title": "Solo Acoustic Session",
+      "releaseDate": "2024-06-20",
+      "releaseType": "single"
+    }
+  ],
+  "metricPoints": [
+    {
+      "releaseTitle": "Ambersignal",
+      "platformKey": "youtube",
+      "capturedAt": "2026-01-10",
+      "streams": 530000,
+      "source": "imported",
+      "payload": {
+        "source": "imported",
+        "watch_time": 25400,
+        "subscribers": 12500,
+        "video_id": [
+          "dQw4w9WgXcQ",
+          "aB3cD4eF5gH"
+        ],
+        "video_title": [
+          "Ambersignal (Official Music Video)",
+          "Ambersignal (Official Audio)"
+        ]
+      }
+    },
+    {
+      "releaseTitle": "Midnight Drive",
+      "platformKey": "youtube",
+      "capturedAt": "2026-01-10",
+      "streams": 350000,
+      "source": "imported",
+      "payload": {
+        "source": "imported",
+        "watch_time": 17800,
+        "subscribers": 12500,
+        "video_id": "kL6mN7oP8qR",
+        "video_title": "Midnight Drive - Official Video"
+      }
+    },
+    {
+      "releaseTitle": "Solo Acoustic Session",
+      "platformKey": "youtube",
+      "capturedAt": "2026-01-10",
+      "streams": 100000,
+      "source": "imported",
+      "payload": {
+        "source": "imported",
+        "watch_time": 5000,
+        "subscribers": 12500,
+        "video_id": "xY9zA0bC1dE",
+        "video_title": "Solo Acoustic Session - Live"
+      }
+    }
+  ],
+  "errors": [],
+  "format": "songs"
+}

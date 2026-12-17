@@ -1,0 +1,214 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/song-stats--recording-0zgkh0tjppa4tsicteqrkt-stats-country-fromdate-2026-08-09-todate-2026-0-a7b9f967",
+  "platform": "spotify",
+  "family": "song-stats",
+  "role": "song-stats",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 839,
+    "recordedAtMs": 1786934949804,
+    "recordedAt": "2026-08-17T02:49:09.804Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/song-stats-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/stats?country=&fromDate=2026-08-09&toDate=2026-08-15",
+    "urlTemplate": "generic.wg.spotify.com/song-stats-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/stats",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/song/1DCoy2HxC0mH80xBcpkVI9/stats?fromDate=2026-08-09&toDate=2026-08-15&metric=streams",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 477,
+    "serializedBytes": 1905,
+    "recorderTruncated": false
+  },
+  "variant": "recording-1DCoy2HxC0mH80xBcpkVI9-stats--country=&fromDate=2026-08-09&toDate=2026-08-15",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "streams": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "87"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "122"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "116"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "132"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "124"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "122"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "75"
+        }
+      ],
+      "current_period_agg": "778",
+      "previous_period_agg": "717",
+      "period_change": "",
+      "period_change_pct": 8.507670850767084
+    },
+    "listeners": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "74"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "104"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "89"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "108"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "96"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "87"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "61"
+        }
+      ],
+      "current_period_agg": "480",
+      "previous_period_agg": "386",
+      "period_change": "",
+      "period_change_pct": 24.352331606217618
+    },
+    "streams_per_listener": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "1.1756756756756757"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "1.1730769230769231"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "1.303370786516854"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "1.2222222222222223"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "1.2916666666666667"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "1.4022988505747127"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "1.2295081967213115"
+        }
+      ],
+      "current_period_agg": "1.6208333333333333",
+      "previous_period_agg": "1.8575129533678756",
+      "period_change": "",
+      "period_change_pct": -12.741748024174798
+    },
+    "playlist_adds": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "2"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "2"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "6"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "3"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "5"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "4"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "2"
+        }
+      ],
+      "current_period_agg": "24",
+      "previous_period_agg": "21",
+      "period_change": "",
+      "period_change_pct": 14.285714285714285
+    },
+    "saves": {
+      "current_period_timeseries": [
+        {
+          "x": "2026-08-09",
+          "y": "0"
+        },
+        {
+          "x": "2026-08-10",
+          "y": "2"
+        },
+        {
+          "x": "2026-08-11",
+          "y": "1"
+        },
+        {
+          "x": "2026-08-12",
+          "y": "2"
+        },
+        {
+          "x": "2026-08-13",
+          "y": "3"
+        },
+        {
+          "x": "2026-08-14",
+          "y": "3"
+        },
+        {
+          "x": "2026-08-15",
+          "y": "0"
+        }
+      ],
+      "current_period_agg": "11",
+      "previous_period_agg": "12",
+      "period_change": "",
+      "period_change_pct": -8.333333333333332
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "css": {
+    "05-signal.css": {
+      "count": 1,
+      "kind": "c",
+      "reason": "(c) the live dot's 2.4s pulse period; layout/activity-panel.js resumes the phase with Date.now() % 2400, so the period is shared with JS and is not one of the five speeds. Finding: loops on a real screen, against the motion law; not changed in task 4."
+    },
+    "11-appearance.css": {
+      "count": 11,
+      "kind": "d",
+      "reason": "(d) ink, ring or backdrop on a colour sample or other fill that does not follow the theme; no theme-stable token exists. The four neutral rings on the colour swatches (.ap-sw, .cwchip dots, .hsw, the small swatch dot), the glass specimen's four backdrop stops (.specsw) and its white grid lines and label."
+    },
+    "11-geo-map.css": {
+      "count": 1,
+      "kind": "c",
+      "reason": "(c) calc(var(--i) * 36ms + 130ms): a per-symbol phase offset across the map sweep, already a ruled MOTION_EXCEPTIONS row in tests/v5-design-gate.test.js; --stagger-step is 30ms, not 36ms."
+    },
+    "20-settings.css": {
+      "count": 1,
+      "kind": "d",
+      "reason": "(d) ink, ring or backdrop on a colour sample or other fill that does not follow the theme; no theme-stable token exists. The settings switch thumb (.sn-tog::after) on its accent or neutral track."
+    },
+    "22-explore-rpt.css": {
+      "count": 22,
+      "kind": "b",
+      "reason": "(b) the printed report: --rpt-* paper, ink, hairline, accent and track values, the print grey ramp (.rpt-s3, .rpt-s4), the summary sheet's good/bad/mark/tile colours, and the sheet's own cast shadow, fixed so the preview matches what prints in both themes."
+    },
+    "23-calendar.css": {
+      "count": 1,
+      "kind": "a",
+      "reason": "(a) a colour whose hue comes from data and whose lightness and chroma are the recipe: the artist event dot (.evc-dot) on --av-h in dark, which keeps its own 70% lightness. The light dot reads the artist tokens (1.9 Task 15)."
+    },
+    "23-drop.css": {
+      "count": 1,
+      "kind": "b",
+      "reason": "(b) .dp-paper is a sheet of paper that stays white in every theme."
+    },
+    "25-shell-motion.css": {
+      "count": 2,
+      "kind": "a",
+      "reason": "(a) the glass material: the glass pill's white press-glow layer (--press-glow and its fallback). Kind (a) is the material, whether the alpha is computed or literal."
+    },
+    "30-customizer.css": {
+      "count": 3,
+      "kind": "d",
+      "reason": "(d) ink, ring or backdrop on a colour sample or other fill that does not follow the theme; no theme-stable token exists. The ring on the accent swatch dots (.apm-dot) and the white thumbs of the customizer switch (.cz-switch-k) and the selected step (.apm-step.is-on i)."
+    },
+    "30-present.css": {
+      "count": 5,
+      "kind": "c+a",
+      "reason": "(c) 3 lines: Present's two times that are not speeds, --pr-dur-late (400ms, how long the stage waits before it shows 'loading', a dwell; zeroed under Instant, two lines) and --pr-dur-loop (13s, the auto-advance bar's period, a timer). (a) 2 lines: the presenter's black-out and white-out blank screens (.pr-blank), black and white by function, like a mask."
+    },
+    "95-status-rail.css": {
+      "count": 1,
+      "kind": "c",
+      "reason": "(c) the busy spinner's 1s rotation period, a ruled busy-spinner class in tests/v5-design-gate.test.js; not one of the five speeds. Finding: loops on a real screen, against the motion law; not changed in task 4."
+    },
+    "96-glass.css": {
+      "count": 71,
+      "kind": "a",
+      "reason": "(a) the glass material: its white, black and slate alpha layers (specular, rim, bloom, tint, shade, lift and contact shadows of the glass tiers and the selection material, the sidebar plate's edges) and the mask gradients' #000 and black alpha stops. Kind (a) is the material, whether the alpha is computed or literal."
+    }
+  },
+  "js": {
+    "renderer/social/adapters/_shared/platform-registry.js": {
+      "count": 0,
+      "data": true
+    },
+    "renderer/social/components/answer-sheet.js": {
+      "count": 2
+    },
+    "renderer/social/components/glass-pilot-controls.js": {
+      "count": 4
+    },
+    "renderer/social/components/glass-pilot-motion.js": {
+      "count": 4
+    },
+    "renderer/social/components/glass-pilot.js": {
+      "count": 15
+    },
+    "renderer/social/components/platform.js": {
+      "count": 18,
+      "data": true
+    },
+    "renderer/social/help/print.js": {
+      "count": 10
+    },
+    "renderer/social/layout/sidebar-rail.js": {
+      "count": 1
+    },
+    "renderer/social/platform-palette.js": {
+      "count": 25,
+      "data": true
+    },
+    "renderer/social/screens/explore/questions/library-view.js": {
+      "count": 1
+    },
+    "renderer/social/screens/explore/report/document.js": {
+      "count": 110
+    },
+    "renderer/social/screens/explore/report/share.js": {
+      "count": 10
+    },
+    "renderer/social/screens/explore/report/summary.js": {
+      "count": 32
+    },
+    "renderer/social/screens/present/view.js": {
+      "count": 3
+    },
+    "renderer/social/screens/settings/appearance.js": {
+      "count": 2
+    },
+    "renderer/social/screens/settings/organization.js": {
+      "count": 6
+    },
+    "renderer/social/screens/settings/sections/organization.js": {
+      "count": 6
+    },
+    "renderer/social/screens/today/drag.js": {
+      "count": 1
+    },
+    "renderer/social/theme.js": {
+      "count": 140
+    },
+    "renderer/social/vendor/liquid-glass/liquid-glass-dom.js": {
+      "count": 2
+    }
+  }
+}

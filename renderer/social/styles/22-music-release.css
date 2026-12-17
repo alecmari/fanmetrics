@@ -1,0 +1,1305 @@
+/* =========================================================================
+ * 22-music-release.css — PORT UNIT U-41
+ *
+ * Music ▸ Streaming: the release-detail panels (`.mrd*`, centre pane) and the
+ * contract's third pane (`.mrp*`, `#rightpane` — MUSIC-CATALOG-REFINED.html
+ * :82-85, :787-831). U-40 shipped `.mus-page--3` in 20-music.css already
+ * carrying both breakpoints; this file styles what that third column holds and
+ * adds NOTHING to the grid itself, so the chassis stays one unit's property.
+ *
+ * NO GLASS ON THIS PLANE (A9): these are content-plane columns — a fact list,
+ * a chart canvas, a table. Plain raised surfaces with a rule, exactly like the
+ * rail beside them.
+ *
+ * ZERO raw hex, zero literal durations/easings, radius only through the closed
+ * `--radius-control|-region|-overlay|-round` quad (G-1). The contract's own
+ * pixel geometry (the 560-wide cadence viewBox, the 100×15 spark box, the
+ * 340px column) is GEOMETRY, not colour, and ports as drawn.
+ * ========================================================================= */
+
+/* ---- the third pane ------------------------------------------------------ */
+.mus-right { min-width: 0; }
+
+.mrp {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--space-4);
+  font-size: var(--fs-body);
+}
+
+/* Contract :84 — the section rule that separates every block of the pane. */
+.mrp-sect {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule-faint);
+  margin: var(--space-5) 0 var(--space-3);
+}
+.mrp-sect--first { margin-top: 0; }
+
+/* ---- fact rows ----------------------------------------------------------- */
+.mrp-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.mrp-fact:last-of-type { border-bottom: none; }
+.mrp-fact .k {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  flex: none;
+}
+.mrp-fact .v {
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mrp-mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+}
+
+/* THE MISS PATTERN. Never a blank, never a zero — a field this product has
+ * never captured says so, and the word that follows is a REAL door (D-U41-4),
+ * so it is a button and it looks like one you can press. */
+.mrp-miss { color: var(--text-3); font-size: var(--fs-meta); }
+.mrp-add {
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  /* RES-A (B124(c)): 10px mono door -> the small-text accent ink. Raw
+   * --accent measured 5.08:1 light / 6.82:1 dark here — over the floor,
+   * under §5's 7:1 small-text target. The dotted underline below keeps
+   * --accent (non-text, 3:1 rule, unchanged). */
+  color: var(--accent-text-small);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--accent);
+  padding: 0;
+  margin-left: 4px;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease);
+}
+/* RES-A (B124(c)): hover no longer moves the INK — every accent-hover
+ * variant that reads as "more" in light (--accent-2, L-0.10) reads as
+ * LESS in dark (0.72 -> 0.62 against a dark ground) and lands under the
+ * 7:1 small-text target in both. The affordance moves to the underline
+ * instead, which is the non-text 3:1 rule and mode-symmetric. */
+.mrp-add:hover { border-bottom-style: solid; }
+.mrp-add:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+  border-radius: var(--r-sm);
+}
+
+/* ---- status badge -------------------------------------------------------- */
+.mrp-db {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  padding: 2px var(--space-2);
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+.mrp-db--rise { background: var(--good-sf); color: var(--good-ink); }
+.mrp-db--flat { background: var(--sf-sunken); color: var(--text-3); }
+
+/* ---- tracklist (contract :90-94, `.tr`) ----------------------------------
+ * FR-13 fix: the contract draws ONE row — no · title · isrc, left-to-right,
+ * baseline-aligned, isrc hugging the right edge (`22px 1fr auto`). This was
+ * a 2-column template with `.mrp-isrc` pinned to `grid-column:2` and no
+ * explicit row for the 3rd child (`.mrp-isrc` itself) to land in, so the
+ * isrc/"add" note auto-wrapped onto its own line under the title instead of
+ * sitting beside it — verified live (seeded profile, The Daydreamer's
+ * tracklist) before and after. Third column restored, verbatim geometry. */
+.mrp-tr {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.mrp-tr .no {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+}
+.mrp-tr-t { min-width: 0; overflow-wrap: anywhere; }
+.mrp-tlnote {
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  margin-top: var(--space-2);
+  line-height: 1.5;
+}
+.mrp-sub { margin-top: 0; margin-bottom: var(--space-2); }
+/* B224 (§4, three label levels max): the group's meaning sentence was the
+   pane's FOURTH body size (11.5px beside 12px and 13px). It steps onto the
+   secondary body size the fact rows already use, so the pane loses a register
+   instead of gaining one. */
+.mrp-sigsum .mrp-sub { font-size: var(--fs-meta); }
+
+/* ---- signal rows --------------------------------------------------------- */
+.mrp-sig {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 4px 0;
+}
+.mrp-sl { display: inline-flex; align-items: center; flex: none; }
+.mrp-sig .sn { color: var(--text-2); font-size: var(--fs-meta); min-width: 0; margin-right: auto; }
+.mrp-sig .sv { font-size: var(--fs-meta); white-space: nowrap; }
+
+/* =========================================================================
+ * THE CENTRE PANE — the five release-detail panels
+ * ========================================================================= */
+
+.mrd { display: flex; flex-direction: column; gap: var(--space-4); }
+
+/* ---- 0 · back-to-catalog wayfinding (FR-14 (b)) --------------------------- */
+.mrd-back { display: flex; }
+.mrd-back .btn { font-family: var(--font-mono); font-size: var(--fs-stamp); }
+
+/* ---- 1 · header (contract :162, `.dhw`) ---------------------------------- */
+.mrd-head {
+  display: flex;
+  gap: var(--space-5);
+  align-items: stretch;
+  justify-content: space-between;
+}
+.mrd-head .dhl { min-width: 0; flex: 1 1 auto; }
+.mrd-title { display: flex; flex-direction: column; gap: 4px; }
+.mrd-title h2 {
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.15;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.mrd-meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+.mrd-num {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
+}
+.mrd-num .v {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--text);
+}
+.mrd-num .lbl { font-size: var(--fs-meta); color: var(--text-3); }
+.mrd-delta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  padding: 1.5px var(--space-2);
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+  color: var(--text-2);
+}
+.mrd-delta--pos { background: var(--good-sf); color: var(--good-ink); }
+.mrd-delta--neg { background: var(--bad-sf); color: var(--bad-ink); }
+.mrd-art {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--rule);
+  flex: none;
+}
+
+/* ---- 2 · stale banner (contract :181-184) -------------------------------- */
+.mrd-errbanner {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  background: var(--bad-sf);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--space-2) var(--space-4);
+}
+.mrd-errbanner .tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--bad-ink);
+  white-space: nowrap;
+}
+.mrd-errbanner .msg { font-size: var(--fs-meta); color: var(--text-2); min-width: 0; }
+.mrd-errbanner .act {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--bad-ink);
+  background: none;
+  border: none;
+  padding: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.mrd-errbanner .act:hover { opacity: 0.75; }
+.mrd-errbanner .act:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+  border-radius: var(--r-sm);
+}
+
+/* ---- panels -------------------------------------------------------------- */
+.mrd-panel {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--space-4);
+}
+.mrd-phead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+.mrd-phead-r { display: flex; gap: var(--space-3); align-items: center; }
+.mrd-phead .kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+
+/* The PER WEEK / TOTAL and TABLE / CHART pill pairs (contract :174). Real
+ * buttons — Enter and Space operate them natively. */
+.mrd-cmtoggle {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.mrd-chip {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  padding: 4px var(--space-3);
+  background: none;
+  border: none;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.mrd-chip + .mrd-chip { border-left: 1px solid var(--rule); }
+.mrd-chip:hover { color: var(--text-2); }
+.mrd-chip.on { background: var(--accent-tint); color: var(--accent-tint-ink); }
+.mrd-chip:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: calc(var(--focus-off) * -1);
+}
+
+/* The insufficient-data panel (contract's `.dashedpanel`). */
+.mrd-dashed {
+  border: 1px dashed var(--rule-strong, var(--rule));
+  border-radius: var(--r-md);
+  padding: 26px var(--space-5);
+  text-align: center;
+}
+.mrd-dashed .t { font-size: 14px; color: var(--text-2); }
+.mrd-dashed .s { font-size: var(--fs-meta); color: var(--text-3); margin-top: 4px; }
+
+/* D7-B "empty is calm": the whole-pane variant keeps the contract's UNSHRUNK
+   `.dashedpanel` sizes (:186-188) — the panel-inset one above is the artifact's
+   own inline-shrunk copy, not the base. */
+.mrd-dashed--calm { margin-top: var(--space-5); padding: 44px var(--space-5); }
+.mrd-dashed--calm .t {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text-1);
+}
+.mrd-dashed--calm .s { font-size: var(--fs-body); margin-top: 6px; }
+
+.mrd-tlnote { font-size: var(--fs-meta); color: var(--text-3); margin-top: var(--space-2); }
+
+/* ---- 4 · by-service rows (contract :700-730) ----------------------------- */
+.mrd-svc-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 7px var(--space-2);
+  border-bottom: 1px solid var(--rule-faint);
+}
+.mrd-svc-row.stale { opacity: 0.62; }
+.mrd-vb {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent-tint);
+  border-radius: var(--r-sm);
+  pointer-events: none;
+}
+.mrd-svc-name {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--fs-body);
+}
+.mrd-svc-name .stmark {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--warn-ink);
+  white-space: nowrap;
+}
+.mrd-svc-mid {
+  position: relative;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.mrd-share {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+  width: 34px;
+  text-align: right;
+}
+.mrd-svc-row .n {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  width: 80px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* The orientation TOTAL (H-10 / A27 / CONTRADICTION-3). The label is ON the
+ * canvas — an unlabelled cross-service sum is the defect this row exists to
+ * avoid, and popover-only copy does not discharge it. */
+.mrd-svc-total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2) 0;
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.mrd-svc-total .mono { margin-left: auto; white-space: nowrap; }
+.mrd-orient {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-3);
+  min-width: 0;
+}
+
+/* ---- by-service chart legend (contract :452, `data-svleg`) --------------- */
+.mrd-svlegs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+}
+.mrd-svleg { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-meta); }
+.mrd-svleg.stale { opacity: 0.6; }
+.mrd-svleg-v { font-size: var(--fs-meta); color: var(--text-3); }
+
+/* ---- 5 · capture cadence (contract :232-235) ----------------------------- */
+.mrd-cad-lane {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  margin-bottom: 9px;
+}
+.mrd-cad-lane.stale { opacity: 0.6; }
+.mrd-cad-lane .nm {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-meta);
+  min-width: 0;
+}
+.mrd-cad-lane .nm .st {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--warn-ink);
+}
+.mrd-cad-axis {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: 2px;
+}
+.mrd-cad-cell { fill: var(--sf-sunken); }
+.mrd-cad-cell.on { fill: var(--accent); }
+/* B218 — 7.5px declared, painted at 5.3px once the 562-unit viewBox was
+ * squeezed into a ~394px card: the smallest type anywhere in the product, well
+ * under the ladder's own floor (DESIGN-STANDARD §4 working sizes, §5 contrast).
+ * 9.5px declared + data-chart-fit on the axis SVG paints it at 9.5px at every
+ * card width, which is the ladder's real smallest step. */
+.mrd-cad-ax {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  fill: var(--text-3);
+}
+
+/* B219 — the cadence row's platform name: the non-chromatic channel beside the
+ * brand mark. Truncates rather than pushing the 130px label column. */
+.mrd-cad-nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* B217 / DESIGN-STANDARD §8 — the standalone sentence every chart on this
+ * screen owes. Body face, secondary ink, measure-capped: it explains the chart
+ * without competing with it. */
+.mrd-chartnote {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--text-2);
+  max-width: 72ch;
+}
+
+/* Contract :66-72 — under 1100px the third pane wraps beneath the centre
+ * column, so its own inner columns tighten with it. */
+@media (max-width: 1100px) {
+  .mrd-cad-lane,
+  .mrd-cad-axis { grid-template-columns: 96px minmax(0, 1fr); }
+}
+
+/* ── B224 (POLISH ITER-1, L10) · THE RIGHT PANE'S DISCLOSURES ────────────────
+   Measured before (1440): .mrp scrollHeight 1,295 against clientHeight 768 —
+   six flat sections, ~40 rows and NINE distinct type registers at rest, with
+   eleven of those rows reading "not on file  add". DESIGN-STANDARD §7
+   (progressive disclosure; at most three visual registers at rest; one primary
+   focus per state) and §4 (three label levels max per surface).
+   Two collapsed objects are introduced and they both keep their own totals on
+   the summary line, so nothing that was countable at rest stops being
+   countable: the missing-fields group states how many and names them, and each
+   signal group states its row count. Neither invents, rounds or softens a
+   figure — they only fold repeats. */
+
+/* The miss group. Its summary IS a fact row, so it reads on the fact ladder
+   (label register left, tertiary right) rather than as a new heading. */
+.mrp-miss-group { border-bottom: 1px solid var(--rule-faint); }
+.mrp-miss-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: 6px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.mrp-miss-summary::-webkit-details-marker { display: none; }
+.mrp-miss-summary::before {
+  content: '›';
+  color: var(--text-3);
+  font-size: var(--fs-body);
+  line-height: 1;
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+.mrp-miss-group[open] > .mrp-miss-summary::before { transform: rotate(90deg); }
+.mrp-miss-summary:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.mrp-miss-n { font-size: var(--fs-meta); color: var(--text-2); flex: none; }
+.mrp-miss-names {
+  flex: 1 1 100%;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  line-height: 1.6;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+.mrp-miss-group .mrp-fact:first-of-type { border-top: 1px solid var(--rule-faint); }
+
+/* The signal groups. The summary carries the existing .mrp-sect rule so the
+   collapsed pane looks exactly like the flat one did — same section rules,
+   same order — it simply stops printing every row underneath them. */
+.mrp-sigsum {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  cursor: pointer;
+  list-style: none;
+}
+.mrp-sigsum::-webkit-details-marker { display: none; }
+.mrp-sigsum::before {
+  content: '›';
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--text-3);
+  font-size: var(--fs-body);
+  line-height: 1;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+.mrp-siggroup[open] > .mrp-sigsum::before { transform: rotate(90deg); }
+.mrp-sigsum:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.mrp-sigsum .mrp-sect--sum {
+  grid-column: 2;
+  grid-row: 1;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 0;
+}
+/* The count reuses the section kicker's own step exactly (mono 10px / .14em)
+   rather than introducing an eleventh register in this pane — §4, "hierarchy
+   is a matched set … never hand-tune one axis". */
+.mrp-sig-n {
+  grid-column: 3;
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.mrp-sigsum .mrp-sub {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  margin: 2px 0 0;
+}
+.mrp-siggroup {
+  margin: var(--space-4) 0 0;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule-faint);
+}
+.mrp-siggroup[open] .mrp-sigsum { margin-bottom: var(--space-2); }
+@media (prefers-reduced-motion: reduce) {
+  .mrp-miss-summary::before,
+  .mrp-sigsum::before { transition: none; }
+}
+
+/* ── B240 (POLISH ITER-1, L10) · THE MENU IS NOT BIGGER THAN ITS TRIGGER ─────
+   Measured before (1440): the release chart card's range menu opened at
+   x=765 y=335 w=248 h=156 with its four items ("7D / 30D / 3MO / LIFETIME")
+   set in Hanken ~14px at ~35px row pitch — from a JetBrains ~9.5px trigger
+   sitting beside the 9.5px mono PER WEEK|TOTAL segmented control. The
+   summoned surface was the LARGEST type in the chart card it modifies.
+   DESIGN-STANDARD §4 (hierarchy is a matched set — size, weight, leading and
+   tracking move together as scale steps) and §1.4 (the transient plane serves
+   its trigger).
+   Scoped by the two menus' own deterministic portal ids — the menu is moved to
+   <body> while open, so an ancestor selector cannot reach it, and every other
+   dropdown in the app is untouched. */
+#sa-ddlist-music-release-range-set .sa-dd-item,
+#sa-ddlist-music-release-svc-range-set .sa-dd-item {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  font-weight: 500;
+  letter-spacing: normal;
+  padding: 5px var(--space-3);
+  min-height: 28px;
+}
+
+/* ── B204 (POLISH ITER-1, L06) · THE RELEASE HEADER'S COVER PLATE ────────────
+   MEASURED BEFORE (rig/vl06.js @1440/1920/2000): `dossierCover:false` — the
+   header drew title + kicker + figure and nothing else, leaving the plate's
+   top-right empty from x≈760 to x≈1030, while MUSIC-CATALOG-REFINED draws a
+   113×113 cover at x=957 y=155. Below the mockup floor (FR-P4) and below
+   DESIGN-STANDARD §9, which names "cover-art-forward moments (release
+   headers…)" as an allowed embellishment. The renderer half of the fix is
+   release-detail.js `_cover()`; this is its geometry and its three states.
+
+   The plate is 112px (the mockup's 113 rounded to an even box so the 1px
+   hairline lands on a device pixel at 1×). Its radius takes the token
+   ladder's --radius-region rung (10px) rather than the artifact's literal
+   8px — §3 forbids literal px radii in screen partials, and 10 is the nearest
+   rung. The three states reuse the rail's own plates (22-music-catalog.css,
+   B205) so one release cannot be typed two ways on two surfaces: real
+   artwork · a neutral in-flight plate with NO text · the typed terminal
+   plate carrying its reason in `title`. */
+.mrd-art {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--r-md);
+}
+.mrd-art--none,
+.mrd-art--failed,
+.mrd-art--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: var(--sf-sunken);
+  border: 1px solid var(--rule-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+.mrd-art--loading { color: transparent; }
+
+/* ── B237 (POLISH ITER-1, L10 + RES-B RESIDUAL) · ONE STAMP REGISTER, ROUTE-WIDE
+   Measured before (L10), live at 1440×900 on the seeded profile (rig
+   r10-dossier, provenance census over `.mus-rail` / `.mus-detail` /
+   `.mus-right`): the Music route stamped provenance in FOUR registers at once —
+     · `.mrl-orient`          JetBrains Mono 10px / 0.4px    (rail footer)
+     · `.disc-freshness`      JetBrains Mono 11.5px / 0.115px
+     · `.cat-hero-trace-cap`  Hanken Grotesk 12px            (catalog hero)
+     · `.chip.sm.dot`         Hanken Grotesk 11px            ("Synced 20h ago")
+   DESIGN-STANDARD §10 grades honesty grammar on PLACEMENT, REGISTER and
+   CONSISTENCY, not just presence; §4 allows three label levels per surface.
+
+   THE SPEC IS NOT INVENTED HERE. It is the one L04 landed on the Today board
+   for B102 — the ladder's stamp rung (`--fs-stamp` / `--lh-stamp` /
+   `--fw-stamp` / `--tr-stamp`, JetBrains Mono, `--text-3`), which
+   01-tokens.css already publishes as the `.ty-stamp` utility. Consuming the
+   same four tokens is what makes this ONE product-wide stamp rather than a
+   second Music-flavoured one, and it means a future change to the rung moves
+   Today and the dossier together.
+
+   RES-B RESIDUAL, CLOSED: the L10 pass scoped this rule to the dossier only
+   and left the rail/catalog stamps as a recorded residual for lane L06 — and
+   the rule it DID land (`.rel-actionbar .chip.sm.dot`) turned out to target a
+   chip that was never actually placed in the actionbar's right slot, so
+   fixing its type alone left it sitting in `.rel-head-chips`, indistinguishable
+   from the Album/Released metadata chips beside it: a FIFTH register (the
+   right count, wrong seat), not a fix. This pass closes both: `.mrl-orient`
+   (20-music.css) and `.cat-hero-trace-cap`/`.disc-freshness*`
+   (22-music-catalog.css) now consume the same four tokens as this rule, and
+   the actionbar's stamp moved out of `.rel-head-chips` into its own
+   `.rel-actionbar-right` slot (20-music.css) — see release/view.js's
+   `renderProvenanceStamp` and right-pane.js's `releaseSources` export, which
+   folds the right pane's bare "Passive capture · Official API" line into this
+   stamp's own ⓘ (`music:release-provenance:`, release-detail.js) instead of a
+   second inline mono pair. Route-wide census: ONE register (+ its ⓘ).
+
+   CASE, A DELIBERATE DEPARTURE FROM THE LITERAL B102 COPY: Today's stamps are
+   all short by construction ("AS OF <date>"); three of these five are full
+   sentences ("Orientation total · services not summed like-for-like",
+   "catalog total at each of the last N captures"). Uppercasing a 50+
+   character sentence is a real readability cost the ladder does not require
+   — `--ty-stamp` (01-tokens.css) carries no `text-transform`; only the legacy
+   `.stm` selector's OWN base rule (11-chips.css) opts into caps, and that is
+   a Today-mockup idiom, not a law. This rule drops `text-transform` so the
+   route's stamp register is defined by face/size/weight/tracking/colour
+   (DESIGN-STANDARD §4's actual test) without forcing case on prose. Recorded
+   as a deliberate elevation, reversible by the owner (FR-P4).
+
+   The dot glyph keeps its own colour (11-chips.css) — it is the freshness
+   SIGNAL and §5 forbids a colour that means something being flattened into
+   the text colour. */
+/* `button.mrd-stamp`, not bare `.mrd-stamp`: 11-chips.css's `button.stm` rule
+   sets `font: inherit` (an element+class selector, 0,0,1,1) specifically to
+   override `.stm`'s own size — B102's own root cause, restated here because
+   this stamp is ALSO always a `<button>` (it always carries a `pop` key). A
+   bare single-class override loses to it regardless of file order; matching
+   its specificity is what wins reliably. */
+.rel-head-chips .chip.sm.dot,
+.mrd-stamp,
+button.mrd-stamp {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  font-weight: var(--fw-stamp);
+  letter-spacing: var(--tr-stamp);
+  text-transform: none;
+  color: var(--text-3);
+}
+.mrd-stamp .stm__i { font-size: inherit; margin-left: 3px; }
+
+/* ===========================================================================
+   S9 U8 — MUSIC › RELEASE DETAIL "GEOGRAPHY" SECTION (§7).
+   Layout only — the map's own coloring/legend/interaction styling lives in
+   11-geo-map.css (.wmap/.wlegend, shared with Audience §3A.4 and Explore's
+   geo family, E-9). `.data-table`'s base rules (00-base.css) already style
+   the ranked table; this only sizes the map and the expanded per-scope rows.
+   =========================================================================== */
+.geo-panel { display: flex; flex-direction: column; gap: var(--space-4); }
+.geo-map-wrap { max-width: 560px; }
+.geo-table td { vertical-align: middle; }
+.geo-notmap {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.geo-see-all { align-self: flex-start; }
+.geo-scope-breakdown {
+  display: flex; flex-direction: column; gap: 4px;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+.geo-scope-title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: normal;
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+.geo-scope-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-3);
+  padding: 4px 0;
+  font-size: var(--fs-label);
+}
+.geo-scope-label { color: var(--text-2); }
+
+/* ── THE RELEASE-GEOGRAPHY HONESTY NOTE (S9 U6 lift) ──────────────────────
+   `.sg-sec-note` is `nowrap` by default, which clipped the one-capture clause
+   mid-word at this dossier's centre-pane width — an honesty clause that only
+   survives at wide viewports is not one. It wraps, right-ragged, capped at
+   roughly two lines so the section title keeps its own measure.
+   `overflow-wrap` only ever fires on a pane far narrower than any this dossier
+   renders at, and breaking a word is still strictly better than deleting the
+   end of the sentence. */
+.mrd-geo-note {
+  white-space: normal;
+  text-align: right;
+  line-height: 1.45;
+  max-width: 38ch;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* ===========================================================================
+   optimize-16 U2b — THE RELEASE DOSSIER ON THE 1.5 SECTION GRAMMAR.
+   release/view.js and release/geo-section.js no longer emit the legacy
+   `card card-pad-lg` shells, `.card-title`/`.card-desc`, `.dtable` or
+   `.data-table`. What they emit instead is styled here:
+     .rdx-sub*        a FLAT sub-block inside a section() body — Hanken object
+                      title + one-line description, siblings separated by a
+                      hairline, no surface of its own (07-section-grammar's
+                      "grouping is space + a hairline, not a box").
+     .rdx-svc*        the per-service figures as a hairline row list (grid),
+                      ARIA table semantics in the markup.
+     .rdx-geo*        the Geography ranked lists, same row grammar.
+   The legacy rules in 20-release-detail.css are left in place for the cleanup
+   unit to prune; the rules below win by file order (22- after 20-).
+   Zero Fraunces, tokens only, radius via the closed quad.
+   =========================================================================== */
+
+/* ---- flat sub-block ------------------------------------------------------ */
+.rdx-sub { margin-top: 0; }
+/* Any block that follows a sibling (another sub-block, or the per-service
+   disclosure) is separated by space + a hairline. Inside the standalone
+   chart/history pair (`.rel-mid`, a side-by-side grid) the grid gap already
+   separates them, so the hairline is withdrawn there. */
+* + .rdx-sub {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-faint);
+}
+.rel-mid > .rdx-sub { margin-top: 0; padding-top: 0; border-top: none; }
+/* The table inside the per-service disclosure follows its own bordered
+   summary; the summary is the separator. */
+.rel-table-disclosure > .rdx-sub { padding-top: 0; border-top: none; }
+.rdx-sub-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.rdx-sub-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+.rdx-sub-desc {
+  margin: 0;
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+/* Quiet one-line helper copy (campaign hint, hashtag hint). */
+.rdx-hint {
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  color: var(--text-3);
+}
+/* One-line in-block absence (weekly history, comparable overlay). */
+.rdx-note {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+/* The trend/history heads were laid out for card padding; flat they sit on
+   the section rhythm. The sticky history header needs an opaque plane — with
+   no card under it that is the page surface, not the old --card-bg. */
+.rdx-sub.trend-card .rel-chart-head { margin-bottom: var(--space-3); }
+.rdx-sub.hist-card .hist-body .hist-head { background: var(--sf-base); }
+.rdx-empty { max-width: var(--measure-working); margin: var(--space-6) auto 0; }
+.rdx-empty .sg-guided-body { max-width: 52ch; }
+
+/* ---- per-service row list ------------------------------------------------ */
+.rdx-svc {
+  --rdx-mid: 2;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  font-size: var(--fs-body);
+}
+.rdx-svc-row {
+  display: grid;
+  grid-template-columns:
+    minmax(8.5rem, 1.6fr)
+    repeat(var(--rdx-mid), minmax(4.5rem, 1fr))
+    minmax(6rem, 1.2fr);
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.rdx-svc-row:last-child { border-bottom: none; }
+.rdx-svc-head {
+  padding-top: 0;
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  border-bottom-color: var(--rule);
+}
+.rdx-svc-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.rdx-svc-name .rel-plat-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rdx-svc-row .num { font-family: var(--font-mono); font-size: var(--fs-label); }
+.rdx-svc-src { font-size: var(--fs-label); overflow-wrap: anywhere; }
+/* The orientation TOTAL — the same ruled seat `.mrd-svc-total` uses above. */
+.rdx-svc-row.total-row {
+  border-top: 1px solid var(--rule);
+  border-bottom: none;
+  padding-top: var(--space-2);
+}
+.rdx-svc-row.total-row .rel-total-label { font-weight: 600; color: var(--text); }
+
+/* ---- Geography ranked lists ---------------------------------------------- */
+.rdx-geo-block { display: flex; flex-direction: column; gap: var(--space-2); }
+.rdx-geo-list { display: flex; flex-direction: column; font-size: var(--fs-body); }
+.rdx-geo-list .geo-row,
+.rdx-geo-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) minmax(5rem, auto) minmax(3.5rem, auto);
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.rdx-geo-list .geo-row:last-child { border-bottom: none; }
+.rdx-geo-row.rdx-geo-city { grid-template-columns: 2rem minmax(0, 1fr) minmax(5rem, auto); }
+.rdx-geo-list--cities .rdx-geo-row:last-child { border-bottom: none; }
+.rdx-geo-headrow {
+  padding-top: 0;
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+  border-bottom-color: var(--rule);
+}
+.rdx-geo-rank { color: var(--text-3); }
+.rdx-geo-name { min-width: 0; overflow-wrap: anywhere; }
+.rdx-geo-region { margin-left: var(--space-2); font-size: var(--fs-meta); color: var(--text-3); }
+.rdx-geo-list .num { font-family: var(--font-mono); font-size: var(--fs-label); }
+.rdx-geo-share { color: var(--text-2); }
+/* A pinned/hovered map place highlights its row (11-geo-map.css owns
+   `[data-geo-row].on`); the row keeps its own radius inside the list. */
+.rdx-geo-list .geo-row[data-geo-row] { border-radius: var(--r-sm); }
+
+/* ---- item 29 · right pane --------------------------------------------------
+   Tracklist: a linked row carries no · title · lifetime total · weekly pill.
+   The inherited 3-column grid (`22px 1fr auto`) had no seat for the 4th
+   child, so the pill wrapped onto its own line and doubled the row height.
+   Flex keeps all four on one baseline and simply omits a missing pill. */
+.mrp-tr.mrp-tr--link {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.mrp-tr.mrp-tr--link .no { flex: 0 0 22px; }
+.mrp-tr.mrp-tr--link .mrp-tr-t { flex: 1 1 auto; }
+.mrp-tr.mrp-tr--link .mrp-tr-v { flex: none; margin-left: auto; }
+.mrp-tr.mrp-tr--link .mrp-tr-d { flex: none; white-space: nowrap; }
+/* The miss group's summary now carries a real key ("Missing details"), so it
+   reads as a fact row: chevron · key … count. */
+.mrp-miss-summary { justify-content: flex-start; }
+.mrp-miss-k { color: var(--text-3); font-size: var(--fs-label); margin-right: auto; }
+
+/* ---- optimize-16 U22 · Discovery (song-page data from existing captures) ---
+   Flat section grammar like Geography above: hairline rows, no card shell, no
+   glass, no Fraunces. Figures are compact tiles on the raised surface; lists
+   reuse the geo list's row rhythm. Tokens only. */
+.rdx-disc { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.rdx-disc-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--space-3);
+}
+.rdx-disc-fig {
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--space-3) var(--space-4);
+  min-width: 0;
+}
+.rdx-disc-fig-l { font-size: var(--fs-label); color: var(--text-2); }
+.rdx-disc-fig-row { display: flex; align-items: flex-end; gap: var(--space-3); margin-top: var(--space-1); }
+.rdx-disc-fig-v {
+  font-family: var(--font-mono);
+  font-size: var(--fs-heading);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.rdx-disc-spark { display: inline-flex; margin-left: auto; opacity: 0.9; }
+.rdx-disc-fig-s { margin-top: var(--space-1); font-size: var(--fs-meta); color: var(--text-3); overflow-wrap: anywhere; }
+
+.rdx-disc-block { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.rdx-disc-list { display: flex; flex-direction: column; font-size: var(--fs-body); }
+.rdx-disc-row,
+.rdx-disc-pl,
+.rdx-disc-ms {
+  display: grid;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+.rdx-disc-list > :last-child { border-bottom: none; }
+.rdx-disc-row { grid-template-columns: minmax(0, 1fr) auto; }
+.rdx-disc-row-k { color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
+.rdx-disc-row-v { text-align: right; white-space: nowrap; }
+.rdx-disc-more { grid-column: 1 / -1; font-size: var(--fs-label); color: var(--text-3); }
+.rdx-disc-pl { grid-template-columns: auto minmax(0, 1fr) auto; }
+.rdx-disc-pl-name { min-width: 0; overflow-wrap: anywhere; }
+.rdx-disc-pl-v { white-space: nowrap; }
+.rdx-disc-ms { grid-template-columns: minmax(6.5rem, auto) minmax(0, 1fr); }
+.rdx-disc-ms-d { color: var(--text-3); white-space: nowrap; }
+.rdx-disc-ms-t { min-width: 0; overflow-wrap: anywhere; }
+.rdx-disc-meta { display: block; font-size: var(--fs-meta); color: var(--text-3); }
+.rdx-disc .num { font-family: var(--font-mono); font-size: var(--fs-label); }
+.rdx-disc-fig .rdx-disc-fig-v.num { font-size: var(--fs-heading); }
+.rdx-disc-note { margin: 0; font-size: var(--fs-meta); color: var(--text-3); }
+.rdx-disc-chg { margin-left: var(--space-2); font-size: var(--fs-meta); color: var(--text-3); }
+.rdx-disc-chg--pos { color: var(--good-ink); }
+.rdx-disc-chg--neg { color: var(--bad-ink); }
+
+/* Placement kind — a quiet outlined pill; radio vs playlist told apart by
+   words first, weight second (never colour alone). */
+.rdx-kind {
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  padding: 0.1em var(--space-2);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.rdx-kind--editorial,
+.rdx-kind--algorithmic { color: var(--text); border-color: var(--text-3); }
+
+/* Standalone header: lifetime streams with the page they came from. */
+.rdx-life-line { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); font-size: var(--fs-label); color: var(--text-2); }
+.rdx-life .num { font-family: var(--font-mono); color: var(--text); }
+.rdx-life-src { margin-left: var(--space-2); color: var(--text-3); font-size: var(--fs-meta); }
+
+/* Album/EP tracklist row: the song page's own window figure, inline under the
+   title (same row, no new column). */
+.rel-member-stat { display: block; margin-top: var(--space-1); font-size: var(--fs-meta); color: var(--text-3); }
+
+/* Geography source switch (Apple Music · Spotify). */
+.rdx-geo-source { display: flex; margin-bottom: var(--space-3); }
+
+/* =========================================================================
+ * THE 1.6 RELEASE PAGE (`.rp*`) — optimize-16 w2c, unit 2.3, 2026-09-27.
+ * DESIGN-1.6 §1.5 / §5.4, condensed: header · window line · the answer ·
+ * Spotify week by week · other services · placements · all time · more.
+ * Content plane: opaque, no glass, no card shells (sections are a title and
+ * a hairline). Width adds columns (container queries on mus-detail), never
+ * bigger boxes; each column caps at 760px. Motion: none beyond the shared
+ * control fills (numbers never tween, charts fade via the kernel).
+ * ========================================================================= */
+.rp { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-6); padding-bottom: var(--space-8); min-width: 0; text-align: start; }
+
+.rp-head, .rp-panel--window { max-width: 760px; }
+.rp-head { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--space-5); align-items: center; }
+/* Task 8 (K15): the cover is the kit's cover piece; the box sizes it. */
+.rp-art { --kit-cover-box: 96px; width: 96px; height: 96px; display: block; }
+.rp-head__main { min-width: 0; }
+/* The release name is the page title (pageTitle, 07-page-anatomy.css); long names still wrap. */
+.rp-head__main .pa-title { overflow-wrap: anywhere; }
+.rp-facts { margin: var(--space-2) 0 0; font-size: var(--fs-body); color: var(--text-2); }
+.rp-actions { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
+.rp-ib {
+  display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 var(--space-2);
+  border: 1px solid var(--rule); border-radius: var(--r-sm); background: var(--sf-raised);
+  color: var(--text-2); cursor: pointer; font: inherit; font-size: var(--fs-body); list-style: none;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.rp-ib::-webkit-details-marker { display: none; }
+.rp-ib:hover { background: var(--sf-sunken); color: var(--text); }
+.rp-ib:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+.rp-ib.is-on { color: var(--accent); border-color: color-mix(in oklch, var(--accent) 40%, var(--rule)); }
+.rp-more-menu { position: relative; }
+.rp-more-menu > .kit-menu { position: absolute; right: 0; top: calc(100% + var(--space-2)); z-index: 20; min-width: 220px; }
+
+.rp-window { margin: 0; font-size: var(--fs-body); color: var(--text-2); }
+
+/* The answer: one sentence first. */
+.rp-answer { max-width: 80ch; }
+.rp-lead { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--text); letter-spacing: -0.005em; }
+.rp-lead-n .pp-num { font-size: 26px; font-weight: 650; }
+.rp-lead-rate { font-size: 15px; font-weight: 500; color: var(--text-2); }
+.rp-lead-sub { margin: var(--space-2) 0 0; font-size: 15px; color: var(--text); }
+.rp-lead-basis { margin: var(--space-1) 0 0; font-size: var(--fs-body); color: var(--text-2); }
+.rp-lead-own { margin: var(--space-2) 0 0; font-size: var(--fs-body); color: var(--text-2); }
+/* 1.6 B6 #26: the same-age rank, one quiet line under the answer. */
+.rp-rank { display: flex; align-items: center; gap: var(--space-1); margin: var(--space-2) 0 0; font-size: var(--fs-body); font-weight: 600; color: var(--text-2); }
+/* 1.6 B7: the shared weekly-change bars on the release page. */
+/* Task 9: the chart names its window (data-from / data-to); the window chip sits above it. */
+.rp-chart { min-width: 0; }
+.rp-panel--week .win-chip { margin-bottom: var(--space-2); }
+.rp-wk { display: flex; flex-direction: column; gap: var(--space-2); }
+.rp-wk .wk-spark { width: 100%; }
+.rp-wk .wk-spark svg { display: block; width: 100%; height: auto; }
+.rp-wk-usual { margin: 0; font-size: var(--fs-body); color: var(--text-2); }
+.rp-flag { display: inline-block; margin-left: var(--space-2); padding: 0 var(--space-1); border-radius: var(--r-sm); font-size: 12px; font-weight: 600; color: var(--warn); background: color-mix(in oklch, var(--warn) 14%, transparent); vertical-align: middle; }
+
+/* Sections: a title and a hairline, never a card. */
+.rp-body { display: grid; grid-template-columns: minmax(0, 760px); gap: var(--space-7) var(--space-8); align-items: start; }
+.rp-col { display: flex; flex-direction: column; gap: var(--space-7); min-width: 0; }
+.rp-sec { min-width: 0; border-top: 1px solid var(--rule-faint); padding-top: var(--space-4); }
+/* 1.7 anatomy (SCREEN-ANATOMY-17): every body section is a titled panel (.pa-panel). */
+.rp-panel { min-width: 0; margin-top: 0; }
+.rp .pa-panel + .pa-panel { margin-top: 0; }
+.rp-panel .pa-foot { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.rp-panel .rp-foot { margin: 0; max-width: none; font-size: var(--fs-label); color: var(--text-3); }
+.rp-panel .pa-panel__meta { flex-wrap: wrap; }
+.rp-tw { min-width: 0; overflow-x: auto; }
+.rp-context { margin-top: var(--space-3); font-size: var(--fs-body); }
+.rp-panel .pa-foot .rp-context, .rp-panel .pa-foot .ck-table { margin-top: 0; }
+.rp-context > summary { cursor: pointer; color: var(--text-2); }
+.rp-context[open] > summary { margin-bottom: var(--space-3); }
+.rp-context .rp-answer { max-width: none; }
+.rp-combined { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); padding-bottom: var(--space-4); margin-bottom: var(--space-4); border-bottom: 1px solid var(--rule); }
+.rp-combined > div + div { padding-left: var(--space-5); border-left: 1px solid var(--rule); }
+.rp-combined p { margin: 0; }
+.rp-combined-label { font: 500 var(--fs-label)/1.3 var(--font-sans); color: var(--text-3); }
+.rp-combined-n { margin-top: var(--space-1) !important; font-family: var(--font-num); font-size: var(--fs-figure); font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; color: var(--text); overflow-wrap: anywhere; }
+.rp-combined-n .rp-unit { font-family: var(--font-sans); font-size: var(--fs-body); font-weight: 400; }
+.rp-combined-sub { margin-top: var(--space-1) !important; font-size: var(--fs-label); line-height: 1.4; color: var(--text-2); }
+/* Cells keep each line whole: a second fact goes on its own line, never mid-phrase. */
+.rp-lanes .rp-when { white-space: nowrap; }
+.rp-ln { display: block; white-space: nowrap; }
+.rp-lanes .rp-usualcol { min-width: 30ch; }
+.rp-lanes .rp-note { min-width: 30ch; }
+.rp-lanes .rp-same { padding: 0; }
+.rp-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+/* Files: the card's own head is the panel head (same type, no leading icon). */
+.rp-panel--files .fc-h svg { display: none; }
+.rp-panel--files .fc-head { margin-bottom: var(--space-1); }
+.rp-table thead th { white-space: nowrap; }
+.rp-sec__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.rp-h { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.008em; color: var(--text); }
+.rp-sec__right { display: flex; align-items: center; gap: var(--space-2); }
+.rp-shared { margin: var(--space-1) 0 var(--space-3); font-size: var(--fs-body); color: var(--text-2); }
+.rp-quiet { margin: var(--space-2) 0 0; font-size: var(--fs-body); color: var(--text-2); }
+.rp-foot { margin: var(--space-3) 0 0; font-size: var(--fs-meta); color: var(--text-3); max-width: 80ch; }
+.rp-dim { color: var(--text-3); }
+.rp-link { border: 0; background: none; padding: 0; font: inherit; font-size: var(--fs-body); color: var(--accent); cursor: pointer; }
+.rp-link:hover { text-decoration: underline; }
+.rp-link:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; border-radius: var(--r-min); }
+
+/* Tables: real tables, numbers ≥14px (TV floor), right-aligned. */
+.rp-table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+.rp-table th, .rp-table td { padding: var(--space-2); border-bottom: 1px solid var(--rule-faint); text-align: left; vertical-align: baseline; }
+.rp-table thead th { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); padding-top: 0; }
+.rp-table tbody tr:last-child > * { border-bottom: 0; }
+.rp-table .rp-num { text-align: right; white-space: nowrap; font-size: 14px; font-variant-numeric: tabular-nums lining-nums; }
+.rp-svc { font-weight: 500; color: var(--text); white-space: nowrap; }
+.rp-svc > .pp-src { vertical-align: -3px; margin-right: 7px; color: var(--text-2); }
+.rp-unit { font-size: var(--fs-meta); color: var(--text-3); }
+.rp-rate { color: var(--text-3); }
+.rp-when { white-space: nowrap; color: var(--text-2); font-size: var(--fs-body); }
+.rp-note { color: var(--text-2); font-size: var(--fs-body); }
+.rp-dash { color: var(--text-2); }
+.rp-tag { display: inline-block; font-size: var(--fs-meta); color: var(--text-2); }
+.rp-tag--warn { color: var(--warn); }
+.rp-tag--bad { color: var(--bad); }
+
+/* Placements */
+.rp-pls { list-style: none; margin: 0; padding: 0; }
+.rp-pl { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--space-4); align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px solid var(--rule-faint); }
+.rp-pl:last-child { border-bottom: 0; }
+.rp-pl__main { min-width: 0; display: flex; flex-direction: column; }
+.rp-pl__name { font-size: var(--fs-body); font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-pl__meta { font-size: var(--fs-meta); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-pl__dates { font-size: var(--fs-meta); color: var(--text-2); white-space: nowrap; }
+.rp-pl__f { font-size: 14px; color: var(--text); white-space: nowrap; text-align: right; min-width: 9ch; }
+
+/* More (collapsed by default; its body renders only while open). */
+.rp-more__toggle { display: inline-flex; min-height: 24px; align-items: center; gap: var(--space-2); border: 0; background: none; padding: 0; font: inherit; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; }
+.rp-more__toggle:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 3px; border-radius: var(--r-min); }
+.rp-more__body { margin-top: var(--space-4); }
+
+/* Width adds columns, never bigger boxes (§6). */
+@container mus-detail (min-width: 1240px) {
+  /* Two columns with aligned tops: the week and all time on the left, the
+     services, tracks, files and placements on the right. */
+  .rp-body { grid-template-columns: repeat(2, minmax(0, 760px)); }
+  .rp-col--streams { grid-column: 1; grid-row: 1; }
+  .rp-col--week { grid-column: 1; grid-row: 2; }
+  .rp-col--life { grid-column: 1; grid-row: 3; }
+  .rp-col--lanes { grid-column: 2; grid-row: 1 / span 3; }
+  .rp-head, .rp-panel--window { max-width: calc(2 * 760px + var(--space-8)); }
+}
+@container mus-detail (min-width: 1900px) {
+  .rp-body { grid-template-columns: repeat(3, minmax(0, 700px)); }
+  .rp-col--streams { grid-column: 1; grid-row: 1; }
+  .rp-col--week { grid-column: 1; grid-row: 2; }
+  .rp-col--lanes { grid-column: 2; grid-row: 1 / span 2; }
+  .rp-col--life { grid-column: 3; grid-row: 1 / span 2; }
+  .rp-head, .rp-panel--window { max-width: calc(3 * 700px + 2 * var(--space-8)); }
+}
+@container mus-detail (max-width: 700px) {
+  .rp-head { grid-template-columns: 72px minmax(0, 1fr); }
+  .rp-art { --kit-cover-box: 72px; width: 72px; height: 72px; }
+  .rp-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .rp-combined { grid-template-columns: minmax(0, 1fr); }
+  .rp-combined > div + div { padding-left: 0; border-left: 0; }
+  .rp-pl { grid-template-columns: minmax(0, 1fr) auto; }
+  .rp-pl { row-gap: var(--space-1); }
+  .rp-pl__dates { grid-column: 1 / -1; grid-row: 2; }
+}
+.rp-tn { width: 2.5ch; color: var(--text-3); font-size: var(--fs-body); }
+.rp-link--row { color: var(--text); text-align: left; font-size: var(--fs-body); }
+
+/* Capture date and platform hierarchy repair (2026-10-05). */
+.rp-answer--platforms { grid-column: 1 / -1; padding: var(--space-4) 0; }
+.rp-panel .rp-answer--platforms { padding: 0; }
+.rp-platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+.rp-platform { min-width: 0; padding: var(--space-3) 0; border-top: 1px solid var(--rule); }
+.rp-platform-name { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-body); font-weight: 600; margin: 0; }
+.rp-platform-value { font-size: 30px; font-weight: 650; margin: var(--space-2) 0; }
+.rp-platform-value .rp-unit { font-size: var(--fs-body); font-weight: 400; color: var(--text-2); }
+.rp-platform-pace { margin: 0 0 var(--space-2); font-size: var(--fs-body); }
+.rp-platform-basis, .rp-platform-capture { margin: var(--space-1) 0; font-size: var(--fs-meta); color: var(--text-2); }
+.rp-platform[data-dir="up"] .rp-platform-value, .rp-platform[data-dir="up"] .rp-platform-pace, .rp-lane[data-dir="up"] .rp-num { color: var(--good-ink); }
+.rp-platform[data-dir="down"] .rp-platform-value, .rp-platform[data-dir="down"] .rp-platform-pace, .rp-lane[data-dir="down"] .rp-num { color: var(--bad-ink); }
+.rp-platform[data-dir="flat"] .rp-platform-pace { color: var(--text-2); }
+
+/* ---- numbers-17 U3: streams gained, the total, and the per-service breakdown ----
+   One grammar for the cover grid, the Streams list, the rail and the momentum
+   cards: the combined gain (figure + coverage line), the always-visible chips,
+   the combined total. Sentence case, 12px floor, no hover-only content. */
+.catgr { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.gx-fig { display: flex; flex-direction: column; gap: 1px; }
+.gx-gain { display: inline-flex; align-items: baseline; gap: 6px; }
+.gx-gain-n { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-size: 17px; font-weight: 650; color: var(--text); }
+.gx-gain-u { font-size: var(--fs-meta); color: var(--text-2); }
+.gx-gain--none .gx-gain-n { color: var(--text-3); font-weight: 500; }
+.gx-sub { display: block; font-size: var(--fs-meta); line-height: 1.35; color: var(--text-2); overflow-wrap: anywhere; }
+.gx-total { display: block; font-size: var(--fs-meta); color: var(--text-2); font-variant-numeric: tabular-nums lining-nums; }
+.gx-total .n { font-family: var(--font-num); font-weight: 600; color: var(--text); }
+.gx-total-k { color: var(--text-3); font-weight: 400; }
+.gx-chips { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 2px 0; }
+.gx-chip {
+  display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%;
+  padding: 1px 7px; border-radius: var(--r-pill); font-size: var(--fs-meta); line-height: 1.5;
+  background: var(--sf-sunken); color: var(--text-2);
+}
+.gx-chip-k { color: var(--text-2); }
+.gx-chip-v { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-weight: 600; color: var(--text); }
+.gx-chip-s { color: var(--text-3); }
+.gx-chip--none { background: transparent; box-shadow: inset 0 0 0 1px var(--rule-faint); }
+.gx-chip--none .gx-chip-v { font-family: var(--font-sans); font-weight: 400; color: var(--text-3); }
+.gx-chips--rail { margin-top: 2px; }
+.mrl-head-filter { margin: 2px 0 4px; }
+.catr-st-by { min-width: 220px; padding-left: var(--space-3); }
+.gx-st-total { white-space: normal; text-align: right; min-width: 120px; }
+
+/* The catalog totals: "this is how many streams we got", then each service. */
+.gx-tot { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) 0 var(--space-4); border-bottom: 1px solid var(--rule-faint); margin-bottom: var(--space-3); }
+.gx-tot-main { min-width: 0; }
+.gx-tot-fig { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.gx-tot-fig .pp-num { font-size: 30px; font-weight: 650; }
+.gx-sign { font-size: 30px; font-weight: 650; margin-right: -6px; }
+.gx-tot-n { font-family: var(--font-num); font-size: 30px; font-weight: 650; }
+.gx-tot-u { font-size: var(--fs-body); color: var(--text-2); }
+.gx-tot-sub { margin: 2px 0 0; font-size: var(--fs-meta); color: var(--text-2); }
+.gx-tot-life { margin: var(--space-2) 0 0; font-size: var(--fs-body); color: var(--text-2); }
+.gx-tot-life .pp-num { font-size: 15px; font-weight: 600; }
+.gx-bd { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: var(--space-3); row-gap: 4px; align-items: baseline; }
+.gx-bd-row { display: contents; }
+.gx-bd-k { font-size: var(--fs-body); color: var(--text); }
+.gx-bd-v { text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-weight: 600; color: var(--text); }
+.gx-bd-s { font-size: var(--fs-meta); color: var(--text-3); overflow-wrap: anywhere; }
+@container (min-width: 760px) {
+  .gx-tot { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+}
+
+.mrl-all-p { font-size: var(--fs-meta); color: var(--text-2); font-weight: 400; }
+
+/* numbers-17 (2026-10-12): cumulative streams. One combined gained figure is the
+   hero; the all-services lifetime total is the secondary figure; the per-service
+   breakdown always sits directly below them (never hidden behind a toggle). */
+.rp-combined { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-4) var(--space-7); align-items: start; margin-top: var(--space-3); }
+.rp-combined__gain, .rp-combined__life { min-width: 0; }
+.rp-combined-label { margin: 0 0 var(--space-1); font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }
+.rp-combined-n { margin: 0; font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-weight: 650; letter-spacing: -0.01em; color: var(--text); overflow-wrap: anywhere; }
+.rp-combined__gain .rp-combined-n { font-size: 36px; line-height: 1.1; }
+/* Colour follows the figure: green only for a real gain (the element carries
+   data-testid), bad for data-dir=down, neutral for the em-dash placeholder. */
+.rp-combined__gain .rp-combined-n[data-testid] { color: var(--good-ink); }
+.rp-combined__gain .rp-combined-n[data-dir="down"] { color: var(--bad-ink); }
+.rp-combined__gain .rp-combined-n[data-dir="flat"] { color: var(--text); }
+.rp-combined__life .rp-combined-n { font-size: 22px; line-height: 1.2; font-weight: 600; }
+.rp-combined-n .rp-unit { font-size: var(--fs-body); font-weight: 400; color: var(--text-2); letter-spacing: 0; }
+/* "n/m" beside GAINED: services in the gained figure, shown only when one is left out. */
+.rp-combined-n .sv-cov-n { font-weight: 500; color: var(--text-2); letter-spacing: 0; vertical-align: middle; }
+.rp-combined-sub { margin: var(--space-1) 0 0; font-size: var(--fs-body); line-height: 1.4; color: var(--text-2); }
+.rp-lanes .rp-num, .rp-alltime .rp-num { white-space: nowrap; }
+.rp-lanes .rp-note, .rp-alltime .rp-note { white-space: normal; }
+.rp-lane--excluded { color: var(--text-3); }
+.rp-lane--excluded .rp-note { color: var(--text-3); }
+.rp-tn { display: inline-block; min-width: 2.5em; color: var(--text-3); font-variant-numeric: tabular-nums lining-nums; }
+.rp-alltime .rp-when { white-space: nowrap; }
+@media (max-width: 720px) {
+  .rp-combined { grid-template-columns: minmax(0, 1fr); }
+}
+.rp-art--none { background: transparent; }
+.rp-momentum, .rp-more { min-width: 0; }
+
+/* 1.9 Plan D Releases, Task 8: the per-service and Tracks kit tables, the
+   Read column (age meter, date, a track lag in words) and the gain card's
+   one quiet fact line. */
+.rp-svc-cell { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; font-weight: 500; color: var(--text); }
+.rp-svc-name { min-width: 0; }
+.rp-read { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.rp-read-day { white-space: nowrap; color: var(--text-2); }
+.rp-read-lag, .rp-why { display: block; font-size: var(--fs-label); line-height: 1.4; color: var(--text-3); white-space: normal; }
+.rp-why { max-width: 36ch; margin-left: auto; }
+.rp-fact-line { margin: var(--space-2) 0 0; font-size: var(--fs-label); line-height: 1.4; color: var(--text-2); }

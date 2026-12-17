@@ -1,0 +1,38 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/profile--v2-profile-5vwbadudh8ryktypdkpx06-application-s4a-fields-isverifiedv2-521d720e",
+  "platform": "spotify",
+  "family": "profile",
+  "role": "profile",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 385,
+    "recordedAtMs": 1786934851905,
+    "recordedAt": "2026-08-17T02:47:31.905Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/artist-identity-view/v2/profile/dlcBTt8hKFL2r8D17YJlBf?fields=isVerifiedV2&application=s4a",
+    "urlTemplate": "generic.wg.spotify.com/artist-identity-view/v2/profile/dlcBTt8hKFL2r8D17YJlBf",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/home",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 130,
+    "serializedBytes": 112,
+    "recorderTruncated": false
+  },
+  "variant": "v2-profile-dlcBTt8hKFL2r8D17YJlBf--application=s4a&fields=isVerifiedV2",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "artistUri": "spotify:artist:dlcBTt8hKFL2r8D17YJlBf",
+    "isVerified": true,
+    "isRegistered": true,
+    "isVerifiedV2": false
+  }
+}

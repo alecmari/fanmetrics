@@ -1,0 +1,66 @@
+/* 24-anat-aud-a.css — SCREEN-ANATOMY-17 for Audience > Listeners and
+   Followers over time: everything lives inside one panel (key, groups,
+   footnotes, disclosures); sibling tiles share one anatomy. Tokens only. */
+.aud-pnl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--card-pad-y, var(--space-5)) var(--card-pad-x, var(--space-5));
+  border: 1px solid var(--rule, var(--rule));
+  border-radius: var(--r-md);
+  background: var(--sf-raised, var(--sf-raised));
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.aud-pnl__key { padding-bottom: var(--space-4); border-bottom: 1px solid var(--rule-faint, var(--rule)); }
+.aud-pnl__key .aud-leg { margin-bottom: 0; }
+.aud-pnl__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-faint, var(--rule));
+}
+.aud-pnl__foot:empty { display: none; }
+.aud-pnl__note { margin: 0; font-size: var(--fs-label, var(--pp-meta)); line-height: var(--lh-body, 1.4); color: var(--text-3); }
+
+/* real chevron disclosures, never the browser triangle */
+.aud-why > summary, .aud-vat > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+}
+.aud-why > summary::-webkit-details-marker, .aud-vat > summary::-webkit-details-marker { display: none; }
+.aud-chev { flex: none; transition: transform var(--dur-fast) ease; }
+details[open] > summary > .aud-chev { transform: rotate(180deg); }
+.aud-why--shared ul { margin: var(--space-2) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); font-size: var(--pp-meta); line-height: var(--lh-body, 1.4); color: var(--text-3); }
+.aud-why--shared li b { color: var(--text-2); font-weight: 600; }
+
+/* Listeners: equal tile anatomy, a lone last tile fills its row */
+.aud-pnl .aud-tiles { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.aud-pnl .aud-tile {
+  flex: 1 1 var(--aud-tile-min, 17.5rem);
+  background: var(--sf-sunken, var(--sf-base));
+  box-shadow: 0 0 0 1px var(--rule-faint, var(--rule));
+}
+.aud-pnl .aud-tile.is-stale { background: transparent; }
+.aud-tile__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aud-tile__top .fk-tip { flex: none; }
+.aud-tile__win { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); min-height: var(--space-5); margin-top: 0; }
+.aud-tile__win .aud-chip--stale { margin-left: 0; }
+
+/* Followers over time: groups inside the panel, one figure/pill row */
+.aud-pnl .aud-ot-group { margin-top: 0; }
+.aud-pnl .aud-ot-group + .aud-ot-group { padding-top: var(--space-5); border-top: 1px solid var(--rule-faint, var(--rule)); }
+.aud-ot-group__t { align-items: center; }
+.aud-ot-group__s { color: var(--text-2); }
+.aud-pnl .aud-ot-grid .aud-panel { background: var(--sf-sunken, var(--sf-base)); box-shadow: 0 0 0 1px var(--rule-faint, var(--rule)); }
+.aud-panel__val { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-width: 0; }
+.aud-panel__fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); max-width: 100%; }
+.aud-panel__fig .pp-num--row { white-space: nowrap; flex: none; }
+.aud-panel__val .aud-panel__ch.aud-chip { margin-left: 0; white-space: nowrap; max-width: 100%; min-height: var(--space-5); }
+.aud-panel__val .aud-panel__ch.aud-chip:empty { visibility: hidden; }
+.aud-pnl .aud-panel__foot { display: flex; align-items: center; gap: var(--space-1); min-height: var(--space-5); padding-top: var(--space-2); border-top: 1px solid var(--rule-faint, var(--rule)); }
+.aud-panel__posts { min-width: 0; }
+.aud-pnl .aud-vat { margin-top: var(--space-4); }

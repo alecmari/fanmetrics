@@ -1,0 +1,97 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/song-info--recording-0zgkh0tjppa4tsicteqrkt-info-6318854b",
+  "platform": "spotify",
+  "family": "song-info",
+  "role": "song-info",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 772,
+    "recordedAtMs": 1786934924855,
+    "recordedAt": "2026-08-17T02:48:44.855Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/song-stats-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/info",
+    "urlTemplate": "generic.wg.spotify.com/song-stats-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/info",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/song/1DCoy2HxC0mH80xBcpkVI9/stats",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 922,
+    "serializedBytes": 7821,
+    "recorderTruncated": false
+  },
+  "variant": "recording-1DCoy2HxC0mH80xBcpkVI9-info",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.countries": 184
+  },
+  "body": {
+    "metadata": {
+      "name": "Paper Lanterns",
+      "id": "1DCoy2HxC0mH80xBcpkVI9",
+      "image_url": "https://i.scdn.co/image/ab67616d00001e02aec1827037ab8e2a9c604ca3",
+      "release_date": "2025-12-05"
+    },
+    "total_stream_count": "65037",
+    "has_split_rights": false,
+    "countries": [
+      {
+        "country_code": "AD",
+        "has_access": true
+      },
+      {
+        "country_code": "AE",
+        "has_access": true
+      },
+      {
+        "country_code": "AG",
+        "has_access": true
+      },
+      {
+        "country_code": "AL",
+        "has_access": true
+      },
+      {
+        "country_code": "AM",
+        "has_access": true
+      },
+      {
+        "country_code": "AO",
+        "has_access": true
+      },
+      {
+        "country_code": "AR",
+        "has_access": true
+      },
+      {
+        "country_code": "AT",
+        "has_access": true
+      },
+      {
+        "country_code": "AU",
+        "has_access": true
+      },
+      {
+        "country_code": "AZ",
+        "has_access": true
+      }
+    ],
+    "contains_video": false,
+    "realtime_streams_info": {
+      "mostRecentReleaseDate": "",
+      "realtimeStreams": "0",
+      "realtimeWssUri": ""
+    },
+    "rights_access": "FULL_RIGHTS",
+    "realtimeStreamsInfo": {
+      "realtimeStreamsSeed": "0",
+      "realtimeWssUri": ""
+    }
+  }
+}

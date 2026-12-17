@@ -1,0 +1,43 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/spotlights--ar-57398084-insights-spotlights-8f2ba040",
+  "platform": "pandora",
+  "family": "spotlights",
+  "role": "spotlights",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 181,
+    "recordedAtMs": 1786936068604,
+    "recordedAt": "2026-08-17T03:07:48.604Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/artist/AR:57398084/insights/spotlights",
+    "urlTemplate": "amp.pandora.com/rest/artist/AR:57398084/insights/spotlights",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/insights",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 794,
+    "serializedBytes": 162,
+    "recorderTruncated": false
+  },
+  "variant": "AR:57398084-insights-spotlights",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "artistData": {
+      "lifetimeStreams": 766,
+      "lifetimeStationAdds": 25
+    },
+    "artistDataWithCollaborations": {
+      "lifetimeStreams": 766,
+      "lifetimeStationAdds": 25
+    },
+    "collaborators": []
+  }
+}

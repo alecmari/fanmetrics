@@ -1,0 +1,310 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/band-self--01-band-band-self-3995cd59",
+  "platform": "groover",
+  "family": "band-self",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 183,
+    "recordedAtMs": 1786937646750,
+    "recordedAt": "2026-08-17T03:34:06.750Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/band/band/self/",
+    "urlTemplate": "groover.co/core/band/band/self/",
+    "pageUrl": "https://groover.co/en/?next=/en/band/dashboard/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 5002,
+    "serializedBytes": 10799,
+    "recorderTruncated": false
+  },
+  "variant": "band-band-self",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.results[0].track_set": 11,
+    "$.results[0].tags.identity.mood": 14,
+    "$.results[0].identity_tags": 29,
+    "$.results[1].track_set": 32,
+    "$.results[1].identity_tags": 22
+  },
+  "body": {
+    "count": 2,
+    "next": null,
+    "previous": null,
+    "results": [
+      {
+        "id": 190319,
+        "track_set": [
+          1616153,
+          7082539,
+          5526339,
+          1598953,
+          3341837,
+          8224111,
+          9877861,
+          7613025,
+          5470911,
+          5848408
+        ],
+        "media_links": {
+          "pk": 896276,
+          "id": 896276,
+          "facebook": "https://example.com/facebook/0c5ad980",
+          "soundcloud": "",
+          "twitter": "https://example.com/x/df843b1a",
+          "bandcamp": "sample-artist-b.bandcamp.com",
+          "spotify": "https://open.spotify.com/artist/dlcBTt8hKFL2r8D17YJlBf",
+          "instagram": "https://example.com/instagram/80e7580c",
+          "deezer": "",
+          "youtube": "https://www.youtube.com/@sample-artist-b",
+          "tiktok": "https://example.com/tiktok/dc7ad877",
+          "audiomack": "",
+          "tidal": ""
+        },
+        "selected": null,
+        "tags": {
+          "identity": {
+            "artist_kind": [
+              646,
+              644,
+              643,
+              648,
+              796,
+              647,
+              642,
+              640,
+              645
+            ],
+            "subgenre": [
+              371,
+              335,
+              334,
+              337,
+              332
+            ],
+            "country": [
+              560
+            ],
+            "mood": [
+              719,
+              595,
+              716,
+              601,
+              585,
+              597,
+              575,
+              571,
+              606,
+              596
+            ]
+          }
+        },
+        "is_soundcloud": false,
+        "slug": "0.sample-artist-b",
+        "picture": null,
+        "has_profile_picture": true,
+        "has_banner": false,
+        "press_kit": null,
+        "name": "Sample Artist B",
+        "link": "",
+        "biography_fr": "[redacted:6225e41a]",
+        "biography_en": "[redacted:668197c1]",
+        "news_fr": "[redacted:3b376ea8]",
+        "news_en": "[redacted:b7627f59]",
+        "country": "560",
+        "similar_artists": [
+          {
+            "id": "pI8nUJtdQhBpJtCVvT7jWQ",
+            "link": "https://open.spotify.com/artist/pI8nUJtdQhBpJtCVvT7jWQ",
+            "name": "Raphael Dubré",
+            "image": "https://i.scdn.co/image/ab6761610000e5ebe0b5e61edf47c8ee4eec5db8",
+            "genres": [],
+            "followers": 7217993,
+            "popularity": 74
+          },
+          {
+            "id": "ge20wqtF6wypzr4Revefs3",
+            "link": "https://open.spotify.com/artist/ge20wqtF6wypzr4Revefs3",
+            "name": "Nora Jensen",
+            "image": "https://i.scdn.co/image/ab6761610000e5ebc88037a0e9d837fc8c6040ce",
+            "genres": [],
+            "followers": 3476007,
+            "popularity": 74
+          },
+          {
+            "id": "3DGQmtBEwojzCp7x6YKVN7",
+            "link": "https://open.spotify.com/artist/3DGQmtBEwojzCp7x6YKVN7",
+            "name": "Jonas Ledger",
+            "image": "https://i.scdn.co/image/ab6761610000e5eb8019dc920327d5074ce84dae",
+            "genres": [
+              370
+            ],
+            "followers": 8494748,
+            "popularity": 76
+          }
+        ],
+        "bonus": null,
+        "first_submission_date": "2025-01-31T17:37:21.957828Z",
+        "latest_submission_date": "2026-06-22T18:49:25.530999Z",
+        "date_created": "2025-01-31T17:04:14.551080Z",
+        "groover_score": 88.472825715016,
+        "spotify_popularity": 19,
+        "spotify_followers": 1994,
+        "target_release_date": null,
+        "target_release": null,
+        "target_release_type": null,
+        "music_relationship": null,
+        "number_of_collaborators": null,
+        "releasing_music_since": null,
+        "archived": false,
+        "deleted": false,
+        "release_plan_eligible": true,
+        "disable_indexing": false,
+        "previous_slug": null,
+        "last_peek_notifications": "2026-06-19T17:49:04.656885Z",
+        "agency": 193499,
+        "copy_of": null,
+        "subgenres": [],
+        "genres": [],
+        "identity_tags": [
+          646,
+          644,
+          643,
+          648,
+          796,
+          647,
+          642,
+          640,
+          645,
+          560
+        ],
+        "news": "[redacted:b7627f59]",
+        "biography": "[redacted:668197c1]"
+      },
+      {
+        "id": 408028,
+        "track_set": [
+          303605,
+          744297,
+          3435222,
+          9193197,
+          9513249,
+          326961,
+          6657239,
+          693587,
+          576009,
+          128732
+        ],
+        "media_links": {
+          "pk": 815733,
+          "id": 815733,
+          "facebook": "https://example.com/facebook/3ac54cd5",
+          "soundcloud": "https://soundcloud.com/sample-artist-a",
+          "twitter": "",
+          "bandcamp": "",
+          "spotify": "https://open.spotify.com/artist/fwMxtu3wgFO9TLNHrKIQlc",
+          "instagram": "https://example.com/instagram/bdc42be3",
+          "deezer": "",
+          "youtube": "https://www.youtube.com/channel/UCOi-bZJoljbUeJ2YfvdV-gf",
+          "tiktok": "",
+          "audiomack": "",
+          "tidal": ""
+        },
+        "selected": null,
+        "tags": {
+          "identity": {
+            "artist_kind": [
+              646,
+              639,
+              643,
+              648,
+              647,
+              642,
+              640
+            ],
+            "subgenre": [
+              399,
+              395,
+              331,
+              368,
+              332,
+              370
+            ],
+            "country": [
+              560
+            ],
+            "mood": [
+              719,
+              717,
+              585,
+              597,
+              575,
+              606,
+              594,
+              718
+            ]
+          }
+        },
+        "is_soundcloud": false,
+        "slug": "0.sample-artist-a",
+        "picture": null,
+        "has_profile_picture": true,
+        "has_banner": true,
+        "press_kit": null,
+        "name": "Sample Artist A",
+        "link": "https://sample-artist-a.com/",
+        "biography_fr": "",
+        "biography_en": "[redacted:ef040410]",
+        "news_fr": "",
+        "news_en": "[redacted:eb29c168]",
+        "country": "",
+        "similar_artists": [],
+        "bonus": null,
+        "first_submission_date": "2023-02-20T22:16:37.547958Z",
+        "latest_submission_date": "2026-06-22T18:26:06.255345Z",
+        "date_created": "2023-02-17T19:53:11.087628Z",
+        "groover_score": 73.93766680046187,
+        "spotify_popularity": null,
+        "spotify_followers": null,
+        "target_release_date": null,
+        "target_release": null,
+        "target_release_type": null,
+        "music_relationship": null,
+        "number_of_collaborators": null,
+        "releasing_music_since": null,
+        "archived": false,
+        "deleted": false,
+        "release_plan_eligible": true,
+        "disable_indexing": false,
+        "previous_slug": null,
+        "last_peek_notifications": "2026-06-26T13:54:26.244420Z",
+        "agency": 193499,
+        "copy_of": null,
+        "subgenres": [],
+        "genres": [],
+        "identity_tags": [
+          646,
+          639,
+          643,
+          648,
+          647,
+          642,
+          640,
+          560,
+          719,
+          717
+        ],
+        "news": "[redacted:eb29c168]",
+        "biography": "[redacted:ef040410]"
+      }
+    ]
+  }
+}

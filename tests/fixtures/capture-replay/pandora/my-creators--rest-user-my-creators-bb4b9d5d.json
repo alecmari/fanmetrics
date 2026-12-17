@@ -1,0 +1,51 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/my-creators--rest-user-my-creators-bb4b9d5d",
+  "platform": "pandora",
+  "family": "my-creators",
+  "role": "my-creators",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 137,
+    "recordedAtMs": 1786936062327,
+    "recordedAt": "2026-08-17T03:07:42.327Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/user/my-creators",
+    "urlTemplate": "amp.pandora.com/rest/user/my-creators",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/home",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 951,
+    "serializedBytes": 322,
+    "recorderTruncated": false
+  },
+  "variant": "rest-user-my-creators",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "creators": [
+      {
+        "pandoraId": "AR:57398084",
+        "name": "Sample Artist B",
+        "imageUrl": "https://cont-1.p-cdn.us/images/8f/23/ea/77/ed84a23dd51e597ca2ce6e04/500W_500H.jpg",
+        "dominantColor": "e98b48",
+        "creatorType": "ARTIST",
+        "followed": false
+      }
+    ],
+    "sortInfo": [
+      {
+        "pandoraId": "AR:57398084",
+        "slotName": "0",
+        "sortReason": "NOT_FOLLOWED_BUT_VISITED"
+      }
+    ]
+  }
+}

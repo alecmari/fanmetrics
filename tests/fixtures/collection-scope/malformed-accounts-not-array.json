@@ -1,0 +1,5 @@
+{
+  "_comment": "supported is true but accounts is not an array — malformed shape, degrades to unavailable.",
+  "supported": true,
+  "accounts": "not-an-array"
+}

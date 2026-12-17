@@ -1,0 +1,177 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-v2-artist-videos--artist-5vwbadudh8ryktypdkpx06-videos-limit-30-product-canvas-5ac03eae",
+  "platform": "spotify",
+  "family": "aux-v2-artist-videos",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1426,
+    "recordedAtMs": 1786935051443,
+    "recordedAt": "2026-08-17T02:50:51.443Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/artist-videos-dashboard/v2/artist/dlcBTt8hKFL2r8D17YJlBf/videos?limit=30&product=CANVAS",
+    "urlTemplate": "generic.wg.spotify.com/artist-videos-dashboard/v2/artist/dlcBTt8hKFL2r8D17YJlBf/videos",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/video/canvas",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 962,
+    "serializedBytes": 3084,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-videos--limit=30&product=CANVAS",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "focus": "CANVAS",
+    "permissions": [
+      {
+        "product": "CLIPS",
+        "videoFormats": [
+          {
+            "videoFormat": "EXPRESSION",
+            "permissions": []
+          }
+        ]
+      },
+      {
+        "product": "CANVAS",
+        "videoFormats": [
+          {
+            "videoFormat": "CANVAS",
+            "permissions": [
+              "EDIT",
+              "VIEW"
+            ]
+          }
+        ]
+      },
+      {
+        "product": "MUSIC_VIDEOS",
+        "videoFormats": [
+          {
+            "videoFormat": "UNMAPPED_VIDEO",
+            "permissions": []
+          },
+          {
+            "videoFormat": "AGC_UPLOADED_VIDEO",
+            "permissions": []
+          },
+          {
+            "videoFormat": "MUSIC_VIDEO",
+            "permissions": []
+          }
+        ]
+      },
+      {
+        "product": "YOUR_ARTIST_MESSAGES",
+        "videoFormats": [
+          {
+            "videoFormat": "YOUR_ARTIST_MESSAGES",
+            "permissions": []
+          }
+        ]
+      }
+    ],
+    "cursor": "0",
+    "videos": [],
+    "entities": {
+      "spotify:album:BwB8FUzQ9UY02pKIvAtjbS": {
+        "album": {
+          "title": "September",
+          "coverCdnUrl": "https://i.scdn.co/image/ab67616d00001e0270e88de4e3870a4e5749cac1",
+          "releaseType": "SINGLE",
+          "releaseDate": "2026-05-08T00:00:00Z",
+          "uri": "spotify:album:BwB8FUzQ9UY02pKIvAtjbS"
+        }
+      },
+      "spotify:album:DwUfW97OMhGqUtUEhAXbhI": {
+        "album": {
+          "title": "The Daydreamer",
+          "coverCdnUrl": "https://i.scdn.co/image/ab67616d00001e02f9a55ec890a46fa5b5727778",
+          "releaseType": "EP",
+          "releaseDate": "2025-02-28T00:00:00Z",
+          "uri": "spotify:album:DwUfW97OMhGqUtUEhAXbhI"
+        }
+      },
+      "spotify:album:f76jVnuvw32BpfePDz29PU": {
+        "album": {
+          "title": "Middle of Nowhere",
+          "coverCdnUrl": "https://i.scdn.co/image/ab67616d00001e02777d79a538e85be2533b3019",
+          "releaseType": "SINGLE",
+          "releaseDate": "2026-01-16T00:00:00Z",
+          "uri": "spotify:album:f76jVnuvw32BpfePDz29PU"
+        }
+      },
+      "spotify:album:z3ybwcy5BfwWAuX8gq1TBQ": {
+        "album": {
+          "title": "Come Around Again",
+          "coverCdnUrl": "https://i.scdn.co/image/ab67616d00001e02ca4f5294685f53bc19b218f9",
+          "releaseType": "SINGLE",
+          "releaseDate": "2026-02-27T00:00:00Z",
+          "uri": "spotify:album:z3ybwcy5BfwWAuX8gq1TBQ"
+        }
+      },
+      "spotify:album:hxNbNidoVJP3Ub2XEQxz4z": {
+        "album": {
+          "title": "Paper Lanterns",
+          "coverCdnUrl": "https://i.scdn.co/image/ab67616d00001e02aec1827037ab8e2a9c604ca3",
+          "releaseType": "SINGLE",
+          "releaseDate": "2025-12-05T00:00:00Z",
+          "uri": "spotify:album:hxNbNidoVJP3Ub2XEQxz4z"
+        }
+      },
+      "spotify:album:bIES4vEYGEPWsEoQ5IoCNt": {
+        "album": {
+          "title": "Amber Signal",
+          "coverCdnUrl": "https://i.scdn.co/image/ab67616d00001e028362f49daeb3c358ad4027dc",
+          "releaseType": "SINGLE",
+          "releaseDate": "2025-09-19T00:00:00Z",
+          "uri": "spotify:album:bIES4vEYGEPWsEoQ5IoCNt"
+        }
+      },
+      "spotify:album:9Y63I6YH6bmXWWbiOrVUUs": {
+        "album": {
+          "title": "Pantomime",
+          "coverCdnUrl": "https://i.scdn.co/image/ab67616d00001e023ec2070ee021b066185c69f1",
+          "releaseType": "SINGLE",
+          "releaseDate": "2025-01-08T00:00:00Z",
+          "uri": "spotify:album:9Y63I6YH6bmXWWbiOrVUUs"
+        }
+      },
+      "spotify:album:WXLte628Wm5jRJJf4EtKxw": {
+        "album": {
+          "title": "Marlow",
+          "coverCdnUrl": "https://i.scdn.co/image/ab67616d00001e027c9927b089a527d83c3a9d79",
+          "releaseType": "SINGLE",
+          "releaseDate": "2024-12-04T00:00:00Z",
+          "uri": "spotify:album:WXLte628Wm5jRJJf4EtKxw"
+        }
+      }
+    },
+    "campaigns": {},
+    "artist": {
+      "name": "",
+      "portraitCdnUrl": ""
+    },
+    "entityFilters": [
+      "spotify:album:BwB8FUzQ9UY02pKIvAtjbS",
+      "spotify:album:z3ybwcy5BfwWAuX8gq1TBQ",
+      "spotify:album:f76jVnuvw32BpfePDz29PU",
+      "spotify:album:hxNbNidoVJP3Ub2XEQxz4z",
+      "spotify:album:bIES4vEYGEPWsEoQ5IoCNt",
+      "spotify:album:DwUfW97OMhGqUtUEhAXbhI",
+      "spotify:album:9Y63I6YH6bmXWWbiOrVUUs",
+      "spotify:album:WXLte628Wm5jRJJf4EtKxw"
+    ],
+    "selectedEntityFilter": "spotify:album:BwB8FUzQ9UY02pKIvAtjbS",
+    "drafts": []
+  }
+}

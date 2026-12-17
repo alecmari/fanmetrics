@@ -1,0 +1,127 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/song-playlists--recording-0zgkh0tjppa4tsicteqrkt-top-playlists-time-filter-28day-8f6f00c9",
+  "platform": "spotify",
+  "family": "song-playlists",
+  "role": "song-playlists",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 911,
+    "recordedAtMs": 1786934963222,
+    "recordedAt": "2026-08-17T02:49:23.222Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/song-stats-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/top-playlists?time-filter=28day",
+    "urlTemplate": "generic.wg.spotify.com/song-stats-view/v2/artist/dlcBTt8hKFL2r8D17YJlBf/recording/1DCoy2HxC0mH80xBcpkVI9/top-playlists",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/song/1DCoy2HxC0mH80xBcpkVI9/playlists",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 618,
+    "serializedBytes": 2074,
+    "recorderTruncated": false
+  },
+  "variant": "recording-1DCoy2HxC0mH80xBcpkVI9-top-playlists--time-filter=28day",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": [
+      {
+        "uri": "spotify:playlist:radio",
+        "author": "Spotify",
+        "streams": "162",
+        "title": "Radio",
+        "dateAdded": "",
+        "thumbnailUrl": "https://misc.scdn.co/s4x/radio.jpg",
+        "isAlgorithmic": true,
+        "isAlgotorial": false
+      },
+      {
+        "uri": "spotify:playlist:discover_weekly",
+        "author": "Spotify",
+        "streams": "91",
+        "title": "Discover Weekly",
+        "dateAdded": "",
+        "thumbnailUrl": "https://i.scdn.co/image/6682aad217c111561ec85ba217bbdc523db07d1e",
+        "isAlgorithmic": true,
+        "isAlgotorial": false
+      },
+      {
+        "uri": "spotify:playlist:zXq3nPGZJdUcRYRWZz6t5V",
+        "author": "",
+        "streams": "53",
+        "title": "Fresh & Hot",
+        "dateAdded": "2026-06-25",
+        "thumbnailUrl": "https://i.scdn.co/image/ab67706c0000da84b0739355108a9d8484e59162",
+        "isAlgorithmic": false,
+        "isAlgotorial": false
+      },
+      {
+        "uri": "spotify:playlist:mix",
+        "author": "Spotify",
+        "streams": "50",
+        "title": "Mixes",
+        "dateAdded": "",
+        "thumbnailUrl": "https://s4a.scdn.co/playlist_coverart/mixes_new.jpg",
+        "isAlgorithmic": true,
+        "isAlgotorial": false
+      },
+      {
+        "uri": "spotify:playlist:your_dj",
+        "author": "Spotify",
+        "streams": "31",
+        "title": "Your DJ",
+        "dateAdded": "",
+        "thumbnailUrl": "https://s4a.scdn.co/playlist_coverart/ai_dj_2.jpg",
+        "isAlgorithmic": true,
+        "isAlgotorial": false
+      },
+      {
+        "uri": "spotify:playlist:on_repeat",
+        "author": "Spotify",
+        "streams": "23",
+        "title": "On Repeat",
+        "dateAdded": "",
+        "thumbnailUrl": "https://daily-mix.scdn.co/covers/on_repeat/PZN_On_Repeat2_DEFAULT-en.jpg",
+        "isAlgorithmic": true,
+        "isAlgotorial": false
+      },
+      {
+        "uri": "spotify:playlist:smart_shuffle",
+        "author": "Spotify",
+        "streams": "16",
+        "title": "Smart Shuffle",
+        "dateAdded": "",
+        "thumbnailUrl": "https://s4a.scdn.co/playlist_coverart/smart_shuffle.jpg",
+        "isAlgorithmic": true,
+        "isAlgotorial": false
+      },
+      {
+        "uri": "spotify:playlist:daylist",
+        "author": "Spotify",
+        "streams": "10",
+        "title": "Daylist",
+        "dateAdded": "",
+        "thumbnailUrl": "https://daylist.spotifycdn.com/playlist-covers-mix/en/morning_default.jpg",
+        "isAlgorithmic": true,
+        "isAlgotorial": false
+      },
+      {
+        "uri": "spotify:playlist:blend",
+        "author": "Spotify",
+        "streams": "6",
+        "title": "Blend",
+        "dateAdded": "",
+        "thumbnailUrl": "https://blend-playlist-covers.spotifycdn.com/v2/blend_DEFAULT-azure-pink-en.jpg",
+        "isAlgorithmic": true,
+        "isAlgotorial": false
+      }
+    ],
+    "playlistOverall": "307"
+  }
+}

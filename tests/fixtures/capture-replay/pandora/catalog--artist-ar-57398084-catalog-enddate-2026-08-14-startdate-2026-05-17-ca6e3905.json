@@ -1,0 +1,1394 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/catalog--artist-ar-57398084-catalog-enddate-2026-08-14-startdate-2026-05-17-ca6e3905",
+  "platform": "pandora",
+  "family": "catalog",
+  "role": "catalog",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 233,
+    "recordedAtMs": 1786936091436,
+    "recordedAt": "2026-08-17T03:08:11.436Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/artist/AR:57398084/catalog?startDate=2026-05-17&endDate=2026-08-14",
+    "urlTemplate": "amp.pandora.com/rest/artist/AR:57398084/catalog",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/catalog",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2762,
+    "serializedBytes": 23301,
+    "recorderTruncated": false
+  },
+  "variant": "artist-AR:57398084-catalog--endDate=2026-08-14&startDate=2026-05-17",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.tracks": 12
+  },
+  "body": {
+    "tracks": [
+      {
+        "name": "Rooms I Outgrew",
+        "trackId": "TR:549440471",
+        "imageUrl": "images/9e/5d/e0/20/4978da6bf6ab97b65490b60a/_500W_500H.jpg",
+        "artistId": "AR:57398084",
+        "artistToken": null,
+        "albumId": "AL:13088558",
+        "duration": 196,
+        "releaseDate": "2025-02-28",
+        "contentState": "AVAILABLE",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 23,
+            "thisPeriod": 1,
+            "lastPeriod": 4,
+            "percentChange": -0.75
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 12,
+            "thisPeriod": 1,
+            "lastPeriod": 2,
+            "percentChange": -0.5
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 11,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "preReleaseStartDate": null,
+        "noPremiumAccess": false,
+        "featuredTrackCampaignId": null,
+        "promoteCtaType": null,
+        "trackIdentity": "971a5cbd7be1780d856e826d9778c714",
+        "charting": null,
+        "milestone": null,
+        "favorite": false,
+        "explicit": false,
+        "qscore": 0
+      },
+      {
+        "name": "Marlow",
+        "trackId": "TR:559304542",
+        "imageUrl": "images/45/8b/27/dd/8b8fbd33104352462297e6ed/_500W_500H.jpg",
+        "artistId": "AR:57398084",
+        "artistToken": null,
+        "albumId": "AL:36546317",
+        "duration": 129,
+        "releaseDate": "2024-12-04",
+        "contentState": "AVAILABLE",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 11,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 11,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "preReleaseStartDate": null,
+        "noPremiumAccess": false,
+        "featuredTrackCampaignId": null,
+        "promoteCtaType": null,
+        "trackIdentity": "a720a54b204a3d118cab8ba1070451ba",
+        "charting": null,
+        "milestone": null,
+        "favorite": false,
+        "explicit": false,
+        "qscore": 0
+      },
+      {
+        "name": "Watch the Clock",
+        "trackId": "TR:196772119",
+        "imageUrl": "images/9e/5d/e0/20/4978da6bf6ab97b65490b60a/_500W_500H.jpg",
+        "artistId": "AR:57398084",
+        "artistToken": null,
+        "albumId": "AL:13088558",
+        "duration": 212,
+        "releaseDate": "2025-02-28",
+        "contentState": "AVAILABLE",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 15,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 3,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 12,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "preReleaseStartDate": null,
+        "noPremiumAccess": false,
+        "featuredTrackCampaignId": null,
+        "promoteCtaType": null,
+        "trackIdentity": "732aed52d66c121571eca19751e4025b",
+        "charting": null,
+        "milestone": null,
+        "favorite": false,
+        "explicit": false,
+        "qscore": null
+      },
+      {
+        "name": "Paper Lanterns",
+        "trackId": "TR:134260073",
+        "imageUrl": "images/c1/e9/cb/ac/d01c6ef396d9c78109633529/_500W_500H.jpg",
+        "artistId": "AR:57398084",
+        "artistToken": null,
+        "albumId": "AL:24078551",
+        "duration": 170,
+        "releaseDate": "2025-12-05",
+        "contentState": "AVAILABLE",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 353,
+            "thisPeriod": 35,
+            "lastPeriod": 41,
+            "percentChange": -0.14634146
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": 8,
+            "thisPeriod": 3,
+            "lastPeriod": 2,
+            "percentChange": 0.5
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 131,
+            "thisPeriod": 3,
+            "lastPeriod": 8,
+            "percentChange": -0.625
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 222,
+            "thisPeriod": 32,
+            "lastPeriod": 33,
+            "percentChange": -0.030303031
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "preReleaseStartDate": null,
+        "noPremiumAccess": false,
+        "featuredTrackCampaignId": null,
+        "promoteCtaType": null,
+        "trackIdentity": "a9ae6bc1ff2f81fcc408de339a64f111",
+        "charting": null,
+        "milestone": null,
+        "favorite": false,
+        "explicit": false,
+        "qscore": 0
+      },
+      {
+        "name": "September (feat. Ava Lindqvist)",
+        "trackId": "TR:189703573",
+        "imageUrl": "images/8f/23/ea/77/ed84a23dd51e597ca2ce6e04/_500W_500H.jpg",
+        "artistId": "AR:57398084",
+        "artistToken": null,
+        "albumId": "AL:55292302",
+        "duration": 123,
+        "releaseDate": "2026-05-08",
+        "contentState": "AVAILABLE",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 25,
+            "thisPeriod": 20,
+            "lastPeriod": 5,
+            "percentChange": 3
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 6,
+            "thisPeriod": 6,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 19,
+            "thisPeriod": 14,
+            "lastPeriod": 5,
+            "percentChange": 1.8
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "preReleaseStartDate": null,
+        "noPremiumAccess": false,
+        "featuredTrackCampaignId": null,
+        "promoteCtaType": null,
+        "trackIdentity": "89281f813ce900e53812574e1dbbf24f",
+        "charting": null,
+        "milestone": null,
+        "favorite": false,
+        "explicit": false,
+        "qscore": null
+      },
+      {
+        "name": "Middle of Nowhere",
+        "trackId": "TR:219762542",
+        "imageUrl": "images/e9/2b/9e/24/3651c9316f059077044f565e/_500W_500H.jpg",
+        "artistId": "AR:57398084",
+        "artistToken": null,
+        "albumId": "AL:31839680",
+        "duration": 176,
+        "releaseDate": "2026-01-16",
+        "contentState": "AVAILABLE",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 230,
+            "thisPeriod": 6,
+            "lastPeriod": 34,
+            "percentChange": -0.8235294
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": 4,
+            "thisPeriod": 2,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 105,
+            "thisPeriod": 1,
+            "lastPeriod": 14,
+            "percentChange": -0.9285714
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 125,
+            "thisPeriod": 5,
+            "lastPeriod": 20,
+            "percentChange": -0.75
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "preReleaseStartDate": null,
+        "noPremiumAccess": false,
+        "featuredTrackCampaignId": null,
+        "promoteCtaType": null,
+        "trackIdentity": "d4e05cba2e915b9f481835c7e213885a",
+        "charting": null,
+        "milestone": null,
+        "favorite": false,
+        "explicit": false,
+        "qscore": null
+      },
+      {
+        "name": "Amber Signal",
+        "trackId": "TR:638833221",
+        "imageUrl": "images/77/f6/1c/65/f0c6f39d7a96a44463c23bb6/_500W_500H.jpg",
+        "artistId": "AR:57398084",
+        "artistToken": null,
+        "albumId": "AL:32839580",
+        "duration": 209,
+        "releaseDate": "2025-09-19",
+        "contentState": "AVAILABLE",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 41,
+            "thisPeriod": null,
+            "lastPeriod": 6,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 20,
+            "thisPeriod": null,
+            "lastPeriod": 3,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 21,
+            "thisPeriod": null,
+            "lastPeriod": 3,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "preReleaseStartDate": null,
+        "noPremiumAccess": false,
+        "featuredTrackCampaignId": null,
+        "promoteCtaType": null,
+        "trackIdentity": "712e75b95e879d5d603526c007574627",
+        "charting": null,
+        "milestone": null,
+        "favorite": false,
+        "explicit": false,
+        "qscore": 0
+      },
+      {
+        "name": "Come Around Again",
+        "trackId": "TR:496816247",
+        "imageUrl": "images/15/de/0b/ae/d74d73facd0a88465a44d6aa/_500W_500H.jpg",
+        "artistId": "AR:57398084",
+        "artistToken": null,
+        "albumId": "AL:41789811",
+        "duration": 101,
+        "releaseDate": "2026-02-27",
+        "contentState": "AVAILABLE",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 11,
+            "thisPeriod": 3,
+            "lastPeriod": 8,
+            "percentChange": -0.625
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 5,
+            "thisPeriod": 3,
+            "lastPeriod": 2,
+            "percentChange": 0.5
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 6,
+            "thisPeriod": null,
+            "lastPeriod": 6,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "preReleaseStartDate": null,
+        "noPremiumAccess": false,
+        "featuredTrackCampaignId": null,
+        "promoteCtaType": null,
+        "trackIdentity": "98d008850a5f35565bde6cd1230ed269",
+        "charting": null,
+        "milestone": null,
+        "favorite": false,
+        "explicit": false,
+        "qscore": null
+      },
+      {
+        "name": "Pantomime",
+        "trackId": "TR:600951391",
+        "imageUrl": "images/74/66/74/d3/f7943631ee44101a400de1b6/_500W_500H.jpg",
+        "artistId": "AR:57398084",
+        "artistToken": null,
+        "albumId": "AL:18848725",
+        "duration": 202,
+        "releaseDate": "2025-01-08",
+        "contentState": "AVAILABLE",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 1,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 1,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "preReleaseStartDate": null,
+        "noPremiumAccess": false,
+        "featuredTrackCampaignId": null,
+        "promoteCtaType": null,
+        "trackIdentity": "9efbc1fe2a4a635a79b11a9159bdf456",
+        "charting": null,
+        "milestone": null,
+        "favorite": false,
+        "explicit": false,
+        "qscore": 0
+      },
+      {
+        "name": "Pantomime",
+        "trackId": "TR:773722346",
+        "imageUrl": "images/9e/5d/e0/20/4978da6bf6ab97b65490b60a/_500W_500H.jpg",
+        "artistId": "AR:57398084",
+        "artistToken": null,
+        "albumId": "AL:13088558",
+        "duration": 202,
+        "releaseDate": "2025-02-28",
+        "contentState": "AVAILABLE",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 13,
+            "thisPeriod": null,
+            "lastPeriod": 1,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 5,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 8,
+            "thisPeriod": null,
+            "lastPeriod": 1,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "preReleaseStartDate": null,
+        "noPremiumAccess": false,
+        "featuredTrackCampaignId": null,
+        "promoteCtaType": null,
+        "trackIdentity": "9efbc1fe2a4a635a79b11a9159bdf456",
+        "charting": null,
+        "milestone": null,
+        "favorite": false,
+        "explicit": false,
+        "qscore": 0
+      }
+    ],
+    "albums": [
+      {
+        "name": "Come Around Again",
+        "albumId": "AL:41789811",
+        "imageUrl": "images/15/de/0b/ae/d74d73facd0a88465a44d6aa/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 11,
+            "thisPeriod": 3,
+            "lastPeriod": 8,
+            "percentChange": -0.625
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 5,
+            "thisPeriod": 3,
+            "lastPeriod": 2,
+            "percentChange": 0.5
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 6,
+            "thisPeriod": null,
+            "lastPeriod": 6,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "releaseDate": "Fri Feb 27 00:00:00 PST 2026",
+        "recommendations": 0
+      },
+      {
+        "name": "Amber Signal",
+        "albumId": "AL:32839580",
+        "imageUrl": "images/77/f6/1c/65/f0c6f39d7a96a44463c23bb6/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 41,
+            "thisPeriod": null,
+            "lastPeriod": 6,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 20,
+            "thisPeriod": null,
+            "lastPeriod": 3,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 21,
+            "thisPeriod": null,
+            "lastPeriod": 3,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "releaseDate": "Fri Sep 19 00:00:00 PDT 2025",
+        "recommendations": 0
+      },
+      {
+        "name": "Marlow",
+        "albumId": "AL:36546317",
+        "imageUrl": "images/45/8b/27/dd/8b8fbd33104352462297e6ed/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 11,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 11,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "releaseDate": "Wed Dec 04 00:00:00 PST 2024",
+        "recommendations": 0
+      },
+      {
+        "name": "September",
+        "albumId": "AL:55292302",
+        "imageUrl": "images/8f/23/ea/77/ed84a23dd51e597ca2ce6e04/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 25,
+            "thisPeriod": 20,
+            "lastPeriod": 5,
+            "percentChange": 3
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 6,
+            "thisPeriod": 6,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 19,
+            "thisPeriod": 14,
+            "lastPeriod": 5,
+            "percentChange": 1.8
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "releaseDate": "Fri May 08 00:00:00 PDT 2026",
+        "recommendations": 0
+      },
+      {
+        "name": "The Daydreamer",
+        "albumId": "AL:13088558",
+        "imageUrl": "images/9e/5d/e0/20/4978da6bf6ab97b65490b60a/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 94,
+            "thisPeriod": 1,
+            "lastPeriod": 15,
+            "percentChange": -0.93333334
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 57,
+            "thisPeriod": null,
+            "lastPeriod": 9,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 37,
+            "thisPeriod": 1,
+            "lastPeriod": 6,
+            "percentChange": -0.8333333
+          }
+        ],
+        "releaseDate": "Fri Feb 28 00:00:00 PST 2025",
+        "recommendations": 0
+      },
+      {
+        "name": "Paper Lanterns",
+        "albumId": "AL:24078551",
+        "imageUrl": "images/c1/e9/cb/ac/d01c6ef396d9c78109633529/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 353,
+            "thisPeriod": 35,
+            "lastPeriod": 41,
+            "percentChange": -0.14634146
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": 8,
+            "thisPeriod": 3,
+            "lastPeriod": 2,
+            "percentChange": 0.5
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 131,
+            "thisPeriod": 3,
+            "lastPeriod": 8,
+            "percentChange": -0.625
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 222,
+            "thisPeriod": 32,
+            "lastPeriod": 33,
+            "percentChange": -0.030303031
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "releaseDate": "Fri Dec 05 00:00:00 PST 2025",
+        "recommendations": 0
+      },
+      {
+        "name": "Middle of Nowhere",
+        "albumId": "AL:31839680",
+        "imageUrl": "images/e9/2b/9e/24/3651c9316f059077044f565e/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 230,
+            "thisPeriod": 6,
+            "lastPeriod": 34,
+            "percentChange": -0.8235294
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": 4,
+            "thisPeriod": 2,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 105,
+            "thisPeriod": 1,
+            "lastPeriod": 14,
+            "percentChange": -0.9285714
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 125,
+            "thisPeriod": 5,
+            "lastPeriod": 20,
+            "percentChange": -0.75
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "releaseDate": "Fri Jan 16 00:00:00 PST 2026",
+        "recommendations": 0
+      },
+      {
+        "name": "Pantomime",
+        "albumId": "AL:18848725",
+        "imageUrl": "images/74/66/74/d3/f7943631ee44101a400de1b6/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 1,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 1,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ],
+        "releaseDate": "Wed Jan 08 00:00:00 PST 2025",
+        "recommendations": 0
+      }
+    ],
+    "trackGroups": [
+      {
+        "name": "Pantomime",
+        "trackIdentity": "9efbc1fe2a4a635a79b11a9159bdf456",
+        "imageUrl": "images/9e/5d/e0/20/4978da6bf6ab97b65490b60a/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 14,
+            "thisPeriod": null,
+            "lastPeriod": 1,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 5,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 9,
+            "thisPeriod": null,
+            "lastPeriod": 1,
+            "percentChange": null
+          }
+        ]
+      },
+      {
+        "name": "Amber Signal",
+        "trackIdentity": "712e75b95e879d5d603526c007574627",
+        "imageUrl": "images/77/f6/1c/65/f0c6f39d7a96a44463c23bb6/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 41,
+            "thisPeriod": null,
+            "lastPeriod": 6,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 20,
+            "thisPeriod": null,
+            "lastPeriod": 3,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 21,
+            "thisPeriod": null,
+            "lastPeriod": 3,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ]
+      },
+      {
+        "name": "Rooms I Outgrew",
+        "trackIdentity": "971a5cbd7be1780d856e826d9778c714",
+        "imageUrl": "images/9e/5d/e0/20/4978da6bf6ab97b65490b60a/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 23,
+            "thisPeriod": 1,
+            "lastPeriod": 4,
+            "percentChange": -0.75
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 12,
+            "thisPeriod": 1,
+            "lastPeriod": 2,
+            "percentChange": -0.5
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 11,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ]
+      },
+      {
+        "name": "September (feat. Ava Lindqvist)",
+        "trackIdentity": "89281f813ce900e53812574e1dbbf24f",
+        "imageUrl": "images/8f/23/ea/77/ed84a23dd51e597ca2ce6e04/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 25,
+            "thisPeriod": 20,
+            "lastPeriod": 5,
+            "percentChange": 3
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 6,
+            "thisPeriod": 6,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 19,
+            "thisPeriod": 14,
+            "lastPeriod": 5,
+            "percentChange": 1.8
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ]
+      },
+      {
+        "name": "Marlow",
+        "trackIdentity": "a720a54b204a3d118cab8ba1070451ba",
+        "imageUrl": "images/9e/5d/e0/20/4978da6bf6ab97b65490b60a/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 37,
+            "thisPeriod": null,
+            "lastPeriod": 8,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 14,
+            "thisPeriod": null,
+            "lastPeriod": 4,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 23,
+            "thisPeriod": null,
+            "lastPeriod": 4,
+            "percentChange": null
+          }
+        ]
+      },
+      {
+        "name": "Paper Lanterns",
+        "trackIdentity": "a9ae6bc1ff2f81fcc408de339a64f111",
+        "imageUrl": "images/c1/e9/cb/ac/d01c6ef396d9c78109633529/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 353,
+            "thisPeriod": 35,
+            "lastPeriod": 41,
+            "percentChange": -0.14634146
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": 8,
+            "thisPeriod": 3,
+            "lastPeriod": 2,
+            "percentChange": 0.5
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 131,
+            "thisPeriod": 3,
+            "lastPeriod": 8,
+            "percentChange": -0.625
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 222,
+            "thisPeriod": 32,
+            "lastPeriod": 33,
+            "percentChange": -0.030303031
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ]
+      },
+      {
+        "name": "The Daydreamer",
+        "trackIdentity": "53bcf67b1ba789f82303517162ef2477",
+        "imageUrl": "images/9e/5d/e0/20/4978da6bf6ab97b65490b60a/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 17,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 3,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 14,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ]
+      },
+      {
+        "name": "Watch the Clock",
+        "trackIdentity": "732aed52d66c121571eca19751e4025b",
+        "imageUrl": "images/9e/5d/e0/20/4978da6bf6ab97b65490b60a/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 15,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 3,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 12,
+            "thisPeriod": null,
+            "lastPeriod": 2,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ]
+      },
+      {
+        "name": "Come Around Again",
+        "trackIdentity": "98d008850a5f35565bde6cd1230ed269",
+        "imageUrl": "images/15/de/0b/ae/d74d73facd0a88465a44d6aa/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 11,
+            "thisPeriod": 3,
+            "lastPeriod": 8,
+            "percentChange": -0.625
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 5,
+            "thisPeriod": 3,
+            "lastPeriod": 2,
+            "percentChange": 0.5
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 6,
+            "thisPeriod": null,
+            "lastPeriod": 6,
+            "percentChange": null
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ]
+      },
+      {
+        "name": "Middle of Nowhere",
+        "trackIdentity": "d4e05cba2e915b9f481835c7e213885a",
+        "imageUrl": "images/e9/2b/9e/24/3651c9316f059077044f565e/_500W_500H.jpg",
+        "metrics": [
+          {
+            "type": "STREAMS",
+            "lifetime": 230,
+            "thisPeriod": 6,
+            "lastPeriod": 34,
+            "percentChange": -0.8235294
+          },
+          {
+            "type": "STATIONADDS",
+            "lifetime": 4,
+            "thisPeriod": 2,
+            "lastPeriod": null,
+            "percentChange": null
+          },
+          {
+            "type": "RADIO_STREAMS",
+            "lifetime": 105,
+            "thisPeriod": 1,
+            "lastPeriod": 14,
+            "percentChange": -0.9285714
+          },
+          {
+            "type": "INTERACTIVE_STREAMS",
+            "lifetime": 125,
+            "thisPeriod": 5,
+            "lastPeriod": 20,
+            "percentChange": -0.75
+          },
+          {
+            "type": "THUMBS",
+            "lifetime": null,
+            "thisPeriod": null,
+            "lastPeriod": null,
+            "percentChange": null
+          }
+        ]
+      }
+    ]
+  }
+}

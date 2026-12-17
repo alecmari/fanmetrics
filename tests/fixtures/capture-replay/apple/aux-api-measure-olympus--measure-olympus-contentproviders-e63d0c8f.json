@@ -1,0 +1,36 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/aux-api-measure-olympus--measure-olympus-contentproviders-e63d0c8f",
+  "platform": "apple",
+  "family": "aux-api-measure-olympus",
+  "role": null,
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 123,
+    "recordedAtMs": 1786936368687,
+    "recordedAt": "2026-08-17T03:12:48.687Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/olympus/contentProviders",
+    "urlTemplate": "artists.apple.com/api/measure/olympus/contentProviders",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1213,
+    "serializedBytes": 25,
+    "recorderTruncated": false
+  },
+  "variant": "measure-olympus-contentProviders",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": [],
+    "messages": []
+  }
+}

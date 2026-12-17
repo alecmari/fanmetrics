@@ -1,0 +1,673 @@
+/*
+ * 22-music-catalog.css — the Music CATALOG REPORT and the release rail's
+ * surface tokens (DESIGN-1.6 §5.4 "Catalog report", "Rail"; §2.2 cards; §4.8
+ * type; §6 width policy; §7 accessibility). Rewritten 2026-09-25 optimize-16
+ * w2a1 (unit u24-catalog): the pre-1.6 hero, KPI cards, source-mix bar and
+ * cadence panel are gone with their markup (screens/music/catalog/view.js).
+ *
+ * RULES THIS FILE KEEPS
+ *   · content is opaque on the window: cards are --sf-raised with a hairline,
+ *     never glass (§2.1, tests/no-content-glass.test.js);
+ *   · every layout rule is a container query on the detail PANE
+ *     (`mus-detail`, 20-music.css), never the viewport (§6); width adds
+ *     columns and intervals, never bigger boxes;
+ *   · TV floor: body ≥ 13px, table numbers ≥ 14px, captions ≥ 12px;
+ *   · platform hue only on data marks (the Spotify bars and the heat tints);
+ *   · no uppercase, no letter-spaced labels, zero Fraunces (§4.8).
+ */
+
+/* The Music chassis is not capped at the app's reading width (B203). */
+.page.mus-chassis { max-width: none; }
+
+/* ---- B234 / B212: --mus-trend and the .mus-page platform series colours
+   live in 01-tokens.css (moved by the raw-value gate, same selectors). ---- */
+
+/* ---- B205: covers in flight are not covers that were never stored ------- */
+.mrl-art--loading,
+.mc-cover--loading {
+  background: var(--sf-sunken);
+  border: 1px solid var(--rule-faint);
+}
+.mrl-art--failed { color: var(--text-3); }
+.mrl-art--loading { display: block; }
+
+/* ---- Rail Q: the rail fills its docked column like a macOS source list --- */
+.mus-chassis[data-panes="1"] .mus-rail > .mrl {
+  flex: 1 1 auto;
+  max-height: 100%;
+}
+.mus-chassis[data-panes="1"] .mrl-rows { flex: 1 1 auto; }
+
+/* ══════════════════════════ THE CATALOG REPORT ══════════════════════════ */
+
+.catr {
+  /* Heat-table tints: the Spotify hue mixed into the card so the hue survives
+     in every theme (§5.4 "two steps of --pf-spotify (30%/60%)"). */
+  --catr-heat-1: color-mix(in oklab, var(--pf-spotify) 30%, var(--sf-raised));
+  --catr-heat-2: color-mix(in oklab, var(--pf-spotify) 60%, var(--sf-raised));
+  /* The first step also carries a 1.5px inset ring in the full hue: the 30%
+     fill alone measured ~1.4–1.7:1 against the card in Dusk and Midnight, so
+     the ring is the ≥ 3:1 mark (§7) and the fill is the second channel. */
+  --catr-heat-ring: var(--pf-spotify);
+  --catr-heat-usual: color-mix(in oklch, var(--text) 5%, var(--sf-raised));
+  --catr-cell-w: 76px; /* the cell MINIMUM: "1,827" at 14px tabular + padding */
+  max-inline-size: 2400px;
+  /* Past the cap the report is centred in the pane (a 3440 window). */
+  margin-inline: auto;
+  padding-bottom: var(--space-8, 48px);
+}
+
+/* ---- head ---------------------------------------------------------------- */
+.catr-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+.catr-sub {
+  margin: 6px 0 0;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  color: var(--text-2);
+  max-width: 80ch;
+  text-wrap: balance;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px;
+}
+.catr-refreshing { margin-left: var(--space-2); color: var(--text-3); }
+.catr-railbtn .ic, .catr-railbtn svg { vertical-align: -2px; }
+.catr-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---- the grid (container queries on the pane) ---------------------------- */
+.catr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "streams" "next" "heat" "attn";
+  gap: var(--space-4);
+  align-items: start;
+}
+.catr-streams { grid-area: streams; }
+.catr-next { grid-area: next; }
+.catr-heat { grid-area: heat; }
+.catr-attn { grid-area: attn; }
+
+/* The quiet report (no Spotify figures yet) has no heat card: no empty rows. */
+.catr-grid--quiet { grid-template-areas: "streams" "attn"; }
+.catr-grid--quiet.catr-grid--next { grid-template-areas: "streams" "next" "attn"; }
+@container mus-detail (min-width: 1500px) {
+  /* Streams | Up next, then Heat | Attention. Attention starts directly under
+     Up next (no hole beside a long Streams card); Heat starts under Streams. */
+  .catr-grid--next {
+    grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr);
+    grid-template-areas: "streams next" "streams attn" "heat attn";
+    grid-template-rows: auto auto 1fr;
+  }
+  /* No upcoming release: Attention takes the Up next column and runs down
+     beside both (it is sized to its content), so the heat table stays in the
+     wide column instead of stretching a card around an 8-column table. */
+  .catr-grid:not(.catr-grid--next) {
+    grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr);
+    grid-template-areas: "streams attn" "heat attn";
+  }
+}
+@container mus-detail (min-width: 2200px) {
+  /* The heat table spans the full width with 12 intervals (§5.4, §6). */
+  /* w2a1i: Up next now carries the release window block, so the three cards
+     are of similar height side by side (stacking Up next over Attention left
+     a tall hole under Streams). */
+  .catr-grid--next {
+    grid-template-columns: minmax(0, 1.3fr) minmax(360px, 0.8fr) minmax(400px, 1fr);
+    grid-template-areas: "streams next attn" "heat heat heat";
+    grid-template-rows: auto auto;
+  }
+  .catr-grid:not(.catr-grid--next) {
+    grid-template-areas: "streams attn" "heat heat";
+  }
+}
+
+/* After the 2200 block so it wins at every width ≥ 1500. */
+@container mus-detail (min-width: 1500px) {
+  .catr-grid.catr-grid--quiet { grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr); grid-template-areas: "streams attn"; grid-template-rows: auto; }
+  .catr-grid.catr-grid--quiet.catr-grid--next { grid-template-areas: "streams next" "streams attn"; grid-template-rows: auto 1fr; }
+}
+
+/* ---- cards (§2.2: opaque, hairline, elev-1, region radius) ---------------- */
+.catr-card { min-width: 0; } /* 1.9 Plan D Task 7b: the surface and spacing are kit.card's */
+.catr-card > .pp-head--h2 {
+  margin: 0 0 14px;
+  padding-top: 0;
+  border-top: 0;
+}
+.catr-card > .pp-head--h2 .pp-head__t { font-size: 17px; }
+.catr-headnote { font-size: var(--fs-body); color: var(--text-2); }
+.catr-h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text);
+}
+.catr-h3:first-of-type { margin-top: 0; }
+.catr-note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  color: var(--text-2);
+  max-width: 80ch;
+}
+.catr-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.catr-link:hover { text-decoration-color: currentColor; }
+.catr-link:focus-visible { outline: var(--focus-w, 2px) solid var(--accent-ring); outline-offset: 2px; border-radius: var(--r-cell); }
+.catr-why { color: var(--text-3); }
+
+/* ---- Streams gained: the kit table catr-streams (1.9 Plan D Task 7b) ---- */
+.catr-sx-rel { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.catr-sx-cover { flex: none; display: inline-flex; }
+.catr-sx-open {
+  min-width: 0; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 2px;
+  cursor: pointer; overflow-wrap: anywhere;
+  transition: text-decoration-color var(--dur-fast) var(--ease-standard);
+}
+.catr-sx-open:hover { text-decoration-color: currentColor; }
+.catr-sx-open:focus-visible { outline: var(--focus-w, 2px) solid var(--accent-ring); outline-offset: 2px; border-radius: var(--r-cell); }
+.catr-sx-title { font-weight: 600; }
+.catr-sx-why { display: block; font-size: var(--fs-meta); color: var(--text-3); }
+.catr-streams .kit-table .sv-bar { min-width: 120px; }
+.catr-vs {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  background: color-mix(in oklch, var(--text) 7%, transparent);
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+}
+.catr-vs--none { background: transparent; padding-inline: 0; color: var(--text-3); }
+.catr-st-quiet {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.catr-st-quiet-k { color: var(--text-3); }
+.catr-st-quiet .pp-sep { margin: 0 6px; color: var(--text-3); }
+.catr-total {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule-faint);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--text);
+}
+.catr-total .pp-num { font-weight: 600; }
+.catr-was { color: var(--text-2); }
+.catr-total-k { color: var(--text-3); }
+.catr-os { margin-top: var(--space-2); font-size: var(--fs-body); }
+.catr-os > summary {
+  display: inline-block;
+  cursor: pointer;
+  color: var(--text-2);
+  list-style: none;
+}
+.catr-os > summary::-webkit-details-marker { display: none; }
+.catr-os > summary::after { content: " ›"; }
+.catr-os[open] > summary::after { content: " ⌄"; }
+.catr-os > summary:focus-visible { outline: var(--focus-w, 2px) solid var(--accent-ring); outline-offset: 2px; border-radius: var(--r-cell); }
+.catr-os-list {
+  display: grid;
+  grid-template-columns: max-content max-content 1fr;
+  gap: 4px var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.catr-os-list > li { display: contents; }
+.catr-os-n { color: var(--text); }
+.catr-os-v { text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; }
+.catr-os-k { color: var(--text-3); }
+
+/* ---- Up next ------------------------------------------------------------- */
+.catr-next-body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+.catr-count { display: flex; flex-direction: column; min-width: 96px; }
+.catr-count-n {
+  font-family: var(--font-num);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--text);
+}
+.catr-count-k { margin-top: 6px; font-size: var(--fs-body); color: var(--text-2); }
+.catr-check {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+.catr-ck { display: flex; align-items: center; gap: 10px; }
+.catr-ck-m { display: inline-flex; width: 16px; height: 16px; flex: none; color: var(--text-3); }
+.catr-ck.is-done .catr-ck-m { color: var(--text-2); }
+.catr-ck-m svg { width: 16px; height: 16px; }
+/* The release window block (unit 1.5 component) under the checklist. */
+.catr-rw { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule-faint); }
+.catr-pin[aria-pressed="true"] { color: var(--text); }
+.catr-pitch { margin-top: var(--space-4); }
+.catr-next-foot { margin-top: var(--space-4); }
+
+/* ---- Last 8 captures: the heat table (components/heat-table.js) ---------- */
+.heat__scroll {
+  overflow-x: auto;
+  margin: 0 -4px;
+  padding: 0 4px 4px;
+}
+.heat__scroll:focus-visible { outline: var(--focus-w, 2px) solid var(--accent-ring); outline-offset: 2px; border-radius: var(--r-sm); }
+.heat__t {
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+  /* The table fills its card (no empty band beside it); the interval columns
+     share what the title and usual columns leave, never below the cell
+     minimum — narrower than that, the region scrolls inside the card. */
+  width: 100%;
+  min-width: calc(168px + var(--heat-shown, 8) * (var(--catr-cell-w) + 3px) + 88px);
+}
+/* Fixed layout reads its widths from the FIRST row (the group-head row), so
+   the title and usual widths sit on its two corner cells, not on <col>s
+   (a display:none <col> still shifted the column mapping in Chrome). */
+/* A plain percentage: Chrome treats a clamp()/calc() mixing % and px on a
+   table cell as auto. The table's min-width keeps the title ≥ ~168px; the
+   ≥ 2200 rule below caps it. */
+.heat__grp-row > .heat__corner:first-child { width: 24%; }
+.heat__grp-row > .heat__corner:last-child { width: 88px; }
+.heat { --heat-shown: var(--heat-n8, 8); }
+/* Width adds content: the four oldest intervals appear only at ≥ 2200 (§6). */
+.heat [data-old],
+.heat-n12 { display: none; }
+@container mus-detail (min-width: 2200px) {
+  .catr-heat .heat-n12 { display: inline; }
+  .catr-heat .heat { --heat-shown: var(--heat-n12, 12); }
+  .catr-heat .heat__grp-row > .heat__corner:first-child { width: 320px; }
+  .catr-heat .heat-n8 { display: none; }
+  .heat col[data-old] { display: table-column; }
+  .heat th[data-old],
+  .heat td[data-old] { display: table-cell; }
+}
+.heat__grp {
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+  text-align: center;
+}
+.heat__corner { border: 0; }
+.heat__subj-h,
+.heat__usual-h {
+  padding: 6px 4px;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-2);
+  text-align: left;
+  vertical-align: bottom;
+}
+.heat__usual-h { text-align: right; }
+.heat__c {
+  padding: 6px 2px;
+  text-align: center;
+  vertical-align: bottom;
+  font-weight: inherit;
+}
+.heat__c-d { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.heat__c-s { display: block; font-size: var(--fs-meta); color: var(--text-3); white-space: nowrap; }
+/* "13 days · gap": the kind takes its own line so narrow cells never collide. */
+.heat__c-k { display: block; }
+.heat__c-dot { display: none; }
+.heat__subj {
+  padding: 0 var(--space-2) 0 0;
+  text-align: left;
+  font-weight: inherit;
+}
+.heat__open {
+  display: block;
+  width: 100%;
+  padding: 4px;
+  margin-left: -4px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.heat__open:hover { background: color-mix(in oklch, var(--text) 5%, transparent); }
+.heat__open:focus-visible { outline: var(--focus-w, 2px) solid var(--accent-ring); outline-offset: 0; }
+.heat__cell {
+  position: relative;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: var(--r-cell);
+  background: var(--catr-heat-usual);
+  color: var(--text);
+  text-align: center;
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.heat__ar {
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  vertical-align: 1px;
+  opacity: 0.85;
+}
+.heat__cell--above1 { background: var(--catr-heat-1); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--catr-heat-ring); }
+.heat__cell--above2 { background: var(--catr-heat-2); font-weight: 650; }
+.heat__cell--below {
+  background: var(--sf-sunken);
+  color: var(--text-3);
+  box-shadow: inset 0 0 0 1px var(--rule-faint);
+}
+.heat__cell--revised { background: var(--sf-sunken); color: var(--text-2); }
+.heat__cell--hatched {
+  background-color: var(--gap-fill);
+  background-image: repeating-linear-gradient(135deg, var(--gap-hatch) 0 1.5px, transparent 1.5px 6px);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--text-3) 45%, transparent);
+  color: var(--text-2);
+}
+.heat__cell--absent { background: transparent; color: var(--text-3); box-shadow: inset 0 0 0 1px var(--rule-faint); }
+.heat__usual {
+  padding: 0 4px;
+  text-align: right;
+  font-size: 14px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.heat__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+}
+.heat__key-lead { color: var(--text-2); }
+.heat__key { display: inline-flex; align-items: center; gap: 6px; }
+.heat__sw {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 14px;
+  border-radius: var(--r-cell);
+  background: var(--catr-heat-usual);
+  color: var(--text);
+}
+/* w2a1i: the "about usual" swatch is the card's own tone mixed 5% toward
+   the text, so it needs its hairline to read at all in Dusk and Midnight. */
+.heat__sw.heat__cell--usual { box-shadow: inset 0 0 0 1px var(--rule); }
+.heat__sw.heat__cell--above1 { background: var(--catr-heat-1); box-shadow: inset 0 0 0 1.5px var(--catr-heat-ring); }
+.heat__sw.heat__cell--above2 { background: var(--catr-heat-2); }
+.heat__sw.heat__cell--below { background: var(--sf-sunken); color: var(--text-3); box-shadow: inset 0 0 0 1px var(--rule-faint); }
+.heat__sw.heat__cell--hatched {
+  background-color: var(--gap-fill);
+  background-image: repeating-linear-gradient(135deg, var(--gap-hatch) 0 1.5px, transparent 1.5px 5px);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--text-3) 45%, transparent);
+}
+.heat__sw .heat__ar { margin: 0; }
+.heat__foot {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--text-3);
+  max-width: 110ch;
+}
+
+/* ---- Needs attention ----------------------------------------------------- */
+.catr-at { margin: 0; padding: 0; list-style: none; }
+.catr-at-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: 10px 0;
+  border-top: 1px solid var(--rule-faint);
+}
+.catr-at-row:first-child { border-top: 0; padding-top: 2px; }
+.catr-at-g { display: inline-flex; width: 16px; height: 16px; margin-top: 2px; color: var(--text-2); }
+.catr-at-g svg { width: 16px; height: 16px; }
+.catr-at-g--capture { color: var(--warn); }
+.catr-at-g--up,
+.catr-at-g--down { color: var(--text-2); }
+.catr-at-h { margin: 0; font-size: var(--fs-body); font-weight: 600; line-height: 1.4; color: var(--text); max-width: 80ch; }
+.catr-at-tail { font-weight: 400; }
+.catr-at-d { margin: 2px 0 0; font-size: var(--fs-body); line-height: 1.45; color: var(--text-2); max-width: 80ch; }
+.catr-at-a { align-self: center; }
+
+/* ---- Table mode ---------------------------------------------------------- */
+.catr-tbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.catr-tbar-n { font-size: var(--fs-body); color: var(--text-2); }
+.catr-tbar-r { display: flex; align-items: center; gap: var(--space-2); }
+
+/* ---- Table mode: cover Grid (2026-09-27 optimize-16) ---------------------- */
+.catgr {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: var(--space-3);
+}
+.catgr-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+/* 1.9 Plan D Releases Task 5: the card is a list row; its title link
+   stretches over it (::after), so the whole card stays the click target.
+   Number hosts and the versions button sit above that layer (catgr-raise).
+   Hover is a surface tone step only: nothing moves under the pointer. */
+.catgr-card:hover { background: var(--sf-sunken); }
+.catgr-card:focus-within:has(.catgr-open:focus-visible) { outline: var(--focus-w, 2px) solid var(--accent-ring); outline-offset: 2px; }
+.catgr-open { color: inherit; text-decoration: none; outline: none; }
+.catgr-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.catgr-raise { position: relative; z-index: 1; }
+.catgr-cover-k { display: block; }
+.catgr-cover-k .kit-cover { inline-size: 100%; block-size: auto; aspect-ratio: 1 / 1; }
+.catgr-clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.catgr-ring { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--text-3); }
+/* A complete count is a filled disc (a full stroke alone reads as empty). */
+.catgr-ring--full .kit-ring__track { fill: var(--good); stroke: var(--good); }
+.catgr-ringn { font-family: var(--font-num); font-size: var(--fs-meta); font-variant-numeric: tabular-nums lining-nums; color: var(--text-3); }
+.catgr-card .gx-gain--none .kit-gap { color: var(--text-3); }
+.catgr-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-card, var(--r-md));
+  object-fit: cover;
+  background: var(--sf-sunken);
+  border: 1px solid var(--rule-faint);
+}
+.catgr-cover--mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--text-3);
+  background: color-mix(in oklab, var(--accent) 12%, var(--sf-sunken));
+}
+.catgr-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.catgr-status { font-size: var(--fs-meta); color: var(--text-2); }
+.catgr-status--none { color: var(--text-3); }
+
+/* ---- remix and live versions (1.9 Plan D Releases Task 6) -----------------
+   Display only. The original's disclosure is a quiet kit button above the
+   card's link layer; an opened version is an ordinary card after it, with a
+   kicker token and one quiet "version of" line. Opening moves in at the move
+   speed; Reduce Motion: none. */
+/* Live-look fix: the disclosure sits under the title, wraps inside its card
+   (never wider than it) and keeps its focus ring inside the card. */
+.catgr-vers {
+  align-self: stretch;
+  max-inline-size: 100%;
+  block-size: auto;
+  min-block-size: var(--ctl-h-sm);
+  white-space: normal;
+  text-align: start;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+}
+.catgr-vers:focus-visible { outline-offset: -2px; }
+.catgr-ver { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.catgr-verof { font-size: var(--fs-meta); color: var(--text-3); min-width: 0; overflow-wrap: anywhere; }
+.mus-cvers { display: flex; padding: var(--space-1) var(--space-3); }
+.mus-cverof { flex-basis: 100%; min-width: 0; font-size: var(--fs-meta); color: var(--text-3); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .catgr-ver { animation: catgr-ver-in var(--dur) var(--ease-standard) both; }
+}
+@keyframes catgr-ver-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- List: the sortable kit table (1.9 Plan D Task 7) -------------------- */
+.mus-lt-rel { display: flex; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.mus-lt-cover { flex: none; display: inline-flex; }
+.mus-lt-main { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-width: 0; }
+.mus-lt-open {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 2px;
+  cursor: pointer; overflow-wrap: anywhere;
+  transition: text-decoration-color var(--dur-fast) var(--ease-standard);
+}
+.mus-lt-open:hover { text-decoration-color: currentColor; }
+.mus-lt-open:focus-visible { outline: var(--focus-w, 2px) solid var(--accent-ring); outline-offset: 2px; border-radius: var(--r-cell); }
+.mus-lt-meta, .mus-lt-why { font-size: var(--fs-meta); color: var(--text-3); }
+.mus-lt-why { display: block; }
+.mus-lt-acts { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+
+/* ---- the rail: the one filter token (Task 7) ------------------------------ */
+.mrl-head-filter { display: flex; margin-top: var(--space-1); }
+
+/* ---- Peek for a release (Task 7) ------------------------------------------ */
+.mrp { display: flex; flex-direction: column; gap: var(--space-3); }
+.mrp-cover { display: flex; }
+.mrp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.mrp-ring { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-meta); color: var(--text-2); }
+.mrp-note, .mrp-why { margin: 0; font-size: var(--fs-meta); color: var(--text-3); }
+.mrp-why { display: block; }
+
+/* ---- entrance (§3.2: routes crossfade; cards fade only on a fresh nav) --- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-nav="fresh"] .catr-card { animation: catr-in var(--dur-slow) var(--ease-enter) both; }
+}
+@keyframes catr-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- Increase Contrast (§7) ---------------------------------------------- */
+@media (prefers-contrast: more) {
+  .catr-card { border-color: var(--rule-strong); }
+  .heat__cell--hatched { background-image: repeating-linear-gradient(135deg, color-mix(in oklch, var(--text-3) 44%, transparent) 0 1.5px, transparent 1.5px 6px); }
+}
+@media (forced-colors: active) {
+  .heat__cell { border: 1px solid CanvasText; }
+  .heat__cell--hatched { background-image: none; outline: 1px dashed CanvasText; }
+}
+
+/* ---- 1.7 anatomy (SCREEN-ANATOMY-17): header band, total panel, release panel ---- */
+.catr > .pa-head { margin-bottom: var(--space-6); }
+.catr-actions { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; }
+.catr-tot.pa-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--space-6);
+  margin: 0 0 var(--space-5);
+  padding: var(--card-pad-y) var(--card-pad-x);
+  border-bottom: 1px solid var(--rule);
+}
+@container (min-width: 900px) {
+  .catr-tot.pa-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+}
+.catr-tot .gx-tot-sub,
+.catr-tot .gx-tot-life,
+.catr-tot .gx-bd-s { text-wrap: pretty; }
+.catr-tot .gx-bd { max-width: none; }
+.catr-tot .gx-bd-s { overflow-wrap: normal; }
+.catr-relpanel { margin: 0; }
+.catr-relpanel .catr-tbar-r { flex-wrap: wrap; justify-content: flex-end; }
+.catr-relpanel .pa-panel__head { flex-wrap: wrap; }
+
+/* grid cards: clauses stay whole (no ellipsis), the total's tail sits on its own line */
+.catgr-card .gx-total-k { display: block; }
+.catgr-card .gx-sep { display: none; }
+.gx-more { font-size: var(--fs-meta); color: var(--text-3); }
+
+.gx-seg { white-space: nowrap; }
+
+/* heat footnote: one line inside its card, the long caveat behind the ⓘ */
+.heat__foot { display: flex; align-items: center; gap: var(--space-2); }
+.heat__foot-t { min-width: 0; }
+
+/* 1.9 Plan D Releases Task 4: the hero's token row (the one service filter),
+   its fact line and each service's own gain line, quiet and never truncated. */
+.gx-tot-tokens { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.gx-tot-tokens .kit-token__label { font-variant-numeric: tabular-nums lining-nums; }
+.gx-tok-gap { margin-left: 4px; color: var(--text-3); font-size: var(--fs-meta); }
+.gx-tot-tokens .kit-gap { margin-left: 4px; color: var(--text-3); }
+.gx-tot-facts { margin: 0; font-size: var(--fs-meta); color: var(--text-2); text-wrap: pretty; overflow-wrap: break-word; }
+/* No hero line runs wider than about 80 characters at any width; the hero
+   keeps its lines close so the first grid row is above the fold at 1280 x 800. */
+.gx-tot--vf .gx-tot-main > p { max-inline-size: 80ch; }
+.gx-tot-fig--none .kit-gap { color: var(--text-3); }

@@ -1,0 +1,158 @@
+'use strict';
+
+// 3.5 rewire — Live (Twitch) fidelity test (mirrors tests/scrapers-fidelity.test.js).
+//
+// The Live screen wires the Twitch channel header + recent VODs/clips to the
+// REAL dashboard + post-history reads, and renders an HONEST "Live capture isn't
+// wired yet" note for everything with no backing data (live status, viewers,
+// chart, timeline, past streams, capture pipeline). This test renders the view
+// from a composed VM and asserts:
+//   - the wired hero markers + real channel data render
+//   - the honest capture note is present and contains NO fabricated numbers
+//   - the recent VODs & clips grid renders real posts with open-on-Twitch links
+//   - honest empty states for no-artist / not-connected / no-media
+//   - every interaction uses the GLOBAL open-link action (no inline on* handlers)
+//   - escaping covers user/external text
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+
+async function loadView() {
+  const mod = await import(
+    'file://' + path.resolve(__dirname, '..', 'renderer', 'social', 'screens', 'live', 'view.js')
+  );
+  return mod.renderLiveView;
+}
+
+// A realistic composed page VM (the shape screens/live/adapter.js returns).
+function fullVm() {
+  return {
+    connected: true,
+    artistName: 'Mr. Synth Man',
+    channel: {
+      displayName: 'Mr. Synth Man',
+      handle: 'mrsynthman',
+      avatarUrl: 'https://cdn.twitch/avatar.jpg',
+      profileUrl: 'https://www.twitch.tv/mrsynthman',
+      followers: 18420,
+      followersText: '18,420',
+      followersSource: 'exact',
+      followersGraphError: null,
+    },
+    media: [
+      { id: 1, kind: 'vod', title: 'late night piano — full stream', views: 4820, viewsText: '4,820', coverUrl: 'https://cdn.twitch/vod1.jpg', url: 'https://twitch.tv/videos/1' },
+      { id: 2, kind: 'clip', title: 'the requests medley', views: 18400, viewsText: '18,400', coverUrl: null, url: 'https://twitch.tv/clip/1' },
+    ],
+    vodCount: 1,
+    clipCount: 1,
+  };
+}
+
+const ctx = { mediaCache: {} };
+
+test('live fidelity: wired channel hero renders real data', async () => {
+  const renderLiveView = await loadView();
+  const html = renderLiveView(fullVm(), ctx);
+  assert.match(html, /class="live-hero"/, 'hero present');
+  assert.match(html, /class="live-ch-name">Mr\. Synth Man</, 'channel name rendered');
+  assert.match(html, /@mrsynthman/, 'handle rendered');
+  assert.match(html, /class="live-stat-val">18,420</, 'followers rendered');
+  assert.match(html, /class="live-src-pill src-exact">Exact</, 'exact provenance pill rendered');
+  assert.match(html, /data-action="open-link" data-url="https:\/\/www\.twitch\.tv\/mrsynthman"/, 'open-on-Twitch link wired');
+});
+
+test('live fidelity: honest capture note present, no fabricated numbers', async () => {
+  const renderLiveView = await loadView();
+  const html = renderLiveView(fullVm(), ctx);
+  assert.match(html, /class="card live-capture-note"/, 'capture note card present');
+  assert.match(html, /Live capture isn't wired yet/, 'honest label present');
+  // The note must NOT fabricate live/viewer/uptime numbers or a chart.
+  assert.doesNotMatch(html, /watching now/, 'no fabricated viewer count');
+  assert.doesNotMatch(html, /Uptime/, 'no fabricated uptime');
+  assert.doesNotMatch(html, /<svg[^>]*class="[^"]*chart/, 'no fabricated chart');
+  assert.doesNotMatch(html, /Concurrent viewers/, 'no fabricated viewer chart title');
+  assert.doesNotMatch(html, /Past streams/, 'no fabricated past-streams table');
+  assert.doesNotMatch(html, /Title &amp; game timeline/, 'no fabricated timeline');
+});
+
+test('live fidelity: recent VODs & clips grid renders real posts', async () => {
+  const renderLiveView = await loadView();
+  const html = renderLiveView(fullVm(), ctx);
+  assert.match(html, /class="vod-grid"/, 'vod grid present');
+  assert.match(html, /Recent VODs &amp; clips/, 'section title present');
+  assert.match(html, /class="vod-kind vod">VOD</, 'VOD kind tag');
+  assert.match(html, /class="vod-kind clip">CLIP</, 'clip kind tag');
+  assert.match(html, /late night piano — full stream/, 'VOD title rendered');
+  assert.match(html, /4,820 views/, 'VOD views rendered');
+  assert.match(html, /data-action="open-link" data-url="https:\/\/twitch\.tv\/videos\/1"/, 'VOD opens on Twitch');
+});
+
+test('live fidelity: warmed cover renders an <img>, missing cover falls back to a tile', async () => {
+  const renderLiveView = await loadView();
+  const warm = { mediaCache: { 'https://cdn.twitch/vod1.jpg': 'data:image/png;base64,AAA' } };
+  const html = renderLiveView(fullVm(), warm);
+  assert.match(html, /class="vod-cover-img" src="data:image\/png;base64,AAA"/, 'warmed VOD cover is an img');
+  // The clip with coverUrl:null falls back to the cover() initials tile.
+  assert.match(html, /class="ui-cover"/, 'missing cover uses initials tile');
+});
+
+test('live fidelity: honest empty states', async () => {
+  const renderLiveView = await loadView();
+
+  // No artist → no-channel CTA.
+  const noArtist = renderLiveView(null, ctx);
+  assert.match(noArtist, /No channel to show/);
+
+  // Artist with no Twitch account → not-connected.
+  const notConnected = renderLiveView({ connected: false, artistName: 'Elias Thorne III', channel: null, media: [] }, ctx);
+  assert.match(notConnected, /No Twitch channel connected/);
+  assert.match(notConnected, /Elias Thorne III/);
+
+  // Connected but no media → honest no-media block, capture note still present.
+  const noMedia = renderLiveView({ ...fullVm(), media: [], vodCount: 0, clipCount: 0 }, ctx);
+  assert.match(noMedia, /No VODs or clips collected yet/);
+  assert.match(noMedia, /Live capture isn't wired yet/);
+});
+
+test('live fidelity: no inline event handlers; escaping holds', async () => {
+  const renderLiveView = await loadView();
+  const evil = {
+    ...fullVm(),
+    channel: {
+      ...fullVm().channel,
+      displayName: '<img src=x onerror=alert(1)>',
+      handle: 'evil"onmouseover="x',
+      profileUrl: 'https://twitch.tv/"onclick="x',
+    },
+    media: [{ id: 9, kind: 'clip', title: '<script>alert(1)</script>', views: 1, viewsText: '1', coverUrl: null, url: 'https://t/"x' }],
+    vodCount: 0, clipCount: 1,
+  };
+  const html = renderLiveView(evil, ctx);
+  // No GENUINE inline handler: any `on*=` substring must be inside an escaped
+  // attribute value (preceded by &quot;), never a live attribute on a tag.
+  assert.doesNotMatch(html, /<[^>]*[^t]\son\w+=["']?[^&]/i, 'no live inline on* handlers on any tag');
+  assert.doesNotMatch(html, /<script>alert/, 'post title is escaped');
+  assert.doesNotMatch(html, /<img src=x onerror/, 'channel name is escaped');
+  assert.match(html, /&lt;script&gt;/, 'title rendered as escaped text');
+  assert.match(html, /&quot;onmouseover=&quot;/, 'handle quotes escaped (breakout-proof)');
+});
+
+test('live CSS partial exists and defines the wired surfaces', () => {
+  const css = fs.readFileSync(path.resolve(__dirname, '..', 'renderer', 'social', 'styles', '20-live.css'), 'utf8');
+  assert.match(css, /\.live-hero\b/, 'hero styled');
+  assert.match(css, /\.live-capture-note\b/, 'capture note styled');
+  assert.match(css, /\.vod-grid\b/, 'vod grid styled');
+});
+
+test('twitchProfileUrl (W-7): derives twitch.tv/<handle>, null when no handle', async () => {
+  const mod = await import('file://' + path.resolve(__dirname, '..', 'renderer', 'social', 'screens', 'live', 'adapter.js'));
+  const { twitchProfileUrl } = mod;
+  assert.equal(typeof twitchProfileUrl, 'function', 'twitchProfileUrl exported');
+  assert.equal(twitchProfileUrl('eliasthornemusic'), 'https://twitch.tv/eliasthornemusic', 'derives the canonical profile URL');
+  assert.equal(twitchProfileUrl(''), null, 'empty handle -> null (no dead button)');
+  assert.equal(twitchProfileUrl(null), null, 'null handle -> null');
+  assert.ok(!String(twitchProfileUrl('eliasthornemusic')).includes('@'), 'no leading @ in the path');
+});
+

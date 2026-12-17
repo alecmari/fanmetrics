@@ -1,0 +1,384 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/submissions-page--24-band-id-190319-offset-40-all-tracks-a93576c6",
+  "platform": "groover",
+  "family": "submissions-page",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-2",
+    "eventIndex": 233,
+    "recordedAtMs": 1786937865837,
+    "recordedAt": "2026-08-17T03:37:45.837Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/submission/submissions/?band_id=190319&offset=40&limit=20",
+    "urlTemplate": "groover.co/core/submission/submissions/",
+    "pageUrl": "https://groover.co/en/band/dashboard/?page=2",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 3738,
+    "serializedBytes": 14335,
+    "recorderTruncated": false
+  },
+  "variant": "band_id=190319&offset=40&all-tracks",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "count": 45,
+    "next": null,
+    "previous": "http://groover.co/core/submission/submissions/?band_id=190319&limit=20&offset=20",
+    "results": [
+      {
+        "id": 4652148,
+        "answer": {
+          "id": 9678411,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 60217495,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-04-08T11:48:44.001833Z",
+              "date_updated": "2026-04-08T11:48:44.001844Z",
+              "completed_at": "2025-02-11T00:56:55.021019Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 617228,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 5470911,
+          "name": "Marlow",
+          "link": "https://www.youtube.com/watch?v=tVugLJy1FR7",
+          "secondary_link": "https://open.spotify.com/track/Xg73rO7H4x1MZLNNMMLXV9",
+          "files_update_timestamp": "2025-02-07T17:52:16.405196Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2024-12-04",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-02-11T05:00:00Z",
+        "date_sent": "2025-02-03T22:25:57.667343Z",
+        "date_answered": "2025-02-11T00:56:48.536768Z",
+        "date_shared": null,
+        "last_read_agency": "2025-02-11T17:15:23.113594Z",
+        "update_timestamp": "2025-02-11T00:56:48.540798Z",
+        "influencer": 41765,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "4.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-02-11T00:56:48.536768+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 7285547,
+        "answer": {
+          "id": 1784350,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 35731171,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-04-08T11:48:27.749029Z",
+              "date_updated": "2026-04-08T11:48:27.749040Z",
+              "completed_at": "2025-02-10T21:15:37.211507Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 389406,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 5470911,
+          "name": "Marlow",
+          "link": "https://www.youtube.com/watch?v=tVugLJy1FR7",
+          "secondary_link": "https://open.spotify.com/track/Xg73rO7H4x1MZLNNMMLXV9",
+          "files_update_timestamp": "2025-02-07T17:52:16.405196Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2024-12-04",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-02-14T05:00:00Z",
+        "date_sent": "2025-02-06T22:52:58.293583Z",
+        "date_answered": "2025-02-10T21:15:29.006784Z",
+        "date_shared": null,
+        "last_read_agency": "2025-02-10T21:51:32.340818Z",
+        "update_timestamp": "2025-02-10T21:15:29.011033Z",
+        "influencer": 1274,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-02-10T21:15:29.006784+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 7591713,
+        "answer": {
+          "id": 1600327,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 35341379,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-04-08T11:47:12.899394Z",
+              "date_updated": "2026-04-08T11:47:12.899405Z",
+              "completed_at": "2025-02-07T20:37:37.217879Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 335830,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 1616153,
+          "name": "Pantomime",
+          "link": "https://www.youtube.com/watch?v=K1G2nlrVXEG",
+          "secondary_link": "https://open.spotify.com/track/ge5eSFOBZycvViaWSYyQ6A",
+          "files_update_timestamp": "2025-06-03T18:10:12.954102Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-01-08",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": "Thanks for taking the time to listen to this submission.",
+        "expiry_date": "2025-02-08T05:00:00Z",
+        "date_sent": "2025-01-31T17:50:10.726563Z",
+        "date_answered": "2025-02-07T20:37:35.414554Z",
+        "date_shared": null,
+        "last_read_agency": "2025-02-10T20:59:38.766247Z",
+        "update_timestamp": "2025-02-07T20:37:35.420743Z",
+        "influencer": 12385,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-02-07T20:37:35.414554+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 4314442,
+        "answer": {
+          "id": 7058212,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 72197929,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-04-08T11:47:12.873499Z",
+              "date_updated": "2026-04-08T11:47:12.873510Z",
+              "completed_at": "2025-02-07T19:50:58.682073Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 944933,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 1616153,
+          "name": "Pantomime",
+          "link": "https://www.youtube.com/watch?v=K1G2nlrVXEG",
+          "secondary_link": "https://open.spotify.com/track/ge5eSFOBZycvViaWSYyQ6A",
+          "files_update_timestamp": "2025-06-03T18:10:12.954102Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-01-08",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-02-14T05:00:00Z",
+        "date_sent": "2025-02-06T21:54:27.377824Z",
+        "date_answered": "2025-02-07T19:50:52.448239Z",
+        "date_shared": null,
+        "last_read_agency": "2025-02-10T20:59:41.282197Z",
+        "update_timestamp": "2025-02-07T19:50:52.451357Z",
+        "influencer": 89739,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": "very_selective_refusal",
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-02-07T19:50:52.448239+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 2303806,
+        "answer": {
+          "id": 1213067,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 76606949,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-04-08T11:46:28.339264Z",
+              "date_updated": "2026-04-08T11:46:28.339275Z",
+              "completed_at": "2025-02-05T14:30:17.032084Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 127050,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 5470911,
+          "name": "Marlow",
+          "link": "https://www.youtube.com/watch?v=tVugLJy1FR7",
+          "secondary_link": "https://open.spotify.com/track/Xg73rO7H4x1MZLNNMMLXV9",
+          "files_update_timestamp": "2025-02-07T17:52:16.405196Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2024-12-04",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": "Thanks for taking the time to listen to this submission.",
+        "expiry_date": "2025-02-08T05:00:00Z",
+        "date_sent": "2025-01-31T17:37:18.262189Z",
+        "date_answered": "2025-02-05T14:30:09.106521Z",
+        "date_shared": null,
+        "last_read_agency": "2025-02-05T18:24:52.002317Z",
+        "update_timestamp": "2025-02-05T14:30:09.113817Z",
+        "influencer": 1621,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-02-05T14:30:09.106521+00:00",
+        "progress_status": "done"
+      }
+    ]
+  }
+}

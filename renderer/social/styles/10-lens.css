@@ -1,0 +1,141 @@
+/* styles/10-lens.css — the universal INSPECT verb's Lens (W-INT-2,
+ * docs/v5-redesign/INTERACTION-SPEC.md Section 2 VERB 1, Section 7).
+ *
+ * .lens is rendered inside whichever chart wrapper currently owns ctx.lens
+ * (components/lens.js's lensHtml()) — the SAME corner-anchored-popover
+ * pattern the pre-existing .expl-pop used (position:absolute inside a
+ * position:relative chart-canvas ancestor), generalized so every chart
+ * wrapper can host one. Tokens only — no hardcoded hex/rgb.
+ *
+ * GUARD: never write the two-character sequence star-slash inside a comment
+ * body (CSS comment-poisoning kills every rule after the comment).
+ */
+
+.lens {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 15;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--card-shadow), var(--shadow-xl);
+  padding: var(--space-3);
+}
+.lens.lg {
+  background: transparent;
+  padding: 0;
+  overflow: hidden;
+}
+.lens.lg > .lens__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: auto;
+  padding: var(--space-3);
+  border-radius: inherit;
+}
+
+.lens-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+.lens-dot { width: 10px; height: 10px; border-radius: var(--r-min); flex: 0 0 auto; }
+.lens-series {
+  flex: 1;
+  font-weight: 600;
+  color: var(--text);
+  font-size: var(--fs-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lens-step-hint { flex: 0 0 auto; }
+.lens-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+}
+.lens-close:hover { color: var(--bad-ink); background: color-mix(in oklch, var(--bad) 8%, transparent); } /* OE-U3: 8% not 10% — dark mode's --bad-ink needs a higher tint share to stay legible, fails at 10%+ */
+.lens-close:focus-visible { outline: 2px solid var(--interact); outline-offset: var(--focus-ring-offset-tight); }
+
+.lens-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-meta);
+}
+.lens-value { font-weight: 600; }
+
+/* ── THE ODOMETER — `lens.value-readopt`, the ONE animated-numeral exception
+ * in the product (Q29 → B + amendment; GROUND-TRUTH-DIGEST §2.8) ────────────
+ *
+ * Emitted by components/lens.js as data-readopt="1" for exactly one paint,
+ * and only when an ALREADY-OPEN Lens moves to a different datum (click a
+ * second point, or arrow-step). A first open, a close, and every background
+ * re-render carry no attribute, so this can never fire on mount or on a data
+ * tick (MOTION-SPEC §13.2 / §20).
+ *
+ * It is a ROLL, not a count-up: the numeral holds its exact observed value for
+ * the whole animation and simply travels into place. Nothing interpolates, so
+ * no figure the platform never reported is ever on screen — the count-up ban
+ * and the "never fake/interpolate" line both survive intact.
+ *
+ * 1.9 F3: the lens follows the pointer with no delay, so the readout does not
+ * animate at any setting (it was 0s in every shipped setting; --dur-odometer
+ * is retired with the other per-component durations). The licensed hook stays
+ * here, held still, for the rolling-numbers task that gives it a motion of
+ * its own. */
+.lens-value[data-readopt] {
+  animation: none;
+}
+
+/* Honest NULL body (Law 2 — NULL never reads as a fabricated 0). Same
+ * treatment as the goal-caveat / empty-state muted-italic convention. */
+.lens-null-body {
+  color: var(--text-3);
+  font-style: italic;
+  font-weight: 400;
+}
+.lens-row-null .lens-null-body { text-align: right; }
+
+/* Honest UNTRACKED body — the value IS captured, the schema just has no
+ * provenance classification for the metric (components/lens.js
+ * PROV_UNTRACKED). Same muted-italic treatment as the NULL body: both are
+ * "no source claim here", they differ only in copy. */
+.lens-untracked-body {
+  color: var(--text-3);
+  font-style: italic;
+  font-weight: 400;
+}
+.lens-row-untracked .lens-untracked-body { text-align: right; }
+
+.lens-prov {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-2);
+}
+
+.lens-hint {
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}

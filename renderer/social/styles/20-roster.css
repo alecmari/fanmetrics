@@ -1,0 +1,472 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   20-roster.css — Roster: the weekly check across artists
+   (DESIGN-1.6 §5.10; optimize-16 wave 2b-1, unit 2.10, 2026-09-25).
+
+   One real table on an opaque content plate (never glass, §2.1), one row per
+   artist. The column heads are pinned directly under the HARD scroll edge
+   (data-scroll-edge="hard" on .rst; its 76px band, 96-glass.css). Every
+   layout rule is a container query on the table's own box (`rst`, on
+   .rst-tbl), never the viewport, so the same table works inside another
+   screen (Today) at whatever width it is given.
+
+   THE TRACKS are §5.10's five, computed from the table box's width (100cqi):
+     < 1840 (the 1280–2199 windows)
+        190px · minmax(400px, 1.7fr) · 1fr · 1fr · 1.35fr
+     ≥ 1840 (the ≥ 2200 windows)
+        240px · minmax(520px, 1.6fr) · 1fr · 1fr · 1.4fr;
+        up to 10 accounts and taller sparklines: width adds content, never
+        bigger boxes; the page is capped and centred past 2400.
+   A `col` cannot take `minmax()` or `fr`, so the grid is written out:
+   followers = max(floor, share), and the other tracks split what is left in
+   their fr ratio. The week's posts and the writer's oldest capture are lines
+   inside the Top post and Artist cells (2026-09-27 W2 integration), so the
+   tracks fit with the sidebar open at 1280 (page ≈ 956px), 1440 (≈ 1116),
+   1512 (≈ 1188) and 1728 (≈ 1400): no sideways scroll, and the heads stay
+   pinned to the page's scroller at every width.
+
+   Tokens only: no hex, no raw radii. TV floor: body 13px, table numbers 14px,
+   captions 12px. Motion: fills only (no lifts, no stagger, no count-up);
+   Reduce Motion is handled centrally (00-base.css).
+   `.roster-page` stays on the root as the route marker.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.roster-page.rst,
+.rst {
+  max-width: 2400px;
+  margin: 0 auto;
+  color: var(--text);
+  font-size: var(--fs-body);
+}
+
+/* ── head: title, lede, the two buttons ─────────────────────────────────── */
+.rst-head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4) var(--space-6);
+  flex-wrap: wrap;
+  padding: var(--space-2) 0 var(--space-5);
+}
+.rst-head__t { flex: 1 1 520px; min-width: 0; }
+.rst-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: calc(var(--fs-title) + 4px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.rst-lede {
+  margin: var(--space-2) 0 0;
+  max-width: 80ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.rst-lede b { font-weight: 600; color: var(--text); white-space: nowrap; }
+.rst-head__a { display: flex; gap: var(--space-2); align-items: center; flex: none; }
+.rst-btn { white-space: nowrap; }
+
+/* ── the plate and the table ─────────────────────────────────────────────── */
+.rst-tbl { container: rst / inline-size; }
+.rst-plate {
+  background: var(--sf-raised);
+  border-radius: var(--r-card);
+  box-shadow: 0 0 0 1px var(--plane-content-rule, var(--rule)), var(--elev-1);
+}
+.rst-tbl {
+  /* §5.10 tracks, 1280–2199 */
+  --rst-art: 190px;
+  --rst-fol-min: 400px;
+  --rst-fol-fr: 1.7;
+  --rst-post-fr: 1.35;
+  /* Heads pin at the scroller's content edge. #main-content pays the chrome
+     clearance as padding (02-shell-topbar.css, --chrome-inset-top = 76px),
+     and a sticky offset is measured inside that padding, so 0 puts the heads
+     directly under the hard scroll edge's 76px band (96-glass.css). Measured
+     headlessly: band bottom 76, pinned head top 76. */
+  --rst-sticky: 0px;
+}
+@container rst (min-width: 1840px) {
+  .rst-table {
+    --rst-art: 240px;
+    --rst-fol-min: 520px;
+    --rst-fol-fr: 1.6;
+    --rst-post-fr: 1.4;
+  }
+}
+/* Declared on the table (not its box) so the ≥ 1840 fr above feed it: a
+   custom property resolves its var()s where it is declared. The fr left
+   after followers: listeners 1 + streams 1 + post. */
+.rst-table {
+  --rst-rest: calc(2 + var(--rst-post-fr));
+  --rst-fol: max(var(--rst-fol-min), (100cqi - var(--rst-art)) * var(--rst-fol-fr) / (var(--rst-fol-fr) + var(--rst-rest)));
+  --rst-fr: calc((100cqi - var(--rst-art) - var(--rst-fol)) / var(--rst-rest));
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.rst-col--art { width: var(--rst-art); }
+.rst-col--fol { width: var(--rst-fol); }
+.rst-col--num { width: var(--rst-fr); }
+.rst-col--post { width: calc(var(--rst-fr) * var(--rst-post-fr)); }
+
+.rst-th {
+  position: sticky;
+  top: var(--rst-sticky);
+  z-index: 4;
+  padding: var(--space-3) var(--space-4) var(--space-3);
+  text-align: left;
+  vertical-align: bottom;
+  /* opaque: rows scrolling under the pinned head never show through */
+  background-color: var(--sf-raised);
+  background-clip: border-box;
+  box-shadow: inset 0 -1px 0 var(--rule), 0 1px 0 var(--sf-raised);
+  font-weight: 500;
+}
+.rst-th:first-child { border-top-left-radius: var(--r-card); }
+.rst-th:last-child { border-top-right-radius: var(--r-card); }
+.rst-th__t { display: inline; font-size: var(--fs-body); font-weight: 600; color: var(--text); line-height: 1.3; }
+/* U8 (T5): the basis sentence lives behind an ⓘ that sits with the title on one line. */
+.rst-th__b { display: inline-block; margin-left: var(--space-1); vertical-align: middle; white-space: nowrap; }
+/* 2026-09-27 optimize-16 w2c: the Followers head carries the switch between
+   weekly-change bars (default) and the running-total line, under its basis. */
+.rst-th .ck-wk-tog { margin-top: 6px; }
+
+.rst-c {
+  padding: var(--space-4);
+  vertical-align: top;
+  text-align: left;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.rst-row + .rst-row > .rst-c,
+.rst-jrow + .rst-row > .rst-c { box-shadow: inset 0 1px 0 var(--rule-faint, var(--rule)); }
+/* the 1280/1440 windows with the sidebar open: the number and post tracks
+   are narrow, so the cells' side padding steps down one notch */
+@container rst (max-width: 1239px) {
+  .rst-c, .rst-th { padding-left: var(--space-3); padding-right: var(--space-3); }
+  /* the two Spotify tracks are ≈ 109px at 1280: one more notch, so
+     "vs 12,991 · Sep 12" stays on one line (a date never splits) */
+  .rst-c--num, .rst-th--listeners, .rst-th--streams { padding-left: var(--space-2); padding-right: var(--space-2); }
+}
+.rst-c:hover { background: color-mix(in oklch, var(--text) 3%, transparent); }
+.rst-row:last-child > .rst-c:first-child { border-bottom-left-radius: var(--r-card); }
+.rst-row:last-child > .rst-c:last-child { border-bottom-right-radius: var(--r-card); }
+.rst-row--sk > .rst-c { cursor: default; }
+.rst-row--sk > .rst-c:hover { background: transparent; }
+
+/* ── artist ──────────────────────────────────────────────────────────────── */
+.rst-art { display: flex; gap: var(--space-2); align-items: center; min-width: 0; }
+/* the artist disc (.kit-av) keeps flex: none itself (13-kit-tile.css). */
+.rst-art__name {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.rst-art__name:hover { color: var(--accent-text, var(--accent)); }
+.rst-art__count { margin: var(--space-2) 0 0; font-size: var(--fs-body); color: var(--text-2); line-height: 1.4; }
+.rst-art__names { margin: 2px 0 0; font-size: var(--fs-meta); color: var(--text-3); line-height: 1.4; unicode-bidi: isolate; }
+.rst-art__x { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-3); }
+.rst-edit { font-weight: 500; }
+.rst-link,
+.rst-door,
+.rst-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  color: var(--accent-text, var(--accent));
+}
+.rst-nw { white-space: nowrap; }
+.rst-link:hover, .rst-door:hover, .rst-more:hover { text-decoration: underline; text-underline-offset: 2px; }
+.rst-link svg, .rst-door svg, .rst-more svg { flex: none; opacity: .7; }
+.rst-art__asof, .rst-art__newer { margin: 0; font-size: var(--fs-meta); line-height: 1.4; color: var(--text-3); }
+/* writers: "Oldest capture: SubmitHub · 101 days" — wraps only between the
+   source and its age; the age keeps its separator */
+.rst-old { margin: 0; font-size: var(--fs-meta); line-height: 1.4; color: var(--text-3); }
+.rst-old__b {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rst-old__b:hover .rst-old__l { text-decoration: underline; text-underline-offset: 2px; }
+.rst-old__l { color: var(--text-2); font-weight: 500; }
+.rst-old__late { color: var(--warn); font-weight: 600; }
+
+/* ── followers: one line per account ─────────────────────────────────────── */
+.rst-fl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rst-fr {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr) auto 66px;
+  column-gap: var(--space-3);
+  align-items: center;
+  min-height: 36px;
+}
+.rst-fr[data-tier="wide"] { display: none; }
+.rst-fr__g { display: flex; color: var(--text-2); }
+.rst-fr__who { display: flex; flex-direction: column; min-width: 0; }
+.rst-fr__h {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.rst-fr__h:hover { color: var(--accent-text, var(--accent)); }
+.rst-fr__top { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; min-width: 0; }
+.rst-fr__top .rst-fr__h { flex: 0 1 auto; min-width: 0; }
+/* The persona is a name: it moves under the handle rather than being cut. */
+.rst-fr__per { flex: 0 0 auto; max-width: 100%; font-size: var(--fs-meta); color: var(--text-3); overflow-wrap: anywhere; }
+.rst-fr__sub { font-size: var(--fs-meta); color: var(--text-3); line-height: 1.35; }
+.rst-fr__sub .pp-num { color: var(--text-2); }
+.rst-fr__d { justify-self: end; text-align: right; min-width: 0; }
+.rst-fr__d .pp-d { font-size: 14px; }
+.rst-fr__d .pp-d__p { font-size: var(--fs-meta); }
+.rst-fr__none { font-size: var(--fs-meta); color: var(--text-3); }
+.rst-fr__sp { display: flex; justify-content: flex-end; }
+.rst-fr__sp .ck-spark { width: 66px; height: 19px; overflow: visible; }
+.rst-fr__sp .ck-wk-faces, .rst-fr__sp .ck-wk-face { display: flex; justify-content: flex-end; }
+.rst-fr[data-state="switch"] .rst-fr__who { grid-column: 2 / 4; }
+.rst-fr[data-state="switch"] .rst-fr__d { display: none; }
+.rst-fr[data-state="switch"] .rst-fr__sub { white-space: normal; }
+.rst-sw { display: inline-flex; align-items: center; gap: 5px; margin-top: 1px; font-size: var(--fs-meta); color: var(--text-2); }
+.rst-mk { flex: none; }
+.rst-flag {
+  grid-column: 2 / -1;
+  margin: 2px 0 2px;
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.rst-flag .rst-mk { display: inline-block; margin-right: 5px; vertical-align: -1px; }
+.rst-flag .rst-link { display: inline; }
+.rst-flag .rst-link svg { vertical-align: -2px; }
+.rst-flag > .rst-mk { color: var(--warn); }
+.rst-flag__sep { color: var(--text-3); }
+.rst-more { margin: var(--space-2) 0 0 27px; }
+.rst-more[data-tier="wide"] { display: none; }
+.rst-quiet { margin: 0; font-size: var(--fs-body); color: var(--text-3); line-height: 1.45; }
+
+@container rst (min-width: 1840px) {
+  .rst-fr[data-tier="wide"] { display: grid; }
+  .rst-more[data-tier="narrow"] { display: none; }
+  .rst-more[data-tier="wide"] { display: inline-flex; }
+  .rst-fr { grid-template-columns: 15px minmax(0, 1fr) auto 96px; min-height: 40px; }
+  .rst-fr__sp .ck-spark { width: 96px; height: 28px; }
+}
+
+/* ── Spotify cells ───────────────────────────────────────────────────────── */
+.rst-big { font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
+.rst-big .pp-num--row { font-size: 22px; font-weight: 600; }
+.rst-dl { margin-top: 4px; }
+.rst-dl .pp-d { font-size: 14px; }
+.rst-dl .pp-d__b, .rst-dl .pp-d__p { font-size: var(--fs-meta); }
+.rst-dl .pp-d__b { flex-basis: 100%; }
+.rst-sub { margin: 4px 0 0; font-size: var(--fs-meta); color: var(--text-3); line-height: 1.4; }
+.rst-c--num .pp-ab--hero .pp-ab__dash { font-size: 22px; }
+
+/* A door inside every cell keeps its home reachable by keyboard; it stays
+   quiet until the row is pointed at or focused (§7: hover actions are also
+   reachable by focus). */
+.rst-c { position: relative; }
+.rst-door { color: var(--text-3); opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.rst-c--num .rst-door { position: absolute; right: var(--space-3); bottom: var(--space-3); }
+.rst-post__open { max-width: 420px; margin: var(--space-2) 0 0; }
+.rst-row:hover .rst-door,
+.rst-row:focus-within .rst-door,
+.rst-door:focus-visible { opacity: 1; }
+
+/* ── top post ──────────────────────────────────────────────────────────────
+   With artwork: the cover in its own grid column, the type line, caption and
+   figure in the other (no float: the text never wraps around or under the
+   cover). In a narrow cell (the 1280 window) the cover sits above the text.
+   Without artwork: the text card (Content's fallback, 22-content-posts.css),
+   the caption on a quiet plate at the cell's width. */
+.rst-tbl { --rst-art-w: 60px; --rst-art-h: 75px; }
+@container rst (min-width: 1840px) { .rst-c--post { --rst-art-w: 76px; --rst-art-h: 95px; } }
+.rst-post { max-width: 420px; container: rstpost / inline-size; }
+.rst-post__g {
+  display: grid;
+  grid-template-columns: var(--rst-art-w) minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: start;
+}
+.rst-post__tx { min-width: 0; }
+.rst-post__art {
+  display: block;
+  width: var(--rst-art-w);
+  height: var(--rst-art-h);
+  border-radius: var(--r-cell);
+  overflow: hidden;
+  background: var(--sf-sunken);
+  box-shadow: inset 0 0 0 1px var(--rule-faint, var(--rule));
+}
+@container rstpost (max-width: 199px) {
+  .rst-post__g { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+  .rst-post__art { width: 48px; height: 48px; }
+}
+.rst-post__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rst-post__card {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-radius: var(--r-cell);
+  background: var(--sf-raised-2);
+  box-shadow: inset 0 0 0 1px var(--rule-faint, var(--rule));
+}
+.rst-post__cq {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+.rst-post__card.is-empty .rst-post__cq { color: var(--text-3); font-weight: 400; }
+.rst-sk--card { display: block; height: 58px; padding: 0; background: color-mix(in oklch, var(--text) 5%, var(--sf-raised)); }
+.rst-post__t { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }
+.rst-post__t .pp-src { color: var(--text-2); }
+.rst-post__cap {
+  margin: 4px 0 0;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+.rst-post__fig { margin: 4px 0 0; font-size: var(--fs-body); line-height: 1.45; color: var(--text-2); }
+.rst-post__fig .pp-num { font-size: 14px; font-weight: 600; color: var(--text); }
+.rst-post__asof { color: var(--text-3); }
+.rst-post__vs { margin: 2px 0 0; font-size: var(--fs-meta); line-height: 1.4; color: var(--text-2); }
+.rst-post__vs.is-muted { color: var(--text-3); }
+.rst-timing { max-width: 420px; margin: var(--space-2) 0 0; font-size: var(--fs-meta); line-height: 1.45; color: var(--text-3); }
+
+/* ── posts this week, under the top post: a glyph and its count per
+   platform (never summed); the items wrap whole ─────────────────────────── */
+.rst-pw { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; max-width: 420px; margin: var(--space-3) 0 0; padding-top: var(--space-2); box-shadow: inset 0 1px 0 var(--rule-faint, var(--rule)); font-size: var(--fs-meta); line-height: 1.4; color: var(--text-3); }
+.rst-pw__l { flex-basis: 100%; }
+.rst-pw__i { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--text-2); unicode-bidi: isolate; }
+.rst-pw__c { font-size: 14px; font-weight: 600; color: var(--text); }
+.rst-pw__s { display: none; }
+
+/* ── the jump card row (§4.5, components/jump-card.js) ───────────────────── */
+.rst-jcell { padding: 0 var(--space-4) var(--space-4) calc(var(--rst-art) + var(--space-4)); cursor: default; }
+.rst-jwrap { max-width: 760px; }
+.rst-jnote { margin: var(--space-2) 0 0; font-size: var(--fs-meta); line-height: 1.45; color: var(--text-3); }
+.rst-jclose { margin-top: var(--space-2); }
+.rst-row.is-jump-open > .rst-c { box-shadow: none; }
+.rst-row + .rst-row.is-jump-open > .rst-c { box-shadow: inset 0 1px 0 var(--rule-faint, var(--rule)); }
+
+/* ── states ──────────────────────────────────────────────────────────────── */
+.rst-cellerr { margin: 0; font-size: var(--fs-meta); color: var(--text-3); }
+/* the plate is the shared absence plate (routeAbsence, 11-absence.css) */
+.rst-error,
+.rst-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  font-size: 14px;
+  color: var(--text-2);
+}
+.rst-error p, .rst-empty p { margin: 0; }
+.rst-sk {
+  display: block;
+  height: 10px;
+  margin: 0;
+  border-radius: var(--r-cell);
+  background: color-mix(in oklch, var(--text) 7%, var(--sf-raised));
+}
+/* each bar holds its loaded line's box: 12px captions (17px line), 13–14px
+   lines (19px line), the 22px figure (25px line) */
+.rst-sk--s { height: 10px; margin: 4px 0 3px; }
+.rst-sk--t { height: 11px; margin: 4px 0 4px; }
+.rst-sk--inline { display: inline-block; height: 11px; vertical-align: -1px; }
+.rst-sk--av { width: 28px; height: 28px; flex: none; border-radius: var(--r-sm); }
+.rst-sk--name { width: 55%; height: 14px; margin: 0; }
+.rst-art__sk { margin-top: var(--space-2); }
+.rst-sk--btn { width: 56px; height: 26px; margin-top: var(--space-3); border-radius: var(--r-sm); }
+.rst-sk--big { width: 60%; height: 20px; margin: 2px 0 7px; }
+.rst-sk--g { width: 15px; height: 15px; border-radius: var(--r-cell); }
+.rst-sk--d { width: 64px; height: 11px; justify-self: end; }
+.rst-sk--sp { width: 100%; height: 12px; }
+.rst-sk--old { width: 80%; }
+.rst-fr--sk .rst-fr__who { gap: 2px; }
+
+/* ── footer ──────────────────────────────────────────────────────────────── */
+.rst-foot { margin: var(--space-4) 0 var(--space-7); }
+.rst-foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-width: 110ch; }
+.rst-foot li { font-size: var(--fs-meta); line-height: 1.5; color: var(--text-3); }
+
+/* the artist column keeps a quiet rule on its right */
+.rst-c--art { background: var(--sf-raised); box-shadow: inset -1px 0 0 var(--rule-faint, var(--rule)); }
+.rst-c--art:hover { background: color-mix(in oklch, var(--text) 3%, var(--sf-raised)); }
+.rst-row + .rst-row > .rst-c--art,
+.rst-jrow + .rst-row > .rst-c--art { box-shadow: inset 0 1px 0 var(--rule-faint, var(--rule)), inset -1px 0 0 var(--rule-faint, var(--rule)); }
+.rst-th--artist { z-index: 5; }
+
+/* ── focus and contrast ──────────────────────────────────────────────────── */
+.rst-art__name:focus-visible,
+.rst-old__b:focus-visible,
+.rst-fr__h:focus-visible,
+.rst-link:focus-visible,
+.rst-door:focus-visible,
+.rst-more:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--accent-ring);
+  outline-offset: 2px;
+  border-radius: var(--r-cell);
+}
+@media (prefers-contrast: more) {
+  .rst-plate { box-shadow: 0 0 0 1px var(--rule-strong); }
+  .rst-th { box-shadow: inset 0 -1px 0 var(--rule-strong); }
+  .rst-row + .rst-row > .rst-c { box-shadow: inset 0 1px 0 var(--rule-strong); }
+  .rst-door { opacity: 1; }
+}
+@media (forced-colors: active) {
+  .rst-plate { border: 1px solid CanvasText; }
+  .rst-door { opacity: 1; }
+}
+
+/* U8 round 2: a long column title balances its two lines instead of leaving a ragged band. */
+.rst-th__t { text-wrap: balance; }

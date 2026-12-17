@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'none'; connect-src 'none';" />
+  <title>Still capturing?</title>
+  <link rel="stylesheet" href="./overlay.css" />
+</head>
+<body>
+  <div id="scrim" class="scrim" hidden>
+    <section id="card" class="card" role="alertdialog" aria-modal="true"
+             aria-labelledby="ov-title" aria-describedby="ov-body">
+      <div class="dial" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="ring">
+          <circle class="track" cx="60" cy="60" r="52" />
+          <circle id="ov-arc" class="arc" cx="60" cy="60" r="52" />
+        </svg>
+        <span id="ov-count" class="count">60</span>
+      </div>
+      <p id="ov-kicker" class="kicker">Still there?</p>
+      <h1 id="ov-title" class="title">Still capturing?</h1>
+      <p id="ov-body" class="body"></p>
+      <p id="ov-live" class="sr-only" aria-live="polite"></p>
+      <div class="actions">
+        <button id="ov-keep" type="button" class="btn secondary" data-action="keep">Keep going</button>
+        <button id="ov-submit" type="button" class="btn primary" data-action="submit">Submit capture</button>
+      </div>
+    </section>
+  </div>
+  <script src="./overlay.js"></script>
+</body>
+</html>

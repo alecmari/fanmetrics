@@ -1,0 +1,361 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/time-series--targets-5-type-artist-period-l56-gran-d-features-default-faa13d01",
+  "platform": "apple",
+  "family": "time-series",
+  "role": "time-series",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 168,
+    "recordedAtMs": 1786936378162,
+    "recordedAt": "2026-08-17T03:12:58.162Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/stats/time_series?period=l56&granularity=d&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22includeTotal%22%3A%22true%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22listeners%22%2C%22includeTotal%22%3A%22true%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22song_sales%22%2C%22includeTotal%22%3A%22true%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22tags%22%2C%22includeTotal%22%3A%22true%22%7D%2C%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22spins%22%2C%22includeTotal%22%3A%22true%22%7D%5D",
+    "urlTemplate": "artists.apple.com/api/measure/stats/time_series",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec?period=w8",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2420,
+    "serializedBytes": 26962,
+    "recorderTruncated": false
+  },
+  "variant": "targets-5--type-artist--period-l56--gran-d--features-default",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.timeSeries.results[0].values": 56,
+    "$.timeSeries.results[1].values": 56,
+    "$.timeSeries.results[2].values": 56,
+    "$.timeSeries.results[3].values": 56,
+    "$.timeSeries.results[4].values": 56
+  },
+  "body": {
+    "timeSeries": {
+      "startDate": "2026-06-21T00:00:00Z",
+      "endDate": "2026-08-15T23:59:59Z",
+      "results": [
+        {
+          "values": [
+            {
+              "periodStart": "2026-06-21T00:00:00Z",
+              "value": 45,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-22T00:00:00Z",
+              "value": 52,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-23T00:00:00Z",
+              "value": 40,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-24T00:00:00Z",
+              "value": 86,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-25T00:00:00Z",
+              "value": 51,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-26T00:00:00Z",
+              "value": 47,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-27T00:00:00Z",
+              "value": 39,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-28T00:00:00Z",
+              "value": 45,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-29T00:00:00Z",
+              "value": 56,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-30T00:00:00Z",
+              "value": 48,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiTotal": 2820,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "plays"
+          }
+        },
+        {
+          "values": [
+            {
+              "periodStart": "2026-06-21T00:00:00Z",
+              "value": 31,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-22T00:00:00Z",
+              "value": 26,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-23T00:00:00Z",
+              "value": 28,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-24T00:00:00Z",
+              "value": 36,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-25T00:00:00Z",
+              "value": 37,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-26T00:00:00Z",
+              "value": 38,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-27T00:00:00Z",
+              "value": 27,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-28T00:00:00Z",
+              "value": 34,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-29T00:00:00Z",
+              "value": 41,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-30T00:00:00Z",
+              "value": 39,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiTotal": 1862,
+          "kpiAverage": 33.25,
+          "kpiType": "daily_average",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "listeners"
+          }
+        },
+        {
+          "values": [
+            {
+              "periodStart": "2026-06-21T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-22T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-23T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-24T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-25T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-26T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-27T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-28T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-29T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-30T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiTotal": 7,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "song_sales"
+          }
+        },
+        {
+          "values": [
+            {
+              "periodStart": "2026-06-21T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-22T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-23T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-24T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-25T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-26T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-27T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-28T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-29T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-30T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiTotal": 2,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "tags"
+          }
+        },
+        {
+          "values": [
+            {
+              "periodStart": "2026-06-21T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-22T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-23T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-24T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-25T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-26T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-27T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-28T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-29T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            },
+            {
+              "periodStart": "2026-06-30T00:00:00Z",
+              "value": 0,
+              "timeSeriesPrivacyThresholdEnforced": false
+            }
+          ],
+          "kpiTotal": 2,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "artist",
+            "targetId": "ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+            "feature": "spins"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/aux-measure-banners-all--measure-banners-all-f4bb90e8",
+  "platform": "apple",
+  "family": "aux-measure-banners-all",
+  "role": null,
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 121,
+    "recordedAtMs": 1786936368537,
+    "recordedAt": "2026-08-17T03:12:48.537Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/banners/all",
+    "urlTemplate": "artists.apple.com/api/measure/banners/all",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1185,
+    "serializedBytes": 2,
+    "recorderTruncated": false
+  },
+  "variant": "measure-banners-all",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": []
+}

@@ -1,0 +1,85 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "dailyplaylists/graphql--query-user-8a82e1a1",
+  "platform": "dailyplaylists",
+  "family": "graphql",
+  "role": null,
+  "source": {
+    "session": "dp-walkthrough-1",
+    "eventIndex": 83,
+    "recordedAtMs": 1786938046827,
+    "recordedAt": "2026-08-17T03:40:46.827Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.dailyplaylists.com/graphql",
+    "urlTemplate": "api.dailyplaylists.com/graphql",
+    "pageUrl": "https://dailyplaylists.com/dashboard/",
+    "postDataSummary": {
+      "bytes": 1374,
+      "form": "json",
+      "shape": {
+        "query": "\n    query {\n      User(spotifyId:\"0sampleuser0000000000000\", refreshSpotifyData: false) {\n        spotifyId\n        displayName\n        slug\n        totalSubmissionsThisWeek\n        extraSubmissions…"
+      }
+    },
+    "postDataReconstructed": "{\"query\":\"\\n    query {\\n      User(spotifyId:\\\"0sampleuser0000000000000\\\", refreshSpotifyData: false) {\\n        spotifyId\\n        displayName\\n        slug\\n        totalSubmissionsThisWeek\\n        extraSubmissions…\"}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 989,
+    "serializedBytes": 1271,
+    "recorderTruncated": false
+  },
+  "variant": "query-User",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "User": {
+        "spotifyId": "0sampleuser0000000000000",
+        "displayName": "Sample Artist A",
+        "slug": "sample-artist-a",
+        "totalSubmissionsThisWeek": 0,
+        "extraSubmissionsAmount": 0,
+        "smartSubmissionsAmount": 0,
+        "submissionResetDate": "2026-08-24T00:00:00.000Z",
+        "email": "user-d5fd143d@example.com",
+        "emailVerified": true,
+        "emailVerifiedAt": "2025-03-24T20:57:44.000Z",
+        "isCurator": false,
+        "isArtist": true,
+        "trackCampaignResetDate": "2026-09-01T00:00:00.000Z",
+        "totalAcceptancesTrackCampaignsThisMonth": 0,
+        "trackCampaignAcceptanceLimit": 5,
+        "availableSubmissionTokenGrants": 3,
+        "enableBeta": null,
+        "isBannedFromFeedback": false,
+        "isProMember": null,
+        "chargebeeCustomerId": null,
+        "proSubscriptionType": null,
+        "hasSubmissions": true,
+        "premiumSubmissionTokensAmount": 0,
+        "isPremiumCurator": false,
+        "currentPayoutBalance": null,
+        "currentPayoutDetails": null,
+        "previousPayoutBalance": null,
+        "nextPayoutDate": null,
+        "totalPremiumSubmissions": null,
+        "premiumSubmissionsAcceptanceRate": null,
+        "premiumSubmissionsResponseRate": null,
+        "totalPendingPremiumSubmissions": null,
+        "campaignPlacementsLeftThisMonth": 5,
+        "hasWelcomePromoAvailable": true,
+        "imageUrl": null,
+        "weeklyStandardSubmissionLimit": 10,
+        "automaticSubmissionsEnabled": false,
+        "chargebeePlanId": null,
+        "createdAt": "2025-03-24T20:56:59.000Z",
+        "firebaseUid": "rfDBpGncJCgCVojwMYHleDdbGK73",
+        "accountSetUp": true
+      }
+    }
+  }
+}

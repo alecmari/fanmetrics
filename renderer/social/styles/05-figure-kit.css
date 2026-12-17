@@ -1,0 +1,252 @@
+/* styles/05-figure-kit.css — THE FIGURE KIT (components/figure-kit.js).
+   2026-09-27 optimize-16 figure-kit.
+   Compact, glanceable primitives shared app-wide. Token-only: every colour,
+   radius, type size and duration is a design token. 12px floor (--fs-label);
+   figures use the numeral face with tabular figures. Tone is direction, never
+   alarm: good / bad / neutral; amber (--warn) only for staleness. */
+
+/* ── chips ─────────────────────────────────────────────────────────────── */
+.fk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 20px;
+  padding: 0 7px;
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+  color: var(--text-2);
+  font-family: var(--font-num);
+  font-feature-settings: var(--num-feat);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.fk-glyph { font-size: var(--fs-label); line-height: 1; }
+.fk-tone-good.fk-chip { background: var(--good-sf); color: var(--good-ink); }
+.fk-tone-bad.fk-chip { background: var(--bad-sf); color: var(--bad-ink); }
+.fk-tone-neutral.fk-chip { background: var(--sf-sunken); color: var(--text-2); }
+.fk-mile { background: var(--accent-sf); color: var(--accent-text); }
+.fk-count { background: var(--accent-sf); color: var(--accent-text); }
+
+/* ageChip: fresh = neutral, aging = amber, stale = bad */
+.fk-age-fresh { background: var(--sf-sunken); color: var(--text-2); }
+.fk-age-aging { background: var(--warn-sf); color: var(--warn-ink); }
+.fk-age-stale { background: var(--bad-sf); color: var(--bad-ink); }
+
+/* ── statPill ──────────────────────────────────────────────────────────── */
+.fk-stat {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  column-gap: 6px;
+  color: var(--text);
+}
+.fk-stat-ic { grid-row: span 2; align-self: center; color: var(--text-3); }
+.fk-stat-n {
+  font-family: var(--font-num);
+  font-feature-settings: var(--num-feat);
+  font-size: var(--fs-num);
+  font-weight: 600;
+}
+.fk-stat-l { grid-column: 2; color: var(--text-3); font-size: var(--fs-label); }
+.fk-stat.fk-tone-good .fk-stat-n { color: var(--good-ink); }
+.fk-stat.fk-tone-bad .fk-stat-n { color: var(--bad-ink); }
+/* 1.9 Task 14: statPill draws the kit stat (K13); its tone keeps colouring the number. */
+.fk-stat.fk-tone-good .kit-stat__value { color: var(--good-ink); }
+.fk-stat.fk-tone-bad .kit-stat__value { color: var(--bad-ink); }
+
+/* ── multiplierBar: "136×" + this figure's bar, the usual as a sliver ─── */
+.fk-mult {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.fk-mult-n {
+  font-family: var(--font-num);
+  font-feature-settings: var(--num-feat);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text);
+}
+.fk-mult.fk-tone-good .fk-mult-n { color: var(--good-ink); }
+.fk-mult.fk-tone-bad .fk-mult-n { color: var(--bad-ink); }
+.fk-mult-track {
+  position: relative;
+  width: 36px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--sf-sunken);
+  overflow: hidden;
+}
+.fk-mult-self,
+.fk-mult-usual {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--fk-w, 0%);
+  border-radius: var(--r-pill);
+}
+.fk-mult-self { background: var(--good); opacity: 0.55; }
+.fk-mult.fk-tone-bad .fk-mult-self { background: var(--bad); }
+.fk-mult-usual { background: var(--text-2); }
+
+/* ── logos, sources, accounts ──────────────────────────────────────────── */
+.fk-logo { display: inline-flex; flex: none; line-height: 0; }
+.fk-logo svg { display: block; }
+.fk-src { position: relative; display: inline-flex; flex: none; line-height: 0; }
+.fk-src-dot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  box-shadow: 0 0 0 1.5px var(--sf-raised);
+}
+.fk-src-ok { background: var(--good); }
+.fk-src-aging { background: var(--warn); }
+.fk-src-stale { background: var(--bad); }
+.fk-src-off { background: var(--text-3); }
+.fk-acct {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+.fk-acct-h {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+  font-size: var(--fs-label);
+  font-weight: 500;
+}
+
+/* ── avatars ───────────────────────────────────────────────────────────── */
+.fk-av { display: inline-flex; flex: none; line-height: 0; }
+.fk-avs { display: inline-flex; flex: none; line-height: 0; }
+/* 1.9 Task 15: avatar() now draws the kit disc (13-kit-tile.css); the stack keeps its overlap. */
+.fk-avs > .kit-av + .kit-av { margin-left: -3px; box-shadow: 0 0 0 1.5px var(--sf-raised); }
+
+/* ── ⓘ ─────────────────────────────────────────────────────────────────── */
+.fk-tip {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--text-3);
+  font: inherit;
+  font-size: var(--fs-label);
+  line-height: 1;
+  cursor: help;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.fk-tip:hover,
+.fk-tip[aria-expanded="true"] { color: var(--text); background: var(--sf-sunken); }
+.fk-tip:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: 1px; }
+
+/* ── compactRow ────────────────────────────────────────────────────────── */
+.fk-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  border-radius: var(--r-sm);
+}
+.fk-row-main {
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 4px 0 var(--fk-row-x, 10px);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  text-align: left;
+}
+button.fk-row-main { cursor: pointer; transition: background var(--dur-fast) var(--ease); }
+button.fk-row-main:hover { background: var(--sf-sunken); }
+button.fk-row-main:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: -2px; }
+.fk-row-lead { display: inline-flex; align-items: center; flex: 0 1 auto; min-width: 0; max-width: 45%; }
+.fk-row-lead:empty { display: none; }
+.fk-row-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.fk-row-fig,
+.fk-row-av { display: inline-flex; align-items: center; flex: none; }
+.fk-row-meta {
+  flex: none;
+  min-width: 44px;
+  text-align: right;
+  color: var(--text-3);
+  font-family: var(--font-num);
+  font-feature-settings: var(--num-feat);
+  font-size: var(--fs-label);
+  white-space: nowrap;
+}
+.fk-row-act {
+  appearance: none;
+  flex: none;
+  min-height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r-pill);
+  background: var(--accent-sf);
+  color: var(--accent-text);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), transform var(--dur-micro) var(--ease);
+}
+.fk-row-act:hover { background: var(--accent-tint); }
+.fk-row-act:active { transform: scale(var(--scale-press)); }
+.fk-row-act:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: 1px; }
+.fk-new {
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+.fk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-tip, button.fk-row-main, .fk-row-act { transition: none; }
+}

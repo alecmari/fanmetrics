@@ -1,0 +1,13 @@
+{
+  "did": "did:plc:eliasthorne123456789abcdef",
+  "handle": "eliasthorne.bsky.social",
+  "displayName": "Elias Thorne",
+  "description": "Electronic musician and composer",
+  "avatar": "https://cdn.bsky.social/img/avatar.jpg",
+  "banner": "https://cdn.bsky.social/img/banner.jpg",
+  "followersCount": 3500,
+  "followsCount": 850,
+  "postsCount": 245,
+  "indexed": true,
+  "createdAt": "2023-01-15T10:00:00.000Z"
+}

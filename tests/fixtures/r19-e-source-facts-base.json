@@ -1,0 +1,2628 @@
+{
+  "discography": {
+    "summary": [
+      {
+        "key": "catalog",
+        "label": "Catalog streams",
+        "value": 5400,
+        "delta": 100,
+        "deltaPct": 7.1,
+        "deltaPctReason": null,
+        "anchorDate": "2026-11-03",
+        "latestCaptureDate": "2026-11-10",
+        "combinedLifetime": {
+          "value": 5400,
+          "services": 2,
+          "platforms": [
+            "youtubemusic",
+            "spotify"
+          ],
+          "dataThroughFrom": "2026-11-10",
+          "dataThroughTo": "2026-11-12",
+          "dataThroughToBasis": "read-day",
+          "coverage": {
+            "n": 2,
+            "of": 2
+          },
+          "lifetimeFrom": "2026-11-10",
+          "dataThroughByPlatform": [
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day",
+              "lifetimeFrom": "2026-11-12",
+              "tracksRead": 1,
+              "tracksBehind": 0
+            },
+            {
+              "platform": "spotify",
+              "label": "Spotify",
+              "dataThrough": "2026-11-10",
+              "dataThroughBasis": "reported",
+              "lifetimeFrom": "2026-11-10",
+              "tracksRead": 1,
+              "tracksBehind": 0
+            }
+          ],
+          "tracks": {
+            "withReading": 1,
+            "total": 1
+          }
+        },
+        "combinedGain": {
+          "gain": 100,
+          "perWeek": 100,
+          "priorLifetime": 1400,
+          "pct": 7.1,
+          "fromDate": "2026-11-03",
+          "toDate": "2026-11-10",
+          "rangeDays": 7,
+          "spanRange": {
+            "min": 7,
+            "max": 7
+          },
+          "everySpanIsWindow": true,
+          "dataThroughRange": {
+            "from": "2026-11-10",
+            "to": "2026-11-10"
+          },
+          "includedPlatforms": [
+            "spotify"
+          ],
+          "excludedPlatforms": [
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "reason": "rounded-counts",
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day"
+            }
+          ],
+          "coverage": {
+            "n": 1,
+            "of": 2
+          },
+          "tracks": {
+            "measured": 1,
+            "total": 1,
+            "perService": {
+              "min": 1,
+              "max": 1
+            },
+            "complete": true
+          },
+          "breakdown": [
+            {
+              "platform": "spotify",
+              "label": "Spotify",
+              "gain": 100,
+              "perWeek": 100,
+              "spanDays": 7,
+              "spanMinDays": 7,
+              "spanMaxDays": 7,
+              "fromDate": "2026-11-03",
+              "toDate": "2026-11-10",
+              "rangeDays": 7,
+              "dataThrough": "2026-11-10",
+              "dataThroughBasis": "reported",
+              "lifetime": 1500,
+              "lifetimeFrom": "2026-11-10",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "included": true,
+              "excludedReason": null
+            },
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "gain": null,
+              "perWeek": null,
+              "spanDays": null,
+              "spanMinDays": null,
+              "spanMaxDays": null,
+              "fromDate": null,
+              "toDate": null,
+              "rangeDays": null,
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day",
+              "lifetime": 3900,
+              "lifetimeFrom": "2026-11-12",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "included": false,
+              "excludedReason": "rounded-counts"
+            }
+          ],
+          "lifetime": {
+            "value": 5400,
+            "services": 2,
+            "platforms": [
+              "youtubemusic",
+              "spotify"
+            ],
+            "dataThroughFrom": "2026-11-10",
+            "dataThroughTo": "2026-11-12",
+            "dataThroughToBasis": "read-day",
+            "coverage": {
+              "n": 2,
+              "of": 2
+            },
+            "lifetimeFrom": "2026-11-10",
+            "dataThroughByPlatform": [
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day",
+                "lifetimeFrom": "2026-11-12",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              },
+              {
+                "platform": "spotify",
+                "label": "Spotify",
+                "dataThrough": "2026-11-10",
+                "dataThroughBasis": "reported",
+                "lifetimeFrom": "2026-11-10",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              }
+            ],
+            "tracks": {
+              "withReading": 1,
+              "total": 1
+            }
+          },
+          "pctReason": null
+        },
+        "lifetimeByPlatform": [
+          {
+            "platform": "youtubemusic",
+            "label": "YouTube Music",
+            "lifetime": 3900,
+            "dataThrough": "2026-11-12",
+            "lifetimeFrom": "2026-11-12",
+            "gain": null,
+            "spanDays": null,
+            "spanMinDays": null,
+            "spanMaxDays": null,
+            "perWeek": null,
+            "fromDate": null,
+            "toDate": null,
+            "hasPrior": false,
+            "included": false,
+            "excludedReason": "rounded-counts",
+            "noGainReason": "rounded-counts",
+            "stale": false,
+            "tracks": {
+              "read": 1,
+              "fresh": 1,
+              "measured": 1,
+              "total": 1
+            },
+            "spotifyOwn7d": null
+          },
+          {
+            "platform": "spotify",
+            "label": "Spotify",
+            "lifetime": 1500,
+            "dataThrough": "2026-11-10",
+            "lifetimeFrom": "2026-11-10",
+            "gain": 100,
+            "spanDays": 7,
+            "spanMinDays": 7,
+            "spanMaxDays": 7,
+            "perWeek": 100,
+            "fromDate": "2026-11-03",
+            "toDate": "2026-11-10",
+            "hasPrior": true,
+            "included": true,
+            "excludedReason": null,
+            "noGainReason": null,
+            "stale": false,
+            "tracks": {
+              "read": 1,
+              "fresh": 1,
+              "measured": 1,
+              "total": 1
+            },
+            "spotifyOwn7d": null
+          }
+        ],
+        "tracksCoverage": {
+          "n": 1,
+          "of": 1
+        },
+        "weekly": {
+          "windowDays": 7,
+          "artistEnd": "2026-11-12",
+          "combined": {
+            "gain": 100,
+            "perWeek": 100,
+            "priorLifetime": 1400,
+            "pct": 7.1,
+            "fromDate": "2026-11-03",
+            "toDate": "2026-11-10",
+            "rangeDays": 7,
+            "spanRange": {
+              "min": 7,
+              "max": 7
+            },
+            "everySpanIsWindow": true,
+            "dataThroughRange": {
+              "from": "2026-11-10",
+              "to": "2026-11-10"
+            },
+            "includedPlatforms": [
+              "spotify"
+            ],
+            "excludedPlatforms": [
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "reason": "rounded-counts",
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day"
+              }
+            ],
+            "coverage": {
+              "n": 1,
+              "of": 2
+            },
+            "tracks": {
+              "measured": 1,
+              "total": 1,
+              "perService": {
+                "min": 1,
+                "max": 1
+              },
+              "complete": true
+            },
+            "breakdown": [
+              {
+                "platform": "spotify",
+                "label": "Spotify",
+                "gain": 100,
+                "perWeek": 100,
+                "spanDays": 7,
+                "spanMinDays": 7,
+                "spanMaxDays": 7,
+                "fromDate": "2026-11-03",
+                "toDate": "2026-11-10",
+                "rangeDays": 7,
+                "dataThrough": "2026-11-10",
+                "dataThroughBasis": "reported",
+                "lifetime": 1500,
+                "lifetimeFrom": "2026-11-10",
+                "tracks": {
+                  "read": 1,
+                  "fresh": 1,
+                  "measured": 1,
+                  "total": 1
+                },
+                "included": true,
+                "excludedReason": null
+              },
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "gain": null,
+                "perWeek": null,
+                "spanDays": null,
+                "spanMinDays": null,
+                "spanMaxDays": null,
+                "fromDate": null,
+                "toDate": null,
+                "rangeDays": null,
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day",
+                "lifetime": 3900,
+                "lifetimeFrom": "2026-11-12",
+                "tracks": {
+                  "read": 1,
+                  "fresh": 1,
+                  "measured": 1,
+                  "total": 1
+                },
+                "included": false,
+                "excludedReason": "rounded-counts"
+              }
+            ],
+            "lifetime": {
+              "value": 5400,
+              "services": 2,
+              "platforms": [
+                "youtubemusic",
+                "spotify"
+              ],
+              "dataThroughFrom": "2026-11-10",
+              "dataThroughTo": "2026-11-12",
+              "dataThroughToBasis": "read-day",
+              "coverage": {
+                "n": 2,
+                "of": 2
+              },
+              "lifetimeFrom": "2026-11-10",
+              "dataThroughByPlatform": [
+                {
+                  "platform": "youtubemusic",
+                  "label": "YouTube Music",
+                  "dataThrough": "2026-11-12",
+                  "dataThroughBasis": "read-day",
+                  "lifetimeFrom": "2026-11-12",
+                  "tracksRead": 1,
+                  "tracksBehind": 0
+                },
+                {
+                  "platform": "spotify",
+                  "label": "Spotify",
+                  "dataThrough": "2026-11-10",
+                  "dataThroughBasis": "reported",
+                  "lifetimeFrom": "2026-11-10",
+                  "tracksRead": 1,
+                  "tracksBehind": 0
+                }
+              ],
+              "tracks": {
+                "withReading": 1,
+                "total": 1
+              }
+            }
+          },
+          "perPlatform": [
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day",
+              "lifetime": 3900,
+              "lifetimeFrom": "2026-11-12",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "stale": false,
+              "gain": null,
+              "priorLifetime": null,
+              "pct": null,
+              "fromDate": null,
+              "toDate": null,
+              "rangeDays": null,
+              "spanDays": null,
+              "spanMinDays": null,
+              "spanMaxDays": null,
+              "perWeek": null,
+              "noGainReason": "rounded-counts",
+              "spotifyOwn7d": null,
+              "staleLanes": [],
+              "lanes": [
+                {
+                  "owner": "rel-sf-a",
+                  "latestDay": "2026-11-12",
+                  "latest": 3900,
+                  "priorDay": "2026-11-03",
+                  "prior": 3800,
+                  "gain": 100,
+                  "spanDays": 9
+                }
+              ]
+            },
+            {
+              "platform": "spotify",
+              "label": "Spotify",
+              "dataThrough": "2026-11-10",
+              "dataThroughBasis": "reported",
+              "lifetime": 1500,
+              "lifetimeFrom": "2026-11-10",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "stale": false,
+              "gain": 100,
+              "priorLifetime": 1400,
+              "pct": 7.1,
+              "fromDate": "2026-11-03",
+              "toDate": "2026-11-10",
+              "rangeDays": 7,
+              "spanDays": 7,
+              "spanMinDays": 7,
+              "spanMaxDays": 7,
+              "perWeek": 100,
+              "noGainReason": null,
+              "spotifyOwn7d": null,
+              "staleLanes": [],
+              "lanes": [
+                {
+                  "owner": "rel-sf-a",
+                  "latestDay": "2026-11-10",
+                  "latest": 1500,
+                  "priorDay": "2026-11-03",
+                  "prior": 1400,
+                  "gain": 100,
+                  "spanDays": 7
+                }
+              ]
+            }
+          ],
+          "notCaptured": [],
+          "joined": [],
+          "basisChanged": [],
+          "unconfirmed": [],
+          "priorTooOld": [],
+          "lifetimeTotal": {
+            "value": 5400,
+            "services": 2,
+            "platforms": [
+              "youtubemusic",
+              "spotify"
+            ],
+            "dataThroughFrom": "2026-11-10",
+            "dataThroughTo": "2026-11-12",
+            "dataThroughToBasis": "read-day",
+            "coverage": {
+              "n": 2,
+              "of": 2
+            },
+            "lifetimeFrom": "2026-11-10",
+            "dataThroughByPlatform": [
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day",
+                "lifetimeFrom": "2026-11-12",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              },
+              {
+                "platform": "spotify",
+                "label": "Spotify",
+                "dataThrough": "2026-11-10",
+                "dataThroughBasis": "reported",
+                "lifetimeFrom": "2026-11-10",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              }
+            ],
+            "tracks": {
+              "withReading": 1,
+              "total": 1
+            }
+          },
+          "tracks": {
+            "withReading": 1,
+            "measured": 1,
+            "total": 1
+          }
+        },
+        "spark": [
+          4800,
+          5200,
+          5300,
+          5400
+        ],
+        "sparkBasis": "measured-gain",
+        "sparkDates": [
+          "2026-10-01",
+          "2026-11-03",
+          "2026-11-10",
+          "2026-11-12"
+        ],
+        "sparkMarkers": {
+          "joined": [
+            {
+              "date": "2026-10-01",
+              "index": 0,
+              "lanes": 1,
+              "baseline": 1000
+            },
+            {
+              "date": "2026-11-03",
+              "index": 1,
+              "lanes": 1,
+              "baseline": 3800
+            }
+          ],
+          "basisChanged": []
+        },
+        "appleRestatements": []
+      },
+      {
+        "key": "releases",
+        "label": "Releases",
+        "value": 1,
+        "spark": []
+      },
+      {
+        "key": "top",
+        "label": "Top release",
+        "value": 5400,
+        "releaseId": "rel-sf-a",
+        "title": "Song A",
+        "spark": [
+          5200,
+          5300,
+          5400
+        ]
+      },
+      {
+        "key": "fastest",
+        "label": "Fastest this week",
+        "value": 100,
+        "combinedGain": {
+          "gain": 100,
+          "perWeek": 100,
+          "priorLifetime": 1400,
+          "pct": 7.1,
+          "fromDate": "2026-11-03",
+          "toDate": "2026-11-10",
+          "rangeDays": 7,
+          "spanRange": {
+            "min": 7,
+            "max": 7
+          },
+          "everySpanIsWindow": true,
+          "dataThroughRange": {
+            "from": "2026-11-10",
+            "to": "2026-11-10"
+          },
+          "includedPlatforms": [
+            "spotify"
+          ],
+          "excludedPlatforms": [
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "reason": "rounded-counts",
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day"
+            }
+          ],
+          "coverage": {
+            "n": 1,
+            "of": 2
+          },
+          "tracks": {
+            "measured": 1,
+            "total": 1,
+            "perService": {
+              "min": 1,
+              "max": 1
+            },
+            "complete": true
+          },
+          "breakdown": [
+            {
+              "platform": "spotify",
+              "label": "Spotify",
+              "gain": 100,
+              "perWeek": 100,
+              "spanDays": 7,
+              "spanMinDays": 7,
+              "spanMaxDays": 7,
+              "fromDate": "2026-11-03",
+              "toDate": "2026-11-10",
+              "rangeDays": 7,
+              "dataThrough": "2026-11-10",
+              "dataThroughBasis": "reported",
+              "lifetime": 1500,
+              "lifetimeFrom": "2026-11-10",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "included": true,
+              "excludedReason": null
+            },
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "gain": null,
+              "perWeek": null,
+              "spanDays": null,
+              "spanMinDays": null,
+              "spanMaxDays": null,
+              "fromDate": null,
+              "toDate": null,
+              "rangeDays": null,
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day",
+              "lifetime": 3900,
+              "lifetimeFrom": "2026-11-12",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "included": false,
+              "excludedReason": "rounded-counts"
+            }
+          ],
+          "lifetime": {
+            "value": 5400,
+            "services": 2,
+            "platforms": [
+              "youtubemusic",
+              "spotify"
+            ],
+            "dataThroughFrom": "2026-11-10",
+            "dataThroughTo": "2026-11-12",
+            "dataThroughToBasis": "read-day",
+            "coverage": {
+              "n": 2,
+              "of": 2
+            },
+            "lifetimeFrom": "2026-11-10",
+            "dataThroughByPlatform": [
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day",
+                "lifetimeFrom": "2026-11-12",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              },
+              {
+                "platform": "spotify",
+                "label": "Spotify",
+                "dataThrough": "2026-11-10",
+                "dataThroughBasis": "reported",
+                "lifetimeFrom": "2026-11-10",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              }
+            ],
+            "tracks": {
+              "withReading": 1,
+              "total": 1
+            }
+          },
+          "pctReason": null
+        },
+        "releaseId": "rel-sf-a",
+        "title": "Song A",
+        "spark": [
+          5200,
+          5300,
+          5400
+        ]
+      }
+    ],
+    "sourceMix": [
+      {
+        "platformKey": "youtubemusic",
+        "total": 3900
+      },
+      {
+        "platformKey": "spotify",
+        "total": 1500
+      }
+    ],
+    "releases": [
+      {
+        "id": "rel-sf-a",
+        "title": "Song A",
+        "releaseType": null,
+        "releaseDate": "2026-09-01",
+        "artworkUrl": null,
+        "total": 5400,
+        "combinedLifetime": {
+          "value": 5400,
+          "services": 2,
+          "platforms": [
+            "youtubemusic",
+            "spotify"
+          ],
+          "dataThroughFrom": "2026-11-10",
+          "dataThroughTo": "2026-11-12",
+          "dataThroughToBasis": "read-day",
+          "coverage": {
+            "n": 2,
+            "of": 2
+          },
+          "lifetimeFrom": "2026-11-10",
+          "dataThroughByPlatform": [
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day",
+              "lifetimeFrom": "2026-11-12",
+              "tracksRead": 1,
+              "tracksBehind": 0
+            },
+            {
+              "platform": "spotify",
+              "label": "Spotify",
+              "dataThrough": "2026-11-10",
+              "dataThroughBasis": "reported",
+              "lifetimeFrom": "2026-11-10",
+              "tracksRead": 1,
+              "tracksBehind": 0
+            }
+          ],
+          "tracks": {
+            "withReading": 1,
+            "total": 1
+          }
+        },
+        "combinedGain": {
+          "gain": 100,
+          "perWeek": 100,
+          "priorLifetime": 1400,
+          "pct": 7.1,
+          "fromDate": "2026-11-03",
+          "toDate": "2026-11-10",
+          "rangeDays": 7,
+          "spanRange": {
+            "min": 7,
+            "max": 7
+          },
+          "everySpanIsWindow": true,
+          "dataThroughRange": {
+            "from": "2026-11-10",
+            "to": "2026-11-10"
+          },
+          "includedPlatforms": [
+            "spotify"
+          ],
+          "excludedPlatforms": [
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "reason": "rounded-counts",
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day"
+            }
+          ],
+          "coverage": {
+            "n": 1,
+            "of": 2
+          },
+          "tracks": {
+            "measured": 1,
+            "total": 1,
+            "perService": {
+              "min": 1,
+              "max": 1
+            },
+            "complete": true
+          },
+          "breakdown": [
+            {
+              "platform": "spotify",
+              "label": "Spotify",
+              "gain": 100,
+              "perWeek": 100,
+              "spanDays": 7,
+              "spanMinDays": 7,
+              "spanMaxDays": 7,
+              "fromDate": "2026-11-03",
+              "toDate": "2026-11-10",
+              "rangeDays": 7,
+              "dataThrough": "2026-11-10",
+              "dataThroughBasis": "reported",
+              "lifetime": 1500,
+              "lifetimeFrom": "2026-11-10",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "included": true,
+              "excludedReason": null
+            },
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "gain": null,
+              "perWeek": null,
+              "spanDays": null,
+              "spanMinDays": null,
+              "spanMaxDays": null,
+              "fromDate": null,
+              "toDate": null,
+              "rangeDays": null,
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day",
+              "lifetime": 3900,
+              "lifetimeFrom": "2026-11-12",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "included": false,
+              "excludedReason": "rounded-counts"
+            }
+          ],
+          "lifetime": {
+            "value": 5400,
+            "services": 2,
+            "platforms": [
+              "youtubemusic",
+              "spotify"
+            ],
+            "dataThroughFrom": "2026-11-10",
+            "dataThroughTo": "2026-11-12",
+            "dataThroughToBasis": "read-day",
+            "coverage": {
+              "n": 2,
+              "of": 2
+            },
+            "lifetimeFrom": "2026-11-10",
+            "dataThroughByPlatform": [
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day",
+                "lifetimeFrom": "2026-11-12",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              },
+              {
+                "platform": "spotify",
+                "label": "Spotify",
+                "dataThrough": "2026-11-10",
+                "dataThroughBasis": "reported",
+                "lifetimeFrom": "2026-11-10",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              }
+            ],
+            "tracks": {
+              "withReading": 1,
+              "total": 1
+            }
+          },
+          "pctReason": null
+        },
+        "lifetimeByPlatform": [
+          {
+            "platform": "youtubemusic",
+            "label": "YouTube Music",
+            "lifetime": 3900,
+            "dataThrough": "2026-11-12",
+            "lifetimeFrom": "2026-11-12",
+            "gain": null,
+            "spanDays": null,
+            "spanMinDays": null,
+            "spanMaxDays": null,
+            "perWeek": null,
+            "fromDate": null,
+            "toDate": null,
+            "hasPrior": false,
+            "included": false,
+            "excludedReason": "rounded-counts",
+            "noGainReason": "rounded-counts",
+            "stale": false,
+            "tracks": {
+              "read": 1,
+              "fresh": 1,
+              "measured": 1,
+              "total": 1
+            },
+            "spotifyOwn7d": null
+          },
+          {
+            "platform": "spotify",
+            "label": "Spotify",
+            "lifetime": 1500,
+            "dataThrough": "2026-11-10",
+            "lifetimeFrom": "2026-11-10",
+            "gain": 100,
+            "spanDays": 7,
+            "spanMinDays": 7,
+            "spanMaxDays": 7,
+            "perWeek": 100,
+            "fromDate": "2026-11-03",
+            "toDate": "2026-11-10",
+            "hasPrior": true,
+            "included": true,
+            "excludedReason": null,
+            "noGainReason": null,
+            "stale": false,
+            "tracks": {
+              "read": 1,
+              "fresh": 1,
+              "measured": 1,
+              "total": 1
+            },
+            "spotifyOwn7d": null
+          }
+        ],
+        "tracksCoverage": {
+          "n": 1,
+          "of": 1
+        },
+        "trackingStarted": [],
+        "weekly": {
+          "windowDays": 7,
+          "artistEnd": "2026-11-12",
+          "combined": {
+            "gain": 100,
+            "perWeek": 100,
+            "priorLifetime": 1400,
+            "pct": 7.1,
+            "fromDate": "2026-11-03",
+            "toDate": "2026-11-10",
+            "rangeDays": 7,
+            "spanRange": {
+              "min": 7,
+              "max": 7
+            },
+            "everySpanIsWindow": true,
+            "dataThroughRange": {
+              "from": "2026-11-10",
+              "to": "2026-11-10"
+            },
+            "includedPlatforms": [
+              "spotify"
+            ],
+            "excludedPlatforms": [
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "reason": "rounded-counts",
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day"
+              }
+            ],
+            "coverage": {
+              "n": 1,
+              "of": 2
+            },
+            "tracks": {
+              "measured": 1,
+              "total": 1,
+              "perService": {
+                "min": 1,
+                "max": 1
+              },
+              "complete": true
+            },
+            "breakdown": [
+              {
+                "platform": "spotify",
+                "label": "Spotify",
+                "gain": 100,
+                "perWeek": 100,
+                "spanDays": 7,
+                "spanMinDays": 7,
+                "spanMaxDays": 7,
+                "fromDate": "2026-11-03",
+                "toDate": "2026-11-10",
+                "rangeDays": 7,
+                "dataThrough": "2026-11-10",
+                "dataThroughBasis": "reported",
+                "lifetime": 1500,
+                "lifetimeFrom": "2026-11-10",
+                "tracks": {
+                  "read": 1,
+                  "fresh": 1,
+                  "measured": 1,
+                  "total": 1
+                },
+                "included": true,
+                "excludedReason": null
+              },
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "gain": null,
+                "perWeek": null,
+                "spanDays": null,
+                "spanMinDays": null,
+                "spanMaxDays": null,
+                "fromDate": null,
+                "toDate": null,
+                "rangeDays": null,
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day",
+                "lifetime": 3900,
+                "lifetimeFrom": "2026-11-12",
+                "tracks": {
+                  "read": 1,
+                  "fresh": 1,
+                  "measured": 1,
+                  "total": 1
+                },
+                "included": false,
+                "excludedReason": "rounded-counts"
+              }
+            ],
+            "lifetime": {
+              "value": 5400,
+              "services": 2,
+              "platforms": [
+                "youtubemusic",
+                "spotify"
+              ],
+              "dataThroughFrom": "2026-11-10",
+              "dataThroughTo": "2026-11-12",
+              "dataThroughToBasis": "read-day",
+              "coverage": {
+                "n": 2,
+                "of": 2
+              },
+              "lifetimeFrom": "2026-11-10",
+              "dataThroughByPlatform": [
+                {
+                  "platform": "youtubemusic",
+                  "label": "YouTube Music",
+                  "dataThrough": "2026-11-12",
+                  "dataThroughBasis": "read-day",
+                  "lifetimeFrom": "2026-11-12",
+                  "tracksRead": 1,
+                  "tracksBehind": 0
+                },
+                {
+                  "platform": "spotify",
+                  "label": "Spotify",
+                  "dataThrough": "2026-11-10",
+                  "dataThroughBasis": "reported",
+                  "lifetimeFrom": "2026-11-10",
+                  "tracksRead": 1,
+                  "tracksBehind": 0
+                }
+              ],
+              "tracks": {
+                "withReading": 1,
+                "total": 1
+              }
+            }
+          },
+          "perPlatform": [
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day",
+              "lifetime": 3900,
+              "lifetimeFrom": "2026-11-12",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "stale": false,
+              "gain": null,
+              "priorLifetime": null,
+              "pct": null,
+              "fromDate": null,
+              "toDate": null,
+              "rangeDays": null,
+              "spanDays": null,
+              "spanMinDays": null,
+              "spanMaxDays": null,
+              "perWeek": null,
+              "noGainReason": "rounded-counts",
+              "spotifyOwn7d": null,
+              "staleLanes": [],
+              "lanes": [
+                {
+                  "owner": "rel-sf-a",
+                  "latestDay": "2026-11-12",
+                  "latest": 3900,
+                  "priorDay": "2026-11-03",
+                  "prior": 3800,
+                  "gain": 100,
+                  "spanDays": 9
+                }
+              ]
+            },
+            {
+              "platform": "spotify",
+              "label": "Spotify",
+              "dataThrough": "2026-11-10",
+              "dataThroughBasis": "reported",
+              "lifetime": 1500,
+              "lifetimeFrom": "2026-11-10",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "stale": false,
+              "gain": 100,
+              "priorLifetime": 1400,
+              "pct": 7.1,
+              "fromDate": "2026-11-03",
+              "toDate": "2026-11-10",
+              "rangeDays": 7,
+              "spanDays": 7,
+              "spanMinDays": 7,
+              "spanMaxDays": 7,
+              "perWeek": 100,
+              "noGainReason": null,
+              "spotifyOwn7d": null,
+              "staleLanes": [],
+              "lanes": [
+                {
+                  "owner": "rel-sf-a",
+                  "latestDay": "2026-11-10",
+                  "latest": 1500,
+                  "priorDay": "2026-11-03",
+                  "prior": 1400,
+                  "gain": 100,
+                  "spanDays": 7
+                }
+              ]
+            }
+          ],
+          "notCaptured": [],
+          "joined": [],
+          "basisChanged": [],
+          "unconfirmed": [],
+          "priorTooOld": [],
+          "lifetimeTotal": {
+            "value": 5400,
+            "services": 2,
+            "platforms": [
+              "youtubemusic",
+              "spotify"
+            ],
+            "dataThroughFrom": "2026-11-10",
+            "dataThroughTo": "2026-11-12",
+            "dataThroughToBasis": "read-day",
+            "coverage": {
+              "n": 2,
+              "of": 2
+            },
+            "lifetimeFrom": "2026-11-10",
+            "dataThroughByPlatform": [
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day",
+                "lifetimeFrom": "2026-11-12",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              },
+              {
+                "platform": "spotify",
+                "label": "Spotify",
+                "dataThrough": "2026-11-10",
+                "dataThroughBasis": "reported",
+                "lifetimeFrom": "2026-11-10",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              }
+            ],
+            "tracks": {
+              "withReading": 1,
+              "total": 1
+            }
+          },
+          "tracks": {
+            "withReading": 1,
+            "measured": 1,
+            "total": 1
+          }
+        },
+        "fastest": true,
+        "sources": [
+          "spotify",
+          "youtubemusic"
+        ],
+        "latestSources": {
+          "spotify": "passive",
+          "youtubemusic": "api"
+        },
+        "spark": [
+          5200,
+          5300,
+          5400
+        ],
+        "albumName": null,
+        "platformTotals": [
+          {
+            "platformKey": "youtubemusic",
+            "total": 3900,
+            "capturedAt": "2026-11-12",
+            "provenance": "api"
+          },
+          {
+            "platformKey": "spotify",
+            "total": 1500,
+            "capturedAt": "2026-11-10",
+            "provenance": "passive"
+          }
+        ]
+      }
+    ],
+    "topReleases": [
+      {
+        "id": "rel-sf-a",
+        "title": "Song A",
+        "releaseType": null,
+        "releaseDate": "2026-09-01",
+        "artworkUrl": null,
+        "total": 5400,
+        "combinedLifetime": {
+          "value": 5400,
+          "services": 2,
+          "platforms": [
+            "youtubemusic",
+            "spotify"
+          ],
+          "dataThroughFrom": "2026-11-10",
+          "dataThroughTo": "2026-11-12",
+          "dataThroughToBasis": "read-day",
+          "coverage": {
+            "n": 2,
+            "of": 2
+          },
+          "lifetimeFrom": "2026-11-10",
+          "dataThroughByPlatform": [
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day",
+              "lifetimeFrom": "2026-11-12",
+              "tracksRead": 1,
+              "tracksBehind": 0
+            },
+            {
+              "platform": "spotify",
+              "label": "Spotify",
+              "dataThrough": "2026-11-10",
+              "dataThroughBasis": "reported",
+              "lifetimeFrom": "2026-11-10",
+              "tracksRead": 1,
+              "tracksBehind": 0
+            }
+          ],
+          "tracks": {
+            "withReading": 1,
+            "total": 1
+          }
+        },
+        "combinedGain": {
+          "gain": 100,
+          "perWeek": 100,
+          "priorLifetime": 1400,
+          "pct": 7.1,
+          "fromDate": "2026-11-03",
+          "toDate": "2026-11-10",
+          "rangeDays": 7,
+          "spanRange": {
+            "min": 7,
+            "max": 7
+          },
+          "everySpanIsWindow": true,
+          "dataThroughRange": {
+            "from": "2026-11-10",
+            "to": "2026-11-10"
+          },
+          "includedPlatforms": [
+            "spotify"
+          ],
+          "excludedPlatforms": [
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "reason": "rounded-counts",
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day"
+            }
+          ],
+          "coverage": {
+            "n": 1,
+            "of": 2
+          },
+          "tracks": {
+            "measured": 1,
+            "total": 1,
+            "perService": {
+              "min": 1,
+              "max": 1
+            },
+            "complete": true
+          },
+          "breakdown": [
+            {
+              "platform": "spotify",
+              "label": "Spotify",
+              "gain": 100,
+              "perWeek": 100,
+              "spanDays": 7,
+              "spanMinDays": 7,
+              "spanMaxDays": 7,
+              "fromDate": "2026-11-03",
+              "toDate": "2026-11-10",
+              "rangeDays": 7,
+              "dataThrough": "2026-11-10",
+              "dataThroughBasis": "reported",
+              "lifetime": 1500,
+              "lifetimeFrom": "2026-11-10",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "included": true,
+              "excludedReason": null
+            },
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "gain": null,
+              "perWeek": null,
+              "spanDays": null,
+              "spanMinDays": null,
+              "spanMaxDays": null,
+              "fromDate": null,
+              "toDate": null,
+              "rangeDays": null,
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day",
+              "lifetime": 3900,
+              "lifetimeFrom": "2026-11-12",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "included": false,
+              "excludedReason": "rounded-counts"
+            }
+          ],
+          "lifetime": {
+            "value": 5400,
+            "services": 2,
+            "platforms": [
+              "youtubemusic",
+              "spotify"
+            ],
+            "dataThroughFrom": "2026-11-10",
+            "dataThroughTo": "2026-11-12",
+            "dataThroughToBasis": "read-day",
+            "coverage": {
+              "n": 2,
+              "of": 2
+            },
+            "lifetimeFrom": "2026-11-10",
+            "dataThroughByPlatform": [
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day",
+                "lifetimeFrom": "2026-11-12",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              },
+              {
+                "platform": "spotify",
+                "label": "Spotify",
+                "dataThrough": "2026-11-10",
+                "dataThroughBasis": "reported",
+                "lifetimeFrom": "2026-11-10",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              }
+            ],
+            "tracks": {
+              "withReading": 1,
+              "total": 1
+            }
+          },
+          "pctReason": null
+        },
+        "lifetimeByPlatform": [
+          {
+            "platform": "youtubemusic",
+            "label": "YouTube Music",
+            "lifetime": 3900,
+            "dataThrough": "2026-11-12",
+            "lifetimeFrom": "2026-11-12",
+            "gain": null,
+            "spanDays": null,
+            "spanMinDays": null,
+            "spanMaxDays": null,
+            "perWeek": null,
+            "fromDate": null,
+            "toDate": null,
+            "hasPrior": false,
+            "included": false,
+            "excludedReason": "rounded-counts",
+            "noGainReason": "rounded-counts",
+            "stale": false,
+            "tracks": {
+              "read": 1,
+              "fresh": 1,
+              "measured": 1,
+              "total": 1
+            },
+            "spotifyOwn7d": null
+          },
+          {
+            "platform": "spotify",
+            "label": "Spotify",
+            "lifetime": 1500,
+            "dataThrough": "2026-11-10",
+            "lifetimeFrom": "2026-11-10",
+            "gain": 100,
+            "spanDays": 7,
+            "spanMinDays": 7,
+            "spanMaxDays": 7,
+            "perWeek": 100,
+            "fromDate": "2026-11-03",
+            "toDate": "2026-11-10",
+            "hasPrior": true,
+            "included": true,
+            "excludedReason": null,
+            "noGainReason": null,
+            "stale": false,
+            "tracks": {
+              "read": 1,
+              "fresh": 1,
+              "measured": 1,
+              "total": 1
+            },
+            "spotifyOwn7d": null
+          }
+        ],
+        "tracksCoverage": {
+          "n": 1,
+          "of": 1
+        },
+        "weekly": {
+          "windowDays": 7,
+          "artistEnd": "2026-11-12",
+          "combined": {
+            "gain": 100,
+            "perWeek": 100,
+            "priorLifetime": 1400,
+            "pct": 7.1,
+            "fromDate": "2026-11-03",
+            "toDate": "2026-11-10",
+            "rangeDays": 7,
+            "spanRange": {
+              "min": 7,
+              "max": 7
+            },
+            "everySpanIsWindow": true,
+            "dataThroughRange": {
+              "from": "2026-11-10",
+              "to": "2026-11-10"
+            },
+            "includedPlatforms": [
+              "spotify"
+            ],
+            "excludedPlatforms": [
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "reason": "rounded-counts",
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day"
+              }
+            ],
+            "coverage": {
+              "n": 1,
+              "of": 2
+            },
+            "tracks": {
+              "measured": 1,
+              "total": 1,
+              "perService": {
+                "min": 1,
+                "max": 1
+              },
+              "complete": true
+            },
+            "breakdown": [
+              {
+                "platform": "spotify",
+                "label": "Spotify",
+                "gain": 100,
+                "perWeek": 100,
+                "spanDays": 7,
+                "spanMinDays": 7,
+                "spanMaxDays": 7,
+                "fromDate": "2026-11-03",
+                "toDate": "2026-11-10",
+                "rangeDays": 7,
+                "dataThrough": "2026-11-10",
+                "dataThroughBasis": "reported",
+                "lifetime": 1500,
+                "lifetimeFrom": "2026-11-10",
+                "tracks": {
+                  "read": 1,
+                  "fresh": 1,
+                  "measured": 1,
+                  "total": 1
+                },
+                "included": true,
+                "excludedReason": null
+              },
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "gain": null,
+                "perWeek": null,
+                "spanDays": null,
+                "spanMinDays": null,
+                "spanMaxDays": null,
+                "fromDate": null,
+                "toDate": null,
+                "rangeDays": null,
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day",
+                "lifetime": 3900,
+                "lifetimeFrom": "2026-11-12",
+                "tracks": {
+                  "read": 1,
+                  "fresh": 1,
+                  "measured": 1,
+                  "total": 1
+                },
+                "included": false,
+                "excludedReason": "rounded-counts"
+              }
+            ],
+            "lifetime": {
+              "value": 5400,
+              "services": 2,
+              "platforms": [
+                "youtubemusic",
+                "spotify"
+              ],
+              "dataThroughFrom": "2026-11-10",
+              "dataThroughTo": "2026-11-12",
+              "dataThroughToBasis": "read-day",
+              "coverage": {
+                "n": 2,
+                "of": 2
+              },
+              "lifetimeFrom": "2026-11-10",
+              "dataThroughByPlatform": [
+                {
+                  "platform": "youtubemusic",
+                  "label": "YouTube Music",
+                  "dataThrough": "2026-11-12",
+                  "dataThroughBasis": "read-day",
+                  "lifetimeFrom": "2026-11-12",
+                  "tracksRead": 1,
+                  "tracksBehind": 0
+                },
+                {
+                  "platform": "spotify",
+                  "label": "Spotify",
+                  "dataThrough": "2026-11-10",
+                  "dataThroughBasis": "reported",
+                  "lifetimeFrom": "2026-11-10",
+                  "tracksRead": 1,
+                  "tracksBehind": 0
+                }
+              ],
+              "tracks": {
+                "withReading": 1,
+                "total": 1
+              }
+            }
+          },
+          "perPlatform": [
+            {
+              "platform": "youtubemusic",
+              "label": "YouTube Music",
+              "dataThrough": "2026-11-12",
+              "dataThroughBasis": "read-day",
+              "lifetime": 3900,
+              "lifetimeFrom": "2026-11-12",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "stale": false,
+              "gain": null,
+              "priorLifetime": null,
+              "pct": null,
+              "fromDate": null,
+              "toDate": null,
+              "rangeDays": null,
+              "spanDays": null,
+              "spanMinDays": null,
+              "spanMaxDays": null,
+              "perWeek": null,
+              "noGainReason": "rounded-counts",
+              "spotifyOwn7d": null,
+              "staleLanes": [],
+              "lanes": [
+                {
+                  "owner": "rel-sf-a",
+                  "latestDay": "2026-11-12",
+                  "latest": 3900,
+                  "priorDay": "2026-11-03",
+                  "prior": 3800,
+                  "gain": 100,
+                  "spanDays": 9
+                }
+              ]
+            },
+            {
+              "platform": "spotify",
+              "label": "Spotify",
+              "dataThrough": "2026-11-10",
+              "dataThroughBasis": "reported",
+              "lifetime": 1500,
+              "lifetimeFrom": "2026-11-10",
+              "tracks": {
+                "read": 1,
+                "fresh": 1,
+                "measured": 1,
+                "total": 1
+              },
+              "stale": false,
+              "gain": 100,
+              "priorLifetime": 1400,
+              "pct": 7.1,
+              "fromDate": "2026-11-03",
+              "toDate": "2026-11-10",
+              "rangeDays": 7,
+              "spanDays": 7,
+              "spanMinDays": 7,
+              "spanMaxDays": 7,
+              "perWeek": 100,
+              "noGainReason": null,
+              "spotifyOwn7d": null,
+              "staleLanes": [],
+              "lanes": [
+                {
+                  "owner": "rel-sf-a",
+                  "latestDay": "2026-11-10",
+                  "latest": 1500,
+                  "priorDay": "2026-11-03",
+                  "prior": 1400,
+                  "gain": 100,
+                  "spanDays": 7
+                }
+              ]
+            }
+          ],
+          "notCaptured": [],
+          "joined": [],
+          "basisChanged": [],
+          "unconfirmed": [],
+          "priorTooOld": [],
+          "lifetimeTotal": {
+            "value": 5400,
+            "services": 2,
+            "platforms": [
+              "youtubemusic",
+              "spotify"
+            ],
+            "dataThroughFrom": "2026-11-10",
+            "dataThroughTo": "2026-11-12",
+            "dataThroughToBasis": "read-day",
+            "coverage": {
+              "n": 2,
+              "of": 2
+            },
+            "lifetimeFrom": "2026-11-10",
+            "dataThroughByPlatform": [
+              {
+                "platform": "youtubemusic",
+                "label": "YouTube Music",
+                "dataThrough": "2026-11-12",
+                "dataThroughBasis": "read-day",
+                "lifetimeFrom": "2026-11-12",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              },
+              {
+                "platform": "spotify",
+                "label": "Spotify",
+                "dataThrough": "2026-11-10",
+                "dataThroughBasis": "reported",
+                "lifetimeFrom": "2026-11-10",
+                "tracksRead": 1,
+                "tracksBehind": 0
+              }
+            ],
+            "tracks": {
+              "withReading": 1,
+              "total": 1
+            }
+          },
+          "tracks": {
+            "withReading": 1,
+            "measured": 1,
+            "total": 1
+          }
+        },
+        "fastest": false,
+        "sources": [
+          "spotify",
+          "youtubemusic"
+        ],
+        "spark": [
+          5200,
+          5300,
+          5400
+        ]
+      }
+    ],
+    "foldedDuplicates": 0,
+    "appleRestatements": []
+  },
+  "weekly": {
+    "windowDays": 7,
+    "artistEnd": "2026-11-12",
+    "combined": {
+      "gain": 100,
+      "perWeek": 100,
+      "priorLifetime": 1400,
+      "pct": 7.1,
+      "fromDate": "2026-11-03",
+      "toDate": "2026-11-10",
+      "rangeDays": 7,
+      "spanRange": {
+        "min": 7,
+        "max": 7
+      },
+      "everySpanIsWindow": true,
+      "dataThroughRange": {
+        "from": "2026-11-10",
+        "to": "2026-11-10"
+      },
+      "includedPlatforms": [
+        "spotify"
+      ],
+      "excludedPlatforms": [
+        {
+          "platform": "youtubemusic",
+          "label": "YouTube Music",
+          "reason": "rounded-counts",
+          "dataThrough": "2026-11-12",
+          "dataThroughBasis": "read-day"
+        }
+      ],
+      "coverage": {
+        "n": 1,
+        "of": 2
+      },
+      "tracks": {
+        "measured": 1,
+        "total": 1,
+        "perService": {
+          "min": 1,
+          "max": 1
+        },
+        "complete": true
+      },
+      "breakdown": [
+        {
+          "platform": "spotify",
+          "label": "Spotify",
+          "gain": 100,
+          "perWeek": 100,
+          "spanDays": 7,
+          "spanMinDays": 7,
+          "spanMaxDays": 7,
+          "fromDate": "2026-11-03",
+          "toDate": "2026-11-10",
+          "rangeDays": 7,
+          "dataThrough": "2026-11-10",
+          "dataThroughBasis": "reported",
+          "lifetime": 1500,
+          "lifetimeFrom": "2026-11-10",
+          "tracks": {
+            "read": 1,
+            "fresh": 1,
+            "measured": 1,
+            "total": 1
+          },
+          "included": true,
+          "excludedReason": null
+        },
+        {
+          "platform": "youtubemusic",
+          "label": "YouTube Music",
+          "gain": null,
+          "perWeek": null,
+          "spanDays": null,
+          "spanMinDays": null,
+          "spanMaxDays": null,
+          "fromDate": null,
+          "toDate": null,
+          "rangeDays": null,
+          "dataThrough": "2026-11-12",
+          "dataThroughBasis": "read-day",
+          "lifetime": 3900,
+          "lifetimeFrom": "2026-11-12",
+          "tracks": {
+            "read": 1,
+            "fresh": 1,
+            "measured": 1,
+            "total": 1
+          },
+          "included": false,
+          "excludedReason": "rounded-counts"
+        }
+      ],
+      "lifetime": {
+        "value": 5400,
+        "services": 2,
+        "platforms": [
+          "youtubemusic",
+          "spotify"
+        ],
+        "dataThroughFrom": "2026-11-10",
+        "dataThroughTo": "2026-11-12",
+        "dataThroughToBasis": "read-day",
+        "coverage": {
+          "n": 2,
+          "of": 2
+        },
+        "lifetimeFrom": "2026-11-10",
+        "dataThroughByPlatform": [
+          {
+            "platform": "youtubemusic",
+            "label": "YouTube Music",
+            "dataThrough": "2026-11-12",
+            "dataThroughBasis": "read-day",
+            "lifetimeFrom": "2026-11-12",
+            "tracksRead": 1,
+            "tracksBehind": 0
+          },
+          {
+            "platform": "spotify",
+            "label": "Spotify",
+            "dataThrough": "2026-11-10",
+            "dataThroughBasis": "reported",
+            "lifetimeFrom": "2026-11-10",
+            "tracksRead": 1,
+            "tracksBehind": 0
+          }
+        ],
+        "tracks": {
+          "withReading": 1,
+          "total": 1
+        }
+      }
+    },
+    "perPlatform": [
+      {
+        "platform": "youtubemusic",
+        "label": "YouTube Music",
+        "dataThrough": "2026-11-12",
+        "dataThroughBasis": "read-day",
+        "lifetime": 3900,
+        "lifetimeFrom": "2026-11-12",
+        "tracks": {
+          "read": 1,
+          "fresh": 1,
+          "measured": 1,
+          "total": 1
+        },
+        "stale": false,
+        "gain": null,
+        "priorLifetime": null,
+        "pct": null,
+        "fromDate": null,
+        "toDate": null,
+        "rangeDays": null,
+        "spanDays": null,
+        "spanMinDays": null,
+        "spanMaxDays": null,
+        "perWeek": null,
+        "noGainReason": "rounded-counts",
+        "spotifyOwn7d": null,
+        "staleLanes": [],
+        "lanes": [
+          {
+            "owner": "rel-sf-a",
+            "latestDay": "2026-11-12",
+            "latest": 3900,
+            "priorDay": "2026-11-03",
+            "prior": 3800,
+            "gain": 100,
+            "spanDays": 9
+          }
+        ]
+      },
+      {
+        "platform": "spotify",
+        "label": "Spotify",
+        "dataThrough": "2026-11-10",
+        "dataThroughBasis": "reported",
+        "lifetime": 1500,
+        "lifetimeFrom": "2026-11-10",
+        "tracks": {
+          "read": 1,
+          "fresh": 1,
+          "measured": 1,
+          "total": 1
+        },
+        "stale": false,
+        "gain": 100,
+        "priorLifetime": 1400,
+        "pct": 7.1,
+        "fromDate": "2026-11-03",
+        "toDate": "2026-11-10",
+        "rangeDays": 7,
+        "spanDays": 7,
+        "spanMinDays": 7,
+        "spanMaxDays": 7,
+        "perWeek": 100,
+        "noGainReason": null,
+        "spotifyOwn7d": null,
+        "staleLanes": [],
+        "lanes": [
+          {
+            "owner": "rel-sf-a",
+            "latestDay": "2026-11-10",
+            "latest": 1500,
+            "priorDay": "2026-11-03",
+            "prior": 1400,
+            "gain": 100,
+            "spanDays": 7
+          }
+        ]
+      }
+    ],
+    "notCaptured": [],
+    "joined": [],
+    "basisChanged": [],
+    "unconfirmed": [],
+    "priorTooOld": [],
+    "lifetimeTotal": {
+      "value": 5400,
+      "services": 2,
+      "platforms": [
+        "youtubemusic",
+        "spotify"
+      ],
+      "dataThroughFrom": "2026-11-10",
+      "dataThroughTo": "2026-11-12",
+      "dataThroughToBasis": "read-day",
+      "coverage": {
+        "n": 2,
+        "of": 2
+      },
+      "lifetimeFrom": "2026-11-10",
+      "dataThroughByPlatform": [
+        {
+          "platform": "youtubemusic",
+          "label": "YouTube Music",
+          "dataThrough": "2026-11-12",
+          "dataThroughBasis": "read-day",
+          "lifetimeFrom": "2026-11-12",
+          "tracksRead": 1,
+          "tracksBehind": 0
+        },
+        {
+          "platform": "spotify",
+          "label": "Spotify",
+          "dataThrough": "2026-11-10",
+          "dataThroughBasis": "reported",
+          "lifetimeFrom": "2026-11-10",
+          "tracksRead": 1,
+          "tracksBehind": 0
+        }
+      ],
+      "tracks": {
+        "withReading": 1,
+        "total": 1
+      }
+    },
+    "tracks": {
+      "withReading": 1,
+      "measured": 1,
+      "total": 1
+    }
+  },
+  "hub": {
+    "artist": {
+      "id": "acc-sf",
+      "name": "Source Facts"
+    },
+    "rangeStart": "2026-10-13",
+    "rangeEnd": "2026-11-12",
+    "rangeDays": 30,
+    "group": "daily",
+    "metrics": {
+      "followers": {
+        "perPlatform": [
+          {
+            "platformKey": "instagram",
+            "basePlatform": "instagram",
+            "label": null,
+            "username": "sf_instagram",
+            "points": [
+              {
+                "date": "2026-11-01",
+                "value": 4000
+              },
+              {
+                "date": "2026-11-06",
+                "value": 4100
+              },
+              {
+                "date": "2026-11-12",
+                "value": 4200
+              }
+            ],
+            "currentValue": 4200,
+            "firstValue": 4000
+          }
+        ]
+      },
+      "engagement": {
+        "perPlatform": [
+          {
+            "platformKey": "instagram",
+            "basePlatform": "instagram",
+            "label": null,
+            "username": null,
+            "points": [
+              {
+                "date": "2026-11-01",
+                "value": 89
+              }
+            ],
+            "currentValue": 89,
+            "firstValue": 89
+          }
+        ]
+      },
+      "postViews": {
+        "perPlatform": [
+          {
+            "platformKey": "instagram",
+            "basePlatform": "instagram",
+            "label": null,
+            "username": null,
+            "points": [
+              {
+                "date": "2026-11-01",
+                "value": 2000
+              }
+            ],
+            "currentValue": 2000,
+            "firstValue": 2000
+          }
+        ]
+      },
+      "postsPublished": {
+        "perPlatform": [
+          {
+            "platformKey": "instagram",
+            "basePlatform": "instagram",
+            "label": null,
+            "username": null,
+            "points": [
+              {
+                "date": "2026-11-01",
+                "value": 1
+              }
+            ],
+            "currentValue": 1,
+            "firstValue": 1
+          }
+        ]
+      },
+      "streamsTotal": {
+        "points": [
+          {
+            "date": "2026-11-03",
+            "value": 400
+          },
+          {
+            "date": "2026-11-10",
+            "value": 100
+          }
+        ],
+        "levelCurrent": 5400,
+        "levelFirst": 1000,
+        "levelApprox": true,
+        "levelRoundedServices": [
+          "youtubemusic"
+        ],
+        "leftOut": [
+          {
+            "platformKey": "youtubemusic",
+            "reason": "rounded-counts"
+          }
+        ]
+      },
+      "streamsPerPlatform": {
+        "perPlatform": [
+          {
+            "platformKey": "spotify",
+            "basePlatform": "spotify",
+            "label": null,
+            "username": null,
+            "points": [
+              {
+                "date": "2026-11-03",
+                "value": 400
+              },
+              {
+                "date": "2026-11-10",
+                "value": 100
+              }
+            ],
+            "currentValue": 100,
+            "firstValue": 400,
+            "levelFirst": 1000,
+            "levelCurrent": 1500
+          }
+        ],
+        "leftOut": [
+          {
+            "platformKey": "youtubemusic",
+            "label": "YouTube Music",
+            "reason": "rounded-counts",
+            "levelCurrent": 3900
+          }
+        ]
+      },
+      "monthlyListeners": {
+        "perPlatform": [
+          {
+            "platformKey": "spotify",
+            "basePlatform": "spotify",
+            "label": null,
+            "username": "sf_spotify",
+            "points": [
+              {
+                "date": "2026-11-05",
+                "value": 900
+              },
+              {
+                "date": "2026-11-08",
+                "value": 950
+              },
+              {
+                "date": "2026-11-11",
+                "value": 990
+              }
+            ],
+            "currentValue": 990,
+            "firstValue": 900
+          }
+        ]
+      },
+      "pitchesSent": {
+        "empty": true,
+        "reason": "No pitches logged yet"
+      },
+      "pitchesAccepted": {
+        "empty": true,
+        "reason": "No pitches logged yet"
+      }
+    },
+    "markers": {
+      "releases": [],
+      "milestones": []
+    },
+    "modules": {
+      "placementImpact": {
+        "empty": true,
+        "reason": "No accepted pitches in this window",
+        "undatedCount": 0
+      },
+      "releaseLift": {
+        "empty": true,
+        "reason": "Needs at least two dated releases to compare"
+      }
+    }
+  },
+  "audience": {
+    "available": true,
+    "platforms": [
+      {
+        "platformKey": "spotify",
+        "capturedAt": "2026-11-10T07:00:00.000Z",
+        "source": "passive",
+        "dimensions": [
+          {
+            "dimension": "age",
+            "period": "28day",
+            "buckets": [
+              {
+                "bucket": "18-24",
+                "pct": 40,
+                "listeners": null
+              },
+              {
+                "bucket": "25-34",
+                "pct": 60,
+                "listeners": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "goals": {
+    "goals": [
+      {
+        "goalId": 1,
+        "id": 1,
+        "type": "metric_target",
+        "title": "Instagram 5K",
+        "target": 5000,
+        "platform": "instagram",
+        "marker": "",
+        "metricKey": "followers",
+        "windowUnit": "month",
+        "windowAnchor": "2026-12-31",
+        "baselineValue": 4200,
+        "persistedStatus": "active",
+        "windowStart": "2026-10-17",
+        "windowEnd": "2026-11-13",
+        "elapsedFrac": 1,
+        "matched": 4200,
+        "pct": 0,
+        "status": "behind",
+        "dataGapWarning": null,
+        "contributingItems": [
+          {
+            "date": "2026-11-01",
+            "value": 4000
+          },
+          {
+            "date": "2026-11-06",
+            "value": 4100
+          },
+          {
+            "date": "2026-11-12",
+            "value": 4200
+          }
+        ],
+        "trendSince": "2026-10-17",
+        "lastDataAt": "2026-11-12"
+      }
+    ],
+    "capturable": {
+      "followers": [
+        {
+          "platformKey": "instagram",
+          "level": 4200,
+          "snapshotDate": "2026-11-12",
+          "ageDays": 1,
+          "stale": false
+        }
+      ],
+      "monthly_listeners": [
+        {
+          "platformKey": "spotify",
+          "level": 990,
+          "snapshotDate": "2026-11-11",
+          "ageDays": 2,
+          "stale": false
+        }
+      ]
+    },
+    "generatedAt": "2026-11-13T15:00:00.000Z"
+  },
+  "dashboard": {
+    "artist": {
+      "id": "acc-sf",
+      "name": "Source Facts",
+      "enabledPlatforms": [
+        "instagram",
+        "spotify",
+        "youtubemusic"
+      ],
+      "totalReach": 5190,
+      "lastScrapedAt": "2026-11-12T14:00:00.000Z"
+    },
+    "platformCards": [
+      {
+        "platform": "instagram",
+        "basePlatform": "instagram",
+        "label": null,
+        "username": "sf_instagram",
+        "profileUrl": null,
+        "followers": 4200,
+        "measure": "followers",
+        "delta7d": 2.4,
+        "delta7dAbs": 100,
+        "change7d": {
+          "measure": "followers",
+          "noun": "followers",
+          "windowDays": 6,
+          "ok": true,
+          "reason": null,
+          "from": {
+            "date": "2026-11-06",
+            "value": 4100,
+            "source": "rounded"
+          },
+          "to": {
+            "date": "2026-11-12",
+            "value": 4200,
+            "source": "rounded"
+          },
+          "change": 100,
+          "pctChange": 2.4,
+          "sourceChanged": false,
+          "step": null,
+          "rounded": false,
+          "fromStep": 0,
+          "toStep": 0
+        },
+        "postCount": 1,
+        "oldestPostDay": "2026-11-01",
+        "profilePostCount": null,
+        "profilePostCountDay": null,
+        "removedPostCount": 0,
+        "removedPostDay": null,
+        "followersSource": "rounded",
+        "followersDisplayed": 4200,
+        "followersGraphError": null,
+        "avatarUrl": null,
+        "scrapedAt": "2026-11-12T14:00:00.000Z",
+        "streams": null,
+        "saves": null,
+        "playlistAdds": null,
+        "monthlyActiveListeners": null,
+        "streamsPerListener": null
+      },
+      {
+        "platform": "spotify",
+        "basePlatform": "spotify",
+        "label": null,
+        "username": "sf_spotify",
+        "profileUrl": null,
+        "followers": 990,
+        "measure": "monthly_listeners",
+        "delta7d": 10,
+        "delta7dAbs": 90,
+        "change7d": {
+          "measure": "monthly_listeners",
+          "noun": "monthly listeners",
+          "windowDays": 6,
+          "ok": true,
+          "reason": null,
+          "from": {
+            "date": "2026-11-05",
+            "value": 900
+          },
+          "to": {
+            "date": "2026-11-11",
+            "value": 990
+          },
+          "change": 90,
+          "pctChange": 10,
+          "sourceChanged": false,
+          "step": null,
+          "rounded": false,
+          "fromStep": 0,
+          "toStep": 0
+        },
+        "postCount": 0,
+        "oldestPostDay": null,
+        "profilePostCount": null,
+        "profilePostCountDay": null,
+        "removedPostCount": 0,
+        "removedPostDay": null,
+        "followersSource": null,
+        "followersDisplayed": null,
+        "followersGraphError": null,
+        "avatarUrl": null,
+        "scrapedAt": "2026-11-11T09:00:00.000Z",
+        "streams": null,
+        "saves": null,
+        "playlistAdds": null,
+        "monthlyActiveListeners": null,
+        "streamsPerListener": null
+      },
+      {
+        "platform": "youtubemusic",
+        "basePlatform": "youtubemusic",
+        "label": null,
+        "username": "sf_youtubemusic",
+        "profileUrl": null,
+        "followers": null,
+        "measure": null,
+        "delta7d": null,
+        "delta7dAbs": null,
+        "change7d": null,
+        "postCount": 0,
+        "oldestPostDay": null,
+        "profilePostCount": null,
+        "profilePostCountDay": null,
+        "removedPostCount": 0,
+        "removedPostDay": null,
+        "followersSource": null,
+        "followersDisplayed": null,
+        "followersGraphError": null,
+        "avatarUrl": null,
+        "scrapedAt": null,
+        "streams": null,
+        "saves": null,
+        "playlistAdds": null,
+        "monthlyActiveListeners": null,
+        "streamsPerListener": null
+      }
+    ],
+    "recentPosts": [
+      {
+        "id": 1,
+        "platform": "instagram",
+        "basePlatform": "instagram",
+        "externalPostId": "ig-1",
+        "caption": "A reel",
+        "publishedAt": "2026-11-01T12:00:00.000Z",
+        "indexedAt": "2026-11-13T15:00:00.000Z",
+        "lastCapturedAt": "2026-11-12T10:00:00.000Z",
+        "url": "https://www.instagram.com/reel/ig-1/",
+        "likes": 80,
+        "comments": 9,
+        "views": 2000,
+        "coverUrl": null,
+        "thumbnailDataUrl": null
+      }
+    ],
+    "recentPostGroups": [
+      {
+        "platformKey": "instagram",
+        "basePlatform": "instagram",
+        "label": null,
+        "username": "sf_instagram",
+        "profileUrl": null,
+        "lastSeenAt": "2026-11-12T10:00:00.000Z",
+        "count": 1,
+        "posts": [
+          {
+            "id": 1,
+            "platform": "instagram",
+            "basePlatform": "instagram",
+            "externalPostId": "ig-1",
+            "caption": "A reel",
+            "publishedAt": "2026-11-01T12:00:00.000Z",
+            "indexedAt": "2026-11-13T15:00:00.000Z",
+            "lastCapturedAt": "2026-11-12T10:00:00.000Z",
+            "url": "https://www.instagram.com/reel/ig-1/",
+            "likes": 80,
+            "comments": 9,
+            "views": 2000,
+            "coverUrl": null,
+            "thumbnailDataUrl": null
+          }
+        ]
+      },
+      {
+        "platformKey": "spotify",
+        "basePlatform": "spotify",
+        "label": null,
+        "username": "sf_spotify",
+        "profileUrl": null,
+        "lastSeenAt": null,
+        "count": 0,
+        "posts": []
+      },
+      {
+        "platformKey": "youtubemusic",
+        "basePlatform": "youtubemusic",
+        "label": null,
+        "username": "sf_youtubemusic",
+        "profileUrl": null,
+        "lastSeenAt": null,
+        "count": 0,
+        "posts": []
+      }
+    ],
+    "viewsGained7d": {
+      "value": 1000,
+      "coveredPosts": 1,
+      "eligiblePosts": 1
+    },
+    "trackingStartMarkers": [
+      {
+        "date": "2026-11-05",
+        "platformKeys": [
+          "spotify"
+        ]
+      }
+    ],
+    "longTrends": null,
+    "anomalies": null,
+    "postsIndexed": 1,
+    "lastIndexedAt": "2026-11-13T15:00:00.000Z"
+  },
+  "postDetail": {
+    "post": {
+      "id": 1,
+      "platform": "instagram",
+      "basePlatform": "instagram",
+      "externalPostId": "ig-1",
+      "caption": "A reel",
+      "postType": "reel",
+      "coverUrl": null,
+      "engagementSource": null,
+      "reactions": null,
+      "publishedAt": "2026-11-01T12:00:00.000Z",
+      "url": "https://www.instagram.com/reel/ig-1/",
+      "latest": {
+        "likes": 80,
+        "comments": 9,
+        "views": 2000,
+        "shares": null,
+        "saves": null,
+        "engagementRate": 4.45,
+        "capturedAt": "2026-11-12T10:00:00.000Z"
+      }
+    },
+    "chart": {
+      "xLabels": [
+        "2026-11-02T10:00:00.000Z",
+        "2026-11-12T10:00:00.000Z"
+      ],
+      "series": [
+        {
+          "key": "views",
+          "points": [
+            1000,
+            2000
+          ]
+        },
+        {
+          "key": "likes",
+          "points": [
+            50,
+            80
+          ]
+        }
+      ],
+      "hasData": true
+    },
+    "comments": [],
+    "totalCommentsCaptured": 0,
+    "captures": [
+      {
+        "capturedAt": "2026-11-02T10:00:00.000Z",
+        "views": 1000,
+        "likes": 50,
+        "comments": 5,
+        "shares": null,
+        "saves": null
+      },
+      {
+        "capturedAt": "2026-11-12T10:00:00.000Z",
+        "views": 2000,
+        "likes": 80,
+        "comments": 9,
+        "shares": null,
+        "saves": null
+      }
+    ]
+  }
+}

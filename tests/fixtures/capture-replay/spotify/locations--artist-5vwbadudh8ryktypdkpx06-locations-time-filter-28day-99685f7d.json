@@ -1,0 +1,108 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/locations--artist-5vwbadudh8ryktypdkpx06-locations-time-filter-28day-99685f7d",
+  "platform": "spotify",
+  "family": "locations",
+  "role": "locations",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1177,
+    "recordedAtMs": 1786935019969,
+    "recordedAt": "2026-08-17T02:50:19.969Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/locations?time_filter=28day",
+    "urlTemplate": "generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/locations",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/location",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1100,
+    "serializedBytes": 5722,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-locations--time_filter=28day",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.geography": 46
+  },
+  "body": {
+    "geography": [
+      {
+        "name": "DE",
+        "num": "59",
+        "activeListeners": "41",
+        "pctActiveListeners": 0.6949152542372882,
+        "pctMonthlyListeners": 0.030271934325295024
+      },
+      {
+        "name": "TW",
+        "num": "13",
+        "activeListeners": "4",
+        "pctActiveListeners": 0.3076923076923077,
+        "pctMonthlyListeners": 0.006670087224217547
+      },
+      {
+        "name": "HK",
+        "num": "10",
+        "activeListeners": "5",
+        "pctActiveListeners": 0.5,
+        "pctMonthlyListeners": 0.00513083632632119
+      },
+      {
+        "name": "PT",
+        "num": "7",
+        "activeListeners": "7",
+        "pctActiveListeners": 1,
+        "pctMonthlyListeners": 0.0035915854284248334
+      },
+      {
+        "name": "DK",
+        "num": "7",
+        "activeListeners": "3",
+        "pctActiveListeners": 0.42857142857142855,
+        "pctMonthlyListeners": 0.0035915854284248334
+      },
+      {
+        "name": "LV",
+        "num": "4",
+        "activeListeners": "2",
+        "pctActiveListeners": 0.5,
+        "pctMonthlyListeners": 0.002052334530528476
+      },
+      {
+        "name": "ID",
+        "num": "42",
+        "activeListeners": "11",
+        "pctActiveListeners": 0.2619047619047619,
+        "pctMonthlyListeners": 0.021549512570549
+      },
+      {
+        "name": "IE",
+        "num": "9",
+        "activeListeners": "6",
+        "pctActiveListeners": 0.6666666666666666,
+        "pctMonthlyListeners": 0.004617752693689072
+      },
+      {
+        "name": "US",
+        "num": "841",
+        "activeListeners": "613",
+        "pctActiveListeners": 0.7288941736028538,
+        "pctMonthlyListeners": 0.4315033350436121
+      },
+      {
+        "name": "IL",
+        "num": "6",
+        "activeListeners": "0",
+        "pctActiveListeners": 0,
+        "pctMonthlyListeners": 0.0030785017957927143
+      }
+    ]
+  }
+}

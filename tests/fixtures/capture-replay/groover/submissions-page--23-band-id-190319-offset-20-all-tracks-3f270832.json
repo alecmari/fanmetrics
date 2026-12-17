@@ -1,0 +1,693 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/submissions-page--23-band-id-190319-offset-20-all-tracks-3f270832",
+  "platform": "groover",
+  "family": "submissions-page",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-2",
+    "eventIndex": 201,
+    "recordedAtMs": 1786937861682,
+    "recordedAt": "2026-08-17T03:37:41.682Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/submission/submissions/?band_id=190319&offset=20&limit=20",
+    "urlTemplate": "groover.co/core/submission/submissions/",
+    "pageUrl": "https://groover.co/en/band/dashboard/?page=1",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 8444,
+    "serializedBytes": 54011,
+    "recorderTruncated": false
+  },
+  "variant": "band_id=190319&offset=20&all-tracks",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.results": 20
+  },
+  "body": {
+    "count": 45,
+    "next": "http://groover.co/core/submission/submissions/?band_id=190319&limit=20&offset=40",
+    "previous": "http://groover.co/core/submission/submissions/?band_id=190319&limit=20",
+    "results": [
+      {
+        "id": 9984655,
+        "answer": {
+          "id": 1791035,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 653795,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2025-10-05T09:01:05.275906Z",
+              "date_updated": "2025-10-05T09:01:05.275906Z",
+              "completed_at": "2025-10-05T09:01:05.275906Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 446553,
+          "info": ""
+        },
+        "track": {
+          "id": 7082539,
+          "name": "Amber Signal",
+          "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+          "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+          "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-09-19",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-10-11T05:00:00Z",
+        "date_sent": "2025-10-03T17:49:14.952932Z",
+        "date_answered": "2025-10-05T09:01:00.914739Z",
+        "date_shared": null,
+        "last_read_agency": "2025-10-06T20:34:42.326431Z",
+        "update_timestamp": "2025-10-05T09:01:00.918253Z",
+        "influencer": 97364,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-10-05T09:01:00.914739+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 9246021,
+        "answer": null,
+        "campaign": {
+          "id": 108803,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7082539,
+          "name": "Amber Signal",
+          "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+          "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+          "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-09-19",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Ex",
+        "status_history": [],
+        "info_track": "Thanks for taking the time to listen to this submission.",
+        "expiry_date": "2025-10-10T05:00:00Z",
+        "date_sent": "2025-10-02T22:03:12.962620Z",
+        "date_answered": null,
+        "date_shared": null,
+        "last_read_agency": "2025-10-10T01:30:55.996592Z",
+        "update_timestamp": "2025-10-02T22:03:12.962644Z",
+        "influencer": 67787,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "4.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-10-10T05:00:00+00:00",
+        "progress_status": "expired"
+      },
+      {
+        "id": 8292250,
+        "answer": {
+          "id": 6145860,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            18,
+            10
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 7917877,
+              "opportunity": "spotify-playlist",
+              "links": [],
+              "status": "pending",
+              "context": {},
+              "date_created": "2025-09-26T23:48:19.033968Z",
+              "date_updated": "2025-09-26T23:48:19.033968Z",
+              "completed_at": null
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 528621,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7082539,
+          "name": "Amber Signal",
+          "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+          "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+          "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-09-19",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Wa",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-09-27T05:00:00Z",
+        "date_sent": "2025-09-19T16:48:47.171178Z",
+        "date_answered": "2025-09-26T23:48:04.793951Z",
+        "date_shared": null,
+        "last_read_agency": "2025-09-30T22:20:57.877940Z",
+        "update_timestamp": "2025-09-26T23:48:04.797405Z",
+        "influencer": 8386,
+        "influencer_email": "user-9b1440ca@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": "big_impact",
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__finished_uploads__not_future_release_date",
+        "influencer_cost": "4.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-10-26T23:48:04.793951+00:00",
+        "progress_status": "in_progress"
+      },
+      {
+        "id": 8798507,
+        "answer": {
+          "id": 5427812,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 155694,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2025-09-26T23:34:55.368235Z",
+              "date_updated": "2025-09-26T23:34:55.368235Z",
+              "completed_at": "2025-09-26T23:34:55.368235Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 688907,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7082539,
+          "name": "Amber Signal",
+          "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+          "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+          "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-09-19",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-09-27T05:00:00Z",
+        "date_sent": "2025-09-19T17:56:58.081186Z",
+        "date_answered": "2025-09-26T23:34:53.482536Z",
+        "date_shared": null,
+        "last_read_agency": "2025-09-30T22:24:50.737648Z",
+        "update_timestamp": "2025-09-26T23:34:53.484608Z",
+        "influencer": 88804,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "6.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-09-26T23:34:53.482536+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 3188875,
+        "answer": {
+          "id": 2421687,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 3719452,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2025-09-26T18:50:49.040092Z",
+              "date_updated": "2025-09-26T18:50:49.040092Z",
+              "completed_at": "2025-09-26T18:50:49.040092Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 528621,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7082539,
+          "name": "Amber Signal",
+          "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+          "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+          "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-09-19",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-09-27T05:00:00Z",
+        "date_sent": "2025-09-19T16:48:47.170883Z",
+        "date_answered": "2025-09-26T18:50:40.143188Z",
+        "date_shared": null,
+        "last_read_agency": "2025-09-30T22:22:19.670990Z",
+        "update_timestamp": "2025-09-26T18:50:40.146912Z",
+        "influencer": 5535,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-09-26T18:50:40.143188+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 6375649,
+        "answer": {
+          "id": 2437532,
+          "link": "https://example.com/instagram/32f4c92e",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": "2025-09-25T18:44:30.052823Z",
+          "asked_files": [],
+          "decisions": [
+            6
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 178886,
+              "opportunity": "temporary-social-media-share",
+              "links": [
+                "https://example.com/instagram/32f4c92e"
+              ],
+              "status": "done",
+              "context": {},
+              "date_created": "2025-09-25T18:44:30.163755Z",
+              "date_updated": "2025-09-25T18:44:30.163755Z",
+              "completed_at": "2025-09-25T18:44:30.052823Z"
+            }
+          ],
+          "messages": [
+            {
+              "id": 2232363,
+              "message": "https://example.com/instagram/32f4c92e",
+              "date_created": "2026-03-26T09:24:48.005707Z",
+              "date_updated": "2026-03-26T09:24:48.005712Z"
+            }
+          ]
+        },
+        "campaign": {
+          "id": 688907,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7082539,
+          "name": "Amber Signal",
+          "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+          "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+          "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-09-19",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se",
+          "Wa"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-09-27T05:00:00Z",
+        "date_sent": "2025-09-19T17:56:58.081023Z",
+        "date_answered": "2025-09-24T17:52:54.715839Z",
+        "date_shared": "2025-09-25T18:44:30.163456Z",
+        "last_read_agency": "2025-09-25T22:13:28.203099Z",
+        "update_timestamp": "2025-09-25T18:44:30.168081Z",
+        "influencer": 9842,
+        "influencer_email": "user-78f8ab44@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-09-25T18:44:30.163456+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 2551133,
+        "answer": {
+          "id": 3121998,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3,
+            16
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 8324881,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2025-09-25T02:43:35.657986Z",
+              "date_updated": "2025-09-25T02:43:35.657986Z",
+              "completed_at": "2025-09-25T02:43:35.657986Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 528621,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7082539,
+          "name": "Amber Signal",
+          "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+          "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+          "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-09-19",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-09-27T05:00:00Z",
+        "date_sent": "2025-09-19T16:48:47.171109Z",
+        "date_answered": "2025-09-25T02:43:34.319468Z",
+        "date_shared": null,
+        "last_read_agency": "2025-09-25T22:17:14.549970Z",
+        "update_timestamp": "2025-09-25T02:43:34.323353Z",
+        "influencer": 76929,
+        "influencer_email": "user-c1416cd7@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "6.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-09-25T02:43:34.319468+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 2720642,
+        "answer": {
+          "id": 2910696,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 9373626,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2025-09-21T09:49:42.753620Z",
+              "date_updated": "2025-09-21T09:49:42.753620Z",
+              "completed_at": "2025-09-21T09:49:42.753620Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 528621,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7082539,
+          "name": "Amber Signal",
+          "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+          "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+          "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-09-19",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-09-27T05:00:00Z",
+        "date_sent": "2025-09-19T16:48:47.170968Z",
+        "date_answered": "2025-09-21T09:49:41.091486Z",
+        "date_shared": null,
+        "last_read_agency": "2025-09-22T20:01:06.287274Z",
+        "update_timestamp": "2025-09-21T09:49:41.094128Z",
+        "influencer": 12385,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-09-21T09:49:41.091486+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 1588133,
+        "answer": {
+          "id": 1478287,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 728070,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2025-09-20T09:28:12.768462Z",
+              "date_updated": "2025-09-20T09:28:12.768462Z",
+              "completed_at": "2025-09-20T09:28:12.768462Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 688907,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7082539,
+          "name": "Amber Signal",
+          "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+          "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+          "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-09-19",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2025-09-27T05:00:00Z",
+        "date_sent": "2025-09-19T17:56:58.081112Z",
+        "date_answered": "2025-09-20T09:27:59.855026Z",
+        "date_shared": null,
+        "last_read_agency": "2025-09-22T19:07:25.261408Z",
+        "update_timestamp": "2025-09-20T09:27:59.858500Z",
+        "influencer": 2240,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-09-20T09:27:59.855026+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 1218390,
+        "answer": null,
+        "campaign": {
+          "id": 688907,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7082539,
+          "name": "Amber Signal",
+          "link": "https://www.youtube.com/watch?v=D6Mt6w2fUj-&list=OLAK5uy_kZm4z_jDsmxg1CI4tErhg4zzvsiO5vKyQ",
+          "secondary_link": "https://open.spotify.com/track/jWXyFuAQefhAsjkHPsqffK",
+          "files_update_timestamp": "2025-11-14T17:02:01.218851Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-09-19",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": null,
+          "extra_pictures": []
+        },
+        "status": "Ex",
+        "status_history": [],
+        "info_track": null,
+        "expiry_date": "2025-09-27T05:00:00Z",
+        "date_sent": "2025-09-19T17:56:58.081262Z",
+        "date_answered": null,
+        "date_shared": null,
+        "last_read_agency": "2025-09-27T01:30:55.089294Z",
+        "update_timestamp": "2025-09-19T17:56:58.081279Z",
+        "influencer": 54179,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "6.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2025-09-27T05:00:00+00:00",
+        "progress_status": "expired"
+      }
+    ]
+  }
+}

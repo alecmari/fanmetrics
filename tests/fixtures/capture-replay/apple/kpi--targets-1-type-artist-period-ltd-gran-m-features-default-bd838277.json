@@ -1,0 +1,175 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/kpi--targets-1-type-artist-period-ltd-gran-m-features-default-bd838277",
+  "platform": "apple",
+  "family": "kpi",
+  "role": "kpi",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 197,
+    "recordedAtMs": 1786936384789,
+    "recordedAt": "2026-08-17T03:13:04.789Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&targets=%5B%7B%22targetId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%2C%22targetType%22%3A%22artist%22%2C%22feature%22%3A%22plays%22%2C%22breakout%22%3A%22song%22%2C%22limit%22%3A%225%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+    "urlTemplate": "artists.apple.com/api/measure/stats/kpi",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec?period=ltd",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1861,
+    "serializedBytes": 2790,
+    "recorderTruncated": false
+  },
+  "variant": "targets-1--type-artist--period-ltd--gran-m--features-default",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "kpi": {
+      "startDate": "2015-06-30T00:00:00Z",
+      "endDate": "2026-08-15T23:59:59Z",
+      "results": [
+        {
+          "values": [],
+          "kpiTotal": 10288,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "plays"
+          },
+          "meta": {
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 7020,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "7847842740",
+            "feature": "plays"
+          },
+          "meta": {
+            "song": {
+              "name": "Rooms I Outgrew",
+              "contentGroupArtwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "The Daydreamer - EP",
+              "album": null,
+              "contentGroupRelease": "2025-02-28T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 5697,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "8982229535",
+            "feature": "plays"
+          },
+          "meta": {
+            "song": {
+              "name": "Marlow",
+              "contentGroupArtwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "The Daydreamer - EP",
+              "album": null,
+              "contentGroupRelease": "2025-02-28T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 4312,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "1512888057",
+            "feature": "plays"
+          },
+          "meta": {
+            "song": {
+              "name": "Middle of Nowhere",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/44/d1/ea/44d1ea9c-f922-4752-846e-649eda35179d/753898844015.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Middle of Nowhere - Single",
+              "album": null,
+              "contentGroupRelease": "2026-01-16T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 3942,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "1740246045",
+            "feature": "plays"
+          },
+          "meta": {
+            "song": {
+              "name": "Pantomime",
+              "contentGroupArtwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "The Daydreamer - EP",
+              "album": null,
+              "contentGroupRelease": "2025-02-28T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        }
+      ],
+      "pagingMetadata": {
+        "offset": 0,
+        "limit": 5,
+        "total": 10
+      }
+    }
+  }
+}

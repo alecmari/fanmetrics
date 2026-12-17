@@ -1,0 +1,11 @@
+-- 023_reserved.sql
+--
+-- MIG-2: intentional no-op placeholder. The 018–022 capture migrations were
+-- authored in a sibling worktree and merged in alongside an earlier-numbered
+-- 024_release_geo, leaving a gap at 023 in the on-disk sequence. migrate.js
+-- applies files in lexicographic order and does NOT require contiguity, so the
+-- gap is harmless — but a reserved file makes the sequence self-documenting and
+-- stops a future author from re-using 023 for an unrelated change.
+--
+-- Deliberately empty (a bare comment is a valid no-op for db.exec).
+SELECT 1;

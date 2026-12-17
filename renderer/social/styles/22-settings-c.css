@@ -1,0 +1,199 @@
+/* ===========================================================================
+   22-settings-c.css — U-73 · SETTINGS §7–10 (Data & storage · Engine &
+   insights · Diagnostics & about · Danger zone).
+
+   CONTRACT (read-only, owner checkout):
+     /Users/jdoe/Desktop/Fanmetrics Alpha/SETTINGS-REFINED.html
+       .cen / .vb / .cl / .cn        :227-231  (the row census bars)
+       .dec / .dh / .dt / .dref      :244-249  (the decisions register)
+       .dopts / .dopt / .dm / .recd  :250-256  (a decision's options)
+
+   BAND. `22-` sits ABOVE `20-settings.css` (the screen chassis, U-70) in the
+   generated bundle's lexicographic order, so every rule here cascades after
+   the chassis and none of it needs a specificity fight. It is a SIBLING of
+   `22-settings-a.css` (U-71) and `22-settings-b.css` (U-72): all three share
+   the `.sn-` prefix and declare DISJOINT class sets. Nothing here redeclares
+   a selector any of those three files already owns.
+
+   §10 IS NOT IN THIS FILE, DELIBERATELY. The danger zone's red chrome is
+   `.sn-panel.sn-dz`, and U-70 already owns it at `20-settings.css:552-556`
+   (`--bad` edge, `--bad-sf` wash, `--bad-ink` heading). Re-declaring it here
+   to "own §10's styling" would be exactly the sibling collision the disjoint
+   rule exists to prevent, so §10 ships on the chassis' own danger tone and
+   this file adds nothing to it.
+
+   NO LITERAL COLOURS, NO RAW RADII. Every colour is a token; every
+   border-radius is one of the four canonical radius tokens.
+
+   THEME-SAFETY, checked rather than assumed. `--accent-tint` is a LOW-ALPHA
+   OVERLAY with a per-mode definition in `theme.js`, and `--accent-tint-ink`
+   is its AA-safe partner (OE-U3) — that pair composites correctly in both
+   modes. `--warn-tint` is NOT its counterpart: it is an OPAQUE light amber
+   defined once at `:root` with no dark redefinition, so pairing it with the
+   theme-aware `--warn-static-ink` (42% L light / 80% L dark) would render
+   light-on-light in dark mode. The open-decision card therefore takes NO
+   wash: it carries its state on a `--warn-static` edge and `--warn-static-ink`
+   text, both of which are per-mode, and both of which are legible against the
+   panel's own background in either theme.
+
+   NO ENTRY ANIMATION. The artifact staggers the census bars in on an `--i`
+   index ladder. That is a mount stagger, banned by the design gate and
+   already refused once by U-70 (D-U70-3). The bar's width is a static
+   `scaleX(var(--w))`, so the panel reads the same and animates nothing.
+   =========================================================================== */
+
+/* ── §7 · the row census by platform ─────────────────────────────────────── */
+
+.sn-cen {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-5);
+  row-gap: var(--space-1);
+  align-items: center;
+  padding: calc(13px + var(--hit-x) / 4) 16px;
+}
+.sn-plate > .sn-row + .sn-cen::before,
+.sn-plate > .sn-cen + .sn-cen::before,
+.sn-plate > .sn-cen + .sn-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  border-top: 1px solid var(--rule-faint);
+}
+
+/* The share bar: a slim track under the figures. Its fill is the census ratio and
+   nothing else — a length, not a duration. It is a full-width track, so a small
+   share reads as a short fill, never as a stray mark at the row's left edge. */
+.sn-cenbar {
+  grid-column: 1 / -1;
+  height: var(--space-1);
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--accent) calc(var(--w, 0) * 100%), var(--bg-2) 0);
+}
+
+.sn-cenlabel {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Same face, size and colour as a row's value (.sn-val): one anatomy. */
+.sn-cencount {
+  font-size: var(--fs-body);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* B4/BUG-1 — the one category (`logs`) whose bytes come partly from a real
+   directory outside this app's counted folder. Same grammar as `.sn-prov`. */
+.sn-cenprov {
+  grid-column: 1 / -1;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── §8 · the owner decisions register ───────────────────────────────────── */
+
+/* An OPEN decision. An amber edge, and the ref beside it spells out
+   "DECISION PENDING" in words — the state stays legible with the colour
+   removed, which is the whole point of carrying it on shape as well. */
+.sn-dec {
+  border: 1px solid var(--card-border);
+  border-left: 3px solid var(--warn-static);
+  border-radius: var(--r-md);
+  padding: 13px 15px;
+  margin-bottom: 10px;
+}
+.sn-dec:last-child { margin-bottom: 0; }
+
+/* A RULED decision. Accent edge + the accent tint wash, and the ref carries
+   its ruling date instead of the pending words. */
+.sn-decruled {
+  border-left-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.sn-dechead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.sn-dectitle {
+  font-size: var(--fs-body);
+  font-weight: 650;
+  color: var(--text);
+}
+
+.sn-decref {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--warn-static-ink);
+}
+.sn-decruled .sn-decref { color: var(--accent-tint-ink); }
+
+.sn-dopts {
+  margin-top: 9px;
+  display: grid;
+  gap: 4px;
+}
+
+/* Every option is prose in the same weight; the recommended one is carried by
+   its marker and by ink weight, never by a second colour. */
+.sn-dopt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px;
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+  align-items: baseline;
+  padding: 3px 0;
+}
+.sn-recd { color: var(--text); }
+
+.sn-doptlabel { min-width: 0; }
+
+.sn-doptnote {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+  text-align: right;
+}
+
+/* The `ruled` / `recommended` marker. A WORD, not a dot: the distinction it
+   draws is the difference between a decision taken and a default running, and
+   a dot cannot say which.
+
+   Outline-only, in currentColor. A marker whose border and text are the same
+   colour cannot fail contrast against a background its own text is legible
+   on, which is what lets it sit on the plain panel (open) and on the accent
+   tint (ruled) without a second, mode-specific fill for each. */
+.sn-doptmark {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  vertical-align: baseline;
+  color: var(--warn-static-ink);
+}
+.sn-decruled .sn-doptmark { color: var(--accent-tint-ink); }

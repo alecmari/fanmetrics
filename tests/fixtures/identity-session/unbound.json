@@ -1,0 +1,8 @@
+{
+  "_comment": "LOGIN-UX-1 fixture. Anchor now = 2026-08-03T12:00:00.000Z. Genuine first-run: well-formed envelope, no binding stored yet, no attempt, no error -> unbound (distinct from unavailable, which is for malformed data).",
+  "binding": null,
+  "session": null,
+  "attempt": null,
+  "connection": "connected",
+  "lastError": null
+}

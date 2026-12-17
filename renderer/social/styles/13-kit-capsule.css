@@ -1,0 +1,292 @@
+/* 13-kit-capsule.css — K21, the live capsule (1.9 Plan B, Task 16;
+   components/kit/capsule.js, core/capsules.js;
+   mockups/1.9/design-direction.src.html ".capsule", ".cap-ring").
+
+   THE SLOT (.kit-capsules, #capslot in the top bar) is display: contents:
+   a named group for assistive tech ("Running jobs", R114) but no box of its
+   own, so with no capsule it takes no room and adds no gap, and with one or
+   two each capsule is a flex item of .cx-r beside the search and utility
+   groups. Its one live node (.kit-capsules__live, .pp-vh) is absolutely
+   placed and visually hidden, so it is no flex item either.
+
+   THE PILL (the mockup's .capsule): control height, --r-pill, the inverse
+   plane (--inv, ink --inv-text), padding 7px before the ring and 11px after
+   the words, 7px between parts, 12px medium type. The ring is K9's arc at
+   18 px with --cap-track (the inverse ink mixed into the pill, so it reads
+   in both themes; tests/r19-kit-capsule.test.js) as track and --inv-good as
+   arc. The count is
+   tabular in --inv-text-2. Hover is a wash of the inverse ink; pressed is a
+   deeper wash and shrinks to .97 (no scale on Fades only, Instant or Reduce
+   Motion); the focus ring is the kit ring (--interact). The face carries
+   .kit-capsule__btn so components/materialize.js marks the press
+   (data-pressing; 00-base.css keeps any unmarked :active button flat), and
+   the release takes the press return from 25-shell-motion.css like every
+   kit control.
+   Done: the ring gives way to the tick in --inv-good, drawn in once.
+
+   OPEN: .kit-capsule__more sits under the pill, from its end edge, on the
+   same inverse plane (radius --r-lg, the toast's), and grows from the
+   pill's corner: scale and opacity over --dur on --ease-standard, nothing
+   else (no layout property moves). Closed it is inert, transparent and
+   ignores the pointer. On Fades only and under Reduce Motion it fades over
+   --dur-fast and does not grow (25-shell-motion.css). The action is K1's
+   plain sm button; the inverse plane restates the tokens it reads, as the
+   toast face does.
+
+   NARROW (R115): under 1100 px of window the second capsule collapses to
+   its ring (or its tick, when done): title and count are hidden to the eye
+   and the button's name still says both. Two then fit beside the search and
+   the utility group at 1024 (the mockup drops .cap-t at the same width).
+
+   PRESSED: :active, .is-pressed and [data-pressing="1"] all take the
+   pressed wash, filter: none and the .97 squeeze. 25-shell-motion.css gives
+   [data-pressing="1"] a brightness step (undone here) and its own
+   `transition: transform`, which would replace the face's background fade
+   (the wash would snap), so the face restates both legs under it.
+
+   No loop here: the only turning arc is K9's (13-kit-progress.css).
+   Tokens only (tests/r19-kit-capsule.test.js). */
+
+.kit-capsules {
+  display: contents;
+}
+
+.kit-capsule {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  /* The top bar (header.tb, .cx) takes no pointer and each control opts back
+     in (.cpill, 02-shell-topbar.css). The slot is display: contents, so its
+     .tb-nodrag reaches no box: the capsule opts in itself, pointer and
+     no-drag both (found in the fix-round live pass: <main> took the press). */
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+  /* The plane a plain kit button reads, restated for the inverse plane. */
+  --text: var(--inv-text);
+  --text-2: var(--inv-text-2);
+  --sf-raised-2: var(--inv-2);
+  --sf-overlay: color-mix(in oklab, var(--inv-text) 12%, var(--inv-2));
+  --sf-sunken: var(--inv);
+  --rule: transparent;
+  --rule-strong: var(--inv-rule);
+  /* The ring's track on the pill: the pill's secondary ink, 45 % into the
+     pill. --inv-rule alone is ~1.6:1 on the dark pill of light mode. */
+  --cap-track: color-mix(in oklab, var(--inv-text-2) 45%, var(--inv));
+}
+
+.kit-capsule__face {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--ctl-h);
+  padding: 0 calc(var(--space-3) - var(--space-1) / 4) 0 calc(var(--space-2) - var(--space-1) / 4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--inv);
+  color: var(--inv-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+}
+
+.kit-capsule__in {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-2) - var(--space-1) / 4);
+}
+
+.kit-capsule__face:is(:hover, .is-hover) {
+  background: color-mix(in oklab, var(--inv-text) 10%, var(--inv));
+}
+
+.kit-capsule__face:is(:active, [data-pressing="1"], .is-pressed) {
+  background: color-mix(in oklab, var(--inv-text) 16%, var(--inv));
+  filter: none;
+}
+
+.kit-capsule__face:is(:active, [data-pressing="1"], .is-pressed) {
+  transform: scale(.97);
+}
+
+html:is([data-motion="reduced"], [data-motion="instant"]) .kit-capsule__face:is(:active, [data-pressing="1"], .is-pressed) {
+  transform: none;
+}
+
+.kit-capsule__face:is(:focus-visible, .is-focus) {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+  transition: background-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+}
+
+/* After the focus rule (same weight): while pressed the squeeze and the wash
+   both move; the press rule in 25-shell-motion.css would keep only the
+   squeeze. */
+.kit-capsule__face[data-pressing="1"] {
+  transition: transform var(--dur-micro) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+}
+
+.kit-capsule.is-open .kit-capsule__face {
+  background: color-mix(in oklab, var(--inv-text) 10%, var(--inv));
+}
+
+.kit-capsule__ring {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: calc(var(--space-4) + var(--space-1) / 2);
+  block-size: calc(var(--space-4) + var(--space-1) / 2);
+}
+
+.kit-capsule__ring svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* No progress at all (ring: null): the kind icon, still, in the ring's box
+   and the pill's secondary ink. No animation (1.9 Plan D Task 15). */
+.kit-capsule__still {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--text-2);
+}
+
+.kit-capsule .kit-ring__track { stroke: var(--cap-track); }
+.kit-capsule .kit-ring__arc { stroke: var(--inv-good); }
+
+.kit-capsule__tick {
+  color: var(--inv-good);
+}
+
+.kit-capsule__tick path {
+  stroke-dasharray: 1;
+  animation: kit-capsule-draw var(--dur) var(--ease-standard) both;
+}
+
+@keyframes kit-capsule-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.kit-capsule__n {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  color: var(--inv-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.kit-capsule__n:empty { display: none; }
+
+/* ── open ──────────────────────────────────────────────────────────────── */
+
+.kit-capsule__more {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1) + var(--space-1) / 2);
+  inset-inline-end: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  inline-size: max-content;
+  min-inline-size: calc(var(--space-8) * 5);
+  max-inline-size: calc(var(--space-8) * 7);
+  padding: var(--space-3);
+  border-radius: var(--r-lg);
+  background: var(--inv);
+  color: var(--inv-text);
+  box-shadow: var(--elev-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.94);
+  transform-origin: top right;
+  transition: opacity var(--dur) var(--ease-standard), transform var(--dur) var(--ease-standard);
+}
+
+.kit-capsule.is-open .kit-capsule__more {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.kit-capsule__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--fw-label);
+}
+
+.kit-capsule__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--inv-text-2);
+}
+
+.kit-capsule__icon svg {
+  inline-size: var(--space-4);
+  block-size: var(--space-4);
+}
+
+.kit-capsule__detail {
+  margin: 0;
+  color: var(--inv-text-2);
+  font-weight: var(--fw-meta);
+}
+
+.kit-capsule__act {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── narrow: the second capsule collapses to its ring (R115) ──────────── */
+@media (max-width: 1100px) {
+  .kit-capsules .kit-capsule + .kit-capsule :is(.kit-capsule__title, .kit-capsule__n) {
+    display: none;
+  }
+
+  /* The ring alone: the same inset on both sides, a round pill. */
+  .kit-capsules .kit-capsule + .kit-capsule .kit-capsule__face {
+    padding-inline-end: calc(var(--space-2) - var(--space-1) / 4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-capsule__face:is(:active, [data-pressing="1"], .is-pressed) {
+    transform: none;
+  }
+
+  .kit-capsule__tick path {
+    animation: none;
+  }
+}
+
+/* ── the kit page ──────────────────────────────────────────────────────── */
+
+.kit-capsule-spec {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* On the page the open part sits in the flow under its pill, so the card
+   holds it; in the top bar it hangs over the page. */
+.kit-capsule-spec--open .kit-capsule {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+.kit-capsule-spec--open .kit-capsule__more {
+  position: static;
+}

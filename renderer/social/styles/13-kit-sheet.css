@@ -1,0 +1,240 @@
+/* 13-kit-sheet.css — K11, the sheet, the modal and their scrim (1.9 Plan B,
+   Task 10; components/kit/sheet.js).
+
+   Material. Both dialogs sit on the topmost plane, opaque --sf-overlay, lifted
+   by the modal elevation (--elev-modal), with --r-card corners. A sheet is
+   attached to an edge and squares the corners on that edge. Inside, the
+   tray-and-card rhythm: the head and foot sit on the overlay plane, the body
+   holds trays and cards with --tray-pad between them.
+
+   Motion. A sheet comes in from its edge over --dur-slow on --ease-enter
+   (no overshoot) and leaves over --dur on --ease-exit (.is-closing). A modal
+   fades and rises --space-2 over --dur on --ease-enter. The scrim's veil fades
+   over --dur-fast. Nothing springs or scales. On Reduced and under Reduce
+   Motion each of them fades in over --dur-fast with no travel
+   (25-shell-motion.css, both twins). Entrances are CSS animations that run
+   when the element is mounted.
+
+   The scrim is fixed to the viewport in real use; .kit-scrim--inline contains
+   the same markup in a framed box of fixed height (the kit page). Tokens only
+   (tests/r19-kit-sheet.test.js). */
+
+.kit-scrim {
+  position: fixed;
+  inset: 0;
+  /* Under the confirm dialog (#sa-confirm-root, 4500): a confirm opened from
+     a sheet lands on top of it. */
+  z-index: 4400;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  overflow: hidden;
+}
+
+.kit-scrim__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  animation: kit-scrim-in var(--dur-fast) var(--ease-fade) both;
+}
+
+.kit-scrim.is-closing .kit-scrim__veil {
+  animation: kit-scrim-out var(--dur) var(--ease-exit) both;
+}
+
+/* The kit page: the same markup, contained. */
+.kit-scrim--inline {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  block-size: calc(var(--space-8) * 6);
+  border-radius: var(--r-card);
+  isolation: isolate;
+}
+
+/* Two framed specimens side by side (the kit page). */
+.kit-sheet-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* ── the two dialogs ───────────────────────────────────────────────────── */
+
+.kit-sheet {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  background: var(--sf-overlay);
+  box-shadow: var(--elev-modal);
+  animation: kit-sheet-in-right var(--dur-slow) var(--ease-enter) both;
+}
+
+.kit-sheet--right {
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: min(calc(var(--space-8) * 8), calc(100% - var(--space-7)));
+  border-radius: var(--r-card) 0 0 var(--r-card);
+}
+
+.kit-sheet--bottom {
+  inset-inline: 0;
+  inset-block-end: 0;
+  max-block-size: calc(100% - var(--space-7));
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  animation-name: kit-sheet-in-bottom;
+}
+
+.kit-sheet.is-closing {
+  animation: kit-sheet-out-right var(--dur) var(--ease-exit) both;
+}
+
+.kit-sheet--bottom.is-closing {
+  animation-name: kit-sheet-out-bottom;
+}
+
+.kit-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  inline-size: min(calc(var(--space-8) * 9), 100%);
+  max-block-size: 100%;
+  border-radius: var(--r-card);
+  background: var(--sf-overlay);
+  box-shadow: var(--elev-modal);
+  animation: kit-modal-in var(--dur) var(--ease-enter) both;
+}
+
+.kit-modal.is-closing {
+  animation: kit-modal-out var(--dur-fast) var(--ease-exit) both;
+}
+
+/* Head: the title, and the close button on the right. */
+.kit-sheet__head,
+.kit-modal__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: calc(var(--ctl-h) + var(--space-3));
+  padding: var(--space-2) var(--space-2) 0 var(--space-4);
+}
+
+.kit-sheet__title,
+.kit-modal__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-heading);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tr-heading);
+  color: var(--text);
+}
+
+.kit-sheet__head > .kit-btn,
+.kit-modal__head > .kit-btn {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/* Body: trays and cards, --tray-pad apart. */
+.kit-sheet__body,
+.kit-modal__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--tray-pad);
+  min-block-size: 0;
+  overflow: auto;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  color: var(--text-2);
+}
+
+.kit-modal__body {
+  padding-block-start: var(--space-2);
+}
+
+/* A modal without a head (no title, no close): the body starts the card. */
+.kit-modal > .kit-modal__body:first-child {
+  padding-block-start: var(--space-5);
+  color: var(--text);
+}
+
+/* Plain words in a body: a message keeps its line breaks. */
+.kit-modal__text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Foot: the buttons, right-aligned, on a hairline. */
+.kit-sheet__foot,
+.kit-modal__foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: inset 0 1px 0 var(--rule-faint);
+}
+
+.kit-modal__foot {
+  box-shadow: none;
+  padding-block-start: 0;
+}
+
+/* ── motion ──────────────────────────────────────────────────────────────── */
+
+@keyframes kit-sheet-in-right {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+@keyframes kit-sheet-in-bottom {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+@keyframes kit-sheet-out-right {
+  from { transform: none; }
+  to { transform: translateX(100%); }
+}
+
+@keyframes kit-sheet-out-bottom {
+  from { transform: none; }
+  to { transform: translateY(100%); }
+}
+
+@keyframes kit-modal-in {
+  from { opacity: 0; transform: translateY(var(--space-2)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes kit-modal-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes kit-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kit-scrim-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

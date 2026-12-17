@@ -1,0 +1,90 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/rating-criteria--13-core-answer-rating-criteria-answer-id-2437532-b9dc8424",
+  "platform": "groover",
+  "family": "rating-criteria",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-2",
+    "eventIndex": 522,
+    "recordedAtMs": 1786937893435,
+    "recordedAt": "2026-08-17T03:38:13.435Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/answer/rating-criteria/?answer_id=2437532",
+    "urlTemplate": "groover.co/core/answer/rating-criteria/",
+    "pageUrl": "https://groover.co/en/band/dashboard/?page=1&submission=6375649",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 606,
+    "serializedBytes": 529,
+    "recorderTruncated": false
+  },
+  "variant": "core-answer-rating-criteria--answer_id=2437532",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": [
+    {
+      "id": 13,
+      "name": "high_impact",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 15,
+      "name": "smooth_communication",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 17,
+      "name": "low_impact",
+      "rules": {
+        "score__lte": 4
+      }
+    },
+    {
+      "id": 21,
+      "name": "high_quality_effort",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 22,
+      "name": "helped_me_get_other_opportunities",
+      "rules": {
+        "score__gte": 3
+      }
+    },
+    {
+      "id": 23,
+      "name": "low_quality_effort",
+      "rules": {
+        "score__lte": 4
+      }
+    },
+    {
+      "id": 24,
+      "name": "not_the_opportunity_expected",
+      "rules": {
+        "score__lte": 4
+      }
+    },
+    {
+      "id": 25,
+      "name": "couldnt_find_verify_the_share",
+      "rules": {
+        "score__lte": 4
+      }
+    }
+  ]
+}

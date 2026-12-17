@@ -1,0 +1,37 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aev-info--artist-5vwbadudh8ryktypdkpx06-info-f8641579",
+  "platform": "spotify",
+  "family": "aev-info",
+  "role": "aev-info",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 999,
+    "recordedAtMs": 1786934975691,
+    "recordedAt": "2026-08-17T02:49:35.691Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/info",
+    "urlTemplate": "generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/info",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/stats",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 143,
+    "serializedBytes": 102,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-info",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "as_request_id": "730ea0e1-40af-48b5-a192-c60124a29c5d",
+    "as_show_banner": false,
+    "contains_video": false
+  }
+}

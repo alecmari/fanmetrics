@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <!-- Required for V8 JIT in Renderer/GPU helpers and node-llama-cpp -->
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <!-- Required for llama.cpp native code execution -->
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <!--
+      Kept for the bundled third-party helper executables (llama-server and its
+      libggml dylibs, ffmpeg/ffprobe when bundled) so a helper whose sidecar
+      dylibs were not re-signed still loads. Scoped to those binaries: the main
+      app plist does not carry it, and build/sign.js gives Electron's own
+      Helper apps build/entitlements.mac.helper.plist, which does not either.
+    -->
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+    <!--
+      Deliberately absent: allow-dyld-environment-variables. Playwright's
+      Chromium is a separately signed executable that this plist never applies
+      to, and no helper needs DYLD_* env vars.
+    -->
+  </dict>
+</plist>

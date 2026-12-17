@@ -1,0 +1,94 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-v1-campaigns--v1-campaigns-artistid-5vwbadudh8ryktypdkpx06-flightstates-active-rejected-pendin-7c81a257",
+  "platform": "spotify",
+  "family": "aux-v1-campaigns",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1355,
+    "recordedAtMs": 1786935044851,
+    "recordedAt": "2026-08-17T02:50:44.851Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://buyerxp-campaign-view.spotify.com/v1/campaigns?artistId=dlcBTt8hKFL2r8D17YJlBf&flightStates=ACTIVE%2CREJECTED%2CPENDING_APPROVAL%2CSTOPPED&limit=20&flightTypes=MARQUEE%2CHOME_SHELF&sortField=starts_on&sortDirection=DESC",
+    "urlTemplate": "buyerxp-campaign-view.spotify.com/v1/campaigns",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/campaigns/display-campaigns",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 663,
+    "serializedBytes": 1416,
+    "recorderTruncated": false
+  },
+  "variant": "v1-campaigns--artistId=dlcBTt8hKFL2r8D17YJlBf&flightStates=ACTIVE,REJECTED,PENDING_APPROVAL,STOPPED&flightTypes=MARQUEE,HOME_SHELF&limit=20&sortDirection=DESC&sortField=starts_on",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "pagination": {
+      "totalCount": 2,
+      "prevToken": "",
+      "nextToken": ""
+    },
+    "campaigns": [
+      {
+        "id": "8c720ab3d3fc47308b5032339a410c3c",
+        "name": "Marlow 2",
+        "status": "COMPLETED",
+        "albumImageUrl": "https://i.scdn.co/image/ab67616d00001e027c9927b089a527d83c3a9d79",
+        "startDate": "2024-12-20T18:08:40Z",
+        "endDate": "2024-12-22T20:15:59Z",
+        "subCampaignCount": 1,
+        "currencyCode": "USD",
+        "budget": 100,
+        "taxedBudget": 100,
+        "budgetSpent": 100,
+        "taxedBudgetSpent": 100,
+        "taxDisplayFormat": "TDF_TAX_EXEMPT",
+        "bookingSource": "SELF_SERVE",
+        "clicks": "509",
+        "convertedListeners": "217",
+        "saves": "27",
+        "playlistAdds": "8",
+        "hasFullViewAccess": true,
+        "releaseType": "SINGLE",
+        "releaseGroupUri": "spotify:album:WXLte628Wm5jRJJf4EtKxw",
+        "isExpired": false,
+        "pricingIncentive": "PI_STANDARD",
+        "intentRate": 9.22
+      },
+      {
+        "id": "929d7f1020e041b58617d737a33dfd10",
+        "name": "Marlow",
+        "status": "COMPLETED",
+        "albumImageUrl": "https://i.scdn.co/image/ab67616d00001e027c9927b089a527d83c3a9d79",
+        "startDate": "2024-12-20T18:07:09Z",
+        "endDate": "2024-12-21T18:14:59Z",
+        "subCampaignCount": 1,
+        "currencyCode": "USD",
+        "budget": 100,
+        "taxedBudget": 100,
+        "budgetSpent": 100,
+        "taxedBudgetSpent": 100,
+        "taxDisplayFormat": "TDF_TAX_EXEMPT",
+        "bookingSource": "SELF_SERVE",
+        "clicks": "402",
+        "convertedListeners": "190",
+        "saves": "36",
+        "playlistAdds": "3",
+        "hasFullViewAccess": true,
+        "releaseType": "SINGLE",
+        "releaseGroupUri": "spotify:album:WXLte628Wm5jRJJf4EtKxw",
+        "isExpired": false,
+        "pricingIncentive": "PI_STANDARD",
+        "intentRate": 9.47
+      }
+    ],
+    "hasReportingMetrics": true
+  }
+}

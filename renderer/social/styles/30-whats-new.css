@@ -1,0 +1,189 @@
+/* ============ WHAT'S NEW (release-notes popup) ============ */
+/* Shown once per update, on the first launch of a newer version. Structure and
+   motion are the house overlay pattern from 30-artist-modal.css — same scrim,
+   same modalin entrance, same glass split (`.wn-modal.lg` goes transparent and
+   the inner `__content` layer keeps the flex geometry, so the lens never shears
+   away from the backdrop while a long note list is read). Only tokens here: no
+   raw colors, no raw radii, no bare durations. */
+
+.wn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--scrim);
+  animation: ovfade var(--dur-slow) var(--ease-standard) both;
+}
+.wn-backdrop {
+  position: absolute;
+  inset: 0;
+  /* scrim is on .wn-overlay; backdrop adds blur only */
+  backdrop-filter: blur(2px);
+}
+.wn-modal {
+  position: relative;
+  background: var(--sf-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-xl);
+  width: 560px;
+  max-width: 100%;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalin var(--dur-slow) var(--ease-standard) both;
+}
+/* The stationary dialog owns the lens; scroll stays on .wn-body. */
+.wn-modal.lg { background: transparent; }
+.wn-modal.lg > .wn-modal__content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  border-radius: inherit;
+}
+
+/* header */
+.wn-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 28px 12px;
+  flex: 0 0 auto;
+}
+.wn-eyebrow {
+  font-size: var(--fs-kicker);
+  font-weight: 600;
+  letter-spacing: normal;
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+/* Hanken, not Fraunces — an overlay title is routine furniture and renders OVER
+   a screen that has already spent its one display anchor (see the same ruling
+   on .am-title in 30-artist-modal.css). */
+.wn-title {
+  font-family: var(--font-sans);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.wn-x {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast), transform var(--dur-slow) var(--ease-standard);
+}
+.wn-x:hover { background: var(--bg-2); color: var(--text); }
+.wn-x:active { transform: scale(var(--scale-press-icon)); transition-duration: var(--dur-micro); }
+
+/* scroll body */
+.wn-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 28px 24px;
+}
+.wn-entry + .wn-entry { margin-top: 20px; }
+.wn-entry-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.wn-entry-version {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: normal;
+  color: var(--text-2);
+}
+.wn-entry-date { font-size: var(--fs-meta); color: var(--text-3); }
+.wn-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wn-note {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.wn-note::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* 1.6 titled items: an icon in a soft tinted tile, a bold lead, the sentence.
+   Replaces the accent bullet for those rows only; plain notes keep it. */
+.wn-note--item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: var(--space-3);
+  padding-left: 0;
+}
+.wn-note--item::before { content: none; }
+.wn-note-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  background: var(--accent-tint);
+  color: var(--accent-tint-ink);
+}
+.wn-note-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* footer */
+.wn-foot {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 28px;
+  border-top: 1px solid var(--rule);
+  background: var(--sf-raised);
+}
+.wn-ok {
+  padding: 10px 24px;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: filter var(--dur-fast), transform var(--dur-slow) var(--ease-standard);
+}
+.wn-ok:hover { filter: brightness(0.94); }
+.wn-ok:active { transform: scale(var(--scale-press)); transition-duration: var(--dur-micro); }
+
+/* prefers-reduced-motion: the universal block in 00-base.css (§6.4) covers
+   .wn-overlay and .wn-modal — no local block. */

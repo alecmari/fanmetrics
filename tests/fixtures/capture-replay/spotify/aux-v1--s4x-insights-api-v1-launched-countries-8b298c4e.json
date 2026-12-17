@@ -1,0 +1,68 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-v1--s4x-insights-api-v1-launched-countries-8b298c4e",
+  "platform": "spotify",
+  "family": "aux-v1",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 881,
+    "recordedAtMs": 1786934954195,
+    "recordedAt": "2026-08-17T02:49:14.195Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/s4x-insights-api/v1/launched-countries",
+    "urlTemplate": "generic.wg.spotify.com/s4x-insights-api/v1/launched-countries",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/song/1DCoy2HxC0mH80xBcpkVI9/location",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 547,
+    "serializedBytes": 3143,
+    "recorderTruncated": false
+  },
+  "variant": "s4x-insights-api-v1-launched-countries",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.geography": 184
+  },
+  "body": {
+    "geography": [
+      {
+        "country": "BF"
+      },
+      {
+        "country": "CR"
+      },
+      {
+        "country": "LY"
+      },
+      {
+        "country": "VN"
+      },
+      {
+        "country": "LR"
+      },
+      {
+        "country": "LU"
+      },
+      {
+        "country": "CD"
+      },
+      {
+        "country": "MO"
+      },
+      {
+        "country": "CA"
+      },
+      {
+        "country": "WS"
+      }
+    ]
+  }
+}

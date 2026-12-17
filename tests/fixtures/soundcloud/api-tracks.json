@@ -1,0 +1,35 @@
+{
+  "collection": [
+    {
+      "id": 2321029664,
+      "title": "Hidden Gems",
+      "permalink_url": "https://soundcloud.com/octobersveryown/national-treasures-1",
+      "playback_count": 249220,
+      "likes_count": 8375,
+      "comment_count": 91,
+      "reposts_count": 62,
+      "created_at": "2026-05-15T07:23:33Z"
+    },
+    {
+      "id": 2321029547,
+      "title": "Rustic Intro",
+      "permalink_url": "https://soundcloud.com/octobersveryown/rusty-intro-1",
+      "playback_count": 48424,
+      "likes_count": 1073,
+      "comment_count": 26,
+      "reposts_count": 6,
+      "created_at": "2026-05-15T07:23:24Z"
+    },
+    {
+      "id": 1502083036,
+      "title": "Pinwheels",
+      "permalink_url": "https://soundcloud.com/eliasthorne/particles",
+      "playback_count": null,
+      "likes_count": null,
+      "comment_count": null,
+      "reposts_count": 0,
+      "created_at": "2023-04-28T10:37:52Z"
+    }
+  ],
+  "next_href": null
+}

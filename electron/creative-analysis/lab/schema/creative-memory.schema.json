@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gemma Video Creative Memory",
+  "type": "object",
+  "required": [
+    "source",
+    "creativeVerdict",
+    "momentMap",
+    "creativeDNA",
+    "audioIntelligence",
+    "productUsefulness",
+    "nextCreativeMoves"
+  ],
+  "properties": {
+    "source": {
+      "type": "object",
+      "required": ["file", "durationSec", "analyzedAt", "modelId", "frameCount", "audioIncluded", "mediaKind", "acquisition"],
+      "properties": {
+        "file": { "type": "string" },
+        "durationSec": { "type": "number" },
+        "analyzedAt": { "type": "string" },
+        "modelId": { "type": "string" },
+        "frameCount": { "type": "integer" },
+        "extractedFrameCount": { "type": "integer" },
+        "audioIncluded": { "type": "boolean" },
+        "mediaKind": {
+          "type": "object",
+          "required": ["kind", "reason", "effectiveFps", "frameCount", "uniqueFrameCount", "hasAudio"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["video", "slideshow", "photo"] },
+            "reason": { "type": "string" },
+            "effectiveFps": { "type": ["number", "null"] },
+            "frameCount": { "type": ["integer", "null"] },
+            "uniqueFrameCount": { "type": ["integer", "null"] },
+            "hasAudio": { "type": "boolean" }
+          }
+        },
+        "acquisition": {
+          "type": "object",
+          "required": [
+            "provider",
+            "status",
+            "sourceUrl",
+            "downloadedAt",
+            "mediaDeletedAt",
+            "extractor",
+            "platform",
+            "externalId",
+            "title",
+            "uploader",
+            "durationSec",
+            "temporaryFileBytes",
+            "error"
+          ],
+          "properties": {
+            "provider": { "type": ["string", "null"] },
+            "status": { "type": "string", "enum": ["downloaded", "failed", "skipped", "local_file"] },
+            "sourceUrl": { "type": ["string", "null"] },
+            "downloadedAt": { "type": ["string", "null"] },
+            "mediaDeletedAt": { "type": ["string", "null"] },
+            "extractor": { "type": ["string", "null"] },
+            "platform": { "type": ["string", "null"] },
+            "externalId": { "type": ["string", "null"] },
+            "title": { "type": ["string", "null"] },
+            "uploader": { "type": ["string", "null"] },
+            "durationSec": { "type": ["number", "null"] },
+            "temporaryFileBytes": { "type": "integer" },
+            "error": { "type": ["string", "null"] },
+            "webpageUrl": { "type": ["string", "null"] },
+            "thumbnail": { "type": ["string", "null"] },
+            "ext": { "type": ["string", "null"] },
+            "width": { "type": ["integer", "null"] },
+            "height": { "type": ["integer", "null"] }
+          }
+        }
+      }
+    },
+    "creativeVerdict": {
+      "type": "object",
+      "required": ["summary", "format", "hook", "fanTriggerHypothesis", "repeatability"],
+      "properties": {
+        "summary": { "type": "string" },
+        "format": {
+          "type": "string",
+          "enum": ["gear tour", "performance clip", "behind the scenes", "studio walkthrough", "vlog", "meme", "other"]
+        },
+        "hook": {
+          "type": "object",
+          "required": ["startsAtSec", "clearAtSec", "assessment", "reason"],
+          "properties": {
+            "startsAtSec": { "type": "number" },
+            "clearAtSec": { "type": "number" },
+            "assessment": { "type": "string", "enum": ["strong", "medium", "weak"] },
+            "reason": { "type": "string" }
+          }
+        },
+        "fanTriggerHypothesis": { "type": "string" },
+        "repeatability": { "type": "string", "enum": ["high", "medium", "low"] }
+      }
+    },
+    "momentMap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["startSec", "endSec", "title", "visuals", "audio", "creativeImportance", "confidence"],
+        "properties": {
+          "startSec": { "type": "number" },
+          "endSec": { "type": "number" },
+          "title": { "type": "string" },
+          "visuals": { "type": "string" },
+          "audio": { "type": "string" },
+          "creativeImportance": { "type": "string" },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+        }
+      }
+    },
+    "creativeDNA": {
+      "type": "object",
+      "required": ["subjects", "formatTags", "visualStyle", "setting", "cameraAndEdit", "onScreenText", "cta"],
+      "properties": {
+        "subjects": { "type": "array", "items": { "type": "string" } },
+        "formatTags": { "type": "array", "items": { "type": "string" } },
+        "visualStyle": { "type": "array", "items": { "type": "string" } },
+        "setting": { "type": "array", "items": { "type": "string" } },
+        "cameraAndEdit": { "type": "array", "items": { "type": "string" } },
+        "onScreenText": { "type": "array", "items": { "type": "string" } },
+        "cta": {
+          "type": "object",
+          "required": ["present", "description"],
+          "properties": {
+            "present": { "type": "boolean" },
+            "description": { "type": "string" }
+          }
+        }
+      }
+    },
+    "audioIntelligence": {
+      "type": "object",
+      "required": ["speechDetected", "transcriptSummary", "musicDetected", "energy", "payoffMomentSec", "issues", "songRecognition"],
+      "properties": {
+        "speechDetected": { "type": "boolean" },
+        "transcriptSummary": { "type": "string" },
+        "musicDetected": { "type": "boolean" },
+        "energy": { "type": "string", "enum": ["low", "medium", "high"] },
+        "payoffMomentSec": { "type": ["number", "null"] },
+        "issues": { "type": "array", "items": { "type": "string" } },
+        "songRecognition": {
+          "type": "object",
+          "required": ["status", "provider", "title", "artist", "confidence"],
+          "properties": {
+            "status": { "type": "string", "enum": ["not_attempted", "recognized", "no_match"] },
+            "provider": { "type": ["string", "null"] },
+            "title": { "type": ["string", "null"] },
+            "artist": { "type": ["string", "null"] },
+            "confidence": { "type": ["number", "null"] }
+          }
+        }
+      }
+    },
+    "productUsefulness": {
+      "type": "object",
+      "required": ["whatWasReliable", "whatWasVague", "whatHallucinatedOrNeedsVerification", "recommendedAppFeatures"],
+      "properties": {
+        "whatWasReliable": { "type": "array", "items": { "type": "string" } },
+        "whatWasVague": { "type": "array", "items": { "type": "string" } },
+        "whatHallucinatedOrNeedsVerification": { "type": "array", "items": { "type": "string" } },
+        "recommendedAppFeatures": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "nextCreativeMoves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["priority", "action", "why"],
+        "properties": {
+          "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+          "action": { "type": "string" },
+          "why": { "type": "string" }
+        }
+      }
+    }
+  }
+}

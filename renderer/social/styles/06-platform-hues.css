@@ -1,0 +1,302 @@
+/*
+ * 06-platform-hues.css — canonical per-platform hue table (KICKOFF section 4.3,
+ * unit 0, TASK B).
+ *
+ * INTERIM — OPEN-QUESTION: this table (the social/streaming visual separation,
+ * the specific hues chosen for each platform, and the "cooled + desaturated one
+ * step" transform applied to the streaming group) is a design judgment call
+ * pending owner ratification. Do not treat any value below as final brand law.
+ *
+ * WHAT THIS OWNS
+ *   One source of --pf-<platform> / --pf-<platform>-ink / --pf-<platform>-dash /
+ *   --pf-<platform>-shape tokens for every scraped platform. Multi-series charts
+ *   should read platform paint from here so color is never the only channel
+ *   (dash pattern + mark shape ride along with every hue).
+ *
+ * RECONCILED — unit 10, U10-08. This file is now the single source for platform
+ * PAINT, and renderer/social/platform-palette.js is its machine-readable mirror
+ * (JS cannot read a custom property without a live document). Every mechanism
+ * that used to carry its own platform-color answer resolves through that mirror:
+ *   1. lib.js PLATFORM_META[<platform>].hue — no longer authored there; derived
+ *      from the palette's identity column.
+ *   2. components/platform.js BRAND_HEX — no longer authored there; the palette
+ *      owns brand hex (still the documented exception to the "no hardcoded hex"
+ *      rule, for brand glyphs/dots/SVG marks) alongside this file's paint hue.
+ *   3. components/chart-lines.js disambiguateSeries() — now resolves
+ *      `var(--pf-*)` series to THIS table's hue (previously unparseable, so
+ *      --pf-painted series were silently exempt from collision detection) and
+ *      dashes a colliding series with its own --pf-<p>-dash instead of a
+ *      generic "6 3".
+ *   4/5/6. Three private `_pfColorVar()` + token-allow-list copies (Scrapers,
+ *      Catalog cards, Catalog view) and a fourth partial copy in Compare —
+ *      all collapsed onto the shared lookup.
+ *   tests/platform-palette-single-source.test.js FAILS if the JS mirror and the
+ *   values below ever disagree, or if any file re-authors a platform table.
+ *
+ * STILL OPEN (owner calls, deliberately NOT taken by U10-08):
+ *   a. Charts still paint series from BRAND HEX, not from these tokens. Moving
+ *      them is a whole-app repaint and waits on this file's own INTERIM banner
+ *      being lifted.
+ *   b. The identity hue (monogram chips) and the paint hue below are still two
+ *      numbers per platform; the palette records the per-platform delta.
+ *   c. --pf-facebook (258) and --pf-pandora (245) sit 13deg apart — inside
+ *      chart-lines.js's own 14deg collision tolerance. Two platforms in the
+ *      canonical table should not be closer than the tolerance that exists to
+ *      catch accidental collisions.
+ *
+ * GROUP LOGIC
+ *   SOCIAL (instagram, facebook, tiktok, youtube, x): brand-resonant hues at
+ *   full chroma (0.17).
+ *   STREAMING (spotify, apple, amazon, pandora, soundcloud): the SAME
+ *   light/dark lift + ink mechanics, but chroma is cut one step (0.17 → 0.115)
+ *   and each hue is nudged toward the cool/blue side of the wheel relative to
+ *   its social-style brand anchor, so the two groups read as separate visual
+ *   families at a glance even before a label is read. See the per-token
+ *   comments for each platform's brand-anchor hue and the applied shift.
+ *
+ * CONTRAST METHOD
+ *   Every --pf-<platform> default (:root) value targets >= 3:1 against the
+ *   LIGHT-mode --canvas/--surface pair (both very light, L ~92-100%): fill
+ *   lightness sits in the L 0.40-0.52 band, tuned per hue (yellow/green/cyan
+ *   hues read lighter at a given L than blue/red/violet, so they sit at the
+ *   low end of that band). The `:root[data-mode="dark"]` block (the app's
+ *   actual runtime attribute — see theme.js applyTheme()'s
+ *   `document.documentElement.dataset.mode = mode`) lifts the SAME tokens to
+ *   L 0.70-0.80 for >= 3:1 against the DARK --canvas/--surface pair (both very
+ *   dark, L ~7-14%). This mirrors the app's existing --accent pattern (light
+ *   L 0.54 / dark L 0.72 — see theme.js resolvePreset()/applyTheme()).
+ *
+ *   --canvas does not exist yet in 00-base.css at the time this file was
+ *   written (another unit-0 agent is adding it alongside theme.js edits per
+ *   GROUND-TRUTH-DIGEST section 2.1/2.2's THEME-SOFT-SIGNAL token set) — it is
+ *   consumed here as var(--canvas) ahead of that landing, per the brief's
+ *   "consume it as var(--name) and note it" instruction. Everything below is
+ *   zero-hex: every value is oklch() or, for the -ink tokens, a flat
+ *   near-white/near-black oklch() chosen to sit on top of this token's own
+ *   fill (not a color-mix() over --text, since the -ink target is the FILL,
+ *   not the page background).
+ *
+ * DASH + SHAPE
+ *   --pf-<platform>-dash values are unique across ALL TEN platforms (not just
+ *   within a group) so a same-post cross-platform chart (social + streaming
+ *   series together) never relies on hue alone even when two platforms land on
+ *   nearby hues. --pf-<platform>-shape is one of the five allowed mark-shape
+ *   keywords; shapes are paired so the SOCIAL five and the STREAMING five are
+ *   each internally unique (a same-group chart never repeats a shape), even
+ *   though the two groups reuse the five keywords between them.
+ */
+
+:root {
+  /* ── SOCIAL group — chroma 0.17, brand-resonant hue ─────────────────────── */
+
+  /* Instagram — magenta/pink brand family. */
+  --pf-instagram: oklch(0.50 0.17 350);
+  --pf-instagram-ink: oklch(98% 0 0);
+  --pf-instagram-dash: none;
+  --pf-instagram-shape: circle;
+
+  /* Facebook — brand blue. */
+  --pf-facebook: oklch(0.52 0.17 258);
+  --pf-facebook-ink: oklch(98% 0 0);
+  --pf-facebook-dash: 6 3;
+  --pf-facebook-shape: square;
+
+  /* TikTok — cyan half of the dual-tone brand mark (see BRAND_PATHS above);
+     cyan/green hues read lighter at a given L, so this sits at the low end of
+     the social L band. */
+  --pf-tiktok: oklch(0.42 0.17 195);
+  --pf-tiktok-ink: oklch(98% 0 0);
+  --pf-tiktok-dash: 2 2;
+  --pf-tiktok-shape: triangle;
+
+  /* YouTube — brand red. */
+  --pf-youtube: oklch(0.50 0.17 22);
+  --pf-youtube-ink: oklch(98% 0 0);
+  --pf-youtube-dash: 8 3 2 3;
+  --pf-youtube-shape: diamond;
+
+  /* X (formerly Twitter) — legacy brand blue nudged toward violet so it reads
+     distinct from Facebook's blue at a glance (hue delta ~27deg) once the two
+     appear on the same chart. */
+  --pf-x: oklch(0.50 0.17 285);
+  --pf-x-ink: oklch(98% 0 0);
+  --pf-x-dash: 1 4;
+  --pf-x-shape: cross;
+
+  /* ── STREAMING group — chroma 0.115 (one step down from 0.17), hues cooled
+     off their social-style brand anchor per the header comment's GROUP LOGIC.
+     ─────────────────────────────────────────────────────────────────────── */
+
+  /* Spotify — brand green (anchor ~142deg) cooled +18deg toward teal/cyan. */
+  --pf-spotify: oklch(0.40 0.115 160);
+  --pf-spotify-ink: oklch(98% 0 0);
+  --pf-spotify-dash: 4 2;
+  --pf-spotify-shape: circle;
+
+  /* Apple Music — brand pink/red (anchor ~350deg, same family as Instagram)
+     cooled -25deg toward violet/mauve so the two never read as the same hue
+     even at a glance. */
+  --pf-apple: oklch(0.52 0.115 325);
+  --pf-apple-ink: oklch(98% 0 0);
+  --pf-apple-dash: 10 4;
+  --pf-apple-shape: square;
+
+  /* Amazon Music — brand cyan (anchor ~195deg, same family as TikTok) cooled
+     +20deg into a deeper steel blue. */
+  --pf-amazon: oklch(0.48 0.115 215);
+  --pf-amazon-ink: oklch(98% 0 0);
+  --pf-amazon-dash: 3 3 8 3;
+  --pf-amazon-shape: triangle;
+
+  /* Pandora — brand blue-violet (anchor ~260deg) nudged -15deg further toward
+     pure blue, away from violet. */
+  --pf-pandora: oklch(0.50 0.115 245);
+  --pf-pandora-ink: oklch(98% 0 0);
+  --pf-pandora-dash: 12 3;
+  --pf-pandora-shape: diamond;
+
+  /* SoundCloud — brand orange (anchor ~30deg) cooled +35deg toward a muted
+     amber/olive; combined with the group chroma cut this reads as "SoundCloud,
+     quieted" rather than a fully different color family. Flagged in the header
+     as the group's most judgment-call-heavy shift. */
+  --pf-soundcloud: oklch(0.40 0.115 65);
+  --pf-soundcloud-ink: oklch(98% 0 0);
+  --pf-soundcloud-dash: 5 2 1 2;
+  --pf-soundcloud-shape: cross;
+
+  /* 2026-09-24 optimize-16 (Small L item 2) — YouTube Music and Twitch used to
+     be PF_TOKEN_GAP: no token here, so a chart painting them from
+     platformPaintVar() fell back to a caller-supplied generic color (often an
+     index-rotated --chart-N), which is how the two ended up sharing a color
+     with something else on the Explore > Audience Growth chart. Both now get a
+     real brand-derived token like every other captured platform.
+
+     YouTube Music — STREAMING group (chroma 0.115). Brand hex is the literal
+     same #FF0000 as YouTube, so it is placed in the narrow-but-safe 350deg→22deg
+     gap (instagram to youtube) at hue 6: still a true red, >=16deg from both
+     neighbors (the resolver's own HUE_TOL is 14deg — the same margin the
+     existing facebook/pandora pair already lives inside, see the header's item
+     (c)), and it stays clearly distinct from YouTube's own paint hue (22). */
+  --pf-youtubemusic: oklch(0.50 0.115 6);
+  --pf-youtubemusic-ink: oklch(98% 0 0);
+  --pf-youtubemusic-dash: 9 2 3 2;
+  --pf-youtubemusic-shape: circle;
+
+  /* Twitch — SOCIAL group (chroma 0.17): it is a live social/video platform,
+     not a music-streaming one, so it is grouped and chroma-matched with
+     Instagram/Facebook/TikTok/YouTube/X rather than the streaming five. Brand
+     hex ~264deg (violet-purple) has no safe >=14deg pocket anywhere near
+     Facebook (258) or X (285) — the gap between them is too narrow — so it
+     sits in the wide, open X→Apple gap at hue 305: still the violet/magenta
+     family the brand suggests, and >=20deg from every other platform in the
+     table (including YouTube Music above). */
+  --pf-twitch: oklch(0.50 0.17 305);
+  --pf-twitch-ink: oklch(98% 0 0);
+  --pf-twitch-dash: 7 4 1 4;
+  --pf-twitch-shape: triangle;
+}
+
+/* ── Dark-mode lightness lift ────────────────────────────────────────────────
+   Same hue/chroma per platform; only L moves (and -ink flips to near-black, the
+   fill having gone from dark-on-light to light-on-dark). Attribute confirmed
+   via theme.js applyTheme(): `document.documentElement.dataset.mode = mode`. */
+:root[data-mode="dark"] {
+  --pf-instagram: oklch(0.76 0.17 350);
+  --pf-instagram-ink: oklch(16% 0 0);
+
+  --pf-facebook: oklch(0.80 0.17 258);
+  --pf-facebook-ink: oklch(16% 0 0);
+
+  --pf-tiktok: oklch(0.74 0.17 195);
+  --pf-tiktok-ink: oklch(16% 0 0);
+
+  --pf-youtube: oklch(0.74 0.17 22);
+  --pf-youtube-ink: oklch(16% 0 0);
+
+  --pf-x: oklch(0.78 0.17 285);
+  --pf-x-ink: oklch(16% 0 0);
+
+  --pf-spotify: oklch(0.72 0.115 160);
+  --pf-spotify-ink: oklch(16% 0 0);
+
+  --pf-apple: oklch(0.78 0.115 325);
+  --pf-apple-ink: oklch(16% 0 0);
+
+  --pf-amazon: oklch(0.78 0.115 215);
+  --pf-amazon-ink: oklch(16% 0 0);
+
+  --pf-pandora: oklch(0.80 0.115 245);
+  --pf-pandora-ink: oklch(16% 0 0);
+
+  --pf-soundcloud: oklch(0.70 0.115 65);
+  --pf-soundcloud-ink: oklch(16% 0 0);
+
+  --pf-youtubemusic: oklch(0.76 0.115 6);
+  --pf-youtubemusic-ink: oklch(16% 0 0);
+
+  --pf-twitch: oklch(0.78 0.17 305);
+  --pf-twitch-ink: oklch(16% 0 0);
+}
+
+/* ── Present stage marks (2026-09-25 optimize-16 w2b2 u28, DESIGN-1.6 §5.7:
+ * "Platform marks come from 06-platform-hues.css selector additions only").
+ * The stage has its own Dark room / Lit room themes, independent of the app's
+ * mode, so a mark keeps THIS table's hue and chroma and takes its lightness
+ * from the stage theme (--pr-mark-l, 30-present.css): ≥3:1 on both stage
+ * backgrounds. No value below re-authors a hue. */
+.pr-stage [data-pf] { --pr-mark: var(--pr-ink); }
+.pr-stage [data-pf="instagram"] { --pr-mark: oklch(from var(--pf-instagram) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="facebook"] { --pr-mark: oklch(from var(--pf-facebook) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="tiktok"] { --pr-mark: oklch(from var(--pf-tiktok) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="youtube"] { --pr-mark: oklch(from var(--pf-youtube) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="x"] { --pr-mark: oklch(from var(--pf-x) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="spotify"] { --pr-mark: oklch(from var(--pf-spotify) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="apple"],
+.pr-stage [data-pf="applemusic"] { --pr-mark: oklch(from var(--pf-apple) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="amazon"] { --pr-mark: oklch(from var(--pf-amazon) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="pandora"] { --pr-mark: oklch(from var(--pf-pandora) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="soundcloud"] { --pr-mark: oklch(from var(--pf-soundcloud) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="youtubemusic"] { --pr-mark: oklch(from var(--pf-youtubemusic) var(--pr-mark-l) c h); }
+.pr-stage [data-pf="twitch"] { --pr-mark: oklch(from var(--pf-twitch) var(--pr-mark-l) c h); }
+
+/* ── COLOUR-BLIND SAFE service colours (1.6 B4 Customizer) ────────────────────
+   html[data-cvd="on"] is stamped by appearance-vars.js when Chart colours is
+   "Colour-blind safe". The standard table above keeps Spotify green and YouTube
+   red a hue apart, which is exactly the pair red-green colour blindness merges;
+   the chart palette (--chart-1…6, Okabe-Ito) never reached service lines. This
+   block re-paints the TWELVE --pf-<platform> paint tokens only (identity marks
+   and brand dots are not paint and are untouched; -ink, -dash and -shape keep
+   their values, so every service still carries a dash and a mark shape).
+   The set was searched for the largest minimum OKLab distance between any two
+   services as seen normally, with deuteranopia and with protanopia (Machado
+   2009, severity 1), inside the lightness band that clears 3:1 on each
+   substrate. tests/customizer-cvd-palette.test.js recomputes every pair. */
+html[data-cvd="on"] {
+  --pf-youtube: oklch(0.500 0.150 45);
+  --pf-spotify: oklch(0.420 0.120 255);
+  --pf-instagram: oklch(0.360 0.060 341);
+  --pf-facebook: oklch(0.360 0.126 313);
+  --pf-tiktok: oklch(0.518 0.089 210);
+  --pf-x: oklch(0.434 0.070 223);
+  --pf-apple: oklch(0.428 0.068 4);
+  --pf-amazon: oklch(0.513 0.121 267);
+  --pf-pandora: oklch(0.508 0.097 160);
+  --pf-soundcloud: oklch(0.441 0.153 28);
+  --pf-youtubemusic: oklch(0.462 0.167 271);
+  --pf-twitch: oklch(0.360 0.145 23);
+}
+
+html[data-cvd="on"][data-mode="dark"] {
+  --pf-youtube: oklch(0.760 0.140 55);
+  --pf-spotify: oklch(0.720 0.120 250);
+  --pf-instagram: oklch(0.680 0.060 323);
+  --pf-facebook: oklch(0.759 0.094 206);
+  --pf-tiktok: oklch(0.760 0.060 39);
+  --pf-x: oklch(0.687 0.156 61);
+  --pf-apple: oklch(0.840 0.170 97);
+  --pf-amazon: oklch(0.840 0.096 229);
+  --pf-pandora: oklch(0.840 0.132 175);
+  --pf-soundcloud: oklch(0.835 0.106 55);
+  --pf-youtubemusic: oklch(0.680 0.073 38);
+  --pf-twitch: oklch(0.680 0.168 268);
+}

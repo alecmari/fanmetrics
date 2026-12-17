@@ -1,0 +1,743 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/submissions-page--21-band-id-190319-offset-0-all-tracks-3f2d8767",
+  "platform": "groover",
+  "family": "submissions-page",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 742,
+    "recordedAtMs": 1786937707127,
+    "recordedAt": "2026-08-17T03:35:07.127Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/submission/submissions/?band_id=190319&offset=0&limit=20",
+    "urlTemplate": "groover.co/core/submission/submissions/",
+    "pageUrl": "https://groover.co/en/band/dashboard/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 10271,
+    "serializedBytes": 54054,
+    "recorderTruncated": false
+  },
+  "variant": "band_id=190319&offset=0&all-tracks",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$.results": 20
+  },
+  "body": {
+    "count": 45,
+    "next": "http://groover.co/core/submission/submissions/?band_id=190319&limit=20&offset=20",
+    "previous": null,
+    "results": [
+      {
+        "id": 11369751,
+        "answer": {
+          "id": 80827041,
+          "link": "https://open.spotify.com/playlist/GTmUobjDm1vBjXCoVBuHob",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": "2026-06-27T02:42:42.682802Z",
+          "asked_files": [],
+          "decisions": [
+            18,
+            10
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 30147451,
+              "opportunity": "spotify-playlist",
+              "links": [
+                "https://open.spotify.com/playlist/GTmUobjDm1vBjXCoVBuHob"
+              ],
+              "status": "done",
+              "context": {
+                "https://open.spotify.com/playlist/GTmUobjDm1vBjXCoVBuHob": {
+                  "position": 6,
+                  "spotify_track_id": "OrkcgpNhy2bRMl66uR4UdQ"
+                }
+              },
+              "date_created": "2026-06-27T02:42:41.465063Z",
+              "date_updated": "2026-06-27T02:42:42.673747Z",
+              "completed_at": "2026-06-27T02:42:42.673567Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 1274210,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 8224111,
+          "name": "September (feat. Ava Lindqvist)",
+          "link": "https://soundcloud.com/sample-artist-b/september-feat-megan-spencer?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/OrkcgpNhy2bRMl66uR4UdQ",
+          "files_update_timestamp": "2026-06-19T17:14:49.764708Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-05-08",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se",
+          "Wa"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-06-27T05:00:00Z",
+        "date_sent": "2026-06-19T18:17:10.217086Z",
+        "date_answered": "2026-06-27T02:42:41.468602Z",
+        "date_shared": "2026-06-27T02:42:42.673567Z",
+        "last_read_agency": "2026-07-01T13:25:18.031257Z",
+        "update_timestamp": "2026-06-27T02:42:42.977810Z",
+        "influencer": 63907,
+        "influencer_email": "user-6f18892a@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [
+          33602320
+        ],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-06-27T02:42:42.673567+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 56228403,
+        "answer": {
+          "id": 21995116,
+          "link": "https://open.spotify.com/playlist/zXq3nPGZJdUcRYRWZz6t5V",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": "2026-06-25T11:08:30.527585Z",
+          "asked_files": [],
+          "decisions": [
+            18,
+            10
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 44103104,
+              "opportunity": "spotify-playlist",
+              "links": [
+                "https://open.spotify.com/playlist/zXq3nPGZJdUcRYRWZz6t5V"
+              ],
+              "status": "done",
+              "context": {
+                "https://open.spotify.com/playlist/zXq3nPGZJdUcRYRWZz6t5V": {
+                  "position": 2,
+                  "spotify_track_id": "1DCoy2HxC0mH80xBcpkVI9"
+                }
+              },
+              "date_created": "2026-06-25T11:08:29.601880Z",
+              "date_updated": "2026-06-25T11:08:30.518714Z",
+              "completed_at": "2026-06-25T11:08:30.518516Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 9760447,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 3341837,
+          "name": "Paper Lanterns",
+          "link": "https://soundcloud.com/sample-artist-b/cooler-than-me?utm_medium=api&utm_campaign=social_sharing&utm_source=id_59007",
+          "secondary_link": "https://open.spotify.com/track/1DCoy2HxC0mH80xBcpkVI9",
+          "files_update_timestamp": "2026-06-19T18:23:55.243620Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2025-12-05",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se",
+          "Wa"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-06-27T05:00:00Z",
+        "date_sent": "2026-06-19T18:41:23.869862Z",
+        "date_answered": "2026-06-25T11:08:29.605976Z",
+        "date_shared": "2026-06-25T11:08:30.518516Z",
+        "last_read_agency": "2026-07-01T13:25:20.108837Z",
+        "update_timestamp": "2026-06-25T11:08:30.750285Z",
+        "influencer": 31455,
+        "influencer_email": "user-9546b27e@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-06-25T11:08:30.518516+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 98874260,
+        "answer": null,
+        "campaign": {
+          "id": 2760682,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 1598953,
+          "name": "Middle of Nowhere",
+          "link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/lc2BhxBCwVGwqpyGCU88hf",
+          "files_update_timestamp": "2026-06-22T18:35:09.970383Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-01-16",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Ex",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-06-30T05:00:00Z",
+        "date_sent": "2026-06-22T18:49:14.996295Z",
+        "date_answered": null,
+        "date_shared": null,
+        "last_read_agency": "2026-06-22T18:49:15.995923Z",
+        "update_timestamp": "2026-06-22T18:49:14.996317Z",
+        "influencer": 1726,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-06-30T04:00:00.187739+00:00",
+        "progress_status": "canceled"
+      },
+      {
+        "id": 91254302,
+        "answer": {
+          "id": 3288354,
+          "link": "https://open.spotify.com/playlist/11udSAvuPjDPZXiuOMUo14?si=0f78c65129c94514",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": "2026-05-18T04:40:41.078493Z",
+          "asked_files": [],
+          "decisions": [
+            18,
+            10
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 12858066,
+              "opportunity": "spotify-playlist",
+              "links": [
+                "https://open.spotify.com/playlist/11udSAvuPjDPZXiuOMUo14?si=0f78c65129c94514"
+              ],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-05-18T04:40:40.784414Z",
+              "date_updated": "2026-05-18T04:40:41.073252Z",
+              "completed_at": "2026-05-18T04:40:41.073130Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 5894566,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7613025,
+          "name": "September",
+          "link": "https://soundcloud.com/sample-artist-b/september-feat-megan-spencer?utm_medium=api&utm_campaign=social_sharing&utm_source=id_59007",
+          "secondary_link": "https://open.spotify.com/track/OrkcgpNhy2bRMl66uR4UdQ",
+          "files_update_timestamp": "2026-05-12T03:10:37.489255Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-05-08",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se",
+          "Wa"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-05-20T05:00:00Z",
+        "date_sent": "2026-05-12T15:41:53.878128Z",
+        "date_answered": "2026-05-18T04:40:40.786946Z",
+        "date_shared": "2026-05-18T04:40:41.190814Z",
+        "last_read_agency": "2026-05-27T16:47:38.202853Z",
+        "update_timestamp": "2026-05-18T04:40:41.214690Z",
+        "influencer": 1335,
+        "influencer_email": "user-59647f1f@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-05-18T04:40:41.190814+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 90153755,
+        "answer": {
+          "id": 9432372,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 91675983,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-05-15T14:24:30.532171Z",
+              "date_updated": "2026-05-15T14:24:30.532185Z",
+              "completed_at": null
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 5894566,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 7613025,
+          "name": "September",
+          "link": "https://soundcloud.com/sample-artist-b/september-feat-megan-spencer?utm_medium=api&utm_campaign=social_sharing&utm_source=id_59007",
+          "secondary_link": "https://open.spotify.com/track/OrkcgpNhy2bRMl66uR4UdQ",
+          "files_update_timestamp": "2026-05-12T03:10:37.489255Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-05-08",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-05-20T05:00:00Z",
+        "date_sent": "2026-05-12T15:41:53.878048Z",
+        "date_answered": "2026-05-15T14:24:30.535816Z",
+        "date_shared": null,
+        "last_read_agency": "2026-05-27T16:49:43.488604Z",
+        "update_timestamp": "2026-05-15T14:24:30.544911Z",
+        "influencer": 1197,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-05-15T14:24:30.535816+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 69455116,
+        "answer": {
+          "id": 9504337,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 2804611,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-04-04T20:51:18.380851Z",
+              "date_updated": "2026-04-04T20:51:18.380868Z",
+              "completed_at": null
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 7013201,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 5526339,
+          "name": "Come Around Again",
+          "link": "https://soundcloud.com/sample-artist-b/i-want-you-back?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/CII3ru044YF9nC1uE2UIoD",
+          "files_update_timestamp": "2026-03-31T18:48:18.767826Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-02-27",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-04-08T05:00:00Z",
+        "date_sent": "2026-03-31T18:59:18.593684Z",
+        "date_answered": "2026-04-04T20:51:18.385082Z",
+        "date_shared": null,
+        "last_read_agency": "2026-05-01T19:34:00.298040Z",
+        "update_timestamp": "2026-04-04T20:51:18.395495Z",
+        "influencer": 30174,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "4.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-04-04T20:51:18.385082+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 43050033,
+        "answer": {
+          "id": 5598501,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 3048593,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-03-19T04:37:06.838491Z",
+              "date_updated": "2026-03-19T04:37:06.838505Z",
+              "completed_at": null
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 1908269,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 5526339,
+          "name": "Come Around Again",
+          "link": "https://soundcloud.com/sample-artist-b/i-want-you-back?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/CII3ru044YF9nC1uE2UIoD",
+          "files_update_timestamp": "2026-03-31T18:48:18.767826Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-02-27",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-03-19T05:00:00Z",
+        "date_sent": "2026-03-11T16:43:55.282700Z",
+        "date_answered": "2026-03-19T04:37:06.841745Z",
+        "date_shared": null,
+        "last_read_agency": "2026-03-19T16:37:29.992318Z",
+        "update_timestamp": "2026-03-19T04:37:06.845818Z",
+        "influencer": 79340,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": "very_selective_refusal",
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "6.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-03-19T04:37:06.841745+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 76337184,
+        "answer": {
+          "id": 2741645,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 9788509,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-03-19T00:32:10.431870Z",
+              "date_updated": "2026-03-19T00:32:10.431886Z",
+              "completed_at": null
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 1908269,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 5526339,
+          "name": "Come Around Again",
+          "link": "https://soundcloud.com/sample-artist-b/i-want-you-back?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/CII3ru044YF9nC1uE2UIoD",
+          "files_update_timestamp": "2026-03-31T18:48:18.767826Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-02-27",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-03-19T05:00:00Z",
+        "date_sent": "2026-03-11T16:43:55.282634Z",
+        "date_answered": "2026-03-19T00:32:10.435210Z",
+        "date_shared": null,
+        "last_read_agency": "2026-03-19T16:36:52.253287Z",
+        "update_timestamp": "2026-03-19T00:32:10.454219Z",
+        "influencer": 56199,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": null,
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "6.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-03-19T00:32:10.435210+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 45831141,
+        "answer": {
+          "id": 2573825,
+          "link": "",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": null,
+          "asked_files": [],
+          "decisions": [
+            3
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 183871,
+              "opportunity": "feedback",
+              "links": [],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-02-12T18:33:58.253244Z",
+              "date_updated": "2026-02-12T18:33:58.253244Z",
+              "completed_at": "2026-02-12T18:33:58.253244Z"
+            }
+          ],
+          "messages": []
+        },
+        "campaign": {
+          "id": 5003529,
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening."
+        },
+        "track": {
+          "id": 1598953,
+          "name": "Middle of Nowhere",
+          "link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/lc2BhxBCwVGwqpyGCU88hf",
+          "files_update_timestamp": "2026-06-22T18:35:09.970383Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-01-16",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se"
+        ],
+        "info_track": "Thanks for taking the time to listen to this submission.",
+        "expiry_date": "2026-02-19T05:00:00Z",
+        "date_sent": "2026-02-11T06:40:14.686285Z",
+        "date_answered": "2026-02-12T18:33:56.296532Z",
+        "date_shared": null,
+        "last_read_agency": "2026-02-13T00:44:52.492652Z",
+        "update_timestamp": "2026-02-12T18:33:56.298399Z",
+        "influencer": 21436,
+        "influencer_email": null,
+        "had_file_upload": false,
+        "influencer_nudge": "very_selective_refusal",
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "2.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-02-12T18:33:56.296532+00:00",
+        "progress_status": "done"
+      },
+      {
+        "id": 97208390,
+        "answer": {
+          "id": 1864765,
+          "link": "https://open.spotify.com/playlist/8d9zQd2Z7PAg9bVrnASceD?si=q1MI-1J2Tpy35YoRHa9Tqg",
+          "feedback": "Thanks for the submission. Nice production, but it is not a fit for this playlist right now.",
+          "date_linked": "2026-02-10T15:34:41.151078Z",
+          "asked_files": [],
+          "decisions": [
+            18,
+            10
+          ],
+          "rating": null,
+          "given_opportunities": [
+            {
+              "id": 990427,
+              "opportunity": "spotify-playlist",
+              "links": [
+                "https://open.spotify.com/playlist/8d9zQd2Z7PAg9bVrnASceD?si=q1MI-1J2Tpy35YoRHa9Tqg"
+              ],
+              "status": "done",
+              "context": {},
+              "date_created": "2026-02-10T15:34:41.253191Z",
+              "date_updated": "2026-02-10T15:34:41.253191Z",
+              "completed_at": "2026-02-10T15:34:41.151078Z"
+            }
+          ],
+          "messages": [
+            {
+              "id": 7723455,
+              "message": "https://open.spotify.com/playlist/8d9zQd2Z7PAg9bVrnASceD?si=q1MI-1J2Tpy35YoRHa9Tqg",
+              "date_created": "2026-03-26T09:25:06.841768Z",
+              "date_updated": "2026-03-26T09:25:06.841773Z"
+            }
+          ]
+        },
+        "campaign": {
+          "id": 5314532,
+          "info": ""
+        },
+        "track": {
+          "id": 1598953,
+          "name": "Middle of Nowhere",
+          "link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+          "secondary_link": "https://open.spotify.com/track/lc2BhxBCwVGwqpyGCU88hf",
+          "files_update_timestamp": "2026-06-22T18:35:09.970383Z",
+          "info": "Hi! Sharing a new single for your consideration. Thanks for listening.",
+          "release_date": "2026-01-16",
+          "is_boosted": null,
+          "upsells": [],
+          "press_release": null,
+          "album_cover": null,
+          "track_file": null,
+          "album_link": "",
+          "extra_pictures": []
+        },
+        "status": "Fn",
+        "status_history": [
+          "Se",
+          "Wa"
+        ],
+        "info_track": null,
+        "expiry_date": "2026-02-07T05:00:00Z",
+        "date_sent": "2026-01-31T01:45:08.999600Z",
+        "date_answered": "2026-01-31T18:01:39.690036Z",
+        "date_shared": "2026-02-10T15:34:41.252939Z",
+        "last_read_agency": "2026-02-11T02:44:39.080635Z",
+        "update_timestamp": "2026-02-10T15:34:41.256216Z",
+        "influencer": 84363,
+        "influencer_email": "user-f4896b6a@example.com",
+        "had_file_upload": false,
+        "influencer_nudge": "big_impact",
+        "sharing_nudge": "not_active_sharing_curator__not_time_intensive_share__not_finished_uploads",
+        "influencer_cost": "4.00",
+        "unseen_notifications": [],
+        "artist_requested_refund_at": null,
+        "is_refund_possible": false,
+        "deadline_date": "2026-02-10T15:34:41.252939+00:00",
+        "progress_status": "done"
+      }
+    ]
+  }
+}

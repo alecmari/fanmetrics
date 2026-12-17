@@ -1,0 +1,15 @@
+{
+  "_comment": "Finding 8 repro: hostile publisher.label and lastError text routed through the REAL adapter (not a hand-built view model) into both render functions. Values are obviously-fake tag/quote payloads with no realistic tokens. Avoids literal ' on<word>=' substrings (e.g. onerror=) per the prior builder's caveat — those false-positive the view test's inline-handler regex even when the surrounding markup is correctly escaped. Uses tag/quote breakout attempts instead.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_hostile_00001",
+  "lastSyncAt": "2026-08-03T11:55:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [
+    {
+      "installationId": "owner:alec:mini",
+      "label": "<script>alert(\"hostile-label\")</script>\"quoted\"'d <b>bold</b>",
+      "lastPublishedAt": "2026-08-03T11:50:00.000Z"
+    }
+  ],
+  "lastError": "<script>alert(\"hostile-error\")</script>\"quoted\"'d fake-provider-timeout <img src=\"x\">"
+}

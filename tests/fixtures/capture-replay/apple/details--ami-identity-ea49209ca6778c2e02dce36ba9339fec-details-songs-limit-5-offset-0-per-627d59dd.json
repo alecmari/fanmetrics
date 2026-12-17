@@ -1,0 +1,172 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/details--ami-identity-ea49209ca6778c2e02dce36ba9339fec-details-songs-limit-5-offset-0-per-627d59dd",
+  "platform": "apple",
+  "family": "details",
+  "role": "details",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 339,
+    "recordedAtMs": 1786936489280,
+    "recordedAt": "2026-08-17T03:14:49.280Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/catalog/ami:identity:ea49209ca6778c2e02dce36ba9339fec/details/songs?offset=0&limit=5&sortKey=plays&sortOrder=desc&period=ltd",
+    "urlTemplate": "artists.apple.com/api/measure/catalog/ami:identity:ea49209ca6778c2e02dce36ba9339fec/details/songs",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/your-music?period=ltd",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2301,
+    "serializedBytes": 3687,
+    "recorderTruncated": false
+  },
+  "variant": "ami:identity:ea49209ca6778c2e02dce36ba9339fec-details-songs--limit=5&offset=0&period=ltd&sortKey=plays&sortOrder=desc",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "total": 11,
+      "offset": 0,
+      "limit": 5,
+      "results": [
+        {
+          "contentType": "AUDIO",
+          "contentSource": "CATALOG",
+          "storefronts": [],
+          "name": "Paper Lanterns",
+          "release": "2025-12-05T00:00:00Z",
+          "playlistName": "Paper Lanterns - Single",
+          "playlistId": 2342742008,
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#3882CA",
+          "traits": [
+            "STANDARD"
+          ],
+          "plays": 10288,
+          "spins": 4,
+          "tags": 97,
+          "listenersCount": 5731,
+          "listenersAverage": 22.474509803921567,
+          "listenersKpiType": "daily_average",
+          "adamId": "2677178824",
+          "hash": "2403763dccc3a7e1a6b92a9a8a5f20c7",
+          "position": 0,
+          "amiId": "ami:track:69ae3c822b30fd6e0899cccaf93328fc",
+          "appleMusicLink": "https://geo.music.apple.com/album/x/2342742008?i=2677178824",
+          "song_sales": 29
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "CATALOG",
+          "storefronts": [],
+          "name": "Rooms I Outgrew",
+          "release": "2025-02-28T00:00:00Z",
+          "playlistName": "The Daydreamer - EP",
+          "playlistId": 2949482412,
+          "artwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#171921",
+          "traits": [
+            "STANDARD"
+          ],
+          "plays": 7020,
+          "spins": 2,
+          "tags": 61,
+          "listenersCount": 3326,
+          "listenersAverage": 6.32319391634981,
+          "listenersKpiType": "daily_average",
+          "adamId": "7847842740",
+          "hash": "8a9cc91dc03404e2aa18d06c3498dc1a",
+          "position": 0,
+          "amiId": "ami:track:d54b7f20958a3140fd93bf0c8b87a4c5",
+          "appleMusicLink": "https://geo.music.apple.com/album/x/2949482412?i=7847842740",
+          "song_sales": 5
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "CATALOG",
+          "storefronts": [],
+          "name": "Marlow",
+          "release": "2025-02-28T00:00:00Z",
+          "playlistName": "The Daydreamer - EP",
+          "playlistId": 2949482412,
+          "artwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#171921",
+          "traits": [
+            "STANDARD"
+          ],
+          "plays": 5697,
+          "spins": 2,
+          "tags": 31,
+          "listenersCount": 3132,
+          "listenersAverage": 5.211314475873544,
+          "listenersKpiType": "daily_average",
+          "adamId": "8982229535",
+          "hash": "367786a25fa91e3afef6f5e4a9d2c398",
+          "position": 0,
+          "amiId": "ami:track:a144bd4719936a828668c6928b5e0449",
+          "appleMusicLink": "https://geo.music.apple.com/album/x/2949482412?i=8982229535",
+          "song_sales": 1
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "CATALOG",
+          "storefronts": [],
+          "name": "Middle of Nowhere",
+          "release": "2026-01-16T00:00:00Z",
+          "playlistName": "Middle of Nowhere - Single",
+          "playlistId": 8721797631,
+          "artwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/44/d1/ea/44d1ea9c-f922-4752-846e-649eda35179d/753898844015.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#181C22",
+          "traits": [
+            "STANDARD"
+          ],
+          "plays": 4312,
+          "spins": 0,
+          "tags": 14,
+          "listenersCount": 2562,
+          "listenersAverage": 12.084905660377359,
+          "listenersKpiType": "daily_average",
+          "adamId": "1512888057",
+          "hash": "861c6b117af1564f6f82940a04ca6119",
+          "position": 0,
+          "amiId": "ami:track:9a9807014987da11aa7e030e5af5680a",
+          "appleMusicLink": "https://geo.music.apple.com/album/x/8721797631?i=1512888057",
+          "song_sales": 10
+        },
+        {
+          "contentType": "AUDIO",
+          "contentSource": "CATALOG",
+          "storefronts": [],
+          "name": "Pantomime",
+          "release": "2025-02-28T00:00:00Z",
+          "playlistName": "The Daydreamer - EP",
+          "playlistId": 2949482412,
+          "artwork": "https://is2-ssl.mzstatic.com/image/thumb/Music221/v4/98/40/5d/98405d59-55fd-4177-c15b-4a0696a5d10a/807179523674.jpg/{w}x{h}{c}.jpg",
+          "bgColor": "#171921",
+          "traits": [
+            "STANDARD"
+          ],
+          "plays": 3942,
+          "spins": 5,
+          "tags": 29,
+          "listenersCount": 2210,
+          "listenersAverage": 3.9748201438848922,
+          "listenersKpiType": "daily_average",
+          "adamId": "1740246045",
+          "hash": "6591175fd8b56b30f36af9e09fffdac2",
+          "position": 0,
+          "amiId": "ami:track:0ef4cfd730cc5c5fbb67f0500e6e7302",
+          "appleMusicLink": "https://geo.music.apple.com/album/x/2949482412?i=1740246045",
+          "song_sales": 1
+        }
+      ]
+    },
+    "messages": []
+  }
+}

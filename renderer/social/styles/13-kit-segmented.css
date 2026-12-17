@@ -1,0 +1,189 @@
+/* 13-kit-segmented.css — K2, the segmented control with one sliding pill
+   (1.9 Plan B, Task 8a; components/kit/segmented.js;
+   mockups/1.9/design-direction.src.html `.seg`, `.seg-pill`, `kitSeg`).
+
+   A sunken well (--sf-sunken-2) at the control height with a 3px inset (2px
+   at sm); one raised pill (--sf-raised-2, --sf-overlay in the dark theme) with
+   a hairline edge and the smallest elevation, under the labels. The selected
+   label is --text, the others --text-3; the weight is the label weight.
+
+   Equal columns (ruling R46): the tabs are a grid of equal columns sized by
+   the widest label, so the pill is exactly one column wide and is placed by
+   --seg-i alone: a translate by --seg-i times its own width. When --seg-i
+   changes on the same element the pill slides over --dur on --ease-standard,
+   no overshoot. A control rebuilt from a string is slid by
+   components/kit-seg-carry.js with the same speed and curve. Where the speeds
+   collapse (Fades only, Instant, Reduce Motion) the pill is simply in place.
+
+   In a place narrower than its columns, the control keeps to its box: the
+   columns shrink together and the labels end in an ellipsis.
+
+   States, each for the pseudo-class and the kit page's forcing class:
+   · hover: an unselected label steps up to --text-2 (a tone only);
+   · pressed (.is-pressed, :active, or [data-pressing="1"]): an unselected
+     tab steps its ink to --text, one step past hover (ruling R57); no fill,
+     no scale and no press brightness filter (structure never bounces). The
+     selected tab has no pressed look: it is already where the press goes;
+   · focus (.is-focus): a 2px ring (reads --interact) at a 2px offset on the tab;
+   · off: `disabled` tabs on an aria-disabled group, faded, no hover.
+   Tokens only (tests/r19-kit-segmented.test.js). */
+
+.kit-seg {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  max-width: 100%;
+  vertical-align: middle;
+  padding: calc(var(--space-1) * .75);
+  border-radius: var(--r-ctl);
+  background: var(--sf-sunken-2);
+}
+
+.kit-seg--md { height: var(--ctl-h); }
+
+.kit-seg--sm {
+  height: var(--ctl-h-sm);
+  padding: calc(var(--space-1) / 2);
+}
+
+.kit-seg-pill {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--space-1) * .75);
+  bottom: calc(var(--space-1) * .75);
+  left: calc(var(--space-1) * .75);
+  width: calc((100% - var(--space-1) * 1.5) / var(--seg-n));
+  border-radius: calc(var(--r-ctl) - var(--space-1) * .75);
+  background: var(--sf-raised-2);
+  box-shadow: var(--elev-1), inset 0 0 0 1px var(--rule-faint);
+  translate: calc(var(--seg-i) * 100%) 0;
+  pointer-events: none;
+  transition: translate var(--dur) var(--ease-standard);
+}
+
+.kit-seg--sm .kit-seg-pill {
+  top: calc(var(--space-1) / 2);
+  bottom: calc(var(--space-1) / 2);
+  left: calc(var(--space-1) / 2);
+  width: calc((100% - var(--space-1)) / var(--seg-n));
+  border-radius: calc(var(--r-ctl) - var(--space-1) / 2);
+}
+
+html[data-mode="dark"] .kit-seg-pill {
+  background: var(--sf-overlay);
+}
+
+.kit-seg-tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space-1) * 1.5);
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: calc(var(--r-ctl) - var(--space-1) * .75);
+  background: transparent;
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-body);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color var(--dur) var(--ease-standard);
+}
+
+.kit-seg--sm .kit-seg-tab {
+  padding: 0 var(--space-2);
+  border-radius: calc(var(--r-ctl) - var(--space-1) / 2);
+  font-size: var(--fs-label);
+}
+
+.kit-seg-tab[aria-selected="true"] { color: var(--text); }
+
+.kit-seg-tab:not(:disabled, [aria-selected="true"]):hover,
+.kit-seg-tab.is-hover:not([aria-selected="true"]) {
+  color: var(--text-2);
+}
+
+.kit-seg-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kit-seg-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.kit-seg-icon > svg {
+  display: block;
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.kit-seg--sm .kit-seg-icon > svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+/* Structure never bounces: a tab reports contact through its tone, with no
+   scale and no press brightness step (25-shell-motion.css gives every
+   [data-pressing="1"] one; 0,2,0 beats its 0,1,0). */
+.kit-seg-tab:is(:active, [data-pressing="1"], .is-pressed) {
+  transform: none;
+  filter: none;
+}
+
+/* Ruling R57: the press tone of an unselected tab is its ink, one step past
+   hover. */
+.kit-seg-tab:not([aria-selected="true"]):is(:active, [data-pressing="1"], .is-pressed) {
+  color: var(--text);
+}
+
+.kit-seg-tab:disabled:is(:active, [data-pressing="1"], .is-pressed) { color: var(--text-3); }
+
+/* ── focus: 2px ring (--interact), 2px offset ───────────────────────────────── */
+.kit-seg-tab:focus-visible,
+.kit-seg-tab.is-focus {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* button:focus-visible in 00-base sets a transition of its own; restate the
+   tab's (0,2,0 beats 0,1,1). */
+.kit-seg-tab:focus-visible {
+  transition: color var(--dur) var(--ease-standard),
+    outline-offset var(--dur-fast) var(--ease-standard);
+}
+
+/* ── off ───────────────────────────────────────────────────────────────── */
+.kit-seg[aria-disabled="true"] { opacity: .45; }
+
+.kit-seg-tab:disabled { cursor: default; }
+
+/* ── motion off: the pill is simply in place ─────────────────────────── */
+html:is([data-motion="reduced"], [data-motion="instant"]) .kit-seg-pill {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-seg-pill { transition: none; }
+}
+
+/* ── the kit page's specimen stack ─────────────────────────────────────── */
+.kit-seg-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}

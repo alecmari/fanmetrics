@@ -1,0 +1,15 @@
+{
+  "data": [
+    {
+      "name": "follower_demographics",
+      "period": "lifetime",
+      "title": "Follower demographics",
+      "description": "The demographic characteristics of followers.",
+      "total_value": {
+        "breakdowns": []
+      },
+      "id": "17841400000005678/insights/follower_demographics/lifetime"
+    }
+  ],
+  "paging": {}
+}

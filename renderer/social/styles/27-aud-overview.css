@@ -1,0 +1,246 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   27-aud-overview.css — the Audience OVERVIEW and its DETAIL pages
+   (release-18, owner-approved 2026-10-26: Apple Health "Summary → detail").
+   Markup: screens/explore/audience.js (frame), audience/overview.js (tiles).
+
+   · The overview fits one 1280×800 screen: a short head (title + Updated
+     line), then three labelled groups on a 6-track grid — Growth across the
+     top (3 tiles), People | Engagement side by side below (2 + 2).
+   · Under ~880px of content (a 1024×700 window) the groups stack — Growth
+     stays 3 across, People and Engagement 2 across — on a tighter rhythm
+     (smaller gaps, a shorter head, snugger tile padding; type sizes stay),
+     so the overview still fits one screen. Under ~640px Growth goes 2 across
+     too, an odd last tile spanning both.
+   · Every tile has ONE structure, so a row reads level: the header row at
+     the top; the figure on a fixed-height row a fixed distance below it (the
+     spark, when there is one, sits on that same row and never moves it); the
+     finding under it, clamped to 3 lines (the full sentence is its title and
+     the tile's description). Tiles in a row share a height (the grid
+     stretches them); spare height collects at the bottom.
+   · A tile is a button on the Audience card surface (the card tokens of
+     22-explore-aud.css — no text sits on translucency), --r-card corners, the
+     icon chip's radius concentric inside the tile's padding.
+   · A quiet tile (no data / unread) keeps its place and size: no figure,
+     dimmer ink, a dashed hairline — never hidden.
+   · Motion: hover/press ride the system spring; Reduce Motion drops them.
+     The card → detail push is the shared morph (25-view-transitions.css).
+   Tokens only.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.aud--overview { container-type: inline-size; container-name: audov; }
+
+/* ── the head ─────────────────────────────────────────────────────────────── */
+.aud-ovh { align-items: flex-end; margin-bottom: var(--space-5); }
+.aud--overview { --aud-ot-pad: var(--space-4); --aud-ot-gap: var(--space-3); --aud-ot-fig-h: 28px; }
+.aud-ovh__meta { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.aud-ovh__meta .ins-updated-line { margin: 0; }
+
+/* ── the groups ───────────────────────────────────────────────────────────── */
+.aud-ov {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+.aud-ov__group { grid-column: span 3; min-width: 0; }
+.aud-ov__group[data-aud-group="growth"] { grid-column: 1 / -1; }
+.aud-ov__gt {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-kicker);
+  line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker);
+  letter-spacing: var(--tr-kicker);
+  color: var(--text-2);
+}
+.aud-ov__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--aud-ov-cols, 2), minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.aud-ov__group[data-aud-group="growth"] .aud-ov__grid { --aud-ov-cols: 3; }
+.aud-ov__cell { display: flex; min-width: 0; }
+
+/* ── the tile ─────────────────────────────────────────────────────────────── */
+.aud-ot {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  row-gap: var(--aud-ot-gap);
+  width: 100%;
+  padding: var(--aud-ot-pad);
+  border: 0;
+  border-radius: var(--r-card);
+  background: var(--aud-card-bg);
+  box-shadow: 0 0 0 1px var(--rule-faint, var(--rule)), var(--shadow-sm);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow var(--dur) var(--ease-standard),
+    transform var(--dur) var(--ease-standard),
+    background-color var(--dur-fast) ease-out;
+}
+.aud-ot:hover { background: var(--sf-raised); box-shadow: 0 0 0 1px var(--rule), var(--shadow-md); }
+.aud-ot:active { transform: scale(0.99); }
+.aud-ot:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: 2px; }
+
+.aud-ot__top { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.aud-ot__ico {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  background: var(--aud-inset-bg);
+  color: var(--accent);
+}
+.aud-ot__t {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-heading);
+  letter-spacing: var(--tr-heading);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aud-ot__chev { flex: none; display: inline-flex; color: var(--text-3); transition: transform var(--dur) var(--ease-standard); }
+.aud-ot:hover .aud-ot__chev { color: var(--text-2); transform: translateX(2px); }
+
+/* The body is a fixed figure row (figure | spark) over the finding. The
+   finding is pinned to row 2, so a quiet tile's sentence (no figure) still
+   starts where its neighbours' do. */
+.aud-ot__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: var(--aud-ot-fig-h) auto;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+}
+.aud-ot__v {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+  display: flex;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.aud-ot__n { flex: none; }
+.aud-ot__u { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.aud-ot__n {
+  font-family: var(--font-num, var(--font-sans));
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: 600;
+  letter-spacing: var(--tr-title);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.aud-ot__u { font-size: var(--fs-label); color: var(--text-2); }
+.aud-ot__f {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.aud-ot__spark { grid-row: 1; grid-column: 2; align-self: center; line-height: 0; opacity: 0.9; }
+.aud-ot__spark svg { display: block; }
+
+/* A quiet tile: same place and size, no figure, dimmer ink, a dashed edge. */
+.aud-ot.is-quiet { background: transparent; box-shadow: none; outline: 1px dashed var(--rule); outline-offset: -1px; }
+.aud-ot.is-quiet:hover { background: var(--aud-inset-bg); box-shadow: none; }
+.aud-ot.is-quiet:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: 2px; }
+.aud-ot.is-quiet .aud-ot__ico { color: var(--text-3); }
+.aud-ot.is-quiet .aud-ot__t { color: var(--text-2); }
+.aud-ot.is-quiet .aud-ot__f { color: var(--text-3); }
+
+/* ── narrow content (1024 window + sidebar): stack, 2 columns ────────────── */
+@container audov (max-width: 880px) {
+  /* (a container query styles the container's descendants, so the tile
+     tokens are reset on the grid, not on .aud--overview) */
+  .aud-ov { --aud-ot-pad: var(--space-3) var(--space-4); --aud-ot-gap: var(--space-2); }
+  /* the shorter head: the Updated line rides beside the title */
+  .aud-ovh { padding-top: 0; margin-bottom: var(--space-3); align-items: center; }
+  .aud-ovh .aud-head__l { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--space-3); }
+  .aud-ovh__meta { margin-top: 0; }
+  .aud-ov { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .aud-ov__group, .aud-ov__group[data-aud-group="growth"] { grid-column: 1 / -1; }
+  .aud-ov__gt { margin-bottom: var(--space-1); }
+  .aud-ov__grid { gap: var(--space-2) var(--space-3); }
+}
+@container audov (max-width: 640px) {
+  .aud-ov__group[data-aud-group="growth"] .aud-ov__grid { --aud-ov-cols: 2; }
+  .aud-ov__grid > .aud-ov__cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ── the detail page head ─────────────────────────────────────────────────── */
+.aud-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-2) calc(var(--space-2) * -1);
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  cursor: pointer;
+}
+.aud-back:hover { background: var(--aud-inset-bg); }
+.aud-back:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: 1px; }
+.aud-dh__title { display: flex; align-items: center; gap: var(--space-3); }
+.aud-dh__ico {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+  background: var(--aud-inset-bg);
+  color: var(--accent);
+}
+.aud-dh__ico svg { width: 22px; height: 22px; }
+.aud-dh .aud-title:focus { outline: none; }
+.aud-dh .aud-title:focus-visible { outline: var(--focus-w) solid var(--accent-ring); outline-offset: 2px; border-radius: var(--r-sm); }
+
+/* The detail shows its sections at full width; the section's ⌥ badge of the
+   single-page era is gone, and a lone section's own h2 (it repeats the page
+   title) stays for assistive tech only. */
+.aud--detail .aud-sec__num { display: none; }
+.aud-page--detail > .aud-sec:first-child { margin-top: 0; }
+.aud-page--detail.is-solo > .aud-sec > .aud-sec__head .aud-sec__t {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aud-ot, .aud-ot__chev { transition: none; }
+  .aud-ot:active { transform: none; }
+  .aud-ot:hover .aud-ot__chev { transform: none; }
+}
+html[data-motion="instant"] .aud-ot,
+html[data-motion="instant"] .aud-ot__chev { transition: none; }
+
+@media print {
+  .aud-back { display: none; }
+}

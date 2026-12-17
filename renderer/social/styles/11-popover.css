@@ -1,0 +1,241 @@
+/* ===========================================================================
+   11-popover.css — THE ⓘ POPOVER.
+   Unit U-10 (overnight renderer port, W0-B).
+   Contract: TODAY-REFINED.html:973-988 (the `#pop` block), :492 (the shared
+   focus ring), :1357 (the narrow-viewport clamp), converged with
+   CONTENT-CALENDAR.html:174-181 (`#popover`, and its `.ph` head + `.pl` glyph
+   list).
+
+   EVERY RULE IN THIS FILE IS SCOPED TO `#pop`. Two reasons, both mechanical:
+
+   1. `.pop` is a SHARED name. `96-glass.css` owns its material half (the five
+      `--g-*` params and the plate), `12-dropdown.css` owns its geometry half
+      (position, `z-index:80`, `min-width:248px`). The popover is a different
+      box at a different depth from the anchored menu, so it restates its own
+      geometry on the id — 1-0-0 beats 0-1-0 regardless of file order, which is
+      what lets `11-` sit before `12-` in the bundle and still win the four
+      properties it must.
+   2. `.ph`, `.pl` and `.g` — CONTENT-CALENDAR's body vocabulary, ported as
+      drawn — are ALL ALREADY TAKEN in this tree at top level (25, 97 and 23
+      declarations respectively) and mean other things. Scoping them under the
+      id is the same move U-07 made for `.gscale .lo / .mid / .end`: real names
+      from the contract, valid in exactly one place.
+
+   NO GLASS ON THE CONTENT PLANE (A9). This is Z3 — an overlay above everything,
+   never a card and never a layer over a scrolling table or a chart canvas.
+   =========================================================================== */
+
+/* ── THE BOX ──────────────────────────────────────────────────────────────
+   `position:fixed`, because it is positioned from a viewport rect: JS writes
+   left/top from getBoundingClientRect and nothing else may reinterpret those
+   two numbers. `12-dropdown.css` sets `.pop{position:absolute}` for a menu that
+   is portaled onto a static body; the popover restates fixed here.
+
+   z-index 95 — ABOVE the anchored menu at 80, because a ⓘ inside an open menu
+   row must be readable without dismissing the menu underneath it. */
+#pop {
+  position: fixed;
+  z-index: 95;
+  min-width: 200px;
+  max-width: 340px;
+  /* NEVER `none`, at any point in the lifecycle. U5.7's audit gate is that a
+     surface mid-travel is a surface you can still click, and the way that is
+     guaranteed is that no rule and no line of JS ever writes the other value. */
+  pointer-events: auto;
+  opacity: 0;
+}
+/* `.on` is the RESTING state, not an entrance.
+
+   U5.7 · WHAT WAS HERE, AND WHY IT WENT. This rule used to pair `opacity:0` +
+   `transform:translateY(-3px)` with a `transition` on both, and `.on` released
+   them. That is exactly the arrival §8.7 rejects: a fade with a 3px nudge
+   attached, where the material itself — diffusion, refraction, contact shadow —
+   never moved at all, and where reversing mid-transition snapped to the logical
+   endpoint before it could start coming back.
+
+   components/materialize.js now drives scale, --g-blur, --g-refract and
+   --g-ctx-shadow together, frame by frame, from a transform-origin pinned to
+   `--beak-pos` — the SAME anchor positionPopover already computed for the beak.
+   It writes `transform`/`opacity` inline while travelling and hands them back
+   to this rule at rest, which is why `.on` still owns the resting opacity and
+   why there is no `transition` left here to fight it: a CSS transition on a
+   property a rAF loop is writing is two clocks describing one surface. */
+#pop.on { opacity: 1; }
+#pop[hidden] { display: none; }
+
+/* THE FALLBACK SURFACE. When the material cannot mount — matte tier, no filter
+   support, or the engine threw — the popover keeps a plain opaque panel and
+   stays completely readable. It is scoped `:not(.lg)` so that an opaque
+   background is never painted UNDER a mounted lens, where it would be the only
+   thing the backdrop filter had left to sample and the refraction would read as
+   a flat blur of one colour. */
+#pop:not(.lg) {
+  background: var(--sf-overlay);
+  border: 1px solid var(--rule-faint);
+  border-radius: var(--r-md);
+  box-shadow: var(--elev-3);
+  padding: 13px 15px 14px;
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* THE SKINNED BOX. Padding moves onto the content layer (overriding
+   `.pop > .lg__content{padding:8px}`, which is the menu's row padding and far
+   too tight for prose), and so does the scroll — scrolling the `.lg` box itself
+   would carry the absolutely-positioned lens along with the text and shear the
+   material off its own backdrop. The cap is on the CONTENT, so the box measures
+   its clamped height and `positionPopover`'s flip-above math still lands. */
+#pop.lg { overflow: visible; }
+#pop.lg > .lg__content {
+  padding: 13px 15px 14px;
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── THE THREE BODY REGISTERS ─────────────────────────────────────────────
+   K, P, M. The split is the content model, not decoration: what kind of thing
+   this is · what is true · how it was measured and what it is NOT.
+   TODAY-REFINED.html:980-984, ported at value. */
+#pop .pk {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+}
+#pop .pb {
+  font-size: var(--fs-meta);
+  line-height: 1.55;
+  color: var(--text);
+  margin-top: 6px;
+}
+#pop .pb + .pb { margin-top: 8px; }
+#pop .pm {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  line-height: 1.65;
+  color: var(--text-2);
+  margin-top: 7px;
+}
+#pop .pm b { color: var(--text); font-weight: 500; }
+#pop b { color: var(--text); font-weight: 600; }
+
+/* ── THE CONVERGED PAIR ───────────────────────────────────────────────────
+   CONTENT-CALENDAR.html:179-181. `.ph` is that file's head — the same register
+   as `.pk`, drawn as a block above the prose rather than a line of its own.
+   `.pl` is the two-column glyph list: a 22px gutter for the coverage mark, then
+   the sentence that mark stands for. It is how the four-state coverage
+   vocabulary is documented without collapsing it (A4). */
+#pop .ph {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  color: var(--text-3);
+  margin-bottom: 5px;
+}
+#pop .pl {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 4px 8px;
+  margin-top: 7px;
+  align-items: start;
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+#pop .pl .g {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text);
+  text-align: center;
+}
+
+/* ── THE ACTION PILL ──────────────────────────────────────────────────────
+   At most one, always last. TODAY-REFINED.html:985-987. In the port it is a
+   `<button data-action>` rather than the mockup's `<a href>` — the affordance,
+   copy and position are the artifact's, the transport is the renderer's. */
+#pop .pact {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  color: var(--text);
+  background: var(--sf-raised-2);
+  margin-top: 11px;
+  cursor: pointer;
+}
+#pop .pact:hover { border-color: var(--text); }
+#pop .pact:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+}
+
+/* ── THE TRIGGER ──────────────────────────────────────────────────────────
+   `.whyq` is the ⓘ glyph itself (TODAY-REFINED.html:487-488): an unstyled
+   button, quiet until hovered, with the one focus ring every disclosure
+   affordance in the product shares. It is declared here rather than per screen
+   so that six screens cannot drift into six different ⓘ. */
+.whyq {
+  all: unset;
+  font-size: var(--fs-meta);
+  line-height: 1;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 2px 3px;
+}
+.whyq:hover { color: var(--text); }
+.whyq:focus-visible {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+.whyq[aria-expanded="true"] { color: var(--text); }
+
+/* ── REDUCED MOTION, and the narrow viewport ──────────────────────────────
+   A20: the media query is a REINFORCEMENT, never the guarantee. The travel is
+   JS-driven, and materialize.js reads `prefers-reduced-motion` itself and
+   short-circuits to a SINGLE state application with zero intermediate frames —
+   so the popover is correct even where this block is not applied.
+
+   What survives here is the belt to that brace: the surface declares no
+   transition and no animation of its own, in either motion mode. It is stated
+   rather than assumed because a later rule added to `#pop` would otherwise
+   quietly re-introduce a second clock over the frames JS is writing. */
+@media (prefers-reduced-motion: reduce) {
+  #pop { transition: none; animation: none; }
+}
+@media (max-width: 700px) {
+  #pop { max-width: calc(100vw - 32px); }
+}
+
+/* K6 · A SOURCE CARD IN THE NODE (1.9 Plan B, Task 12). components/popover.js
+   stamps `data-pop-card` when the body is a kit source card
+   (components/kit/source-card.js). The card is its own plane (the mockup's
+   opaque .pop, 13-kit-source-card.css) and runs its own entrance, so the node
+   steps back: no glass layers, no plate, no padding, no beak, no width rule.
+   The node keeps its place, its z-index and its `.on` opacity. */
+#pop[data-pop-card] {
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+#pop[data-pop-card] > :not(.lg__content) { display: none; }
+#pop[data-pop-card] > .lg__content {
+  padding: 0;
+  max-height: none;
+  overflow: visible;
+}
+#pop[data-pop-card]::before,
+#pop[data-pop-card]::after { content: none; }

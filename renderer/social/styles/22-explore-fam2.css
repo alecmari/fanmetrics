@@ -1,0 +1,356 @@
+/* 22-explore-fam2.css — U-52: Explore ▸ families B (timing, geography).
+ * Contract: EXPLORE-REFINED.html cTiming :843, timingSvg :884, cGeo :1259.
+ *
+ * `22-` sorts after `20-explore.css` (the chassis, U-50) and alongside
+ * `22-explore-fam.css` (families A, U-51) — `-fam` sorts before `-fam2`, so
+ * this partial cascades second and may only ADD; it never restyles an `xf-*`
+ * selector U-51 owns.
+ *
+ * NAMESPACES
+ *   `xt-*`  explore TIMING     (chart, pins, event rows, Δ cell)
+ *   `xg-*`  explore GEOGRAPHY  (split bar, ranked rows, tail chips, nostate)
+ * The shared family furniture — `.xf-headline .xf-hl .xf-subline .xf-panel
+ * .xf-phead .xf-kicker .xf-excl .xf-note` — is DECLARED BY 22-explore-fam.css
+ * and only consumed here. `.xf-pmeta` is the one shared-family selector this
+ * partial adds, because the geo panel head carries a meta cluster that families
+ * A had no use for.
+ *
+ * TOKENS ONLY — zero hardcoded hex/rgb/named colors; every color is a var() or
+ * a color-mix() over vars, so both theme ladders are free. Radii use the four
+ * ratified tokens only. Per-platform paint is never named here.
+ *
+ * NO FRAUNCES ANCHOR. U-50 spent this screen's single authorized
+ * `var(--font-display)` anchor on the live question sentence (D-U50-3), and
+ * U-51 recorded the same refusal (D-U51-7). Numerals take `var(--font-mono)`,
+ * which is a numeral face, not a display anchor.
+ *
+ * Reduced motion: handled by the universal block in 00-base.css. This partial
+ * declares no keyframes, no entrance animation and no `--i` stagger — W-MOTION
+ * owns entrance choreography.
+ */
+
+/* ── shared addition ─────────────────────────────────────────────────────── */
+
+/* The panel-head meta cluster: a kicker plus one or more warning chips. */
+.xf-pmeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* ══ TIMING ═══════════════════════════════════════════════════════════════ */
+
+/* ── the pins ────────────────────────────────────────────────────────────── */
+
+/* The overlay lives above the SVG's top padding (58 of 232 viewBox units), so
+ * the pins sit in the header band the artifact reserves for them and never on
+ * the line itself. `--px` is the x position as a percentage of the FULL svg
+ * box; `--prow` is the artifact's own two-row de-collision (0 or 1). */
+
+/* ── the event rows ──────────────────────────────────────────────────────── */
+
+/* The selectable half is a real button so Enter/Space work with no extra
+ * keyboard handler; the Δ cell and its ⓘ sit OUTSIDE it, because a button
+ * inside a button is invalid HTML and swallows the inner control's click. */
+
+/* ── the Δ cell ──────────────────────────────────────────────────────────── */
+
+/* ══ GEOGRAPHY ════════════════════════════════════════════════════════════ */
+
+/* The typed refusal. One line, its own ⓘ, and NOTHING drawn beside it — the
+ * whole point is that no geometry is produced for an undefined share. */
+.xg-nostate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--r-sm);
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+.xg-nostate-ico {
+  font-family: var(--font-mono);
+  color: var(--text-3);
+}
+
+.xg-wchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px var(--space-2);
+  border-radius: var(--r-sm);
+  background: var(--warn);
+  color: var(--warn-static-ink);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ── the split bar ───────────────────────────────────────────────────────── */
+
+.xg-split {
+  display: flex;
+  width: 100%;
+  height: 28px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.xg-seg {
+  width: var(--w);
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 var(--space-2);
+  overflow: hidden;
+}
+.xg-seg span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  letter-spacing: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xg-seg--metro {
+  background: var(--accent);
+  color: var(--accent-tint-ink);
+}
+.xg-seg--rest {
+  background: color-mix(in oklch, var(--accent) 42%, var(--sf-raised));
+  color: var(--text);
+}
+.xg-seg--intl { background: var(--rule-strong); }
+
+.xg-splitleg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+}
+.xg-splitleg span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.xg-sw {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.xg-sw--metro { background: var(--accent); }
+.xg-sw--rest { background: color-mix(in oklch, var(--accent) 42%, var(--sf-raised)); }
+.xg-sw--intl { background: var(--rule-strong); }
+
+/* ── the ranked city rows ────────────────────────────────────────────────── */
+
+.xg-rows {
+  display: flex;
+  flex-direction: column;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.xg-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2);
+  border-top: 1px solid var(--rule);
+}
+.xg-row:first-child { border-top: 0; }
+
+/* GEOMETRY ONLY. The bar is a share of the LARGEST row in this list, not a
+ * reported number — the number is the figure at the end of the row. */
+.xg-bar {
+  position: absolute;
+  inset: 1px auto 1px 0;
+  width: var(--w);
+  border-radius: var(--r-sm);
+  background: var(--accent-tint);
+}
+
+.xg-name,
+.xg-n {
+  position: relative;
+}
+.xg-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-meta);
+  color: var(--text);
+}
+.xg-reg {
+  margin-left: var(--space-2);
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+.xg-n {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-2);
+}
+
+/* ── the international tail ──────────────────────────────────────────────── */
+
+.xg-tail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.xg-tailchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--sf-raised-2);
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+}
+.xg-tailchip b {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.xg-legendnote {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--text-3);
+  max-width: var(--measure-working);
+}
+
+/* ── S9 · U4 — SURGES · TRAJECTORIES · MILESTONES ────────────────────────────
+ * A generic flex row list — unlike growth's `.xf-grow-row` these three
+ * families' rows are not subgrid children of a shared header grid, so each
+ * gets its own plain flex row rather than borrowing a template it does not
+ * share columns with. */
+
+.xf-surge-list,
+.xf-mile-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.xf-surge-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: var(--fs-label);
+}
+.xf-surge-row:last-child { border-bottom: 0; }
+.xf-surge-glyph { flex: 0 0 auto; display: inline-flex; }
+.xf-surge-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+/* Uppercase, non-fact label (a category word, not a measurement) — the one
+ * permitted sub-11 step, per 01-tokens.css's own rule for --fs-kicker. */
+.xf-surge-kind {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  letter-spacing: var(--tr-kicker);
+  color: var(--text-3);
+}
+.xf-surge-delta {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  min-width: 3.5em;
+  text-align: right;
+}
+.xf-surge-vals {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-2);
+}
+.xf-surge-mult {
+  flex: 0 0 auto;
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+
+.xf-mile-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: var(--fs-label);
+}
+.xf-mile-row:last-child { border-bottom: 0; }
+.xf-mile-date {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  color: var(--text-3);
+  min-width: 6em;
+}
+.xf-mile-label { flex: 1 1 auto; min-width: 0; color: var(--text); }
+
+/* B4 (live-qa send-back, owner audit 2026-08-27) — the drivers CANDIDATE
+ * ROW's dedicated layout. `.xf-mile-label` above carries no display of its
+ * own beyond the flex-item sizing `.xf-mile-row` gives it, which was fine for
+ * this class's two other callers (milestones.js's flat text; this family's
+ * own `contextRow`, title + one note) but left `families/timing.js`'s
+ * `candidateRow` with three phrases — title, relation+lag, evidence — run
+ * together on one inline line with no separator, e.g. "End of
+ * BeginningPRECEDED · 6-7 DAYS LATERcloseness 0.424…". `.xf-drv-label` is a
+ * MODIFIER added alongside `.xf-mile-label`, never a change to it, so the
+ * other two callers keep the exact layout they already had. Tokens only,
+ * both themes — nothing here names a color or a literal that isn't already
+ * one of `.xf-surge-title`/`.xf-sub`/`.xf-note`'s own.
+ *
+ * Three stacked lines:
+ *   1 · `.xf-drv-title-line` — the glyph and the title TOGETHER, one line.
+ *   2 · `.xf-sub.xf-drv-rel` — "PRECEDED · 6-7 DAYS LATER", relation + lag.
+ *       `.xf-sub` alone truncates to one line with an ellipsis (right for a
+ *       short growth-row stat); this phrase is prose-shaped and short enough
+ *       to want a natural wrap instead of a mid-word clip, so the modifier
+ *       clears the single-line clamp.
+ *   3 · `.xf-note` (evidenceLine's own wrapper) — closeness, recurrence,
+ *       release link, cross-service corroboration. No modifier needed: the
+ *       descendant selector below only has to turn its `display` from the
+ *       inline default to block, since `.xf-note`'s own color/size/leading
+ *       already read correctly once it has a line to itself.
+ */
+.xf-drv-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.xf-drv-title-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.xf-drv-title-line .xf-surge-title { flex: 1 1 auto; }
+.xf-drv-rel {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+.xf-drv-label > .xf-note { display: block; }

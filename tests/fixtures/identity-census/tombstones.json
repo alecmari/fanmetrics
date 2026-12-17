@@ -1,0 +1,8 @@
+{
+  "_fixture": "SYNTHETIC. Shape mirrors the real tombstones.json (electron/store/accounts-store.js: `{ accountIds: [...], updatedAt }`). Models breakdown v1.3 §2.5 step 10's 'deleted accounts' case in BOTH states the real store can produce. `...0010` is STILL PRESENT in accounts-dataset.json: that is the crash window inside removeAccount (the tombstone is written first, under the accounts lock, before the account is filtered out) or an id re-added under the same UUID, since nothing in the store ever clears a tombstone. `...0011` is ABSENT from accounts-dataset.json: that is the NORMAL post-delete shape, where the account row is already gone and the tombstone is all that is left of it.",
+  "accountIds": [
+    "0f1a2b3c-5555-4aaa-9005-000000000010",
+    "0f1a2b3c-5555-4aaa-9005-000000000011"
+  ],
+  "updatedAt": 1785600000000
+}

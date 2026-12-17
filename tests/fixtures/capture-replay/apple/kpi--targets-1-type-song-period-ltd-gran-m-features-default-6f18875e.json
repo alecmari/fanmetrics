@@ -1,0 +1,225 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "apple/kpi--targets-1-type-song-period-ltd-gran-m-features-default-6f18875e",
+  "platform": "apple",
+  "family": "kpi",
+  "role": "kpi",
+  "source": {
+    "session": "apple-walkthrough-1",
+    "eventIndex": 350,
+    "recordedAtMs": 1786936499860,
+    "recordedAt": "2026-08-17T03:14:59.860Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://artists.apple.com/api/measure/stats/kpi?period=ltd&granularity=m&targets=%5B%7B%22targetId%22%3A%222677178824%22%2C%22targetType%22%3A%22song%22%2C%22feature%22%3A%22plays%22%2C%22breakout%22%3A%22territory%22%2C%22limit%22%3A%225%22%2C%22offset%22%3A%220%22%2C%22sortKey%22%3A%22total%22%2C%22sortOrder%22%3A%22desc%22%2C%22artistId%22%3A%22ami%3Aidentity%3Aea49209ca6778c2e02dce36ba9339fec%22%7D%5D",
+    "urlTemplate": "artists.apple.com/api/measure/stats/kpi",
+    "pageUrl": "https://artists.apple.com/ui/measure/artist/ami:identity:ea49209ca6778c2e02dce36ba9339fec/your-music/song/2677178824?period=ltd&sortKey=plays&sortOrder=desc&sortKey=plays&sortOrder=desc",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2005,
+    "serializedBytes": 3692,
+    "recorderTruncated": false
+  },
+  "variant": "targets-1--type-song--period-ltd--gran-m--features-default",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "kpi": {
+      "startDate": "2015-06-30T00:00:00Z",
+      "endDate": "2026-08-15T23:59:59Z",
+      "results": [
+        {
+          "values": [],
+          "kpiTotal": 7348,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "plays",
+            "territory": "USA"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 39.26967988320458,
+              "longitude": -90.77746048848283,
+              "id": 6252001,
+              "name": "United States",
+              "geoType": "COUNTRY",
+              "countryCode": "USA",
+              "continentCode": "NA"
+            },
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 611,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "plays",
+            "territory": "JPN"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 35.885338316948484,
+              "longitude": 136.83934103814386,
+              "id": 1861060,
+              "name": "Japan",
+              "geoType": "COUNTRY",
+              "countryCode": "JPN",
+              "continentCode": "AS"
+            },
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 448,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "plays",
+            "territory": "GBR"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 52.83779361534823,
+              "longitude": -1.7997691618179006,
+              "id": 2635167,
+              "name": "United Kingdom",
+              "geoType": "COUNTRY",
+              "countryCode": "GBR",
+              "continentCode": "EU"
+            },
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 385,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "plays",
+            "territory": "CAN"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 48.55725340236682,
+              "longitude": -88.47961109467454,
+              "id": 6251999,
+              "name": "Canada",
+              "geoType": "COUNTRY",
+              "countryCode": "CAN",
+              "continentCode": "NA"
+            },
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        },
+        {
+          "values": [],
+          "kpiTotal": 282,
+          "kpiAverage": null,
+          "kpiType": "count",
+          "previousAverage": null,
+          "query": {
+            "targetType": "song",
+            "targetId": "2677178824",
+            "feature": "plays",
+            "territory": "DEU"
+          },
+          "meta": {
+            "geo": {
+              "latitude": 50.97112128447593,
+              "longitude": 10.05881623076602,
+              "id": 2921044,
+              "name": "Germany",
+              "geoType": "COUNTRY",
+              "countryCode": "DEU",
+              "continentCode": "EU"
+            },
+            "song": {
+              "name": "Paper Lanterns",
+              "contentGroupArtwork": "https://is4-ssl.mzstatic.com/image/thumb/Music221/v4/df/9a/61/df9a6112-181b-a6a5-49d2-564dae0aea8c/142620235743.jpg/{w}x{h}{c}.jpg",
+              "contentGroupAlbum": "Paper Lanterns - Single",
+              "album": null,
+              "contentGroupRelease": "2025-12-05T00:00:00Z",
+              "contentSource": "CATALOG",
+              "contentType": "AUDIO",
+              "traits": [
+                "STANDARD"
+              ]
+            }
+          }
+        }
+      ],
+      "pagingMetadata": {
+        "offset": 0,
+        "limit": 5,
+        "total": 50
+      }
+    }
+  }
+}

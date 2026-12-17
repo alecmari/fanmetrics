@@ -1,0 +1,56 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "amazon/hydrate--web-hydrate-artist-db7acdc1",
+  "platform": "amazon",
+  "family": "hydrate",
+  "role": "hydrate",
+  "source": {
+    "session": "amazon-walkthrough-3",
+    "eventIndex": 95,
+    "recordedAtMs": 1786935850892,
+    "recordedAt": "2026-08-17T03:04:10.892Z"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://catalog.artists.amazon.com/V1/web/hydrate/artist",
+    "urlTemplate": "catalog.artists.amazon.com/V1/web/hydrate/artist",
+    "pageUrl": "https://artists.amazon.com/select",
+    "postDataSummary": {
+      "bytes": 24,
+      "form": "json",
+      "shape": {
+        "asins": [
+          "B0N4SQTC4G"
+        ]
+      }
+    },
+    "postDataReconstructed": "{\"asins\":[\"B0N4SQTC4G\"]}",
+    "postDataDerivedFromShape": true
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 961,
+    "serializedBytes": 430,
+    "recorderTruncated": false
+  },
+  "variant": "web-hydrate-artist",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "data": {
+      "B0N4SQTC4G": {
+        "asin": "B0N4SQTC4G",
+        "hasPermission": false,
+        "images": {
+          "artExtraLarge": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX1440_SY1440_.jpg",
+          "artLarge": "https://m.media-amazon.com/images/I/U8Dj7GTpHhI.jpg",
+          "artMedium": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX250_SY250_.jpg",
+          "artSmall": "https://m.media-amazon.com/images/I/mUoAwejKVGD._SX100_SY100_.jpg"
+        },
+        "title": "Sample Artist B"
+      }
+    },
+    "failedAsins": []
+  }
+}

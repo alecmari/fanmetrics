@@ -1,0 +1,12 @@
+{
+  "error": {
+    "message": "(#10) Application does not have permission for this action",
+    "type": "OAuthException",
+    "code": 10,
+    "error_subcode": 2108006,
+    "is_transient": false,
+    "error_user_title": "Data not available",
+    "error_user_msg": "This data is not available because this account has fewer than 100 followers.",
+    "fbtrace_id": "Axxxxxxxxxxxxxxxxxxxxxx"
+  }
+}

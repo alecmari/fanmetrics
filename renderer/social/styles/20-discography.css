@@ -1,0 +1,152 @@
+/* styles/20-discography.css — Catalog (screens/music/catalog/**) partial.
+ *
+ * V5 rewrite (OVERNIGHT-SHELL-REDESIGN unit 3, TASK 3-CATALOG). File name kept
+ * for git-history continuity — the screen itself is now screens/music/catalog/
+ * (the standalone Discography route was retired at S5-M4; this is the Catalog
+ * pill's compact-list body).
+ *
+ * Tokens only — ZERO hardcoded hex/rgb, every color a theme.js var or an
+ * oklch()/color-mix() over one. Radii are the four ratified tokens
+ * (--radius-control / -region / -overlay / -round) — no legacy aliases
+ * (--radius-xs/-sm/--radius/-lg/-md/-pill) added as new consumers here. No
+ * static card shadows on this file's own rules, no hover-lift (the old
+ * .disc-row.sig-hover translateY lift is REMOVED — background/padding hover
+ * feedback only), no shimmer, no gradients.
+ *
+ * The flat section shell (title + hairline + right-aligned honesty note) is
+ * NOT re-authored here — Catalog imports the shared 'sg'-prefixed
+ * section-grammar helpers (components/section-grammar.js), styled once in
+ * styles/07-section-grammar.css. This partial owns only the `cat-*`/`disc-*`
+ * Catalog-specific chrome: the masthead/measure zone, the freshness chip, the
+ * coverage strip, the source-mix bar, and the releases table/group-select
+ * machinery.
+ *
+ * Shared primitives (.page, .card, .scard/.scard-*, .delta, .btn, .badge,
+ * .row-flex/.between, .gap8, .num, .tar, .muted, .sm, .empty-state) live in
+ * 00-base.css; this partial owns only the Catalog-specific classes.
+ *
+ * KNOWN INHERITED GAP (not introduced by this unit, not fixable from this
+ * file): the shared `.scard`/`.scard-row` primitives (00-base.css, used by
+ * the Overview section below) still carry a static box-shadow AND a
+ * `:hover { transform: translateY(-2px); }` hover-lift — both hard-law
+ * violations, but 00-base.css sits outside both this task's file ownership
+ * and the v5-design-gate SCOPE_MANIFEST (unit 0's own PROGRESS.md already
+ * flags this as unit-10 sweep work). Flagged, not fixed, here.
+ *
+ * MOVED OUT (Sync redesign): .scard-link/.scard-link:hover/.scard-chev (+ svg)
+ * and .scard-subline were PROMOTED verbatim to 00-base.css (next to the .scard
+ * family) once the sync screen became a second consumer. Do not redefine them
+ * here.
+ */
+
+/* ============ RELEASES TABLE ============ */
+
+.disc-row  {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) 1fr 0.9fr 1.2fr minmax(0, 1.4fr) 30px;
+  align-items: center;
+  gap: 14px;
+}
+.disc-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.disc-row:last-child { border-bottom: none; }
+/* Hover feedback is a background wash + padding expansion only — NOT a
+ * transform lift (the old .sig-hover translateY treatment is removed per the
+ * hard-law ban on hover-lift). */
+.disc-row:hover {
+  background: var(--bg-2);
+  border-radius: var(--r-sm);
+  margin: 0 -12px;
+  padding: 14px 12px;
+}
+
+/* ============ BADGE ============
+ * A-26: the canonical `.badge` primitive (base + tones) lives in
+ * 00-base.css; Catalog's "↑ fastest" tag uses the shared `.badge.accent2`
+ * tone from the base — no screen-local badge CSS. */
+
+/* ============ V-2: COVERAGE STRIP (.cov) ============
+ * Per-platform data-coverage strip under the masthead. Each service shows
+ * its glyph + label + sync age. .ok = synced (good color); .no = never
+ * (text-3 muted). Theme tokens only. */
+.cov {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+  padding: 11px 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  font-size: var(--fs-label);
+}
+.cov .it { display: flex; align-items: center; gap: 7px; color: var(--text-2); }
+/* S5-M1 axe fix (inherited, 3 serious color-contrast hits — this class is
+ * reused verbatim by Music's compact mode + the TEMP Audience-card carry, so
+ * fixing it here fixes all three surfaces at once): --good's LIGHT-mode value
+ * (oklch(53.5% 0.132 163)) measures only ~2.2:1 at this rule's actual size
+ * (11px, below the 18.66px/14px-bold "large text" AA threshold) against this
+ * strip's own --bg-2 background — --good was clamped for OTHER consumers'
+ * contrast needs (00-base.css's own comment), not verified against THIS
+ * pairing. A same-hue, darker, LOCALLY-SCOPED oklch (measured ~4.6:1 on
+ * --bg-2, ~4.4:1 on the darker --bg-3 neighbor for margin) fixes it without
+ * touching the shared --good token (00-base.css's ~40 other consumers keep
+ * their existing contrast). Dark mode's --good (oklch(78.6% 0.165 157))
+ * already clears AA here (~6.8:1) — restore the plain token there instead of
+ * this light-only override. */
+.cov .it .ok { color: var(--good-ink); font-size: var(--fs-meta); }
+[data-mode="dark"] .cov .it .ok { color: var(--good); }
+.cov .it .no { color: var(--text-3); font-size: var(--fs-meta); }
+
+@media (max-width: 860px) {
+  .disc-row {
+    grid-template-columns: 1fr auto;
+    grid-auto-flow: row;
+  }
+}
+
+/* ============ ALBUM/EP GROUPS (manual grouping) ============
+ * Group rows are <button>s (the row click EXPANDS inline, not navigates), so
+ * reset the UA button chrome back to the shared .disc-row treatment. Member
+ * rows nest inside .disc-group-members with an accent guide line. Select mode
+ * adds a leading checkbox column (.disc-pick-row) and the sticky .disc-group-bar.
+ * Theme tokens only — no hardcoded hex. */
+button.disc-row {
+  width: 100%;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+}
+/* Floating "Group N songs as…" bar — sticky at the section bottom. */
+.disc-group-bar {
+  position: sticky;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+  padding: 10px 14px;
+  background: var(--sf-raised-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 2;
+}
+/* ============================================================================
+ * AUDIENCE SECTIONS — RETIRED (S7-A3)
+ * The Discovery/Demographics/Geo/Audience-segments sections that used to
+ * render below the releases table on Catalog are removed — that data now
+ * lives on the real Audience surface (screens/audience/**, styles/20-
+ * audience.css). See screens/music/catalog/view.js's retirement note for the
+ * full rationale.
+ * ========================================================================== */

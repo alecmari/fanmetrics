@@ -1,0 +1,140 @@
+/*
+ * 22-today-brief.css — Today's BRIEF (part A, optimize-16 2026-09-27 today).
+ * Sorts after 22-today-w5.css: the brief sections sit above the widget band
+ * (20-today.css / 22-today-w*.css), which is unchanged by this partial.
+ *
+ * SPEC = the owner-approved mock (scratchpad/mocks/today/{today.html,
+ * NOTES.md}). Tokens only — no hand-tuned px/color outside the ladders
+ * 01-tokens.css already publishes (--fs-*, --lh-*, --fw-*, --tr-*, --space-*,
+ * --sf-*, --plane-*, --rule*, --good/--bad/--warn, --accent*).
+ */
+:root {
+  --tb-wk-hero: clamp(26px, 11cqi, 38px); /* widget heroes keep their container-scaled step */
+}
+
+/* Page head (1.9 Plan D Task 13): Edit widgets (or Restore defaults and Done)
+   sit beside Present in the pageHead's action slot; the keyboard hint is one
+   quiet line under the head while editing. */
+.tb-edit-ctl { display: inline-flex; align-items: center; gap: var(--space-2); }
+.tb-edit-hint { margin: 0 0 var(--space-4); }
+.tb-edit-hint[hidden] { display: none; }
+
+.tb-present { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; font-size: var(--fs-body); font-weight: 600; border-radius: var(--r-sm); }
+
+.tb-h3 { font-size: var(--fs-heading); line-height: var(--lh-heading); font-weight: var(--fw-heading); letter-spacing: var(--tr-heading); margin: 0; }
+
+/* A panel = the mock's white rounded card. */
+.tb-panel {
+  background: var(--sf-raised); border: 1px solid var(--rule);
+  border-radius: var(--r-md); box-shadow: var(--shadow-sm);
+  padding: var(--card-pad-y) var(--card-pad-x);
+}
+
+.tb-panel { margin: 0 0 var(--space-5); }
+
+.tb-panel-head { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; }
+
+.tb-panel-count { margin-left: auto; font-family: var(--font-num); font-size: var(--fs-label); color: var(--text-3); }
+
+/* What's missing: 2-col rows. */
+.tb-missing2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; margin: 0; }
+
+.tb-miss { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 0; border-top: 1px solid var(--rule-faint); }
+
+.tb-missing2 > .tb-miss:nth-child(-n+2) { border-top: none; }
+
+.tb-glyph {
+  position: relative; display: grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border-radius: var(--r-md); background: var(--sf-sunken);
+}
+
+.tb-glyph .fk-logo { line-height: 0; }
+
+.tb-glyph::after {
+  content: ''; position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--warn); box-shadow: 0 0 0 2px var(--plane-content);
+}
+
+.tb-glyph[data-dot="basis"]::after { background: var(--text-3); }
+
+.tb-miss-title { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-body); font-weight: 500; color: var(--text); }
+
+.tb-miss .fk-av { flex: none; }
+
+.tb-miss-act { flex: none; }
+
+@media (max-width: 1100px) {
+.tb-missing2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+.wbh-kbd { font-family: var(--font-sans); font-size: var(--fs-meta); color: var(--text-3); }
+
+.wbh-kbd kbd { font: inherit; font-size: var(--fs-meta); border: 1px solid var(--rule);
+  border-bottom-width: 2px; border-radius: var(--r-min); padding: 0 5px; background: var(--sf-raised-2);
+  color: var(--text-2); }
+
+#sa-board-page.room {
+  font-size: 1.5em;
+}
+
+#sa-board-page.room .board { --cols: 1 !important; }
+
+/* 2026-09-27 optimize-16 widgets — the one anatomy of Streams / Release /
+   Posts (screens/today/widgets/wk-anatomy.js): window line, hero, one
+   supporting line, optional weekly-change bars, L list. Tokens only; nothing
+   under 12px; tabular numerals. */
+.wk { display: flex; flex-direction: column; gap: 6px; height: 100%; min-width: 0; container-type: inline-size; }
+
+.wk-win { font-size: var(--fs-label); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.wk-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: auto; min-width: 0; }
+
+.wk--L .wk-top { margin-top: 4px; }
+
+.wk--S .wk-main { margin-top: auto; }
+
+.wk-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+/* Part B: the hero number is the card's own figure-first lead — it scales
+   to the card's width (container query, `.wk` opts in above) instead of a
+   fixed px per breakpoint class, keeping the ~3.2× hero-to-label ratio
+   whether this widget lands as S/M/L. */
+.wk-hero { font-size: var(--tb-wk-hero); font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+
+.wk-hero small { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); letter-spacing: 0; margin-left: 4px; }
+
+.wk-sup { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--text-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+.wk-side { display: flex; align-items: flex-end; gap: 8px; flex: none; }
+
+.wk-spark svg { display: block; }
+
+.wk-cover { width: 56px; height: 56px; border-radius: var(--r-md); overflow: hidden; background: var(--sf-sunken, var(--rule-faint)); flex: none; }
+
+.wk-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.wk-thumbs { display: flex; gap: 6px; }
+
+.wk-thumbs .pth { width: 44px; height: 56px; border-radius: var(--r-sm); overflow: hidden; }
+
+/* Too small for the fallback's wording (same accommodation as .pplist at
+   64px, see 22-today-w5.css) — a missing/blocked capture shows the clean
+   platform glyph alone, never wrapped or clipped words. */
+.wk-thumbs .pth .afm { display: none; }
+
+.wk-list { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; }
+
+.wk-list li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--rule-faint); font-size: var(--fs-body); min-width: 0; }
+
+.wk-lead .pth { width: 28px; height: 28px; border-radius: var(--r-sm); overflow: hidden; display: block; }
+
+.wk-lead .pth .afm { display: none; }
+
+.wk-lbl { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+
+.wk-lsub { margin-left: 6px; color: var(--text-3); font-size: var(--fs-label); }
+
+.wk-val { font-variant-numeric: tabular-nums; color: var(--text-2); white-space: nowrap; }
+
+.wk--empty .kit-empty { margin-top: auto; }
+

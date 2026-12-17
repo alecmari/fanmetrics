@@ -1,0 +1,131 @@
+/* 13-kit-age.css — K14, the age meter and the data-through chip (1.9 Plan
+   B, Task 14; components/kit/age.js; mockups/1.9/design-direction.src.html
+   ".fr" and ".fresh-pill").
+
+   THE METER: three bars in a 14 by 10 box (the mockup's .fr), each a
+   quarter of the width, radius 1.5px. Unlit bars are --rule. The number lit
+   carries the state; colour only supports it: current lights three in
+   --good, due two and late one in --warn, never none. Unreadable (not
+   connected) is hatched in --rule-strong with no bars. Never red, and never
+   a source glyph. The label (12px, --text-2) and the basis words (--text-3)
+   sit beside it.
+
+   THE CHIP (the mockup's .fresh-pill): control height, --r-ctl, 10px inline
+   padding, 12px --text-2, the meter then "Data through Nov 9", with the age
+   in --text-3 in its own span. As a button it takes the quiet control's
+   hover and pressed wash and the kit focus ring (--interact).
+
+   Tokens only (tests/r19-kit-age.test.js). */
+
+.kit-age {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-1) + var(--space-1) / 2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.kit-age__meter {
+  display: inline-flex;
+  justify-content: space-between;
+  flex: none;
+  inline-size: calc(var(--space-3) + var(--space-1) / 2);
+  block-size: calc(var(--space-2) + var(--space-1) / 2);
+  border-radius: calc(var(--space-1) / 2.5);
+  overflow: hidden;
+}
+
+.kit-age__seg {
+  inline-size: 26%;
+  block-size: 100%;
+  border-radius: calc(var(--space-1) / 4);
+  background: var(--rule);
+}
+
+.kit-age--current .kit-age__seg.is-lit {
+  background: var(--good);
+}
+
+:is(.kit-age--due, .kit-age--late) .kit-age__seg.is-lit {
+  background: var(--warn);
+}
+
+.kit-age--hatched .kit-age__meter {
+  background: repeating-linear-gradient(135deg, var(--rule-strong) 0 1.5px, transparent 1.5px 4px);
+}
+
+.kit-age--hatched .kit-age__seg {
+  background: transparent;
+}
+
+.kit-age__basis {
+  color: var(--text-3);
+  font-weight: var(--fw-meta);
+}
+
+/* ── the data-through chip ─────────────────────────────────────────────── */
+
+.kit-through {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-2) - var(--space-1) / 4);
+  block-size: var(--ctl-h);
+  padding-inline: calc(var(--space-2) + var(--space-1) / 2);
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-label);
+  white-space: nowrap;
+}
+
+.kit-through .kit-age {
+  gap: 0;
+}
+
+.kit-through__age {
+  color: var(--text-3);
+}
+
+.kit-through--btn {
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+
+.kit-through--btn:is(:hover, .is-hover) {
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+  color: var(--text);
+}
+
+.kit-through--btn:is(:active, [data-pressing="1"], .is-pressed) {
+  background: color-mix(in oklab, var(--text) 10%, transparent);
+  color: var(--text);
+  /* Undoes the brightness step 25-shell-motion.css puts on every
+     [data-pressing="1"] (components/materialize.js sets it on press): the
+     chip states its own pressed tone, as every kit control does. */
+  filter: none;
+}
+
+.kit-through--btn:is(:focus-visible, .is-focus) {
+  outline: var(--focus-w) solid var(--interact);
+  outline-offset: var(--focus-off);
+  /* Restated: 00-base.css `button:focus-visible` sets its own transition
+     (outline only), which would drop the hover wash's fade while focused. */
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+
+/* The kit page: the meter and its chip, side by side. */
+.kit-age-spec {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}

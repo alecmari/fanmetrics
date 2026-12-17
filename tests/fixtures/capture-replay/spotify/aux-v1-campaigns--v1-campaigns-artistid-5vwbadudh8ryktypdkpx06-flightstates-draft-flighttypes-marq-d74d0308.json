@@ -1,0 +1,41 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-v1-campaigns--v1-campaigns-artistid-5vwbadudh8ryktypdkpx06-flightstates-draft-flighttypes-marq-d74d0308",
+  "platform": "spotify",
+  "family": "aux-v1-campaigns",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1350,
+    "recordedAtMs": 1786935044258,
+    "recordedAt": "2026-08-17T02:50:44.258Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://buyerxp-campaign-view.spotify.com/v1/campaigns?artistId=dlcBTt8hKFL2r8D17YJlBf&flightStates=DRAFT&limit=100&flightTypes=MARQUEE%2CHOME_SHELF&sortField=last_updated_on&sortDirection=DESC",
+    "urlTemplate": "buyerxp-campaign-view.spotify.com/v1/campaigns",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/campaigns/display-campaigns",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 265,
+    "serializedBytes": 104,
+    "recorderTruncated": false
+  },
+  "variant": "v1-campaigns--artistId=dlcBTt8hKFL2r8D17YJlBf&flightStates=DRAFT&flightTypes=MARQUEE,HOME_SHELF&limit=100&sortDirection=DESC&sortField=last_updated_on",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "pagination": {
+      "totalCount": 0,
+      "prevToken": "",
+      "nextToken": ""
+    },
+    "campaigns": [],
+    "hasReportingMetrics": false
+  }
+}

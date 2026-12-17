@@ -1,0 +1,35 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/aux-v1-access--track-credits-view-access-sample-edits-only-artist-uri-spotify-artist-5vwbadudh8-248c769e",
+  "platform": "spotify",
+  "family": "aux-v1-access",
+  "role": null,
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 600,
+    "recordedAtMs": 1786934856527,
+    "recordedAt": "2026-08-17T02:47:36.527Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/v1/track-credits-view/access/sample-edits-only?artist_uri=spotify%3Aartist%3AdlcBTt8hKFL2r8D17YJlBf",
+    "urlTemplate": "generic.wg.spotify.com/v1/track-credits-view/access/sample-edits-only",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/music/releases",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 46,
+    "serializedBytes": 16,
+    "recorderTruncated": false
+  },
+  "variant": "track-credits-view-access-sample-edits-only--artist_uri=spotify:artist:dlcBTt8hKFL2r8D17YJlBf",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "allowed": true
+  }
+}

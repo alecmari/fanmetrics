@@ -1,0 +1,304 @@
+/*
+ * 20-status.css — "Is everything working?" (`.sta-*`), 1.6 B5.
+ * Mocked in .sa-work/mocks/selfservice/status.html (writer + reader frames).
+ *
+ * Tokens ONLY (no hex/rgb, no new custom properties), so Daylight, Dusk and
+ * Midnight all follow theme.js. 12px type floor: nothing here uses the
+ * --fs-meta / --fs-stamp / --fs-kicker steps. Cards are solid --surface (glass
+ * lives on chrome only). No ALL CAPS. No looping animation.
+ */
+.sta-page { display: block; container-type: inline-size; container-name: sta-page; }
+/* 1440px = the rows' comfortable line at ≤2400px of page; lifted at 2400+ below. */
+.sta-wrap { max-width: 1440px; margin: 0 auto; padding: var(--space-7) var(--space-6) var(--space-8); }
+.sta { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-6); align-items: start; }
+.sta-main { min-width: 0; container-type: inline-size; container-name: sta-main; }
+.sta-side { display: grid; gap: var(--space-4); }
+.sta-card { background: var(--sf-raised); border: 1px solid var(--rule); border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
+
+/* ── header ───────────────────────────────────────────────────────────────── */
+.sta-head { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-6); }
+.sta-headtext { min-width: 0; }
+.sta-head > .btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.sta-h1 { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); color: var(--text); margin: 0; }
+.sta-sub { font-size: var(--fs-body); color: var(--text-2); margin-top: var(--space-1); }
+.sta-h3 { margin: 0; font: 600 var(--fs-heading)/1.2 var(--font-sans); color: var(--text); display: flex; align-items: center; gap: 6px; }
+.sta-verdict { width: 72px; height: 72px; border-radius: var(--r-lg); display: grid; place-items: center; flex: none; background: var(--bg-2); color: var(--text-2); }
+.sta-verdict--bad { background: var(--bad-sf); color: var(--bad); }
+.sta-verdict--warn { background: var(--warn-sf); color: var(--warn-icon); }
+.sta-verdict--ok { background: var(--good-sf); color: var(--good); }
+/* the summary in words: "2 need you · 1 to check · 3 working · 4 off" */
+.sta-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: var(--space-2) 0 0; font: 500 var(--fs-body)/1.4 var(--font-sans); color: var(--text-2); }
+.sta-sum .sta-n { font-weight: 650; color: var(--text); }
+.sta-sum--bad .sta-n { color: var(--bad-ink); }
+.sta-sum--warn .sta-n { color: var(--warn-ink); }
+.sta-sum--ok .sta-n { color: var(--good-ink); }
+.sta-sep { color: var(--text-3); }
+.sta-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--r-pill); background: var(--bg-2); color: var(--text-2); font: 500 var(--fs-label)/1 var(--font-sans); white-space: nowrap; }
+.sta-chip--warn { background: var(--warn-sf); color: var(--warn-ink); }
+.sta-n { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+/* ── the state dot (notices and the rail only; rows use the tile) ──────────── */
+.sta-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.sta-dot--ok { background: var(--good); box-shadow: 0 0 0 3px var(--good-sf); }
+.sta-dot--warn { background: var(--warn-static); box-shadow: 0 0 0 3px var(--warn-sf); }
+.sta-dot--bad { background: var(--bad); box-shadow: 0 0 0 3px var(--bad-sf); }
+.sta-dot--off,
+.sta-dot--unknown { background: transparent; border: 1.5px solid var(--text-3); }
+
+/* ── rows: ONE anatomy (2026-10-01) ───────────────────────────────────────────
+   [state tile] [name ⓘ / one status line] [compact graphic] [action column].
+   Attention lives in the tile tint and the line colour only: no dot, no wash.
+   The action column has one width for every row, so every button lines up. */
+.sta-list { overflow: hidden; }
+.sta-row { display: grid; grid-template-columns: 40px minmax(200px, 1.15fr) minmax(0, 1fr) 248px; gap: var(--space-4); align-items: center; padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--rule); min-height: 76px; box-sizing: border-box; background: var(--sf-raised); }
+.sta-row:last-child { border-bottom: 0; }
+.sta-ic { width: 40px; height: 40px; border-radius: var(--r-lg); display: grid; place-items: center; background: var(--bg-2); color: var(--text-2); flex: none; }
+.sta-ic--ok { background: var(--good-sf); color: var(--good); }
+/* amber: the clean --warn-icon glyph in light themes (--warn reads olive-brown
+   there, rev1 M1); the brighter --warn in dark ones */
+.sta-ic--warn { background: var(--warn-sf); color: var(--warn-icon); }
+html[data-mode="dark"] .sta-ic--warn,
+html[data-mode="dark"] .sta-verdict--warn { color: var(--warn); }
+.sta-ic--bad { background: var(--bad-sf); color: var(--bad); }
+.sta-ic--off,
+.sta-ic--unknown { background: var(--bg-2); color: var(--text-3); }
+.sta-who { min-width: 0; }
+.sta-name { font: 600 var(--fs-heading)/1.25 var(--font-sans); color: var(--text); display: flex; align-items: center; gap: var(--space-1); }
+.sta-line { font: 400 var(--fs-body)/1.4 var(--font-sans); color: var(--text-2); margin-top: 2px; overflow-wrap: break-word; }
+.sta-line__s { white-space: nowrap; }
+.sta-row--bad .sta-line { color: var(--bad-ink); }
+.sta-row--warn .sta-line { color: var(--warn-ink); }
+.sta-note { font-size: var(--fs-label); color: var(--text-3); margin-top: 4px; }
+.sta-fig { min-width: 0; }
+.sta-when { min-width: 0; font-size: var(--fs-label); color: var(--text-3); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sta-fix { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-2); }
+.sta-fix .btn { white-space: nowrap; min-width: 136px; justify-content: center; }
+.sta-btn--quiet { background: transparent; }
+.sta-fix .sta-btn--quiet { min-width: 0; border-color: transparent; box-shadow: none; color: var(--text-2); }
+.sta-fix .sta-btn--quiet:hover { color: var(--text); background: var(--bg-2); }
+.sta-btn--bad { background: var(--bad); color: var(--bg); }
+.sta-btn--bad:hover { background: var(--bad); filter: brightness(1.06); }
+.sta-dash { color: var(--text-3); font-family: var(--font-num); }
+.sta-text { font-size: var(--fs-body); color: var(--text-2); white-space: nowrap; }
+.sta-result { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-body); font-weight: 500; }
+.sta-result--ok { color: var(--good-ink); }
+.sta-result--bad { color: var(--bad-ink); }
+
+/* captures: ONE segmented bar (stopped | sign-in | overdue | off | working)
+   at a fixed width that never wraps, plus Show/Hide; the whole control is the
+   disclosure (rev1 M2). Segment widths are their counts (inline flex-grow). */
+.sta-strip { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--space-3); max-width: 100%; padding: var(--space-2); margin: calc(-1 * var(--space-2)); border-radius: var(--r-md); cursor: pointer; transition: background var(--dur-fast) var(--ease-enter); }
+.sta-strip:hover { background: var(--bg-2); }
+.sta-strip:focus-visible { outline: 2px solid var(--interact); outline-offset: 2px; }
+.sta-segs { display: flex; gap: 2px; width: 168px; height: 10px; flex: none; border-radius: var(--r-pill); overflow: hidden; }
+.sta-seg { display: block; flex: 1 1 0; min-width: 4px; height: 100%; background: var(--bg-2); }
+.sta-seg--bad { background: var(--bad); }
+.sta-seg--warn { background: var(--warn-static); }
+.sta-seg--ok { background: var(--good); }
+.sta-seg--off { background: var(--text-3); opacity: .35; }
+.sta-disc { display: inline-flex; align-items: center; gap: 2px; flex: none; font: 500 var(--fs-label)/1 var(--font-sans); color: var(--text-2); }
+
+/* the detail below the Captures row */
+.sta-detail { grid-column: 1 / -1; display: grid; gap: var(--space-4); padding: var(--space-2) 0 var(--space-2) calc(40px + var(--space-4)); }
+@media (prefers-reduced-motion: no-preference) {
+  .sta-detail { animation: sta-nconfirm-in var(--dur-fast) var(--ease-enter); }
+}
+.sta-cause { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--r-lg); background: var(--bg-2); }
+.sta-cause-ic { display: grid; place-items: center; color: var(--warn-icon); flex: none; }
+.sta-cause-t { font: 500 var(--fs-body)/1.4 var(--font-sans); color: var(--text); min-width: 0; }
+.sta-cause .btn { margin-left: auto; white-space: nowrap; }
+.sta-grp { display: grid; gap: var(--space-2); }
+/* the heading's swatch is the bar segment it matches: a legend, and the state
+   stays in words beside it */
+.sta-grp-h { margin: 0; display: flex; align-items: center; gap: var(--space-2); font: 600 var(--fs-body)/1.3 var(--font-sans); color: var(--text); }
+.sta-grp-h .sta-seg { flex: none; width: 14px; height: 8px; border-radius: var(--r-pill); }
+.sta-grp-h .sta-n { font-weight: 500; color: var(--text-3); }
+.sta-accts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: var(--space-2); }
+.sta-acct { display: flex; align-items: center; gap: var(--space-2); min-width: 0; min-height: 36px; padding: var(--space-1) var(--space-3); border-radius: var(--r-md); background: var(--bg); border: 1px solid var(--rule); box-sizing: border-box; }
+.sta-acct-logo { display: grid; place-items: center; flex: none; }
+.sta-acct-logo .fk-logo { display: grid; }
+/* a handle is never broken or cut: one line, and the chip track is sized to
+   the longest label (view.js chipTrack) */
+.sta-acct-l { min-width: 0; flex: 1; font: 500 var(--fs-body)/1.2 var(--font-sans); color: var(--text); white-space: nowrap; }
+.sta-acct-av { flex: none; display: inline-flex; }
+.sta-fine { margin: 0; display: flex; align-items: center; gap: var(--space-1); font: 500 var(--fs-body)/1.3 var(--font-sans); color: var(--good-ink); }
+
+/* schedule: a 24-hour strip */
+.sta-day { position: relative; height: 26px; border-radius: var(--r-sm); background: var(--bg-2); }
+.sta-day .t { position: absolute; top: 7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--good); }
+.sta-day .t--bad { background: var(--bad); }
+.sta-day .t--next { background: var(--sf-raised); border: 2px solid var(--accent); box-sizing: border-box; }
+.sta-day .now { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); border-radius: var(--r-pill); }
+.sta-axis { display: flex; justify-content: space-between; font-size: var(--fs-label); color: var(--text-3); margin-top: 4px; }
+
+/* team sync link (future states) */
+.sta-link { display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-label); color: var(--text); white-space: nowrap; }
+.sta-link svg.line { flex: 1; height: 16px; min-width: 60px; }
+
+/* disk bar: the app's own share is always visible (min 6px), the rest of
+   the used space quiet, free space the track */
+.sta-disk { width: 100%; height: 14px; border-radius: var(--r-pill); background: var(--bg-2); border: 1px solid var(--rule); display: flex; overflow: hidden; box-sizing: border-box; }
+.sta-disk span { display: block; height: 100%; flex: none; }
+.sta-disk .sa { background: var(--accent); min-width: 6px; }
+.sta-disk .other { background: var(--text-3); opacity: .35; }
+.sta-leg { display: flex; justify-content: flex-start; gap: var(--space-4); font-size: var(--fs-label); color: var(--text-3); margin-top: 6px; white-space: nowrap; }
+.sta-leg i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+.sta-leg i.sa { background: var(--accent); }
+.sta-leg i.other { background: var(--text-3); opacity: .35; }
+
+/* version */
+.sta-ver { display: flex; align-items: center; gap: var(--space-3); white-space: nowrap; }
+.sta-ver .v { font: 600 var(--fs-heading)/1 var(--font-num); color: var(--text); }
+
+/* ── Team sync notices (fix16 w-ui): figure first, one line, ⓘ, one action ─── */
+.sta-notices { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+.sta-notice { display: grid; grid-template-columns: 22px minmax(0, 1fr) max-content; gap: var(--space-4); align-items: center; padding: var(--space-4) var(--space-5); }
+.sta-nbody { min-width: 0; display: grid; gap: 4px; }
+.sta-nfig { font: 600 var(--fs-heading)/1.2 var(--font-sans); color: var(--text); font-variant-numeric: tabular-nums; }
+.sta-nline { margin: 0; display: flex; align-items: center; gap: 4px; font-size: var(--fs-label); line-height: 1.4; color: var(--text-2); }
+.sta-notice--warn .sta-nline { color: var(--warn-ink); }
+.sta-notice--bad .sta-nline { color: var(--bad-ink); }
+.sta-notice--info .sta-nline { color: var(--text-2); }
+.sta-nconfirm { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
+.sta-nconfirm p { margin: 0; font-size: var(--fs-body); line-height: 1.45; color: var(--text); }
+.sta-nconfirm .sta-confirm-act { justify-content: flex-start; }
+@media (prefers-reduced-motion: no-preference) {
+  .sta-nconfirm { animation: sta-nconfirm-in var(--dur-fast) var(--ease-enter); }
+}
+@keyframes sta-nconfirm-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+@container sta-main (max-width: 860px) {
+  .sta-notice { grid-template-columns: 22px minmax(0, 1fr); }
+  .sta-notice > .sta-fix { grid-column: 2; justify-content: flex-start; }
+}
+
+/* ── right rail ───────────────────────────────────────────────────────────── */
+.sta-sc { padding: var(--space-5); display: grid; gap: var(--space-3); }
+.sta-mac { display: grid; grid-template-columns: 48px 1fr; gap: var(--space-4); align-items: center; }
+.sta-mac-ic { width: 48px; height: 48px; border-radius: var(--r-lg); display: grid; place-items: center; background: var(--bg-2); color: var(--text-2); }
+.sta-quiet { font-size: var(--fs-label); color: var(--text-3); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.sta-kv { display: grid; grid-template-columns: auto 1fr; gap: 8px var(--space-3); font-size: var(--fs-body); align-items: center; margin: 0; }
+.sta-kv dt { color: var(--text-3); }
+.sta-kv dd { margin: 0; text-align: right; display: flex; justify-content: flex-end; align-items: center; gap: 6px; color: var(--text); }
+.sta-banner { border-radius: var(--r-lg); padding: 12px 14px; display: grid; grid-template-columns: 36px 1fr; gap: 10px; background: var(--sf-raised); border: 1px solid var(--rule); box-shadow: var(--shadow-md); }
+.sta-banner .app { width: 36px; height: 36px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); }
+.sta-banner b { font-size: var(--fs-body); color: var(--text); }
+.sta-banner p { margin: 2px 0 0; font-size: var(--fs-body); color: var(--text-2); }
+.sta-rule { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--fs-body); color: var(--text); }
+
+/* ── empty / error ────────────────────────────────────────────────────────── */
+.sta-empty { color: var(--text-2); font-size: var(--fs-body); display: grid; gap: var(--space-3); justify-items: start; }
+.sta-empty p { margin: 0; }
+
+/* ── Backups sheet (Restore) ──────────────────────────────────────────────── */
+
+/* ── housekeeping: Storage + Diagnostics (2026-10-01) ─────────────────────── */
+.sta-tools { margin-top: var(--space-5); }
+.sta-tool-gap { width: 22px; }
+.sta-sfig { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-4); align-items: center; }
+.sta-big { font: 600 var(--fs-heading)/1 var(--font-num); font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+.sta-sfig--sheet { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.sta-sfig--sheet .sta-big { font-size: var(--fs-display); font-family: var(--font-num); }
+.sta-sbar { height: 12px; border-radius: var(--r-pill); background: var(--bg-2); display: flex; overflow: hidden; gap: 2px; }
+.sta-sbar--big { height: 18px; border-radius: var(--r-pill); }
+.sta-sbar span { display: block; height: 100%; flex: none; min-width: 3px; }
+.sta-tone-0 { background: var(--text-3); opacity: .45; }
+.sta-tone-1 { background: var(--chart-1); }
+.sta-tone-2 { background: var(--chart-2); }
+.sta-tone-3 { background: var(--chart-3); }
+.sta-tone-4 { background: var(--chart-4); }
+.sta-tone-5 { background: var(--chart-5); }
+.sta-tone-6 { background: var(--chart-6); }
+.sta-cats { list-style: none; margin: 0; padding: 0; display: grid; }
+.sta-cat { padding: 10px 0; border-top: 1px solid var(--rule); display: grid; gap: 6px; }
+.sta-cat-head { display: flex; align-items: center; gap: 8px; }
+.sta-swatch { width: 10px; height: 10px; border-radius: var(--r-min); flex: none; }
+.sta-cat-name { font: 600 var(--fs-body)/1.3 var(--font-sans); color: var(--text); }
+.sta-cat-size { margin-left: auto; font: 500 var(--fs-body)/1 var(--font-num); font-variant-numeric: tabular-nums; color: var(--text); }
+.sta-cat-line { display: flex; align-items: center; gap: var(--space-3); padding-left: 18px; font-size: var(--fs-label); color: var(--text-2); }
+.sta-cat-line .btn { margin-left: auto; }
+.sta-stays { display: grid; gap: 2px; margin-top: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--r-md); background: var(--bg-2); }
+.sta-stays-h { margin: 0; display: flex; align-items: center; gap: var(--space-2); font: 600 var(--fs-label)/1.3 var(--font-sans); color: var(--text-2); }
+.sta-cats--kept .sta-cat:first-child { border-top: 0; }
+.sta-cat--kept { padding: var(--space-2) 0; }
+.sta-cat-goes { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.sta-goes { list-style: none; margin: 0 0 0 18px; padding: 8px 10px; border-radius: var(--r-md); background: var(--bg-2); display: grid; gap: 4px; max-height: 200px; overflow: auto; }
+.sta-goes li { display: flex; gap: var(--space-3); font-size: var(--fs-label); color: var(--text-2); }
+.sta-goes .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-num); }
+.sta-goes .s { margin-left: auto; white-space: nowrap; font-family: var(--font-num); color: var(--text-3); }
+.sta-sfoot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.sta-frees { font: 600 var(--fs-body)/1.3 var(--font-sans); color: var(--good-ink); }
+.sta-dfile { display: flex; align-items: center; gap: var(--space-3); }
+.sta-dname { font: 600 var(--fs-body)/1.3 var(--font-num); color: var(--text); overflow-wrap: anywhere; }
+.sta-dlist { list-style: none; margin: 0; padding: 0; display: grid; }
+.sta-ditem { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: var(--space-3); align-items: center; padding: 8px 0; border-top: 1px solid var(--rule); font-size: var(--fs-body); color: var(--text-2); }
+.sta-ditem .l { color: var(--text); }
+.sta-ditem .d { font-size: var(--fs-label); color: var(--text-3); text-align: right; }
+.sta-ditem .c { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--text); min-width: 40px; text-align: right; }
+.sta-ditem.is-missing .c, .sta-ditem.is-missing .l { color: var(--text-3); }
+.sta-dnever { margin: 0; display: flex; gap: 6px; align-items: center; font-size: var(--fs-label); color: var(--text-2); padding: 8px 10px; border-radius: var(--r-md); background: var(--good-sf); }
+.sta-dpeek { display: grid; gap: var(--space-2); justify-items: start; }
+.sta-dexcerpt { margin: 0; width: 100%; box-sizing: border-box; max-height: 220px; overflow: auto; padding: 8px 10px; border-radius: var(--r-md); background: var(--bg-2); font: 400 var(--fs-label)/1.5 var(--font-mono); color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sta-dremoved { margin: 0; font-size: var(--fs-label); overflow-wrap: anywhere; }
+.sta-scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 80; }
+.sta-sheet { position: fixed; z-index: 81; top: 10vh; left: 50%; transform: translateX(-50%); width: min(560px, calc(100vw - 32px)); max-height: 80vh; overflow: auto; background: var(--sf-overlay); border: 1px solid var(--rule); border-radius: var(--r-md); box-shadow: var(--shadow-md); padding: var(--space-5); display: grid; gap: var(--space-4); }
+.sta-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.sta-blist { list-style: none; margin: 0; padding: 0; display: grid; }
+.sta-bitem { display: flex; align-items: center; gap: var(--space-3); padding: 10px 0; border-top: 1px solid var(--rule); }
+.sta-bmain { min-width: 0; flex: 1; }
+.sta-bdate { font: 600 var(--fs-body)/1.3 var(--font-sans); color: var(--text); }
+.sta-bmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-3); font-size: var(--fs-label); color: var(--text-3); margin-top: 4px; }
+.sta-bnewer { font-size: var(--fs-label); color: var(--warn-ink); margin-top: 4px; }
+.sta-confirm { display: grid; gap: var(--space-4); padding: var(--space-4); border-radius: var(--r-lg); background: var(--warn-sf); color: var(--text); }
+.sta-confirm p { margin: 0; font-size: var(--fs-body); line-height: 1.45; }
+.sta-confirm-act { display: flex; justify-content: flex-end; gap: var(--space-2); }
+.sta-sheet-msg { display: flex; align-items: center; gap: var(--space-3); color: var(--text-2); font-size: var(--fs-body); }
+.sta-sheet-msg p, .sta-sheet-err { margin: 0; }
+.sta-sheet-msg.is-warn { color: var(--warn-ink); }
+.sta-sheet-err { color: var(--bad-ink); font-size: var(--fs-body); }
+
+/* ── narrow content: stack the rail, then fold each row to two lines ─────────
+   Container queries (not the viewport): the content area's width is what
+   the rows actually get, whatever the sidebar and window are doing. */
+@container sta-page (max-width: 1280px) {
+  .sta { grid-template-columns: minmax(0, 1fr); }
+  /* the rail keeps its cards, side by side, instead of two full-width slabs */
+  .sta-side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+}
+@container sta-page (max-width: 720px) {
+  .sta-side { grid-template-columns: minmax(0, 1fr); }
+}
+/* 1.6 W3 — wide screens add content, not margin (owner 2026-09-25, B8). The
+   1440px cap above holds up to 2400px of page; past it the cap lifts and the
+   area rows run in TWO columns (reading order left → right, row by row), the
+   rail staying at 320px (from 2100px since 2026-10-01). Captures spans both columns (its detail needs the
+   width); a last row left alone spans too, so no empty cell shows. Dividers
+   are the 1px gaps over the border colour, right whatever the arrangement. */
+/* 2026-10-01: a 2560 display gives the page ~2236px, so the columns start at
+   2100 (each column still clears the 900px fold); the 2400 block stays the
+   W3 contract and repeats the two rules that matter. */
+@container sta-page (min-width: 2400px) {
+  .sta-wrap { max-width: none; }
+  .sta-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); }
+}
+@container sta-page (min-width: 2100px) {
+  .sta-wrap { max-width: none; }
+  .sta-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); }
+  .sta-list > .sta-row { border-bottom: 0; }
+  .sta-areas > .sta-row[data-row="captures"] { grid-column: 1 / -1; }
+  .sta-page[data-role="writer"] .sta-areas > .sta-row:last-child:nth-child(even),
+  .sta-page[data-role="reader"] .sta-areas > .sta-row:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@container sta-main (max-width: 900px) {
+  .sta-row { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: "ic who fix" ". fig fig"; row-gap: var(--space-2); }
+  .sta-row > .sta-ic { grid-area: ic; }
+  .sta-row > .sta-who { grid-area: who; }
+  .sta-row > .sta-fig { grid-area: fig; }
+  .sta-row > .sta-fig:empty { display: none; }
+  .sta-row > .sta-fix { grid-area: fix; }
+  .sta-row > .sta-tool-gap { display: none; }
+  .sta-detail { padding-left: 0; }
+}
+
+/* ── sidebar: the red dot on the Status row ──────────────────────────────── */
+#sidebar .sb-statusdot { margin-left: auto; margin-right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 3px var(--bad-sf); flex: none; }
+html[data-rail="collapsed"] #sidebar .sb-statusdot { position: absolute; top: 4px; right: 4px; margin: 0; box-shadow: 0 0 0 2px var(--sf-base); }

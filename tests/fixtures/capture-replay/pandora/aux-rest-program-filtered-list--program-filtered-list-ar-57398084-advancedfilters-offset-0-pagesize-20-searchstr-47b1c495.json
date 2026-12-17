@@ -1,0 +1,36 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/aux-rest-program-filtered-list--program-filtered-list-ar-57398084-advancedfilters-offset-0-pagesize-20-searchstr-47b1c495",
+  "platform": "pandora",
+  "family": "aux-rest-program-filtered-list",
+  "role": null,
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 216,
+    "recordedAtMs": 1786936085713,
+    "recordedAt": "2026-08-17T03:08:05.713Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/program/filtered-list/AR:57398084?advancedFilters=&states=LIVE,SCHEDULED,DRAFT,COMPLETED&types=GENRE,MODE,PLAYLIST&offset=0&pageSize=20&sortColumn=user_updated_date&sortDirection=DESC&searchString=",
+    "urlTemplate": "amp.pandora.com/rest/program/filtered-list/AR:57398084",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/programs",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 742,
+    "serializedBytes": 30,
+    "recorderTruncated": false
+  },
+  "variant": "program-filtered-list-AR:57398084--advancedFilters=&offset=0&pageSize=20&searchString=&sortColumn=user_updated_date&sortDirection=DESC&states=LIVE,SCHEDULED,DRAFT,COMPLETED&types=GENRE,MODE,PLAYLIST",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "programs": [],
+    "totalCount": 0
+  }
+}

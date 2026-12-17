@@ -1,0 +1,70 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "pandora/track-top-line--tracks-tr-496816247-top-line-all-versions-false-5a79e9e4",
+  "platform": "pandora",
+  "family": "track-top-line",
+  "role": "track-top-line",
+  "source": {
+    "session": "pandora-walkthrough-1",
+    "eventIndex": 280,
+    "recordedAtMs": 1786936121554,
+    "recordedAt": "2026-08-17T03:08:41.554Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://amp.pandora.com/rest/artists/AR:57398084/catalog/tracks/TR:496816247/top-line?all-versions=false",
+    "urlTemplate": "amp.pandora.com/rest/artists/AR:57398084/catalog/tracks/TR:496816247/top-line",
+    "pageUrl": "https://amp.pandora.com/creator/AR:57398084/catalog/TR:496816247/details",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 1062,
+    "serializedBytes": 634,
+    "recorderTruncated": false
+  },
+  "variant": "tracks-TR:496816247-top-line--all-versions=false",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "metadata": {
+      "trackTitle": "Come Around Again",
+      "albumTitle": "Come Around Again",
+      "artUrl": "https://cont-1.p-cdn.us/images/15/de/0b/ae/d74d73facd0a88465a44d6aa/500W_500H.jpg",
+      "releaseType": "Single",
+      "releaseDate": "2026-02-27",
+      "label": "Sample Artist B Music",
+      "rights": "US",
+      "explicit": "NONE",
+      "trackId": "TR:496816247",
+      "artistName": "Sample Artist B",
+      "artistId": "AR:57398084",
+      "favorited": false
+    },
+    "metrics": [
+      {
+        "metric": "lifetimeStreams",
+        "percentChange": null,
+        "total": 11
+      },
+      {
+        "metric": "lifetimeStationAdds",
+        "percentChange": null,
+        "total": 0
+      },
+      {
+        "metric": "thumbs28Day",
+        "percentChange": null,
+        "total": 0
+      },
+      {
+        "metric": "uniqueListeners28Day",
+        "percentChange": null,
+        "total": 1
+      }
+    ]
+  }
+}

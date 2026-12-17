@@ -1,0 +1,235 @@
+/**
+ * 00-skins.css — Skin × Density × Motion profile overrides (Phase 5).
+ * Spec: docs/handoffs/PROFILE-SYSTEM-SPEC.md §2; decisions:
+ * docs/handoffs/PROFILES-AND-DECISIONS.md §2/§4; reconciliation: R5.
+ *
+ * Sorts immediately after 00-base.css (lexicographic build order — see
+ * scripts/build-css.mjs) so these override blocks land right after the base
+ * token set and before every component/screen partial.
+ *
+ * Inline-style note (updated 1.9 Plan B fix wave): theme.js's applyTheme()
+ * no longer writes surfaces, radii, spacing or motion inline. Those names are
+ * CSS-owned (theme.js, the CSS-OWNED list), so a html[data-*] block in this
+ * file that reassigns them is live CSS: the motion and density blocks below
+ * take effect whenever profile.js writes the attribute. The skin blocks still
+ * target the namespaced --skin-* variables (a stable "what this skin IS"
+ * declaration and first-paint base coat). v1 ships Studio Dark ONLY, which
+ * equals the dark defaults; Editorial Light / Data Terminal are plumbed
+ * (attribute + tokens defined) but nothing reads --skin-* for --bg/--surface
+ * yet, so they do not change the live palette.
+ *
+ * A251 FIX — `color-scheme` REMOVED FROM ALL THREE BLOCKS BELOW. It used to
+ * be declared here, but `--skin-*` is the whole of what a skin block is
+ * documented to own (this header's own words: a "what this skin IS"
+ * declaration) — `color-scheme` is not a skin property, it is a MODE
+ * property, and 00-base.css already declares it correctly per mode
+ * (`html[data-mode="light"], :root { color-scheme: light }` /
+ * `html[data-mode="dark"] { color-scheme: dark }`). Both rules shared equal
+ * specificity (a single html[attr] selector) with this file's, and this
+ * file loads AFTER 00-base.css in the build (scripts/build-css.mjs sorts
+ * partials by filename, `00-base` < `00-skins`), so the skin block always
+ * won on source order — meaning `html[data-skin="studio-dark"]` pinned
+ * `color-scheme: dark` PERMANENTLY, regardless of `data-mode`, because
+ * profile.js's `root.dataset.skin = profile.skinId` writes `studio-dark`
+ * unconditionally (v1 ships only that one skin — Editorial Light / Data
+ * Terminal are plumbed, not reachable) and never re-points it when the mode
+ * flips to light. Verified live: `data-mode="light"` +
+ * `data-skin="studio-dark"` coexisted with `colorScheme:"dark"` on every
+ * light-mode read, which paints every UA-drawn control (range tracks,
+ * scrollbars, native selection/caret) dark on a light page. Deleting the
+ * declaration here makes the skin blocks fully inert against `color-scheme`,
+ * same as they already are against every other live-layout property, and
+ * lets 00-base.css's mode ladder — the one correct source — govern alone. */
+
+/* ── Studio Dark (default, v1 SURFACED) — current dark mode token set ── */
+html[data-skin="studio-dark"] {
+  --skin-bg: oklch(13% 0.01 265);
+  --skin-surface: oklch(18.5% 0.012 265);
+  --skin-text: oklch(96% 0.004 265);
+  --skin-radius: 10px;
+  --skin-heading-font: var(--font-display);
+}
+
+/* ── Editorial Light (PLUMBED — not surfaced in v1 Settings) ── */
+html[data-skin="editorial-light"] {
+  --skin-bg: oklch(98% 0.005 265);
+  --skin-surface: oklch(100% 0.004 265);
+  --skin-text: oklch(18% 0.015 265);
+  --skin-radius: 10px;
+  /* typography: increase --font-display usage for an editorial feel */
+  --skin-heading-font: var(--font-display);
+}
+
+/* ── Data Terminal (PLUMBED — not surfaced in v1 Settings) ── */
+html[data-skin="data-terminal"] {
+  --skin-bg: oklch(8% 0 0);
+  --skin-surface: oklch(12% 0 0);
+  --skin-text: oklch(88% 0.04 155); /* green tint */
+  --skin-radius: 2px;
+  --skin-heading-font: var(--font-mono);
+}
+
+/* ── Density overrides (PLUMBED — comfortable is v1's only surfaced value) ──
+ * Live CSS: applyTheme() no longer writes --space-* inline, so this block
+ * applies whenever profile.js writes data-density="compact". The setting is
+ * not surfaced yet; 00-base.css carries a second compact block for rows and
+ * card padding (one block when Plan D surfaces density). */
+html[data-density="compact"] {
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+}
+
+/* ── MOTION SETTINGS: ONE DEFINITION EACH (1.9 Plan B, F3 / D25) ──────────
+ * profile.js stores motionId (calm · standard · flowing · instant · reduced;
+ * a legacy `lively` is read as flowing) and sets html[data-motion]. Each block
+ * below is that setting's whole definition: it sets exactly the five speeds of
+ * 00-base.css and no other duration, plus the setting's character (press
+ * depth, travel distance, focus-ring offset, trace emphasis, liquid indicator
+ * shape). Nothing else writes these: theme.js and
+ * screens/settings/appearance-vars.js write no motion token inline.
+ *
+ *   setting    micro  fast   base   slow   chart
+ *   Calm        72     96    144    224    480    Standard ×0.8
+ *   Standard    90    120    180    280    600    the default; = :root
+ *   Flowing    108    144    216    336    720    Standard ×1.2
+ *   Instant    0.001ms for all five (0.001ms, not 0: transitionend and
+ *              animationend still fire, so close paths that wait on them run)
+ *   Reduced    fast stays 120 for fades; the other four 0.001ms; no travel,
+ *              no press scale (--motion-distance 0, every --dist-* 0)
+ *
+ * No setting changes a curve. Nothing overshoots at any setting (cards,
+ * panels, charts and dialogs never bounce); only --spring-press, on a toggle
+ * thumb and a pressed control's return, springs. macOS Reduce Motion wins over
+ * every setting: see the @media block at the end of this file. */
+html[data-motion="calm"] {
+  --dur-micro: 72ms;
+  --dur-fast: 96ms;
+  --dur: 144ms;
+  --dur-slow: 224ms;
+  --dur-chart: 480ms;
+  --scale-press: 0.96;
+  --scale-press-icon: 0.92;
+  --focus-ring-offset: 2px;
+  --dist-route-enter: 0px;
+  --dist-toast-enter: 5px;
+  --scale-trace-emphasis: 1;
+  --dist-dialog-enter: 10px;
+  --dist-drawer-enter: 8px;
+  --focus-ring-offset-tight: 1px;
+  --liquid-lead-k: 8.2;
+  --liquid-trail-k: 4.6;
+  --liquid-wake-opacity: 0;
+  --liquid-wake-distance: 0px;
+}
+html[data-motion="standard"] {
+  --dur-micro: 90ms;
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 280ms;
+  --dur-chart: 600ms;
+  --scale-press: 0.96;
+  --scale-press-icon: 0.92;
+  --focus-ring-offset: 3px;
+  --dist-route-enter: 0px;
+  --dist-toast-enter: 10px;
+  --scale-trace-emphasis: 1.08;
+  --dist-dialog-enter: 12px;
+  --dist-drawer-enter: 12px;
+  --focus-ring-offset-tight: 2px;
+  --liquid-lead-k: 9.8;
+  --liquid-trail-k: 4.0;
+  --liquid-wake-opacity: 0.08;
+  --liquid-wake-distance: 4px;
+}
+html[data-motion="flowing"] {
+  --dur-micro: 108ms;
+  --dur-fast: 144ms;
+  --dur: 216ms;
+  --dur-slow: 336ms;
+  --dur-chart: 720ms;
+  --scale-press: 0.96;
+  --scale-press-icon: 0.92;
+  --focus-ring-offset: 3px;
+  --dist-route-enter: 0px;
+  --dist-toast-enter: 12px;
+  --scale-trace-emphasis: 1.10;
+  --dist-dialog-enter: 12px;
+  --dist-drawer-enter: 12px;
+  --focus-ring-offset-tight: 2px;
+  --liquid-lead-k: 12.4;
+  --liquid-trail-k: 2.8;
+  --liquid-wake-opacity: 0.16;
+  --liquid-wake-distance: 8px;
+}
+/* Instant: the surface is simply there on the next frame, and it does not
+ * travel. §4.1: "tonal pressed state on the same frame" — the compression
+ * itself is removed, not merely sped up. */
+html[data-motion="instant"] {
+  --dur-micro: 0.001ms;
+  --dur-fast: 0.001ms;
+  --dur: 0.001ms;
+  --dur-slow: 0.001ms;
+  --dur-chart: 0.001ms;
+  --scale-press: 1;
+  --scale-press-icon: 1;
+  --focus-ring-offset: 2px;
+  --dist-route-enter: 0px;
+  --dist-toast-enter: 0px;
+  --scale-trace-emphasis: 1;
+  --dist-dialog-enter: 0px;
+  --dist-drawer-enter: 0px;
+  --focus-ring-offset-tight: 1px;
+  --liquid-lead-k: 9.8;
+  --liquid-trail-k: 4.0;
+  --liquid-wake-opacity: 0;
+  --liquid-wake-distance: 0px;
+}
+/* Reduced (the Customizer's Motion › Reduced, "Fades only"): the in-app twin
+ * of macOS Reduce Motion. The kit and the shell honour the promise in full;
+ * older screen partials still carry travel on some hovers (a transform not
+ * driven by these tokens), and those are swept in Plan D (ruling R139). A fade on --dur-fast still runs, over 120ms, so the
+ * UI acknowledges a change; nothing slides, scales or springs, because every
+ * other speed is 0.001ms, --motion-distance is 0, every --dist-* is 0 and
+ * --mat-scale-from is 1. Surfaces materialize.js drives fade over --dur-fast
+ * in JS (motionAllowed() gives Reduced the 'fade' plan), and overlays and
+ * menus whose own entrance keyframe travels or scales are swapped for an
+ * opacity-only fade on --dur-fast by 25-shell-motion.css (1.9 F3 fix round),
+ * so a dialog, drawer or sheet still fades in over 120ms. */
+html[data-motion="reduced"] {
+  --mat-scale-from: 1;
+  --dur-micro: 0.001ms;
+  --dur-fast: 120ms;
+  --dur: 0.001ms;
+  --dur-slow: 0.001ms;
+  --dur-chart: 0.001ms;
+  --motion-distance: 0;
+  --scale-press: 1;
+  --scale-press-icon: 1;
+  --focus-ring-offset: 2px;
+  --dist-route-enter: 0px;
+  --dist-toast-enter: 0px;
+  --scale-trace-emphasis: 1;
+  --dist-dialog-enter: 0px;
+  --dist-drawer-enter: 0px;
+  --focus-ring-offset-tight: 1px;
+  --liquid-wake-opacity: 0;
+  --liquid-wake-distance: 0px;
+}
+
+/* macOS Reduce Motion (§3.4) wins over every setting and leaves fades only.
+ * The universal kill layer in 00-base.css collapses every animation and
+ * transition to 0.001ms; 25-shell-motion.css turns summoned surfaces, route
+ * entrances and toasts back into opacity fades on --dur-fast. So --dur-fast
+ * is 120ms here whatever the setting (Instant and Calm included), press keeps
+ * only its brightness step (no scale), and nothing travels. Same specificity
+ * as the setting blocks and later in the file, so it wins in every one. */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  html[data-motion] {
+    --dur-fast: 120ms;
+    --motion-distance: 0;
+    --scale-press: 1;
+    --scale-press-icon: 1;
+  }
+}

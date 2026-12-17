@@ -1,0 +1,83 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/gender-by-age--artist-5vwbadudh8ryktypdkpx06-gender-by-age-time-filter-28day-386900c8",
+  "platform": "spotify",
+  "family": "gender-by-age",
+  "role": "gender-by-age",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 1152,
+    "recordedAtMs": 1786935015811,
+    "recordedAt": "2026-08-17T02:50:15.811Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/gender-by-age?time_filter=28day",
+    "urlTemplate": "generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/gender-by-age",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/demographic",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 278,
+    "serializedBytes": 667,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-gender-by-age--time_filter=28day",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "age_0_17_gender": {
+      "female": "31",
+      "male": "48",
+      "nonbinary": "0",
+      "unknown": "5"
+    },
+    "age_18_24_gender": {
+      "female": "189",
+      "male": "291",
+      "nonbinary": "6",
+      "unknown": "18"
+    },
+    "age_25_34_gender": {
+      "female": "261",
+      "male": "404",
+      "nonbinary": "3",
+      "unknown": "30"
+    },
+    "age_35_44_gender": {
+      "female": "111",
+      "male": "129",
+      "nonbinary": "7",
+      "unknown": "12"
+    },
+    "age_45_54_gender": {
+      "female": "68",
+      "male": "88",
+      "nonbinary": "2",
+      "unknown": "10"
+    },
+    "age_55_64_gender": {
+      "female": "71",
+      "male": "63",
+      "nonbinary": "0",
+      "unknown": "2"
+    },
+    "age_65_gender": {
+      "female": "58",
+      "male": "42",
+      "nonbinary": "0",
+      "unknown": "6"
+    },
+    "age_0_17": "84",
+    "age_18_24": "504",
+    "age_25_34": "698",
+    "age_35_44": "259",
+    "age_45_54": "168",
+    "age_55_64": "136",
+    "age_65": "106"
+  }
+}

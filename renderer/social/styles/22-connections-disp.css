@@ -1,0 +1,121 @@
+/* styles/22-connections-disp.css — U-61 · the computed disposition block.
+ *
+ * Contract: CONNECTIONS-REFINED.html :312-336 (`.disp` / `.dhead` / `.dk` /
+ * `.dverb` / `.dstate` / `.dline` / `.dl` / `.dt` / `.dwhy` / `.ndisp`) and the
+ * block itself at `dispBlock()` :912 / `dispRowLine()` :931.
+ *
+ * SCOPING. Every rule below is a descendant of `.cnxb`, the board root U-60
+ * claimed — the same containment precedent U-10 set for `#pop .ph/.pl/.g` and
+ * U-62 for `.runrail`. The artifact's names (`.disp` `.dhead` `.dline` …) are
+ * short and generic; `.dhead` in particular is ALREADY declared at top level by
+ * two other surfaces (`20-today.css:888` for the dock, `22-content-posts.css`
+ * for the Content detail head), so declaring it unscoped would repaint them.
+ * The inner names are the artifact's, unchanged.
+ *
+ * WHAT IS DELIBERATELY NOT HERE. `.dverb` and `.dstate` are ALREADY ported —
+ * `11-chips.css:342-368` carries the verb pill and its four verb variants
+ * (recapture/reauthenticate/repair/retire, retire dashed and unsaturated
+ * because it is a recommendation awaiting the owner, not a state the app has
+ * entered). This partial does not redeclare either of them; a second
+ * declaration of the same contract element is how two surfaces start to
+ * disagree about what RETIRE looks like.
+ *
+ * COLOUR MAPPING (artifact literal → live token). Zero hardcoded values:
+ *   --hairline → --rule-faint (the same rule the meter above it draws)
+ *   --faint    → --text-3        --muted → --text-2        --ink → --text
+ *   --mono     → --font-mono
+ *
+ * The collector-node card's own overrides (`.nodecard .disp` :332-333) are NOT
+ * ported here: the `.node` palette (`--node`/`--nodeink`/`--nodeline`) is
+ * U-63's file and its own unit's to declare. The block inherits the card it
+ * sits in until that lands, which is correct rather than approximate.
+ */
+
+/* The block opens with a rule, because it is the card's close, not another
+   fact in the stack above it. */
+.cnxb .disp {
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--rule-faint);
+  padding-top: 11px;
+}
+
+.cnxb .disp .dhead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* B301 — the four literals this partial owned (9 · 9 · 12.5 · 9.5px) were four
+   cuts of two registers. `.dk`/`.dl` are uppercase kickers (R6, the ladder's
+   one sanctioned sub-11 step); `.dt` is body (R3); `.dwhy`/`.ndisp` carry the
+   ARGUMENT behind a verb — facts — so they sit at the R5 mono 11px floor. */
+.cnxb .disp .dk {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker);
+  letter-spacing: var(--tr-kicker);
+  color: var(--text-3);
+}
+
+/* owner / next action — a label column and a sentence column. The label is
+   mono and quiet; the sentence carries the ink. */
+.cnxb .disp .dline {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 4px 11px;
+  margin-top: 9px;
+  align-items: baseline;
+}
+.cnxb .disp .dline .dl {
+  font-family: var(--font-mono);
+  font-size: var(--fs-kicker);
+  line-height: var(--lh-kicker);
+  font-weight: var(--fw-kicker);
+  letter-spacing: var(--tr-kicker);
+  color: var(--text-3);
+}
+.cnxb .disp .dline .dt {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
+  color: var(--text);
+}
+.cnxb .disp .dline .dt b { font-weight: 650; }
+/* "(this device holds no retire control)" — a stated absence, drawn as one. */
+.cnxb .disp .dline .dt .na { color: var(--text-3); }
+
+/* the argument behind the verb is ONE mono line, with its paragraph in the
+   line's own title — the same hover grammar every other row on this board
+   uses (`.cnxb .hz`, 20-connections.css:935). */
+.cnxb .disp .dwhy {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  font-weight: var(--fw-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text-2);
+  margin-top: 9px;
+}
+.cnxb .disp .dwhy b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* the compact form: an error row in the node list is not a card and cannot
+   carry the block, so it carries the same three facts on one line. */
+.cnxb .ndisp {
+  grid-column: 2 / -1;
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  line-height: var(--lh-stamp);
+  font-weight: var(--fw-stamp);
+  letter-spacing: var(--tr-stamp);
+  color: var(--text-2);
+  padding-bottom: 2px;
+}
+.cnxb .ndisp b {
+  color: var(--text);
+  font-weight: 500;
+}

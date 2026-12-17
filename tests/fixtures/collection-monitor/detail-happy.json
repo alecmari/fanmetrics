@@ -1,0 +1,11 @@
+{
+  "_comment": "One matching run, terminal success, explicit no-error.",
+  "run": {
+    "commandId": "cmd-100",
+    "lifecycle": "success",
+    "placedAt": "2026-08-03T08:00:00.000Z",
+    "platform": "twitch",
+    "accountLabel": "Green Door Artists",
+    "error": { "errorClass": null }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "_comment": "Finding 2 repro (b): two attributed owner installations, both silent (no lastPublishedAt). Attribution alone is not evidence of freshness — expected state is 'partial', never 'up-to-date'.",
+  "connection": "connected",
+  "lastAppliedCursor": "cur_00042",
+  "lastSyncAt": "2026-08-03T11:55:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [
+    { "installationId": "owner:alec:mini", "label": "Mac mini", "lastPublishedAt": null },
+    { "installationId": "owner:alec:mbp", "label": "MacBook Pro", "lastPublishedAt": null }
+  ],
+  "lastError": null
+}

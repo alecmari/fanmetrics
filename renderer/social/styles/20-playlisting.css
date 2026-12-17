@@ -1,0 +1,325 @@
+/* styles/20-playlisting.css — Playlisting / pitch-results screen (3.5 rewire).
+ *
+ * Owns ONLY the playlisting-specific layout the shared base primitives don't
+ * ship: the summary-card row, filter bar, submissions table cells, sortable
+ * header chrome, and the pitch-funnel section chrome + cost cards. The funnel
+ * itself is now the shared funnel() chart primitive (§8.9, components/charts.js)
+ * — this partial styles its label/count ink only, never its geometry. Shared
+ * primitives (.card, .scard*, .data-table, .empty-state, .badge, .row-flex) live
+ * in 00-base.css. Every color is a theme var or oklch — zero raw hex. Radii are
+ * the named ramp (--radius-overlay/--radius-control, A-36); spacing the --space-* grid. */
+
+.filter-bar { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-3); }
+/* Sortable table headers (Phase E). */
+.data-table th[data-action] { cursor: pointer; user-select: none; }
+.data-table th[data-action]:hover { color: var(--text); }
+/* Per-step label + count sit inside the accent-tinted block. The label reads on
+   the lighter early steps; on the solid final --accent step the ink token keeps
+   it AA-legible. W-THEME-T3-FIX-2: the count uses the mono face + tabular
+   nums — the .t-num-md class on the element already supplies this; we restate
+   font-family/variant here so the count stays mono even if class order or a
+   later .fstep-count rule (10-charts.css) wins the cascade. */
+.fstep .fstep-lab { color: var(--text); opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fstep .fstep-count { color: var(--text); margin-left: var(--space-2); flex-shrink: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+/* The deepest (solid --accent) step flips its ink to the accent-ink token so the
+   label/count stay legible on the saturated fill (mirrors the badge ink rule).
+   The primitive emits `background:var(--accent);` ONLY for the final solid step;
+   the lighter steps are `background:color-mix(…)`, so this substring match is
+   exact and never catches a tinted step. */
+.fstep[style*="background:var(--accent);"] .fstep-lab,
+.fstep[style*="background:var(--accent);"] .fstep-count { color: var(--accent-ink); opacity: 1; }
+
+.cost { border: 1px solid var(--rule); border-radius: var(--r-lg); padding: var(--space-3); background: var(--bg-2); }
+.cost .cv { font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cost .cl { font-size: var(--fs-meta); color: var(--text-3); margin-top: var(--space-1); display: flex; align-items: center; gap: 6px; }
+
+.song-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3); }
+.song-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: var(--space-3);
+}
+button.song-card { cursor: pointer; }
+button.song-card:hover { border-color: var(--interact); }
+.song-card.active { background: var(--accent-tint); border-color: var(--accent); }
+/* Acceptance % is a hero numeral → mono face + tabular nums (restated like
+   .fstep-count above so the cascade can't undo the .t-num-md class). */
+.song-rate-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+/* Dismiss ✕ button — ghost, no background until hovered */
+.pc-dismiss {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.pc-dismiss:hover {
+  background: color-mix(in oklch, var(--text-3) 14%, transparent);
+  color: var(--text);
+}
+.pc-dismiss:focus-visible {
+  outline: 2px solid var(--interact);
+  outline-offset: var(--focus-ring-offset-tight);
+}
+
+/* ── LIFECYCLE WAVE: new playlisting controls (Items 1–6) ────────────────────
+ * Date window segmented control (Item 3) + search input (Item 4) + view toggle
+ * (Item 6) + toolbar strip + log-pitch modal (Item 2c) + pending age chip (Item
+ * 3) + inline status select (Item 2c) + curator rollup table (Item 6).
+ * All colors are theme vars; radii from the named ramp. ──────────────────── */
+
+.seg-btn {
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--rule);
+  padding: 5px var(--space-3);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast);
+  white-space: nowrap;
+}
+.seg-btn:last-child { border-right: none; }
+.seg-btn:hover:not(.active) { background: var(--bg-2); color: var(--text); }
+.seg-btn.active { background: var(--accent-tint); color: var(--accent-tint-ink); font-weight: 600; }
+
+/* Log-pitch modal overlay (Item 2c). Mirrors .am-overlay pattern. */
+.lp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lp-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+}
+.lp-modal {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xl);
+  width: min(480px, calc(100vw - 48px));
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.lp-modal.lg { background: transparent; }
+.lp-modal.lg > .lp-modal__content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  border-radius: inherit;
+}
+.lp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--rule);
+}
+.lp-title { margin: 0; font-size: var(--fs-heading); font-weight: 700; }
+.lp-x { background: transparent; border: none; cursor: pointer; color: var(--text-3); display: flex; align-items: center; padding: var(--space-1); border-radius: var(--r-sm); }
+.lp-x:hover { color: var(--text); background: var(--bg-2); }
+.lp-body { padding: var(--space-4) var(--space-5); overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-3); }
+.lp-field { display: flex; flex-direction: column; gap: var(--space-1); }
+/* #33: dropdown fields fill the column like the text inputs beside them. */
+.lp-field--dd .sa-dd-wrap,
+.lp-field--dd .sa-dd-btn { width: 100%; }
+.lp-label { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+.lp-input {
+  /* release-18 controls: the --ctl-h form rung, matching the
+     .lp-field--dd .sa-dd-btn stacked beside it (textareas keep auto). */
+  height: calc(var(--ctl-h) + var(--hit-x));
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: 6px var(--space-2);
+  font: inherit;
+  font-size: var(--fs-body);
+  color: var(--text);
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color var(--dur-fast);
+}
+.lp-input:focus { outline: none; border-color: var(--accent); }
+.lp-input:focus-visible { outline: var(--focus-w) solid var(--interact); outline-offset: var(--focus-off); }
+.lp-notes { resize: vertical; height: auto; }
+.lp-foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-top: 1px solid var(--rule); }
+/* PD-26: PITCH-DESK-SPEC §8's footer note ("manually logged rows carry the
+ * manual provenance glyph in the log") — it belongs beside the commit button,
+ * where it is a statement about what this save will produce, so it takes the
+ * leading slack and pushes Cancel/Log pitch to the right edge as before. */
+.lp-foot-note { flex: 1; margin: 0; font-size: var(--fs-label); line-height: 1.35; color: var(--text-3); }
+.lp-error { padding: var(--space-2) var(--space-3); background: color-mix(in oklch, var(--bad) 8%, transparent); border: 1px solid color-mix(in oklch, var(--bad) 25%, transparent); border-radius: var(--r-sm); font-size: var(--fs-body); color: var(--bad-ink); } /* OE-U3: 8% not 10% — dark mode's --bad-ink needs a higher tint share to stay legible, fails at 10%+ */
+
+/* Curator rollup table (Item 6). */
+.curator-rollup-table .pl-cr-rate-val.pos { color: var(--good); }
+.curator-rollup-table .pl-cr-rate-val.neg { color: var(--bad); }
+.curator-rollup-table .pl-cr-rate-val { font-variant-numeric: tabular-nums; font-weight: 600; }
+/* ═══════════════════════════════════════════════════════════════════════════
+ * V5 PITCH DESK (OVERNIGHT-SHELL-REDESIGN unit 3, TASK 3-PITCHDESK)
+ *
+ * The `.pd-*` chrome for the rebuilt one-page Pitch Desk (SCOPE row → The
+ * story → By song → The curators → The log). The flat section shell itself
+ * (title + hairline + right-aligned note, `.sg-sec*`) is NOT re-authored here
+ * — it comes from components/section-grammar.js / styles/07-section-grammar.
+ * css; this block owns only the Pitch-Desk-specific chrome nested inside each
+ * section's body, plus the SCOPE row / resolved strip / never-pitched card
+ * that sit above the section stack (page-level banners, not sections).
+ *
+ * Tokens only: canonical radii (--radius-control / -region / -overlay /
+ * -round — never the legacy -md/-xs aliases in this new block), oklch/
+ * color-mix for every tint, no raw hex/rgb, no `transition: all`, no
+ * hover-lift (no transform on hover), no gradients (none of this chrome is a
+ * continuous data scale), one shared overlay shadow (--shadow-xl, already
+ * used by .lp-modal above — --shadow-overlay/-dialog aren't defined in this
+ * codebase yet).
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Page wrapper ────────────────────────────────────────────────────────── */
+.pd-page { display: block; }
+
+/* GROUND-TRUTH-DIGEST §2.5/§2.7 ban uppercase mono eyebrows on routine
+ * sections. .pd-eyebrow labels four routine surfaces (Capture, Cost · rate,
+ * Scope, Approval digest), so the uppercase transform + the wide display
+ * tracking are gone; what remains is the house non-uppercase mono meta label
+ * (the same treatment .cat-eyebrow / .tl-eyebrow already use). The literal
+ * label strings in pitching/view.js were sentence-cased in the same pass — a
+ * CSS-only fix would have left "CAPTURE" shouting in the markup. */
+.pd-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+.pd-resolved-dot { color: var(--good); flex-shrink: 0; }
+/* Kanban board: 4 status columns. Columns are flat (no bounded shell of
+ * their own — only the individual cards are independently actionable
+ * objects and get the one bounded-region treatment); the "hot" state tints
+ * the column header only, cards carry their own hot state. */
+.pd-kanban {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.pd-k-col-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 360px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.pd-k-col-body:focus-visible { outline: 2px solid var(--interact); outline-offset: -2px; }
+.pd-k-card {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised);
+  padding: var(--space-3);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.pd-k-card:hover { border-color: var(--interact); }
+.pd-k-card:focus-visible { outline: 2px solid var(--interact); outline-offset: var(--focus-ring-offset-tight); }
+.pd-k-card.hot { border-color: var(--warn-border); background: var(--warn-tint); }
+/* ── Digest preview drawer (§9) — right-side, mirrors .lp-overlay/.lp-modal
+ * (same overlay shadow token, same scrim). ─────────────────────────────── */
+.pd-digest-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+}
+.pd-digest-backdrop { position: absolute; inset: 0; background: var(--scrim); }
+.pd-digest-drawer {
+  position: relative;
+  z-index: 1;
+  width: min(460px, 100vw);
+  height: 100%;
+  background: var(--bg);
+  border-left: 1px solid var(--rule);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: var(--space-5);
+  gap: var(--space-3);
+}
+.pd-digest-drawer.lg {
+  background: transparent;
+  overflow: hidden;
+  padding: 0;
+}
+.pd-digest-drawer.lg > .pd-digest-drawer__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5);
+  border-radius: inherit;
+}
+.pd-digest-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.pd-digest-title { margin: var(--space-1) 0 0; font-size: var(--fs-heading); font-weight: 700; }
+.pd-digest-subject { color: var(--text-2); }
+.pd-digest-body {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--sf-raised-2);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.pd-digest-note { color: var(--text-3); }
+.pd-digest-foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); }
+
+.pl-grid {
+  display: grid;
+  column-gap: var(--space-3);
+  width: 100%;
+  font-size: var(--fs-label);
+}
+.curator-rollup-table.pl-grid {
+  min-width: 880px;
+  grid-template-columns: minmax(120px, 1fr) minmax(140px, 1.4fr) max-content repeat(6, max-content);
+}
+.pl-grid .num { justify-self: end; text-align: right; font-variant-numeric: tabular-nums; }
+.pl-grid [role="cell"] { min-width: 0; }

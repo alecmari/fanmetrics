@@ -1,0 +1,58 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "spotify/audience-headlines--artist-5vwbadudh8ryktypdkpx06-active-audience-headlines-4a0faf83",
+  "platform": "spotify",
+  "family": "audience-headlines",
+  "role": "audience-headlines",
+  "source": {
+    "session": "spotify-walkthrough-1",
+    "eventIndex": 995,
+    "recordedAtMs": 1786934975629,
+    "recordedAt": "2026-08-17T02:49:35.629Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/active-audience-headlines",
+    "urlTemplate": "generic.wg.spotify.com/audience-engagement-view/v1/artist/dlcBTt8hKFL2r8D17YJlBf/active-audience-headlines",
+    "pageUrl": "https://artists.spotify.com/c/artist/dlcBTt8hKFL2r8D17YJlBf/audience/stats",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 266,
+    "serializedBytes": 308,
+    "recorderTruncated": false
+  },
+  "variant": "artist-dlcBTt8hKFL2r8D17YJlBf-active-audience-headlines",
+  "arrayCap": 10,
+  "truncatedFrom": {},
+  "body": {
+    "headlines": {
+      "activeStreamsPct": 0.93,
+      "streamsPerListener": 11.22,
+      "locations": {
+        "countries": [
+          {
+            "name": "United States",
+            "rank": "1"
+          },
+          {
+            "name": "Sweden",
+            "rank": "2"
+          },
+          {
+            "name": "Australia",
+            "rank": "3"
+          }
+        ],
+        "hemisphereIcon": "WESTERN"
+      },
+      "monthlyActiveListeners": "1200",
+      "malPctOfMl": 0.6157003591585428,
+      "monthlyListeners": "1949"
+    }
+  }
+}

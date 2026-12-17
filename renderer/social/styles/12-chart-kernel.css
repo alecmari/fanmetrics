@@ -1,0 +1,160 @@
+/* 12-chart-kernel.css — the HTML frame of components/chart-kernel.js
+   (optimize-16 w0b u10, 2026-09-25; DESIGN-1.6 §4.9, K20).
+   The SVG draws itself with token presentation attributes; this partial only
+   lays out the summary, legend, footer, table and small-multiple panels, and
+   owns the one allowed chart motion: a --dur (180ms) fade on a fresh route
+   (§3.3). 2026-09-25 w0bi review: token-only values — durations from the
+   --dur and --ease tokens, radii from the radius tokens (--r-card/--r-row/--r-cell are
+   unit 1.8's §4.8 tokens; until they land --radius-overlay/--r-md/--r-sm stand
+   in), the popover shadow from --shadow-xl (themed), no raw colours. */
+.ck { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ck-summary { margin: 0; font-size: var(--fs-body); line-height: 1.45; color: var(--text); max-width: 80ch; text-wrap: pretty; }
+.ck-plot { min-width: 0; }
+.ck-svg { display: block; width: 100%; height: auto; overflow: visible; font-variant-numeric: tabular-nums lining-nums; }
+.ck-svg text { font-family: var(--font-num, var(--font-sans)); }
+[data-nav="fresh"] .ck-svg,
+[data-nav="fresh"] .ck-spark { animation: ck-fade var(--dur) var(--ease-standard) both; }
+@keyframes ck-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-nav="fresh"] .ck-svg, [data-nav="fresh"] .ck-spark { animation-duration: var(--dur-fast); }
+}
+.ck-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; font-size: var(--fs-meta); line-height: 1.35; color: var(--text-2); }
+.ck-legend__group { display: inline-flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.ck-legend__head { color: var(--text-3); font-weight: 500; }
+.ck-key { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.ck-key__sw { flex: none; }
+/* A Note key with several initials (w1f fix round 2026-09-25): one lettered
+   triangle per initial, set 3px apart — each swatch box is 22 wide around a
+   ~15-wide mark, so the overlap closes the box padding, not the marks. */
+.ck-key__sws { display: inline-flex; flex: none; align-items: center; }
+.ck-key__sws > .ck-key__sw + .ck-key__sw { margin-inline-start: -4px; }
+.ck-foot { display: flex; flex-wrap: wrap; row-gap: 2px; margin: 0; font-size: var(--fs-meta); line-height: 1.35; color: var(--text-3); }
+.ck-foot > span + span::before { content: "\00b7"; margin: 0 8px; opacity: .7; }
+.ck-table > summary { width: max-content; cursor: pointer; font-size: var(--fs-meta); color: var(--text-2); border-radius: var(--r-cell, var(--r-sm)); }
+.ck-table > summary:focus-visible { outline: 2px solid var(--interact); outline-offset: var(--focus-ring-offset-tight); }
+.ck-table__scroll { max-height: 360px; overflow: auto; margin-top: 8px; border: 1px solid var(--rule); border-radius: var(--r-row, var(--r-md)); }
+.ck-table table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+.ck-table caption { text-align: start; padding: 8px 12px; font-size: var(--fs-meta); color: var(--text-3); }
+.ck-table th { position: sticky; top: 0; background: var(--sf-raised); text-align: start; font-size: var(--fs-label); font-weight: 500; color: var(--text-2); padding: 6px 12px; border-bottom: 1px solid var(--rule); }
+.ck-table td { padding: 5px 12px; border-bottom: 1px solid color-mix(in oklch, var(--rule) 60%, transparent); color: var(--text); vertical-align: top; }
+.ck-table .ck-num { text-align: end; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.ck-table__break td, .ck-table__marker td { color: var(--text-2); background: color-mix(in oklch, var(--text-3) 5%, transparent); }
+.ck-table__series th { position: static; background: none; color: var(--text); font-weight: 600; }
+.ck--panels { gap: 6px; }
+.ck-panel { display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.ck-panel:first-of-type { border-top: 0; padding-top: 0; }
+.ck-panel__head { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-body); font-weight: 500; color: var(--text); }
+.ck-panel__sw { width: 8px; height: 8px; border-radius: 25%; flex: none; }
+.ck-panel__empty { margin: 0; font-size: var(--fs-meta); color: var(--text-3); }
+.ck--refused .ck-summary, .ck--empty .ck-summary { color: var(--text-2); }
+.ck-spark { display: block; overflow: visible; }
+.ck-ring { margin: 0; display: inline-flex; align-items: center; gap: 12px; }
+.ck-ring figcaption { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-body); color: var(--text); }
+.ck-ring__reason, .ck-ring__label { font-size: var(--fs-meta); color: var(--text-3); }
+/* The "?" full key (§4.9): an opaque anchored popover under its button,
+   materialising from it (scale .96 → 1 and opacity, --dur; §3). */
+.ck-keyall { position: relative; margin-inline-start: auto; }
+.ck-keyall__btn { list-style: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid var(--rule); color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer; user-select: none;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ck-keyall__btn::-webkit-details-marker { display: none; }
+.ck-keyall__btn:hover, .ck-keyall[open] > .ck-keyall__btn { background: color-mix(in oklch, var(--text) 7%, transparent); color: var(--text); }
+.ck-keyall__btn:focus-visible { outline: 2px solid var(--interact); outline-offset: var(--focus-ring-offset-tight); }
+.ck-keyall__pop { position: absolute; z-index: 30; inset-inline-end: 0; top: calc(100% + 8px); width: min(400px, calc(100vw - 32px));
+  max-height: 70vh; overflow: auto; padding: 14px 16px; background: var(--sf-overlay, var(--sf-raised)); border: 1px solid var(--rule);
+  border-radius: var(--r-card, var(--r-lg)); box-shadow: var(--shadow-xl); color: var(--text); transform-origin: top right;
+  animation: ck-pop var(--dur) var(--ease-enter) both; }
+.ck-keyall__head { margin: 0 0 8px; font-size: var(--fs-body); font-weight: 600; }
+.ck-keyall__pop ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.ck-keyall__pop li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: var(--fs-meta); line-height: 1.4; color: var(--text-2); }
+.ck-keyall__pop li .ck-key__sw { margin-top: 2px; }
+.ck-keyall__pop b { color: var(--text); font-weight: 600; }
+.ck-keyall__foot { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--rule); font-size: var(--fs-meta); color: var(--text-3); }
+@keyframes ck-pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ck-keyall__pop { animation-name: ck-fade; } }
+.ck-key--absent { color: var(--text-3); }
+@media (prefers-contrast: more) {
+  .ck-table__scroll, .ck-table th, .ck-panel, .ck-keyall__btn, .ck-keyall__pop { border-color: var(--rule-strong); }
+}
+/* Journal note markers (components/chart-events.js, DESIGN-1.6 §4.9/§5.11;
+   2026-09-25 optimize-16 w1f, fix round): a note that carries a monogram
+   draws its initial knocked out of a larger note triangle. The letter uses
+   the marker text tokens the cluster count already uses (10-charts.css
+   .chart-evt-count: --fs-kicker, the ladder's floor, at 700), never a size of
+   its own. The triangle and letter sit in one group, .chart-evt-mono, which
+   takes the marker hover/focus emphasis as a whole, so the two scale about
+   one centre; the triangle's own emphasis is switched off inside it so it is
+   not scaled twice. The first line of the note stays in the hover card. */
+.chart-evt-initial {
+  font-family: var(--font-sans);
+  font-size: var(--fs-kicker);
+  font-weight: 700;
+  fill: var(--sf-raised);
+  pointer-events: none;
+  user-select: none;
+}
+.chart-evt-mono {
+  transition: transform var(--dur-fast) var(--ease-standard);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.chart-evt:hover .chart-evt-mono,
+.chart-evt:focus-visible .chart-evt-mono {
+  transform: scale(var(--scale-trace-emphasis, 1.08));
+}
+.chart-evt:hover .chart-evt-mono > .chart-evt-glyph,
+.chart-evt:focus-visible .chart-evt-mono > .chart-evt-glyph {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-evt-mono { transition: none; }
+}
+/* Weekly change (2026-09-27 optimize-16 w2c; owner ruling: weekly-change bars
+   by default). The kernel's renderWeeklyBars / renderWeeklySpark draw
+   themselves; this lays out the head (summary + the switch between the two
+   faces) and keeps an inactive face out of layout. The switch is a quiet
+   two-button capsule: fill changes only (§3.2: segmented controls get fill
+   changes, no press scale). */
+.ck-wk__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.ck-wk-faces { min-width: 0; }
+.ck-wk-face { min-width: 0; }
+.ck-wk-face[hidden] { display: none !important; }
+.ck-wk-tog { display: inline-flex; flex: none; gap: 2px; padding: 2px; --r-outer: var(--r-row); --pad: 2px; border-radius: var(--r-row);
+  background: color-mix(in oklch, var(--text) 6%, transparent); font-size: var(--fs-meta); line-height: 1; }
+.ck-wk-tog__b { appearance: none; border: 0; margin: 0; padding: 5px 9px; border-radius: var(--r-inner);
+  background: transparent; color: var(--text-2); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ck-wk-tog__b:hover { color: var(--text); }
+.ck-wk-tog__b[aria-pressed="true"] { background: var(--sf-raised); color: var(--text); box-shadow: 0 0 0 1px var(--rule); }
+.ck-wk-tog__b:focus-visible { outline: 2px solid var(--interact); outline-offset: var(--focus-ring-offset-tight); }
+@media (prefers-contrast: more) { .ck-wk-tog__b[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--rule-strong); } }
+@media (prefers-reduced-motion: reduce) { .ck-wk-tog__b { transition: none; } }
+
+/* ── 1.6 B4 Customizer: chart line weight ──────────────────────────────────
+   --chart-line-k (1 · 1.333 · 1.778, 01-tokens.css §9) scales every series
+   stroke; the kernel's own 2px lines and chart-lines.js's per-series width
+   (--sw, written inline; 2.25px when unset) both multiply it, so a series that
+   is deliberately thinner or heavier keeps its RELATIVE weight. At k = 1 every
+   value equals the attribute it replaces (pixel-identical). Gridlines take
+   --chart-grid-w (1px · 1px · 1.5px). CSS outranks the presentation attribute.
+   Forced colours: series carry CanvasText and the dash/shape channel. */
+.ck-line { stroke-width: calc(2px * var(--chart-line-k)); }
+.ck-grid { stroke-width: var(--chart-grid-w); }
+.ln-path { stroke-width: calc(var(--sw, 2.25px) * var(--chart-line-k)); }
+.ck-endlabel { paint-order: stroke; stroke: var(--sf-raised); stroke-width: 3px; stroke-linejoin: round; }
+@media (forced-colors: active) {
+  .ck-line, .ln-path { stroke: CanvasText; }
+  .ck-endlabel { fill: CanvasText; stroke: Canvas; }
+}
+
+/* numbers-17: the current-week label ("+N this week") starts in the right gutter,
+   past the last bar (chart-kernel.js gx = W - padR + 6). The halo uses the card
+   plane token (not the page base) so it is invisible on Daylight, Dusk and
+   Midnight cards; it only separates the text from the usual line. The svg may
+   paint a few px past its box so a label slightly wider than the gutter is not
+   clipped; the gutter width itself is sized in chart-kernel.js (F4). */
+.ck--weekly svg { overflow: visible; }
+.ck-wk__lab--cur, .ck-wk__lab--usual { paint-order: stroke fill; stroke: var(--plane-content, var(--sf-raised, canvas)); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+/* r18 "so far": the stripes over a week still filling (chart-core sofarPattern). */
+.ck-wk__sofar { pointer-events: none; }
+.ck-wk__lab--break { paint-order: stroke fill; stroke: var(--plane-content, var(--sf-raised, canvas)); stroke-width: 3px; stroke-linejoin: round; }

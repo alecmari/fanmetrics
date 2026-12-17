@@ -1,0 +1,4 @@
+{
+  "_comment": "Finding 1 repro (b): no connection field at all — connection is a required enum field, so this must degrade to 'unavailable', never infer connectivity from lastSyncAt alone.",
+  "lastSyncAt": "2026-08-03T11:55:00Z"
+}

@@ -1,0 +1,59 @@
+{
+  "releases": [
+    {
+      "title": "Paper Lanterns",
+      "releaseDate": "2025-12-05",
+      "releaseType": "single"
+    },
+    {
+      "title": "Pantomime",
+      "releaseDate": "2025-01-08",
+      "releaseType": "single"
+    },
+    {
+      "title": "September (feat. Ava Lindqvist)",
+      "releaseDate": "2024-09-06",
+      "releaseType": "single"
+    }
+  ],
+  "metricPoints": [
+    {
+      "releaseTitle": "Paper Lanterns",
+      "platformKey": "pandora",
+      "capturedAt": "2026-01-10",
+      "streams": 337,
+      "source": "imported",
+      "payload": {
+        "source": "imported",
+        "pandora_release_title": "Paper Lanterns"
+      }
+    },
+    {
+      "releaseTitle": "Pantomime",
+      "platformKey": "pandora",
+      "capturedAt": "2026-01-10",
+      "streams": 14,
+      "source": "imported",
+      "payload": {
+        "source": "imported",
+        "pandora_release_title": [
+          "The Daydreamer",
+          "Pantomime"
+        ]
+      }
+    },
+    {
+      "releaseTitle": "September (feat. Ava Lindqvist)",
+      "platformKey": "pandora",
+      "capturedAt": "2026-01-10",
+      "streams": 221,
+      "source": "imported",
+      "payload": {
+        "source": "imported",
+        "pandora_release_title": "September"
+      }
+    }
+  ],
+  "errors": [],
+  "format": "year"
+}

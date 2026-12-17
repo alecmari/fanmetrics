@@ -1,0 +1,103 @@
+/* 13-kit-tooltip.css — K7, the tooltip, and the key cap (1.9 Plan B, Task 11;
+   components/kit/tooltip.js; mockups/1.9/design-direction.src.html `.kbd`,
+   and the inverse plane its toast sits on — the mockup draws no tooltip of
+   its own, so the bubble takes the toast's plane and ink).
+
+   THE BUBBLE: the inverse plane (--inv, ink --inv-text), a small radius
+   (--r-sm), --fs-meta text (12px, the type floor) at the label weight, the
+   label then its key caps. It fades in over --dur-fast on --ease-fade: no
+   travel, no scale. On Fades only and under Reduce Motion that fade stays
+   (--dur-fast keeps its 120ms there); on Instant every speed is 0.001ms, so
+   it cuts. The engine (components/popover.js initTips) places it with
+   position: fixed and removes it on hide; it never takes the pointer.
+   .kit-tip--inline sits in flow, for the kit page and docs only.
+
+   THE KEY CAP (.kit-key, the mockup's .kbd), styled once, here: the mono
+   face, a 20px cap (--space-5 + --space-1), a faint ring (--rule) with a
+   hairline under it, on --sf-raised-2. The mockup's 11px is under the 12px
+   floor (tests/opt-w3-b8-type-floor.test.js), so the cap uses --fs-stamp,
+   the smallest mono token at 12px. On the inverse plane the cap is
+   see-through with an --inv-rule ring and --inv-text-2 ink (the mockup's
+   toast .kbd). The menu (K5) reuses it and does not restyle it.
+
+   Tokens only (tests/r19-kit-tooltip.test.js). */
+
+.kit-tip {
+  position: fixed;
+  z-index: 6000;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: calc(var(--space-8) * 6);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--r-sm);
+  background: var(--inv);
+  color: var(--inv-text);
+  box-shadow: var(--elev-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-meta);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: kit-tip-in var(--dur-fast) var(--ease-fade) both;
+}
+
+/* The kit page and docs: the same bubble, in flow. */
+.kit-tip--inline {
+  position: relative;
+  z-index: auto;
+}
+
+.kit-tip__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kit-tip__keys {
+  display: inline-flex;
+  flex: none;
+  gap: calc(var(--space-1) / 2);
+}
+
+/* Two bubbles side by side (the kit page). */
+.kit-tip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ── the key cap ────────────────────────────────────────────────────────── */
+
+.kit-key {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: calc(var(--space-5) + var(--space-1));
+  block-size: calc(var(--space-5) + var(--space-1));
+  padding: 0 var(--space-1);
+  border-radius: var(--r-min);
+  background: var(--sf-raised-2);
+  box-shadow: inset 0 0 0 1px var(--rule), 0 1px 0 var(--rule);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stamp);
+  font-weight: var(--fw-label);
+  font-style: normal;
+  line-height: 1;
+}
+
+.kit-tip .kit-key {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--inv-rule);
+  color: var(--inv-text-2);
+}
+
+@keyframes kit-tip-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

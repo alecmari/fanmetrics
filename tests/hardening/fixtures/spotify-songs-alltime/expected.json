@@ -1,0 +1,50 @@
+{
+  "releases": [
+    {
+      "title": "Paper Lanterns",
+      "releaseDate": "2025-12-05",
+      "releaseType": "single"
+    },
+    {
+      "title": "Pantomime",
+      "releaseDate": "2025-01-08",
+      "releaseType": "single"
+    },
+    {
+      "title": "September (feat. Ava Lindqvist)",
+      "releaseDate": "2024-09-06",
+      "releaseType": "single"
+    }
+  ],
+  "metricPoints": [
+    {
+      "releaseTitle": "Paper Lanterns",
+      "platformKey": "spotify",
+      "capturedAt": "2026-01-10",
+      "streams": 337,
+      "saves": null,
+      "listeners": null,
+      "source": "imported"
+    },
+    {
+      "releaseTitle": "Pantomime",
+      "platformKey": "spotify",
+      "capturedAt": "2026-01-10",
+      "streams": 14,
+      "saves": null,
+      "listeners": null,
+      "source": "imported"
+    },
+    {
+      "releaseTitle": "September (feat. Ava Lindqvist)",
+      "platformKey": "spotify",
+      "capturedAt": "2026-01-10",
+      "streams": 221,
+      "saves": null,
+      "listeners": null,
+      "source": "imported"
+    }
+  ],
+  "errors": [],
+  "format": "songs-alltime"
+}

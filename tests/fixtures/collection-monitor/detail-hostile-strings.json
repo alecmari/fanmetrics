@@ -1,0 +1,11 @@
+{
+  "_comment": "XSS-attempt strings across every caller-controlled field -- adapter passes through verbatim, view must escape.",
+  "run": {
+    "commandId": "'; DROP TABLE runs; --",
+    "lifecycle": "failed",
+    "placedAt": "2026-08-03T09:55:00.000Z",
+    "platform": "<script>alert('p')</script>",
+    "accountLabel": "<img src=x onerror=alert(3)>",
+    "error": { "errorClass": "\"><svg onload=alert(4)>" }
+  }
+}

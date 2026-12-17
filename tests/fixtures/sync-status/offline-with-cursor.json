@@ -1,0 +1,11 @@
+{
+  "_comment": "Offline but a prior cursor/sync exists — the honest 'last known' framing.",
+  "connection": "offline",
+  "lastAppliedCursor": "cur_00050",
+  "lastSyncAt": "2026-08-03T09:00:00.000Z",
+  "catchUp": { "active": false },
+  "publishers": [
+    { "installationId": "owner:alec:mbp", "label": "MacBook Pro", "lastPublishedAt": "2026-08-03T09:00:00.000Z" }
+  ],
+  "lastError": null
+}

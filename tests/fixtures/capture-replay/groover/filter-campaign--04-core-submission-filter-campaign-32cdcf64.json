@@ -1,0 +1,106 @@
+{
+  "fixtureVersion": 1,
+  "fixtureId": "groover/filter-campaign--04-core-submission-filter-campaign-32cdcf64",
+  "platform": "groover",
+  "family": "filter-campaign",
+  "role": null,
+  "source": {
+    "session": "groover-walkthrough-1",
+    "eventIndex": 400,
+    "recordedAtMs": 1786937679879,
+    "recordedAt": "2026-08-17T03:34:39.879Z"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://groover.co/core/submission/filter-campaign/",
+    "urlTemplate": "groover.co/core/submission/filter-campaign/",
+    "pageUrl": "https://groover.co/en/band/dashboard/",
+    "postDataSummary": null,
+    "postDataReconstructed": null,
+    "postDataDerivedFromShape": false
+  },
+  "response": {
+    "status": 200,
+    "mime": "application/json",
+    "bytes": 2028,
+    "serializedBytes": 11979,
+    "recorderTruncated": false
+  },
+  "variant": "core-submission-filter-campaign",
+  "arrayCap": 10,
+  "truncatedFrom": {
+    "$": 75
+  },
+  "body": [
+    {
+      "id": 2760682,
+      "track_link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "track_id": 1598953,
+      "date_sent": "2026-06-22",
+      "unread_submissions": []
+    },
+    {
+      "id": 4375946,
+      "track_link": "https://www.youtube.com/watch?v=5emEPvHh8kD",
+      "track_id": 6657239,
+      "date_sent": "2026-06-22",
+      "unread_submissions": []
+    },
+    {
+      "id": 9760447,
+      "track_link": "https://soundcloud.com/sample-artist-b/cooler-than-me?utm_medium=api&utm_campaign=social_sharing&utm_source=id_59007",
+      "track_id": 3341837,
+      "date_sent": "2026-06-19",
+      "unread_submissions": []
+    },
+    {
+      "id": 1274210,
+      "track_link": "https://soundcloud.com/sample-artist-b/september-feat-megan-spencer?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "track_id": 8224111,
+      "date_sent": "2026-06-19",
+      "unread_submissions": []
+    },
+    {
+      "id": 1537124,
+      "track_link": "https://www.youtube.com/watch?v=5emEPvHh8kD",
+      "track_id": 9193197,
+      "date_sent": "2026-06-19",
+      "unread_submissions": []
+    },
+    {
+      "id": 5894566,
+      "track_link": "https://soundcloud.com/sample-artist-b/september-feat-megan-spencer?utm_medium=api&utm_campaign=social_sharing&utm_source=id_59007",
+      "track_id": 7613025,
+      "date_sent": "2026-05-12",
+      "unread_submissions": []
+    },
+    {
+      "id": 7013201,
+      "track_link": "https://soundcloud.com/sample-artist-b/i-want-you-back?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "track_id": 5526339,
+      "date_sent": "2026-03-31",
+      "unread_submissions": []
+    },
+    {
+      "id": 7597641,
+      "track_link": "https://www.youtube.com/watch?v=6l1Cuchkpza",
+      "track_id": 3435222,
+      "date_sent": "2026-03-13",
+      "unread_submissions": []
+    },
+    {
+      "id": 1908269,
+      "track_link": "https://soundcloud.com/sample-artist-b/i-want-you-back?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "track_id": 5526339,
+      "date_sent": "2026-03-11",
+      "unread_submissions": []
+    },
+    {
+      "id": 5003529,
+      "track_link": "https://soundcloud.com/sample-artist-b/end-of-beginning?utm_medium=api&utm_campaign=social_sharing&utm_source=id_314759",
+      "track_id": 1598953,
+      "date_sent": "2026-02-11",
+      "unread_submissions": []
+    }
+  ]
+}

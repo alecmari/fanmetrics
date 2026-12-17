@@ -1,0 +1,17 @@
+{
+  "_comment": "Mixed valid/invalid account and platform entries — invalid entries are individually dropped, not fatal to the whole envelope. Only acct-1 with its instagram platform survives; the malformed entries (no id, non-object, platforms not array, platform with no key) are silently skipped.",
+  "supported": true,
+  "accounts": [
+    { "id": "acct-1", "name": "Valid Account", "platforms": [
+      { "key": "acct-1:instagram", "platform": "instagram", "label": "Instagram", "enabled": true },
+      { "platform": "tiktok", "label": "No key, dropped" },
+      "not-an-object",
+      null
+    ] },
+    { "name": "No id, whole account dropped", "platforms": [] },
+    "not-an-object",
+    null,
+    { "id": "acct-3", "name": "Platforms not array", "platforms": "oops" }
+  ],
+  "selection": ["acct-1:instagram", 123, null, {}]
+}

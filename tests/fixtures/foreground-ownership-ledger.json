@@ -1,0 +1,243 @@
+{
+  "version": 2,
+  "contract": "Every reachable route has one foreground owner: an ordinary route gets a stationary sibling liquid-glass workbench behind its body, including onboarding/login; Settings owns sibling rail and pane planes. Nested states inherit their content surface and must not double-plate.",
+  "required": [
+    {
+      "id": "explore-audience-unread",
+      "route": "explore",
+      "state": "audience record unread",
+      "source": "renderer/social/screens/explore/audience.js",
+      "start": "registerSegmentBody('audience'",
+      "end": "const rawPersona",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "explore-growth-catalog-unread",
+      "route": "explore",
+      "state": "growth catalog missing/unread/empty",
+      "source": "renderer/social/screens/explore/families/growth.js",
+      "start": "export function renderGrowthBody",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "explore-outliers-unread",
+      "route": "explore",
+      "state": "outliers record missing/unread/empty",
+      "source": "renderer/social/screens/explore/families/outliers.js",
+      "start": "export function renderOutliersBody",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "explore-crossplat-unread",
+      "route": "explore",
+      "state": "cross-platform record missing/unread/empty",
+      "source": "renderer/social/screens/explore/families/crossplat.js",
+      "start": "export function renderCrossplatBody",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "explore-timing-unread",
+      "route": "explore",
+      "state": "timing series/posts missing/unread/empty",
+      "source": "renderer/social/screens/explore/families/timing.js",
+      "start": "export function renderTimingBody",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "explore-geo-selection-empty",
+      "route": "explore",
+      "state": "geo has captured songs but no song is selected",
+      "source": "renderer/social/screens/explore/families/geo.js",
+      "start": "if (!g.selected)",
+      "end": "const songTitle",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "music-catalog-no-vm",
+      "route": "music/catalog",
+      "state": "no discography VM",
+      "source": "renderer/social/screens/music/catalog/view.js",
+      "start": "function renderNeverConfigured",
+      "end": "export function renderDiscographyView",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "music-catalog-zero-releases",
+      "route": "music/catalog",
+      "state": "loaded catalog with zero releases",
+      "source": "renderer/social/screens/music/catalog/view.js",
+      "note": "2026-09-25 optimize-16 w2a1 (u24): the Catalog report rewrite renamed the zero-release branch renderNoReleases; it still returns a routeAbsence plate.",
+      "start": "function renderNoReleases",
+      "end": "function renderNeverConfigured",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "music-facts-no-release",
+      "route": "music",
+      "state": "facts pane has no release selected",
+      "source": "renderer/social/screens/music/view.js",
+      "note": "2026-09-27 optimize-16: the release-page rebuild (screens/music/view.js, release/page.js) moved the third pane's no-release-open state off a routeAbsence plate by design — the column now COLLAPSES (rightPane = '') and the catalog/detail take the width, rather than spending a quarter of the screen on an absence statement. Re-anchored to that collapse branch; still asserts no plate is drawn here.",
+      "start": "This column describes ONE pitch submission",
+      "end": "return `",
+      "requiredAny": ["rightPane = '';"],
+      "forbiddenAny": ["routeAbsence"]
+    },
+    {
+      "id": "music-facts-no-submission",
+      "route": "music/pitching",
+      "state": "whole-catalog pitching has no single submission",
+      "source": "renderer/social/screens/music/view.js",
+      "start": "let rightPane = ''",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "music-pitching-no-vm",
+      "route": "music/pitching",
+      "state": "pitch record has not been read",
+      "note": "2026-09-27 optimize-16 W2 integration: u25 (DESIGN-1.6 §5.4) moved the unread branch into _emptyState, which draws its statement on the opaque .ptc-card plate (--sf-raised) inside the page; a routeAbsence plate is still accepted. 2026-11-17 Releases live-look fix: the plate is the kit card (kit.card, class kit-card, background --sf-raised) with cls ptc-emptycard around the K17 empty line.",
+      "alternatives": [
+        {
+          "source": "renderer/social/screens/music/pitching/view.js",
+          "start": "export function renderPlaylistingView",
+          "end": "const rows = vm.submissions",
+          "requiredAny": ["routeAbsence"]
+        },
+        {
+          "source": "renderer/social/screens/music/pitching/view.js",
+          "start": "function _emptyState(",
+          "end": "const LOG_PITCH_PLATFORMS",
+          "requiredAny": ["routeAbsence", "kit.card({ tag: 'section', cls: 'ptc-emptycard'"]
+        }
+      ]
+    },
+    {
+      "id": "connections-board-not-loaded",
+      "route": "connections",
+      "state": "board VM is null",
+      "source": "renderer/social/screens/connections/view.js",
+      "start": "if (!vm)",
+      "end": "const switcher",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "connections-board-read-failed",
+      "route": "connections",
+      "state": "board VM reports read failure",
+      "source": "renderer/social/screens/connections/view.js",
+      "start": "if (vm.ok === false)",
+      "end": "const gate",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "settings-heading-grounding",
+      "route": "settings",
+      "state": "Organization/Workspace section heading has a foreground home",
+      "alternatives": [
+        {
+          "source": "renderer/social/screens/settings/view.js",
+          "start": "return '<div class=\"sn-page\"",
+          "end": "'</div></div></div></div>';",
+          "note": "2026-09-25 optimize-16 w1a: Settings panes are OPAQUE (DESIGN-1.6 §2.1); the pane paints --sf-base itself",
+          "requiredAny": ["sn-pane lg lg--workbench", "sn-pane__content lg__content", "'<div class=\"sn-pane\">'"]
+        }
+      ]
+    },
+    {
+      "id": "settings-missing-section",
+      "route": "settings",
+      "state": "unregistered section fallback",
+      "source": "renderer/social/screens/settings/view.js",
+      "start": "function _missingSection",
+      "end": "export function renderSettingsChassis",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "settings-render-throw",
+      "route": "settings",
+      "state": "registered section throws while rendering",
+      "source": "renderer/social/screens/settings/view.js",
+      "start": "body = routeAbsence(sectionErrorState",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "roster-no-artists",
+      "route": "roster",
+      "state": "workspace has no artists",
+      "note": "2026-09-25 optimize-16 w2b1 (u210): the Roster rebuild (DESIGN-1.6 §5.10) renamed the branch _emptyState; it still returns a routeAbsence plate.",
+      "source": "renderer/social/screens/roster/view.js",
+      "start": "function _emptyState",
+      "end": "function _errorState",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "roster-read-error",
+      "route": "roster",
+      "state": "the roster block could not be read",
+      "note": "2026-09-25 optimize-16 w2b1 (u210): the Roster is open to every role (§5.1), so the Manager-mode denial is gone; its route-plane absence is now the typed read error with Retry.",
+      "source": "renderer/social/screens/roster/view.js",
+      "start": "function _errorState",
+      "end": "function _page",
+      "requiredAny": ["routeAbsence"]
+    },
+    {
+      "id": "content-chassis-unavailable",
+      "route": "content",
+      "state": "content chassis cannot be assembled",
+      "source": "renderer/social/screens/content/view.js",
+      "start": "function _renderChassisUnavailable",
+      "end": "export function renderContentView",
+      "requiredAny": ["routeAbsence"]
+    }
+  ],
+  "nestedSafe": [
+    {
+      "id": "explore-audience-panel-absence",
+      "route": "explore",
+      "state": "follower/gender/geo absence inside an audience section",
+      "note": "2026-09-25 optimize-16 w2a1i: the Audience page split into screens/explore/audience/**; the Growing? section's typed error and empty state render inside its own sectionFrame",
+      "source": "renderer/social/screens/explore/audience/growing.js",
+      "start": "export function renderGrowing",
+      "requiredAny": ["sectionFrame({ id: 'growth'", "noData("]
+    },
+    {
+      "id": "music-rail-empty",
+      "route": "music",
+      "state": "catalog rail has no loaded rows",
+      "source": "renderer/social/screens/music/rail.js",
+      "start": "export function renderMusicRail",
+      "requiredAny": ["class=\"mrl\"", "noData("]
+    },
+    {
+      "id": "content-loaded-pane",
+      "route": "content",
+      "state": "nested pane absence inherits the content workbench plate",
+      "source": "renderer/social/styles/20-content.css",
+      "start": ".ctnt-chassis .ctnt-page,",
+      "requiredAny": ["background: var(--sf-raised)"]
+    }
+  ],
+  "mastheads": [],
+  "alreadyCovered": [
+    {
+      "id": "today-board-empty",
+      "source": "renderer/social/screens/today/view.js",
+      "requiredAny": ["class=\"board-empty absence-plate\""]
+    },
+    {
+      "id": "connections-filtered-empty",
+      "source": "renderer/social/screens/connections/view.js",
+      "requiredAny": ["class=\"boardempty absence-plate\""]
+    }
+  ],
+  "routeOwners": [
+    { "route": "today", "owner": "route-workbench" },
+    { "route": "content", "owner": "route-workbench" },
+    { "route": "music", "owner": "route-workbench" },
+    { "route": "explore", "owner": "route-workbench" },
+    { "route": "connections", "owner": "route-workbench" },
+    { "route": "roster", "owner": "route-workbench" },
+    { "route": "onboarding", "owner": "route-workbench" },
+    { "route": "login", "owner": "route-workbench" },
+    { "route": "settings", "owner": "settings-sibling-planes" }
+  ]
+}
